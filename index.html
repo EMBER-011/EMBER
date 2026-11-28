@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129081000";
+const BUILD="20261129090000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -2697,8 +2697,8 @@ async function settle(b){
    else if(b.gate){const gk=b.gate.kind;if(gk==="w"&&rf()<.05*lf)add("rm_"+pickW(MRW),1)}
    /* 사냥 지역 전투 전리품: 합계 최대 3개 (무작위로 남김) */if(pend.length){const U=[];pend.forEach(([id,q])=>{for(let i=0;i<q;i++)U.push(id)});for(let i=U.length-1;i>0;i--){const j=ri(i+1);[U[i],U[j]]=[U[j],U[i]]}const C={};U.slice(0,HUNT_MAX).forEach(id=>C[id]=(C[id]||0)+1);Object.entries(C).forEach(([id,q])=>addR(id,q))}
    /* 장비는 게이트 전투에서만 */if(b.gate){const gd=maybeDrop(.12+tier(R.lv)*.03+H.loot*.05,b.mon.lv,R.hard);if(addGear(p,gd))got.push(gq(gd))}
-    /* 2026-11-28 끝자리 0 구간(…~10 · ~20 … ~60) 지역의 심부: 그 레벨대 최강 장비(전설) · 내 직업 · 부위마다 1개 · 이미 가진 건 안 나옴 */
-    if(!b.gate&&b.spot==="deep"&&!R.hard){const bd=bandEnd(R);if(bd&&bd%10===0){const rk=(me.role||"d")[0],own=ownedG(),L=["head","body","legs","feet","acc","main","sub"].map(sl=>"nG"+bd+"_"+sl+"_"+rk+"_3").filter(id=>IT[id]&&!own.has(id));
+    /* 2026-11-28 끝자리 0 구간(…~10 · ~20 … ~60) 지역의 심부 · 2026-11-29 종말의 섬 Lv70 · 80 · 90 · 100 지역 심부도: 그 레벨대 최강 장비(전설) · 내 직업 · 부위마다 1개 · 이미 가진 건 안 나옴 */
+    if(!b.gate&&b.spot==="deep"){const bd=R.hard?(R.lv>=70&&R.lv%10===0?R.lv:0):bandEnd(R);if(bd&&bd%10===0){const rk=(me.role||"d")[0],own=ownedG(),L=["head","body","legs","feet","acc","main","sub"].map(sl=>"nG"+bd+"_"+sl+"_"+rk+"_3").filter(id=>IT[id]&&!own.has(id));
      if(L.length&&rf()<Math.min(.1,DEEP_BEST*luckF(me))){const id=L[ri(L.length)],g=mkGear(IT[id].bd||bd,3,id);if(addGear(p,g))got.push(gq(g))}}}
    p.inv=inv;p.tan=me.tan+tan;p.hp=Math.max(1,m.hp);let up=false,gain=0;while(lv<MAXLV&&exp>=xpN(lv)){exp-=xpN(lv);lv++;gain+=spFor(lv);up=true}if(lv>=MAXLV)exp=0;p.exp=exp;p.lv=lv;if(gain)p.sp=(me.sp||0)+gain;
    if(up)p.hp=maxHp({...me,lv});msg="승리! +"+Math.round(gx)+" EXP · +"+tan+" 환"+(got.length?" · "+got.join(", "):"")+(up?" · 레벨 업 Lv"+lv+"! 스탯 포인트 +"+gain:"")+" · 오염 +"+cg+"%"}
