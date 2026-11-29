@@ -139,7 +139,7 @@ button.slot:hover{background:rgba(var(--acr),.1)}
 #pager .gst{font-size:11px;color:var(--rlm);border-bottom:1px dashed var(--rlm);padding:1px 0 3px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 #pager .gbody{flex:1;min-height:0;overflow-y:auto}#pager .gh{font-size:11px;color:var(--rlm);margin:4px 0}
 #pager .gi{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:3px 2px;border:0;border-bottom:1px dotted var(--rlm);border-radius:0;background:transparent;color:var(--rlf);font:inherit;text-align:left}#pager .gi small{font-size:10.5px;color:var(--rlm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#pager .gi.sel{background:rgba(125,255,154,.12)}#pager .gi.new b{font-weight:800}
-#pager .gchips{display:flex;flex-wrap:wrap;gap:3px;flex:none;margin-bottom:2px}#pager .gchips span{border:1px dashed var(--rlm);padding:0 4px;font-size:10px;color:var(--rlm)}#pager .gchips span.on{border-style:solid;color:var(--rlf)}
+#pager .gchips{display:flex;flex-wrap:wrap;gap:3px;flex:none;margin-bottom:2px}#pager .gchips span{border:1px dashed var(--rlm);padding:0 4px;font-size:10px;color:var(--rlm);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#pager .gchips span.on{border-style:solid;color:var(--rlf)}
 #gfeed{flex:1;min-height:0;overflow-y:auto;margin:3px 0}#gfeed .gl{margin-bottom:4px;display:flex;flex-direction:column}#gfeed .gl small{font-size:calc(10px*var(--fz,1));color:var(--rlm)}#gfeed .gl.me{align-items:flex-end}#gfeed .gl.inv{border:1px dashed var(--rlf);padding:3px 5px;align-items:flex-start}#gfeed .gjoin{margin-top:3px;border:1px solid var(--rlf);background:transparent;color:var(--rlf);font:inherit;font-size:calc(11px*var(--fz,1));padding:1px 8px;border-radius:2px}#gfeed .gjoin:disabled{opacity:.45}
 #gmsg{width:100%;flex:none;background:transparent;border:0;border-bottom:1px solid var(--rlm);color:var(--rlf);font:inherit;padding:3px 1px;border-radius:0;outline:none;box-shadow:none}#gmsg::placeholder{color:var(--rlm);opacity:.7}
 #pager .gkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}#pager .gkeys button{height:30px;padding:0;font-size:12px;border-radius:8px}
@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129100000";
+const BUILD="20261129130500";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1872,7 +1872,7 @@ async function investigate(){if(hospBlock())return;{const _l=lockMsg();if(_l)ret
  else if(rf()<.5){const id=pickW([["glass",4],["batt",3],["scrap",3],["herb",3]]),q=addInv(inv,id,1);msg=q?"조사: "+IT[id].n+" ×1":"가방이 가득 찼습니다"}
  await upd({inv,en:Math.round(c.en-INV_EN)});toast(msg);
  if(rf()<encRate(HSP.rlab.enc))await encounter("rlab")}
-async function encounter(sp){if(hospBlock())return;if(!me||inB()||me.trip||me.auto||me.sg||REG[me.loc].safe||conBlocked())return;if(await startBattle(true,sp)){hidePhone();closeAsk();tab="battle";render(true);toast(RF()?"비와 안개 속에서 의태종이 나타났다!":"의태종이 나타났다!")}}
+async function encounter(sp){if(hospBlock())return;if(ptLock())return;if(!me||inB()||me.trip||me.auto||me.sg||REG[me.loc].safe||conBlocked())return;if(await startBattle(true,sp)){hidePhone();closeAsk();tab="battle";render(true);toast(RF()?"비와 안개 속에서 의태종이 나타났다!":"의태종이 나타났다!")}}
 
 /* ===== 중앙 시설 ===== */
 function facility(sp){
@@ -2151,9 +2151,9 @@ async function gLeaveMark(id){const g=id&&gateById(id);if(!g||g.kind==="p")retur
 async function gateRewards(g,d){/* 기여도 보상 없음 (보스를 쓰러뜨릴 때마다 각자 받음) */await db.doc("gates/"+g.id).update({paid:true}).catch(()=>{})}
 /* 게이트 전투 (일반 A~F · S · 상시) */
 async function startGateBattle(gt){if(hospBlock())return;
-{const _l=lockMsg();if(_l)return toast(_l)} if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");
+{const _l=lockMsg()||ptLock();if(_l)return toast(_l)} if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");
  if(battle&&battle.st==="on"&&battle.mem&&Object.keys(battle.mem).length&&!(battle.mem[uid]&&Date.now()-battle.t>900000))return bBusy();
- const c=cur(me),pt=me.party&&parties[me.party],n=pt?pt.members.filter(id=>chars[id]&&chars[id].loc===me.loc&&!chars[id].trip).length:1,ov=ovfOn();let mo,lv,hpm=1.6,atm=1.35,lab;if(gt.kind!=="p"&&gt.kind!=="r"){const g0=gateById(gt.id);if(g0&&["C","B","A","S"].includes(g0.grade)){hpm*=1.3;atm*=1.12}}
+ const c=cur(me),pt=me.party&&parties[me.party],n=1,ov=ovfOn();let mo,lv,hpm=1.6,atm=1.35,lab;if(gt.kind!=="p"&&gt.kind!=="r"){const g0=gateById(gt.id);if(g0&&["C","B","A","S"].includes(g0.grade)){hpm*=1.3;atm*=1.12}}
  if(gt.kind==="r"){const x=resMon(gt);if(!x)return toast("실종자 정보를 찾을 수 없습니다");mo=x.mo;lv=x.lv;hpm*=x.hp;atm*=x.at;lab=x.lab;gt={id:gt.id,kind:"r",grade:gt.grade,mid:gt.mid,stage:gt.stage,reg:x.reg}}
  else if(gt.kind==="p"){const R=REG[me.loc];if(R.safe)return toast("이 지역에는 상시 게이트가 없습니다");const m=pickMon(R);mo={n:m[0],at:m[1]};lv=R.lv+3+ri(2);if(R.hard){hpm*=1.4;atm*=1.25}lab="상시 게이트"}
  else{const g=gateById(gt.id),st=gState(g);if(st!=="open"&&st!=="ovf")return toast("이미 닫힌 게이트입니다");if(g.kind==="w"&&me.loc!==g.reg&&me.sg!==g.id)return toast("게이트로 먼저 이동하십시오");if(g.kind==="s"&&me.sg!==g.id)return toast("우선 S급 게이트로 이동해주십시오.");
@@ -2161,11 +2161,12 @@ async function startGateBattle(gt){if(hospBlock())return;
   if(gt.mob){const R=REG[g.reg||nearReg(g.x,g.y)],x=R&&R.mon?pickMon(R):[sp.n,sp.at];mo={n:x[0],at:x[1]};lv=g.hard?REG[g.reg].lv-2+ri(3):Math.max(1,GLV[g.grade]-2+ri(3));if(g.hard){hpm*=1.4;atm*=1.25}if(LOWG[g.grade]){hpm*=.92;atm*=.95}if(st==="ovf"){hpm*=1.15;atm*=1.12}lab=g.grade+"급 게이트 내부 · 의태종";gt={id:g.id,kind:"gm",grade:g.grade}}
   else{mo={n:(g.kind==="s"?"":"[보스] ")+sp.n,at:sp.at};lv=g.hard?REG[g.reg].lv+1+ri(3):GLV[g.grade]+1+ri(3);if(g.hard){hpm*=1.4;atm*=1.25}hpm*=BOSS_HP[g.grade]||2.5;atm*=BOSS_AT[g.grade]||1.15;if(st==="ovf"){hpm*=1.25;atm*=1.2}if(g.kind==="s"){hpm*=1.3;atm*=1.1}lab=g.grade+"급 게이트 심부"+(st==="ovf"?" (폭주)":"");gt={id:g.id,kind:g.kind,grade:g.grade,boss:1}}}
  if(ov&&gt.kind==="p"){hpm*=1.35;atm*=1.3}
- const pals=pt&&gt.kind!=="p"?pt.members.filter(id=>id!==uid&&chars[id]&&online.has(id)&&!chars[id].auto&&!chars[id].trip&&!lockMsg(chars[id])&&(chars[id].sg?chars[id].sg===(me.sg||gt.id):chars[id].loc===me.loc)):[],nn=gt.kind!=="p"?1+pals.length:n;
+ const pals=pt&&pt.tmp&&gt.kind!=="p"?pt.members.filter(id=>id!==uid&&chars[id]&&online.has(id)&&!chars[id].auto&&!chars[id].trip&&!lockMsg(chars[id])&&(chars[id].sg?chars[id].sg===(me.sg||gt.id):chars[id].loc===me.loc)):[],nn=gt.kind!=="p"?1+pals.length:n;
  const max=Math.round((50+lv*28)*(1+.5*(Math.max(1,nn)-1))*hpm),nm=(gt.kind==="s"?"[군주] ":"")+mo.n;
  const bt={t:Date.now(),region:me.loc,spot:"out",st:"on",gate:gt,mon:{n:nm,attr:mo.at,lv,hp:max,max,atk:Math.round((6+lv*3)*atm),nextAt:Date.now()+5000},mem:{[uid]:mkMem(c)},log:[lab+" — "+BT.meet(nm)]};
  if(gt.grade==="F")bt.mon.dt=FGATE_DT;
  pals.forEach(id=>{try{bt.mem[id]=mkMemFor(id)}catch(e){}});if(pals.length)bt.log.push("파티원 "+pals.length+"명이 함께 게이트에 들어섰다.");gateJoined.add(bt.t);
+ {const iv=bk&&ptInvOf(lab);if(iv){bt.inv=iv;bt.mon.b0=bt.mon.max;bt.log.push("파티원에게 합류를 요청했다. (30초)")}}
  flavStart(bt);if(bk)await db.doc("battles/"+bk).set(bt);else battle=bt;hidePhone();closeAsk();tab="battle";render(true);return true}
 /* 상황 설명 로그 */
 const eul=w=>{const c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3?w+((c-0xAC00)%28?"을":"를"):w+"을(를)"};
@@ -2350,7 +2351,7 @@ const AUTO_D=[[30,"30분"],[60,"1시간"],[120,"2시간"],[180,"3시간"],[480,"
 /* 자동 전투 보상 비율: 1시간 이하 70% · 2시간 65% · 3시간 60% · 8시간 50% */
 const autoRate=d=>d<=60?.7:d<=120?.65:d<=180?.6:.5;let autoSel={d:60,p:""};
 const healIt=()=>Object.keys(IT).filter(k=>IT[k].use&&(IT[k].use.hp||IT[k].use.hpPct));
-async function startAuto(){if(hospBlock())return;{const _l=lockMsg();if(_l)return toast(_l)}if(rmpD())return toast(RMP_MSG());if(me.auto)return;if(me.trip)return toast("이동 중입니다");if(inB())return toast("전투 중입니다");if(me.sg)return toast("게이트 안에서는 자동 전투를 할 수 없습니다");const R=REG[me.loc];if(R.safe)return toast("상시 게이트가 있는 지역에서만 가능합니다");
+async function startAuto(){if(hospBlock())return;{const _l=lockMsg()||ptLock();if(_l)return toast(_l)}if(rmpD())return toast(RMP_MSG());if(me.auto)return;if(me.trip)return toast("이동 중입니다");if(inB())return toast("전투 중입니다");if(me.sg)return toast("게이트 안에서는 자동 전투를 할 수 없습니다");const R=REG[me.loc];if(R.safe)return toast("상시 게이트가 있는 지역에서만 가능합니다");
  if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");if(isTmpP(me.party))await tmpLeave();await upd({auto:{reg:me.loc,t0:Date.now(),dur:autoSel.d,prio:autoSel.p||"",sd:1+Math.floor(rf()*4294967294),hp0:Math.round(cur(me).hp)}});toast("자동 전투 시작 · "+AUTO_D.find(x=>x[0]===autoSel.d)[1])}
 function simAuto(a,mins){let z=(a.sd>>>0)||1;const rr=()=>{z^=z<<13;z>>>=0;z^=z>>>17;z^=z<<5;z>>>=0;return z/4294967296},rI=n=>Math.floor(rr()*n),pw2=p=>{let t=0;p.forEach(x=>t+=x[1]);let q=rr()*t;for(const x of p){if((q-=x[1])<0)return x[0]}return p[0][0]},mmR=lf=>{const r=pw2([[0,72],[1,22*lf],[2,3.5*lf],[3,.6*lf]]),L=MM.filter(x=>x[1]===r);return L[rI(L.length)][0]};let stop=null,dm=null;const R=REG[a.reg],hard=!!R.hard,lf=luckF(me),c=clone(me);let hp=a.hp0!=null?a.hp0:cur(me).hp,lv=c.lv,mh=maxHp(c),exp=c.exp,tan=0,gx=0,sp=0,wins=0,dead=false;const inv={...c.inv},got={},used={},P=pw(c)*1.25*(c.od?(()=>{const e=eff(c);return 1-(e.cf+e.sh+e.stn*.5)*.5})():1),D=df(c);
  const add=(id,q)=>{const k=addInv(inv,id,q);if(k)got[id]=(got[id]||0)+k};
@@ -2385,6 +2386,12 @@ async function goGate(g){if(hospBlock())return;{const _l=lockMsg();if(_l)return 
  closePop();closeAsk();await upd({sg:g.id,gx:me.gx&&me.gx.id===g.id?me.gx:{id:g.id,d:0},sgPrep:prep});toast(prep?"S급 게이트 진입 · 정비 시간 "+SPREP/1000+"초 · 게이트 상인에게서 물건을 사거나 수리하여 전투를 준비하십시오.":gLabel(g)+" 진입 · 심부로 나아가 보스를 쓰러뜨려 게이트 제압");
  me.sg=g.id;tab="map";render(true);setTimeout(()=>{try{if(battle&&canJ(battle)&&battle.gate&&battle.gate.id===g.id)joinBattle().catch(()=>{})}catch(e){}},400)}
 const goSGate=goGate;
+/* 2026-11-29 파티장이 게이트에 들어가면 같은 지역의 파티원도 자동으로 따라 들어감 (게이트마다 한 번 · 직접 나가면 다시 끌려가지 않음) */
+const pgPulled=new Set();
+function partyGateFollow(){return;/* 2026-11-29 합류 요청으로 바뀜 */if(!me||!me.party||inB()||me.trip||me.auto||me.ag)return;const pt=parties[me.party];if(!pt||pt.tmp||pt.raid||!pt.leader||pt.leader===uid)return;const L=chars[pt.leader];if(!L||!online.has(pt.leader))return;
+ const gid=L.sg;if(!gid||gid==="sv"||gid===me.sg||pgPulled.has(gid))return;const g=gateById(gid);if(!g)return;pgPulled.add(gid);
+ if(L.loc!==me.loc)return toast("파티장이 "+gLabel(g)+"에 들어갔습니다 · 같은 지역에 있어야 함께 들어갈 수 있습니다");
+ toast("파티장을 따라 "+gLabel(g)+"에 들어갑니다");setTimeout(()=>goGate(g).catch(()=>{}),600)}
 /* 연구실의 생존자: 무너진 땅 부근 섬 (방문마다 다른 섬) */
 const isleC=p=>{let x=0,y=0;p.forEach(q=>{x+=q[0];y+=q[1]});return{x:x/p.length,y:y/p.length}};
 function survIsle(t){const L=CONT.a.isl.map(isleC),c=L[Math.floor(srng("sv"+t)()*L.length)];return Object.assign({},c,{near:REG[nearReg(c.x,c.y)].n})}
@@ -2583,7 +2590,7 @@ async function rodMod(){if(rmpBlock()||hospBlock())return;const N=ROD_MOD.need,i
 async function fish(){if(rmpBlock()||hospBlock())return;if(jobOf("g")!=="fish")return toast("어부 직업 전용 채집 · 내 정보 → 직업");{const _l=lockMsg();if(_l)return toast(_l)}if(me.trip)return toast("이동 중입니다");if(inB())return toast("전투 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(me.sg)return toast("게이트(섬) 안에 있습니다");
  const k=fishKind(me.loc);if(!k)return toast("여기서는 낚시할 수 없습니다.");const rt=rodTier();if(!rt)return toast("낚시대 필요 · 시장에서 사거나 물가를 조사하면 획득할 수 있습니다.");if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");if(Date.now()<gcd)return;{const c0=cur(me);if(c0.en<GATHER_EN)return toast("에너지가 부족합니다 ("+GATHER_EN+" 필요)");gcd=Date.now()+2000;await upd({en:Math.round(c0.en-GATHER_EN)})}
  if(rf()<ROD_MISS[rt])return toast(NOGOT);
- if(rf()>=FISH_MON[rt])return catchGot("fish",k,rt);
+ if(rf()>=FISH_MON[rt]||ptLock())return catchGot("fish",k,rt);
  if(await startBattle(true,null,k)){hidePhone();closeAsk();tab="battle";render(true);toast(k==="sea"?"거대한 그림자가 낚싯줄을 끌어당긴다!":"수면 아래에서 무언가 낚싯줄을 물었다!")}}
 /* 낚시 · 수렵 재료 획득 (전투 없이) */
 async function catchGot(j,k,rt){const lf=luckF(me),T=j==="hunt"?HCATCH:FCATCH[k],inv={...me.inv},got={};let n=1;
@@ -2598,19 +2605,37 @@ async function hunt(){if(rmpBlock()||hospBlock())return;if(jobOf("g")!=="hunt")r
  if(!huntOk(me.loc))return toast("여기서는 사냥할 수 없습니다.");if(!huntTool())return toast("사냥용 활을 보조 장비에 착용해야 수렵할 수 있습니다 · 정비소에서 구매할 수 있습니다.");if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");if(Date.now()<gcd)return;
  {const c0=cur(me);if(c0.en<GATHER_EN)return toast("에너지가 부족합니다 ("+GATHER_EN+" 필요)");gcd=Date.now()+2000;await upd({en:Math.round(c0.en-GATHER_EN)})}
  if(rf()>gRate(me))return toast(NOGOT);
- if(rf()>=HUNT_MON)return catchGot("hunt",null,0);
+ if(rf()>=HUNT_MON||ptLock())return catchGot("hunt",null,0);
  if(await startBattle(true,null,"hunt")){hidePhone();closeAsk();tab="battle";render(true);toast("덫을 확인하러 간 순간, 덤불 속에서 거대한 짐승이 몸을 일으킨다!")}}
 const MON_HPX=1.2;/* 일반 의태종 체력 배율 */
+/* 2026-11-29 파티 전투: 파티장이 전투를 시작하면 파티원에게 30초 합류 요청 · 파티원(파티장 아님)은 직접 전투(수동 · 자동 · 게이트 제압 · 모의전투)를 시작할 수 없음 */
+const ptNorm=()=>{const pt=me&&me.party&&parties[me.party];return pt&&!pt.tmp&&!pt.raid&&pt.leader&&(pt.members||[]).length>1?pt:null};
+const ptLock=()=>{const pt=ptNorm();return pt&&pt.leader!==uid?(battle&&battle.st==="on"&&battle.mem&&Object.keys(battle.mem).length?"파티장이 현재 전투 중입니다. 파티에 합류하여 전투하거나 파티를 탈퇴해주세요.":"파티장의 권한입니다."):null};
+const ptInvOf=at=>{const pt=ptNorm();return pt&&pt.leader===uid?{by:uid,bn:me.name,t:Date.now(),at}:null};
+const PT_INV_MS=30000;let ptInvSeen=new Set(),ptFol=null,ptInvT=0;
+function ptInvChk(){const b=battle;if(!b||b.st!=="on"||!b.inv||!me||!b.mem||b.mem[uid]||b.inv.by===uid||ptInvSeen.has(b.t))return;const pt=ptNorm();if(!pt||pt.leader!==b.inv.by)return;const left=b.inv.t+PT_INV_MS-Date.now();if(left<=0)return;ptInvSeen.add(b.t);
+ if(ptFol&&ptFol===b.inv.by&&bHere(b)&&!me.ag&&!me.trip&&!me.auto&&!lockMsg()){joinBattle().catch(()=>{});return}
+ const a=$("#ask");a.textContent="";const cd=h("b",{t:Math.ceil(left/1000)+"초"});let done=0;const end=ok=>{if(done)return;done=1;clearInterval(ptInvT);closeAsk();if(ok)wrap(()=>ptInvYes(b));else ptInvNo(b)};
+ a.append(h("p",{c:"an",t:"파티 전투"}),h("p",{c:"sub",t:"파티장 "+b.inv.bn+" 헌터가 "+b.inv.at+"에서 전투를 준비합니다."}),h("p",{c:"q"},"전투에 합류하시겠습니까? ",cd),
+  h("div",{c:"btns"},h("button",{c:"yes","aria-label":"합류",onclick:()=>end(1)},svgI(ICK)),h("button",{"aria-label":"거절",onclick:()=>end(0)},svgI(ICX))));showAsk(a);
+ clearInterval(ptInvT);ptInvT=setInterval(()=>{const l=b.inv.t+PT_INV_MS-Date.now();if(l<=0||!battle||battle.t!==b.t||battle.st!=="on")return end(0);cd.textContent=Math.ceil(l/1000)+"초"},250)}
+async function ptInvYes(b){if(hospBlock())return;const lk=lockMsg();if(lk)return toast(lk);if(me.ag)return toast("자동 채집 중이라 합류하지 못했습니다 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중이라 합류하지 못했습니다");
+ if(!battle||battle.t!==b.t||battle.st!=="on")return toast("이미 끝난 전투입니다");if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");const L=chars[b.inv.by];if(!L)return;
+ const p={};if(me.loc!==L.loc)p.loc=L.loc;if((me.sg||null)!==(L.sg||null))p.sg=L.sg||null;if(me.trip)p.trip=null;if(Object.keys(p).length){await upd(p);for(let i=0;i<40&&!(me.loc===L.loc&&(me.sg||null)===(L.sg||null));i++)await new Promise(r=>setTimeout(r,50))}ptFol=b.inv.by;await joinBattle()}
+function ptInvNo(b){toast("거절했습니다.");ptFol=null;bmut(x=>{if(x.t!==b.t||x.st!=="on")return false;lg(x,me.name+" 헌터가 합류하지 않았다.")}).catch(()=>{})}
+/* 합류하면 의태종 체력이 1명당 50%씩 늘어남 (파티장 혼자 시작한 전투 기준) */
+const ptJoinHp=b=>{if(!b.inv||!b.mon||!b.mon.b0)return;const add=Math.round(b.mon.b0*.5);b.mon.max+=add;b.mon.hp+=add};
 async function startBattle(enc,spk,fishK){if(hospBlock())return;
-{const _l=lockMsg();if(_l)return toast(_l)} const R=REG[me.loc],BBK=fishK==="bbf"||fishK==="bbh";if(R.safe&&!BBK)return toast(R.n+"에서는 의태종이 나타나지 않습니다");if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(me.sg)return toast("게이트(섬) 안에 있습니다");
+const BBK=fishK==="bbf"||fishK==="bbh";{const _l=lockMsg()||(BBK?null:ptLock());if(_l)return toast(_l)} const R=REG[me.loc];if(R.safe&&!BBK)return toast(R.n+"에서는 의태종이 나타나지 않습니다");if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(me.sg)return toast("게이트(섬) 안에 있습니다");
  if(battle&&battle.st==="on"&&battle.mem&&Object.keys(battle.mem).length&&!(battle.mem[uid]&&Date.now()-battle.t>900000))return bBusy();
  const c=cur(me),H=HSP[spk||spot()]||HSP.out;
- const pt=me.party&&parties[me.party],tk0=pt&&pt.tmp?tmpKey():null,pals=tk0?pt.members.filter(id=>id!==uid&&tmpHere(id,tk0)&&!(battle&&battle.st==="on"&&battle.mem&&battle.mem[id])):[],n=pt?(pt.tmp?1+pals.length:pt.members.filter(id=>chars[id]&&chars[id].loc===me.loc&&!chars[id].trip).length):1;
+ const pt=me.party&&parties[me.party],tk0=pt&&pt.tmp?tmpKey():null,pals=tk0?pt.members.filter(id=>id!==uid&&tmpHere(id,tk0)&&!(battle&&battle.st==="on"&&battle.mem&&battle.mem[id])):[],n=pt&&pt.tmp?1+pals.length:1;
  const FS=fishK?FISH[fishK]:null,mo=FS?FS.mon[ri(FS.mon.length)]:pickMon(R),lv=BBK?100+ri(6):mLo(R,H)+ri(mHi(R,H)-mLo(R,H)+1)+(fishK==="sea"?2:0),rf2=RF(),hm=R.hard?1.4:1,max=Math.round(MON_HPX*(50+lv*28)*(1+.5*(Math.max(1,n)-1))*(rf2?1.25:1)*hm);
  const bt={t:Date.now(),region:me.loc,spot:spk||spot(),st:"on",mon:{n:mo[0],attr:mo[1],lv,hp:max,max,atk:Math.round((6+lv*3)*(rf2?1.2:1)*(R.hard?1.25:1)),nextAt:Date.now()+5000},mem:{[uid]:mkMem(c)},log:[BT.meet(mo[0])].concat(rf2?["비와 안개 속에서 의태종이 더욱 날뛰기 시작했다."]:[])};
  if(BBK){bt.bb=fishK;bt.log.unshift(fishK==="bbf"?"탑의 어둠 속 수로가 출렁인다.":"계단 밑에 숨어 있던 거대한 뱀이 똬리를 틀고 머리를 든다.")}else if(fishK==="hunt"){bt.hunt=1;bt.log.unshift("의태종을 향해 수렵도구를 겨눈다.")}else if(fishK){bt.fish=fishK;bt.rod=rodTier();bt.log.unshift("낚싯줄이 팽팽해진다.");if(fishK==="sea"){bt.mon.hp=bt.mon.max=Math.round(bt.mon.max*1.2)}}
  if(ovfOn()){bt.mon.hp=bt.mon.max=Math.round(bt.mon.max*1.35);bt.mon.atk=Math.round(bt.mon.atk*1.3);bt.log.push("게이트 폭주의 영향을 받아 의태종 또한 폭주한다.")}
- if(pals.length&&bk){pals.forEach(id=>{try{bt.mem[id]=mkMemFor(id)}catch(e){}});bt.tmp=1;bt.log.push("근처에 있던 헌터 "+pals.length+"명과 함께 싸운다.")}flavStart(bt);
+ if(pals.length&&bk){pals.forEach(id=>{try{bt.mem[id]=mkMemFor(id)}catch(e){}});bt.tmp=1;bt.log.push("근처에 있던 헌터 "+pals.length+"명과 함께 싸운다.")}
+ {const sn=HSP[bt.spot]?HSP[bt.spot].n:"",iv=bk&&ptInvOf(R.n+(sn&&!R.n.endsWith(sn)?" "+sn:""));if(iv){bt.inv=iv;bt.mon.b0=bt.mon.max;bt.log.push("파티원에게 합류를 요청했다. (30초)")}}flavStart(bt);
  if(bk)await db.doc("battles/"+bk).set(bt);else battle=bt;
  rq();return true
 }
@@ -2621,7 +2646,7 @@ const canJ=b=>!!(b&&b.st==="on"&&b.mem&&!b.mem[uid]&&!me.trip&&!me.auto&&bHere(b
 async function bBusy(){const b=battle;if(b.mem&&b.mem[uid]){hidePhone();closeAsk();tab="battle";render(true);toast("진행 중인 전투로 돌아갑니다");return false}
  if(canJ(b)){await joinBattle();return false}
  toast("파티원이 다른 곳에서 전투 중입니다 · 끝난 뒤에 시작할 수 있습니다");return false}
-async function joinBattle(){if(hospBlock())return;const c=cur(me);let ok=false;await bmut(b=>{if(b.st!=="on"||!bHere(b))return false;ok=true;b.mem[uid]=mkMem(c);lg(b,me.name+" 참전!");lg(b,flavLine(b,b.mem[uid]))});if(ok&&battle){gateJoined.add(battle.t);tmpJoined.add(battle.t)}hidePhone();closeAsk();tab="battle";render(true);if(ok)toast("파티원의 전투에 합류합니다")}
+async function joinBattle(){if(hospBlock())return;const c=cur(me);let ok=false;await bmut(b=>{if(b.st!=="on"||!bHere(b))return false;ok=true;if(!b.mem[uid])ptJoinHp(b);b.mem[uid]=mkMem(c);lg(b,me.name+" 참전!");lg(b,flavLine(b,b.mem[uid]))});if(ok&&battle){gateJoined.add(battle.t);tmpJoined.add(battle.t)}hidePhone();closeAsk();tab="battle";render(true);if(ok)toast("파티원의 전투에 합류합니다")}
 /* 기술 입력: 누르는 순간 발동 · 공용 대기(1초) 중에 누른 기술은 예약했다가 바로 이어서 발동 */
 let skQ=[],skBufT=0,skBuf=null;/* 예약 줄: 누른 순서대로 최대 3개 */
 function skMark(){document.querySelectorAll(".skb").forEach(b=>{const n=skQ.findIndex(q=>q.sk.id===b.dataset.sk);b.classList.toggle("qd",n>=0);if(n>=0)b.dataset.q=n+1;else delete b.dataset.q})}
@@ -4425,7 +4450,7 @@ const mkMemC=c=>{const k=cur(c),e=eff(c);return{n:c.name,con:Math.round(k.con||0
 const gateJoined=new Set();
 const tmpJoined=new Set();
 function tmpFollow(){if(!battle||battle.st!=="on"||!battle.tmp||!battle.mem||!battle.mem[uid]||tmpJoined.has(battle.t))return;tmpJoined.add(battle.t);if(Date.now()-battle.t>60000)return;if(tab!=="battle"){hidePhone();closeAsk();tab="battle";render(true)}toast("임시 파티원이 의태종과 마주쳤다 — 함께 싸운다!")}
-function gateFollow(){if(battle&&battle.st==="on"&&battle.gate&&battle.gate.kind!=="p"&&battle.mem&&!battle.mem[uid]&&me&&me.sg&&me.sg===battle.gate.id&&!me.trip&&!me.auto&&Date.now()-battle.t<120000&&!gateJoined.has("j"+battle.t)){gateJoined.add("j"+battle.t);joinBattle().catch(()=>{});return}if(!battle||battle.st!=="on"||!battle.gate||battle.gate.kind==="p"||!battle.mem||!battle.mem[uid]||gateJoined.has(battle.t))return;gateJoined.add(battle.t);
+function gateFollow(){if(battle&&battle.st==="on"&&!battle.inv&&battle.gate&&battle.gate.kind!=="p"&&battle.mem&&!battle.mem[uid]&&me&&me.sg&&me.sg===battle.gate.id&&!me.trip&&!me.auto&&Date.now()-battle.t<120000&&!gateJoined.has("j"+battle.t)){gateJoined.add("j"+battle.t);joinBattle().catch(()=>{});return}if(!battle||battle.st!=="on"||!battle.gate||battle.gate.kind==="p"||!battle.mem||!battle.mem[uid]||gateJoined.has(battle.t))return;gateJoined.add(battle.t);
  if(Date.now()-battle.t>120000)return;const R0=battle.gate.kind==="r",g=R0?null:gateById(battle.gate.id);if(!R0&&me.sg!==battle.gate.id)upd({sg:battle.gate.id}).catch(()=>{});
  if(tab!=="battle"){hidePhone();closeAsk();tab="battle";render(true)}toast(R0?"파티원과 함께 닫힌 게이트를 열러 들어갑니다":"파티원이 "+(g?gLabel(g):"게이트")+"에 들어가 함께 참전합니다")}
 
@@ -4551,6 +4576,14 @@ const pgList=()=>myGroups(true);
 const pgUnread=id=>unreadOf("grp:"+id);
 function pgUpd(){const d=$("#gdot");if(d&&me)setCnt(d,pgList().reduce((a,id)=>a+pgUnread(id),0));if(pgOn){const f=$("#gfeed");if(f&&pg.scr==="ch")pgFeed();else if(pg.scr==="list")pgRender()}}
 function pgCands(){const S=new Set();(me.friends||[]).forEach(x=>S.add(x));const p=me.party&&parties[me.party];if(p)p.members.forEach(x=>S.add(x));const g=myG();if(g)g.members.forEach(x=>S.add(x));Object.entries(chars).forEach(([id,c])=>{if(online.has(id)&&c.loc===me.loc)S.add(id)});S.delete(uid);return[...S].filter(id=>chars[id]).sort((a,b)=>(online.has(b)-online.has(a))||chars[a].name.localeCompare(chars[b].name))}
+/* 2026-11-29 삐삐 채널 사람 칸: 파티장이 파티원을 꾹 누르면 「파티장 위임 / 취소」 */
+function pgChip(x){const pt=me.party&&parties[me.party],mine=pt&&!pt.tmp&&pt.leader===uid&&x!==uid&&(pt.members||[]).includes(x),inP=pt&&!pt.tmp&&(pt.members||[]).includes(x);
+ const el=h("span",{c:(online.has(x)?"on":"")+(inP?" pt":""),t:(x===uid?"나":(chars[x]?chars[x].name:"?"))+(pt&&!pt.tmp&&pt.leader===x?" ★":""),title:mine?"꾹 누르면 파티장 위임":null});
+ if(mine){let t=null,st=null;const M=(X,Y)=>lpMenu(X,Y,[["파티장 위임",()=>ptGive(x)],["취소",null]]);
+  el.onpointerdown=e=>{e.preventDefault();st=[e.clientX,e.clientY];clearTimeout(t);t=setTimeout(()=>{try{navigator.vibrate&&pMode()!=="mute"&&navigator.vibrate(25)}catch(_){}M(st[0],st[1])},550)};
+  el.onpointerup=el.onpointerleave=el.onpointercancel=()=>clearTimeout(t);el.onpointermove=e=>{if(st&&Math.hypot(e.clientX-st[0],e.clientY-st[1])>8)clearTimeout(t)};el.oncontextmenu=e=>{e.preventDefault();clearTimeout(t);M(e.clientX,e.clientY)}}return el}
+async function ptGive(x){const pid=me.party,pt=pid&&parties[pid];if(!pt||pt.tmp||pt.leader!==uid)return toast("파티장만 위임할 수 있습니다");if(!(pt.members||[]).includes(x))return toast("파티원에게만 위임할 수 있습니다");if(inB())return toast("전투 중에는 위임할 수 없습니다");
+ const ok=await pmut(pid,p=>{if(p.leader!==uid||!(p.members||[]).includes(x))return false;p.leader=x});if(ok===false)return toast("위임하지 못했습니다");toast((chars[x]?chars[x].name:"")+" 헌터에게 파티장을 위임했습니다");if(pgOn)pgRender()}
 function pgRender(){const P=$("#pager");if(!P||!pgOn||!me)return;const ae=document.activeElement,typing=ae&&ae.id==="gmsg"?ae.value:null;P.textContent="";
  const lcd=h("div",{c:"glcd"}),top=h("div",{c:"gtop"},h("i",{c:"gled"+(pgList().some(id=>pgUnread(id))?" on":"")}),h("span",{t:"EMBER · PAGER"}),h("span",{c:"grow"}),h("span",{t:clock()}));
  const keys=h("div",{c:"gkeys"});const K=(t,fn,c)=>keys.append(h("button",Object.assign({type:"button",c:c||"",t,onclick:()=>wrap(fn)},t==="보내기"?NF:{})));
@@ -4564,7 +4597,7 @@ function pgRender(){const P=$("#pager");if(!P||!pgOn||!me)return;const ae=docume
   C.forEach(id=>B.append(h("button",{type:"button",c:"gi"+(pg.sel.includes(id)?" sel":""),onclick:()=>{pg.sel=pg.sel.includes(id)?pg.sel.filter(x=>x!==id):pg.sel.concat([id]);pgRender()}},h("b",{t:(pg.sel.includes(id)?"■ ":"□ ")+chars[id].name}),h("small",{t:(online.has(id)?"접속 · ":"")+fnum(chars[id].num)+" · "+ROLE[chars[id].role].n+" Lv"+chars[id].lv}))));lcd.append(B);
   if(ad){K("초대하기",pgAdd,"pri");KB(()=>{pg.scr="ch";pg.sel=[];pgRender()})}else{K("만들기",async()=>{const sel=pg.sel.filter(id=>chars[id]);if(!sel.length)return toast("1명 이상 고르십시오");const n=[me.name].concat(sel.map(id=>chars[id].name)).slice(0,3).join("·")+(sel.length>2?" 외":"");const d={name:n,owner:uid,members:[uid,...sel],t:Date.now(),pg:1},r=await db.collection("groups").add(d);groups[r.id]=d;pg.scr="ch";pg.id=r.id;pgRender()},"pri");KB(()=>{pg.scr="list";pgRender()})}}
  else{const g=groups[pg.id];if(!g||!g.members.includes(uid)){pg.scr="list";return pgRender()}markSeen("grp:"+pg.id,Date.now());
-  lcd.append(h("div",{c:"gst gsth"},h("span",{c:"gstn",t:g.name+" · "+g.members.length+"명"}),bellBtn("grp:"+pg.id),h("button",{type:"button",c:"gout"+(pg.arm===pg.id?" arm":""),t:pg.arm===pg.id?"정말 나가기":"나가기",onclick:()=>wrap(async()=>{if(pg.arm!==pg.id){pg.arm=pg.id;pgRender();setTimeout(()=>{if(pg.arm===pg.id){pg.arm=null;if(pgOn)pgRender()}},3000);return}pg.arm=null;await leaveGroup(pg.id);pg.scr="list";pgRender()})})),h("div",{c:"gchips"},...g.members.map(x=>h("span",{c:online.has(x)?"on":"",t:x===uid?"나":(chars[x]?chars[x].name:"?")}))),h("div",{id:"gfeed"}),h("input",{id:"gmsg",maxlength:200,placeholder:"메시지 (Enter)",autocomplete:"off",onkeydown:e=>{if(e.key==="Enter")wrap(pgSend)}}));
+  lcd.append(h("div",{c:"gst gsth"},h("span",{c:"gstn",t:g.name+" · "+g.members.length+"명"}),bellBtn("grp:"+pg.id),h("button",{type:"button",c:"gout"+(pg.arm===pg.id?" arm":""),t:pg.arm===pg.id?"정말 나가기":"나가기",onclick:()=>wrap(async()=>{if(pg.arm!==pg.id){pg.arm=pg.id;pgRender();setTimeout(()=>{if(pg.arm===pg.id){pg.arm=null;if(pgOn)pgRender()}},3000);return}pg.arm=null;await leaveGroup(pg.id);pg.scr="list";pgRender()})})),h("div",{c:"gchips"},...g.members.map(x=>pgChip(x))),h("div",{id:"gfeed"}),h("input",{id:"gmsg",maxlength:200,placeholder:"메시지 (Enter)",autocomplete:"off",onkeydown:e=>{if(e.key==="Enter")wrap(pgSend)}}));
   K("파티 초대",pgInvite,"pri");K("사람 초대",()=>{pg.scr="add";pg.sel=[];pgRender()});K("보내기",pgSend);KB(()=>{pg.scr="list";pgRender()})}
  P.append(h("div",{c:"gclip"}),top,lcd,keys);if(pg.scr==="ch"){pgFeed(true);const i=$("#gmsg");if(i&&typing!=null){i.value=typing;i.focus()}}updDot()}
 /* 전화번호로 사람 고르기 (휴대폰 번호 · 연락처와 같음) */
@@ -4940,7 +4973,7 @@ const duelOut=()=>arena.filter(d=>d.k==="duel"&&d.from===uid&&d.st==="ask"&&arLi
 const gwList=()=>arena.filter(d=>d.k==="gw");
 const next22=t=>{let s=kday(t)*864e5-KO+GW_HOUR*36e5;if(s<=t)s+=864e5;return s};
 const gwOver=w=>w.st==="no"||w.st==="cancel"||(w.st==="ask"&&Date.now()-w.t>864e5)||(w.st==="done"&&Date.now()-(w.done||w.t)>864e5)||(w.st==="acc"&&Date.now()>w.wt+GW_LEN+36e5);
-function arBusy(){const l=lockMsg();if(l){toast(l);return true}if(me.trip){toast("이동 중입니다");return true}if(inB()){toast("전투 중입니다");return true}if(pvpCur()){toast("이미 보낸 요청");return true}return false}
+function arBusy(){const l=lockMsg()||ptLock();if(l){toast(l);return true}if(me.trip){toast("이동 중입니다");return true}if(inB()){toast("전투 중입니다");return true}if(pvpCur()){toast("이미 보낸 요청");return true}return false}
 /* 개인 모의전투 */
 async function arWait(){if(hospBlock())return;if(!isArena())return toast("아레나에서만 대기할 수 있습니다");if(arBusy())return;await arDoc("w_"+uid).set({k:"wait",t:Date.now(),uid,n:me.name,lv:me.lv,rule:arRule});toast("결투 대기 명단에 올렸습니다 ("+RULE_N[arRule]+") · 10분 안에 신청이 없으면 취소됩니다")}
 let arRule="full";const RULE_N={bare:"맨손 · 모든 스탯 0 · 장비 없음",full:"풀장착 · 장비 + 모의전투 스탯"};
@@ -5058,7 +5091,7 @@ async function gwNo(w){await aupd(w.id,x=>x.st==="ask",{st:"no"});toast("단체 
 async function gwCancel(w){await aupd(w.id,x=>x.st==="ask",{st:"cancel"});toast("단체 모의전투 신청을 취소했습니다")}
 const gwSide=w=>me.guild===w.ga?"ra":me.guild===w.gb?"rb":null,rosterOf=(w,k)=>Object.keys(w).filter(x=>x.startsWith("r_")&&w[x]===k).map(x=>x.slice(2));
 async function aupd(id,chk,patch){const r=arDoc(id),s=await r.get();if(!s.exists||!chk(s.data()))return false;await r.update(patch);return true}
-async function gwRoster(w,on){const k=gwSide(w);if(!k)return;if(Date.now()>=w.wt+GW_JOIN)return toast("출전 신청이 마감됐습니다");
+async function gwRoster(w,on){const k=gwSide(w);if(!k)return;if(on){const _p=ptLock();if(_p)return toast(_p)}if(Date.now()>=w.wt+GW_JOIN)return toast("출전 신청이 마감됐습니다");
  const ok=on?await aupd(w.id,x=>x[ "r_"+uid]!==k&&rosterOf(x,k).length<GW_MAX,{["r_"+uid]:k}):await aupd(w.id,x=>x["r_"+uid]===k,{["r_"+uid]:null});
  toast(on?(ok?"출전 명단에 올렸습니다":"출전 인원이 꽉 찼습니다 (최대 10명)"):"출전을 취소했습니다")}
 async function gwEnter(w){if(hospBlock())return;const now=Date.now();if(now<w.wt)return toast("아직 시작 전입니다 · 밤 10시에 입장할 수 있습니다");if(now>=w.wt+GW_JOIN)return toast("입장 시간(시작 후 5분)이 지났습니다");
@@ -5489,7 +5522,7 @@ const ngDef=(id,o,sl,rl,vi)=>{const b=GBASE[sl][rl],m=GVAR[vi%GVAR.length];IT[id
 GSL.forEach(sl=>GRL.forEach(rl=>{const r=GRK2[rl],N=GNOUN[sl][rl];
  ngDef("nB_"+sl+"_"+r,{n:"녹슨 "+N[0],lv:1,bd:1,fr:0,d:ROLE[rl].n+" 전용 기본 장비 · 정비소 판매"},sl,rl,0);NGEAR.basic.push("nB_"+sl+"_"+r);
  GBAND.forEach(([bd,mt])=>{const D=NGEAR.drop[bd]||(NGEAR.drop[bd]=[[],[],[],[]]),C=NGEAR.craft[bd]||(NGEAR.craft[bd]=[]);
-  for(let k=0;k<4;k++){const id="nG"+bd+"_"+sl+"_"+r+"_"+k;ngDef(id,{n:mt+" "+N[k],lv:bd,bd,fr:k,d:ROLE[rl].n+" 전용 · Lv"+bd+"부터 · 게이트 전투에서 떨어짐 · "+RAR[k].n+" 고정"},sl,rl,k);D[k].push(id)}
+  for(let k=0;k<4;k++){const id="nG"+bd+"_"+sl+"_"+r+"_"+k;ngDef(id,{n:mt+" "+N[0],lv:bd,bd,fr:k,d:ROLE[rl].n+" 전용 · Lv"+bd+"부터 · 게이트 전투에서 떨어짐 · "+RAR[k].n+" 고정"},sl,rl,k)/* 2026-11-29 등급마다 이름 같게 (품질만 다름) */;D[k].push(id)}
   for(let j=0;j<3;j++){const id="nC"+bd+"_"+sl+"_"+r+"_"+j;ngDef(id,{n:GCRP[j]+" "+mt+" "+N[0],lv:bd,bd,cr:1,d:ROLE[rl].n+" 전용 · Lv"+bd+"부터 · 정비소 고급 제작 (제작법 필요) · 고급 이상 · 손재주가 높을수록 희귀 · 전설"},sl,rl,j+1);C.push(id)}});
  const fid="nF_"+sl+"_"+r;ngDef(fid,{n:"바벨의 "+N[0],lv:100,bd:100,fr:3,cr:1,fin:1,d:ROLE[rl].n+" 전용 최종 장비 · Lv100 · "+(sl==="acc"?"미로의 광석":"미로의 조각")+"과 종말의 섬 게이트 재료로 제작 · 전설 고정"},sl,rl,4);NGEAR.fin.push(fid);IT[fid].bound=1;IT[fid].d+=" · 거래 불가(귀속)";
  IT[fid].atk&&(IT[fid].atk=Math.round(IT[fid].atk*1.25));IT[fid].def&&(IT[fid].def=Math.round(IT[fid].def*1.25))}));
@@ -5591,7 +5624,7 @@ Object.assign(FRC,{fd_bb_sgrill:{bb_shark:1,salt:1},fd_bb_snake:{bb_anaconda:1,s
 /* 바벨 장비 2차 제작에 바벨론 채집 재료: 역청 → 무기(주 장비 · 보조 장비) 전부 · 선악 씨앗 → 힐러 무기 · 귀신상어 비늘 → 탱커 상의 · 하의 */
 NGEAR.fin.forEach(id=>{const i=IT[id],n=HRC[id].need,add=(k,q)=>{n[k]=q;i.d+=" · "+IT[k].n+" "+q};if(i.slot==="main"||i.slot==="sub"){add("bb_pitch",1);if(i.role==="healer")add("bb_seed",1);if(i.role==="dealer"&&i.slot==="main")add("bb_scale",2)}if(i.role==="tank"&&(i.slot==="body"||i.slot==="legs"))add("bb_scale",1)});
 const bbOk=()=>!!(me&&REG[me.loc]&&REG[me.loc].raid&&jobOf("g")&&BB_MAT[jobOf("g")]&&jobLv("g")>=JMAX);
-async function bbGather(){if(rmpBlock()||hospBlock())return;if(!bbOk())return toast("채집 직업 Lv"+JMAX+"(만렙)만 바벨론에서 채집할 수 있습니다");{const _l=lockMsg();if(_l)return toast(_l)}if(me.trip)return toast("이동 중입니다");if(inB()||(typeof rdIn==="function"&&rdIn()))return toast("전투 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");
+async function bbGather(){if(rmpBlock()||hospBlock())return;if(me.party&&battle&&battle.st==="on"&&battle.mem&&Object.keys(battle.mem).length)return toast("파티가 전투 중이라 바벨론 채집을 할 수 없습니다");if(!bbOk())return toast("채집 직업 Lv"+JMAX+"(만렙)만 바벨론에서 채집할 수 있습니다");{const _l=lockMsg();if(_l)return toast(_l)}if(me.trip)return toast("이동 중입니다");if(inB()||(typeof rdIn==="function"&&rdIn()))return toast("전투 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");
  if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");if(Date.now()<gcd)return;const c0=cur(me);if(c0.en<GATHER_EN*2)return toast("에너지가 부족합니다 ("+GATHER_EN*2+" 필요)");gcd=Date.now()+2000;
  const j=jobOf("g"),id=BB_MAT[j],inv={...me.inv},p={en:Math.round(c0.en-GATHER_EN*2)};
  if(BB_BT[j]){await upd(p);if(rf()>=Math.min(.7,.5*gRate(me)))return toast(NOGOT);if(await startBattle(true,null,BB_BT[j])){hidePhone();closeAsk();tab="battle";render(true);toast(j==="fish"?"탑 아래 검은 수로에서 귀신상어 의태형이 낚싯줄을 물었다!":"매복 끝에 아나콘다 의태형이 모습을 드러냈다!")}return}
@@ -5601,7 +5634,7 @@ async function bbGather(){if(rmpBlock()||hospBlock())return;if(!bbOk())return to
 
 /* 제작 장비 정리 (2026-11-22 → 2026-11-29): 하나로 통일 · 「의태한 ○○」(예전 「강화된」 자리) 고급 제작 → 확률로 희귀 → 다시 확률로 전설 · 「정련된」 · 「개조한」은 더 이상 만들지 않음 (가진 장비는 그대로) */
 GBAND.forEach(([bd,mt])=>{NGEAR.craft[bd]=NGEAR.craft[bd].filter(id=>{const j=+id.slice(-1),i=IT[id],rp=IT["rp_"+id];
- if(j!==2){delete HRC[id];i.d=ROLE[i.role].n+" 전용 · Lv"+bd+"부터 · 예전 제작 장비 (이제 만들 수 없음)";if(rp){delete rp.learn;rp.n="예전 제작법: "+i.n;rp.d="이제 쓰이지 않는 제작법 · 상점에 팔 수 있습니다"}return false}
+ if(j!==2){delete HRC[id];i.n="사라진 "+({tank:"선봉의 ",dealer:"학살의 ",healer:"치유의 "}[i.role]||"")+i.n;i.nrp=1;i.d=ROLE[i.role].n+" 전용 · Lv"+bd+"부터 · 사라진 제작 장비 (이제 만들 수 없음 · 가진 것은 그대로 착용 가능)";if(rp){delete rp.learn;rp.n="예전 제작법: "+i.n.replace(/^사라진 (선봉의 |학살의 |치유의 )?/,"");rp.d="이제 쓰이지 않는 제작법 · 상점에 팔 수 있습니다"}return false}
  i.n="의태한 "+mt+" "+GNOUN[i.slot][i.role][0];i.cb=1;i.cb2=1;HRC[id].r=1;i.d=ROLE[i.role].n+" 전용 · Lv"+bd+"부터 · 정비소 고급 제작 · 확률적으로 희귀 · 희귀가 나오면 다시 확률적으로 전설";
  if(rp){rp.learn=id;rp.rar=1;rp.n="제작법: "+({tank:"선봉의 ",dealer:"학살의 ",healer:"치유의 "}[i.role]||"")+i.n;rp.d="고급 제작법 · 사용하면 「"+({tank:"선봉의 ",dealer:"학살의 ",healer:"치유의 "}[i.role]||"")+i.n+"」 제작법을 익힙니다 · "+ROLE[i.role].n+" 장비 · Lv"+bd+" 구간 · 고급 (확률적으로 희귀 · 전설)"}return true})});
 /* 한 등급 위로 나올 확률: 기본 12% + 손재주 1당 0.6% + 지식 5마다 3% + 대장장이 레벨 보정 + 직업 장비 + 장인의 수프 · 최대 45% */
@@ -6963,7 +6996,14 @@ function roomSave(L,keep){RV.L=L;if(!keep)manStand();if(RV.mode==="vis"||(RV.mod
 async function roomFlush(){if(RV.saveT&&RV.saveRun){clearTimeout(RV.saveT);const r=RV.saveRun;RV.saveRun=null;RV.saveT=0;await r()}}
 function roomDraw(force,fast){const cv=RV.cv;if(!cv||!cv.isConnected||!me)return;const L=roomL(),bgv=getComputedStyle(cv).getPropertyValue("--bg"),key=JSON.stringify(L)+"|"+RV.ang.toFixed(3)+"|"+RV.sel+"|"+bgv+"|"+cv.clientWidth+"|"+(fast?1:0)+"|"+(me.house?2:1)+"|"+RV.mode+RV.fl+(RV.mode==="hm"&&RV.fl===9?(hmVeh()||"")+Math.floor(Date.now()/3e4):"")+"|"+RV.zoom.toFixed(3)+","+RV.px.toFixed(1)+","+RV.py.toFixed(1)+"|"+(RV.man?RV.man.x.toFixed(2)+","+RV.man.y.toFixed(2)+","+RV.man.h.toFixed(2)+","+RV.man.ph.toFixed(2)+","+(RV.man.pose||"")+RV.man.act+","+RV.man.doors.b.toFixed(2)+RV.man.doors.m.toFixed(2):"");
  if(!force&&key===RV.key)return;RV.key=key;cancelAnimationFrame(RV.raf);RV.raf=requestAnimationFrame(()=>{try{const gh=RV.mode==="gh",hm=RV.mode==="hm",HP=hm?hmPL():null;if(gh)Room3D.setDims(Room3D.GH.W,Room3D.GH.D);else if(hm)Room3D.setDims(HP[0].W,HP[0].D);else Room3D.size(bigNow());if(!RV.man||RV.man.y>Room3D.D||RV.man.x>Room3D.W||(!gh&&!hm&&RV.man.big!==bigNow())||RV.man.mode!==RV.mode||RV.man.fl!==RV.fl)manInit(L);
-  const O=Object.values(RV.oth||{}).map(o=>o.m),S=gh?Room3D.buildPlan(RV.ang,RV.fl,L,RV.sel,RV.man,O):hm?Room3D.buildPlan(RV.ang,HP[1],L,RV.sel,RV.man,O,HP[0],{veh:RV.fl===9?hmVeh():null}):Room3D.buildRoom(RV.ang,L,RV.sel,RV.man,O);noPageZoom(cv);RV.pick=Room3D.draw(cv,S,RV.ang,{dpr:Math.min(2,window.devicePixelRatio||1),zoom:RV.zoom,px:RV.px,py:RV.py});RV.scr=S.scr||{};roomWxMask(RV.pick);roomLabels(RV.pick)}catch(e){}})}
+  const O=Object.values(RV.oth||{}).map(o=>o.m),S=gh?Room3D.buildPlan(RV.ang,RV.fl,L,RV.sel,RV.man,O):hm?Room3D.buildPlan(RV.ang,HP[1],L,RV.sel,RV.man,O,HP[0],{veh:RV.fl===9?hmVeh():null}):Room3D.buildRoom(RV.ang,L,RV.sel,RV.man,O);noPageZoom(cv);RV.pick=Room3D.draw(cv,S,RV.ang,{dpr:Math.min(2,window.devicePixelRatio||1),zoom:RV.zoom,px:RV.px,py:RV.py});RV.scr=S.scr||{};roomWxMask(RV.pick);roomLabels(RV.pick);roomFollow(RV.pick)}catch(e){}})}
+/* 2026-11-29 확대했을 때 걷는 캐릭터가 화면 가장자리(15%)를 넘으면 화면이 따라감 */
+function roomFollow(P){const m=RV.man,cv=RV.cv;if(!P||!P.C||!m||!cv||RV.zoom<=1.001||RV.edit||RV.drag||RV.folA)return;if(!((RV.mpath&&RV.mpath.length)||(typeof RK!=="undefined"&&RK.size)))return;/* 걷는 중일 때만 (손으로 옮긴 화면은 그대로) */
+ const a=RV.ang,PHI=Math.asin(1/Math.sqrt(3)),cf=Math.cos(PHI),sf=Math.sin(PHI),r=[Math.sin(a),-Math.cos(a)],u=[-sf*Math.cos(a),-sf*Math.sin(a),cf],dp=P.Wp/(cv.clientWidth||1),q=[m.x-P.C[0],m.y-P.C[1],(m.z||0)+1.8-P.C[2]],
+  sx=((q[0]*r[0]+q[1]*r[1])*P.sc+P.ox)/dp,sy=(-(q[0]*u[0]+q[1]*u[1]+q[2]*u[2])*P.sc+P.oy)/dp,W=cv.clientWidth,H=cv.clientHeight;
+ if(sx>W*.15&&sx<W*.85&&sy>H*.15&&sy<H*.85)return;
+ const tx=RV.px+(W/2-sx),ty=RV.py+(H/2-sy);RV.folA=1;let n=0;const st=()=>{if(!RV.cv||!RV.cv.isConnected||RV.drag||RV.zoom<=1.001||n++>40){RV.folA=0;return}const px=RV.px,py=RV.py;RV.px+=(tx-RV.px)*.2;RV.py+=(ty-RV.py)*.2;roomPanClamp();roomDraw(true);
+  if(Math.abs(RV.px-px)<.4&&Math.abs(RV.py-py)<.4){RV.folA=0;return}requestAnimationFrame(st)};requestAnimationFrame(st)}
 /* 머리 위 이름 (같은 곳에 다른 사람이 있을 때) */
 function roomLabels(P){const ids=Object.keys(RV.oth||{});if(!P||!P.C||!ids.length)return;const cv=RV.cv,x=cv.getContext("2d"),a=RV.ang,PHI=Math.asin(1/Math.sqrt(3)),cf=Math.cos(PHI),sf=Math.sin(PHI),r=[Math.sin(a),-Math.cos(a)],u=[-sf*Math.cos(a),-sf*Math.sin(a),cf],dp=P.Wp/(cv.clientWidth||1),cs=getComputedStyle(cv),ac=(cs.getPropertyValue("--ac")||"#fff").trim(),bg=(cs.getPropertyValue("--bg")||"#000").trim();
  const one=(m,n,mine)=>{if(!m)return;const lie=m.pose==="lie",hx=lie?m.x+Math.cos(m.h||0)*3.0:m.x,hy=lie?m.y+Math.sin(m.h||0)*3.0:m.y,z=lie?(m.z||0)+1.25:m.pose?3.3:3.85,q=[hx-P.C[0],hy-P.C[1],z-P.C[2]],sx=(q[0]*r[0]+q[1]*r[1])*P.sc+P.ox,sy=-(q[0]*u[0]+q[1]*u[1]+q[2]*u[2])*P.sc+P.oy;
@@ -7058,15 +7098,15 @@ function roomInitCv(){const cv=h("canvas",{c:"room3"});RV.cv=cv;RV.wxc=h("canvas
   for(let k=0;k<=4;k++)for(let dy=-k;dy<=k;dy++)for(let dx=-k;dx<=k;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==k)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=P.Wp||yy>=P.Hp)continue;const o=P.idb[yy*P.Wp+xx];if(P.map[o]!=null)return P.map[o]}return null};
  cv.addEventListener("pointerdown",e=>{if(pin||pts.size>1)return;let idx=RV.edit?hit(e):null;if(typeof idx==="string")idx=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}
   if(idx!=null){const L=roomL(),it=L.items[idx];RV.L=L;dr={k:"it",x:e.clientX,y:e.clientY,idx,o:{...it},m:false,was:RV.sel};if(RV.sel!==idx){RV.sel=idx;roomDraw(true,true)}}
-  else{const c=roomCtr(),th=c?Math.atan2((e.clientY-c[1])/c[2],e.clientX-c[0]):0,far=c&&Math.hypot(e.clientX-c[0],(e.clientY-c[1])/c[2])>28;dr={k:"v",x:e.clientX,y:e.clientY,a:RV.ang,m:false,c,th,acc:0,far}}});
+  else{const c=roomCtr(),th=c?Math.atan2((e.clientY-c[1])/c[2],e.clientX-c[0]):0,far=c&&Math.hypot(e.clientX-c[0],(e.clientY-c[1])/c[2])>28;dr={k:"v",x:e.clientX,y:e.clientY,a:RV.ang,m:false,c,th,acc:0,far,px0:RV.px,py0:RV.py};RV.drag=1;if(deskOn()&&RV.zoom>1.001)cv.style.cursor="grabbing"}});
  cv.addEventListener("pointermove",e=>{if(!dr||pin)return;if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)>5)dr.m=true;if(!dr.m)return;
-  if(dr.k==="v"){if(deskOn())return;if(dr.far){const th=Math.atan2((e.clientY-dr.c[1])/dr.c[2],e.clientX-dr.c[0]);let d=th-dr.th;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;dr.acc+=d;dr.th=th;RV.ang=dr.a-dr.acc}else RV.ang=dr.a+(e.clientX-dr.x)*.012;return roomDraw(false,true)}
+  if(dr.k==="v"){if(deskOn()){/* 2026-11-29 PC: 확대했을 때 마우스로 끌어서 화면 옮기기 */if(RV.zoom<=1.001)return;RV.px=dr.px0+(e.clientX-dr.x);RV.py=dr.py0+(e.clientY-dr.y);roomPanClamp();return roomDraw(false,true)}if(dr.far){const th=Math.atan2((e.clientY-dr.c[1])/dr.c[2],e.clientX-dr.c[0]);let d=th-dr.th;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;dr.acc+=d;dr.th=th;RV.ang=dr.a-dr.acc}else RV.ang=dr.a+(e.clientX-dr.x)*.012;return roomDraw(false,true)}
   const P=RV.pick,L=RV.L,it=L&&L.items[dr.idx];if(!P||!it)return;const r=cv.getBoundingClientRect(),k=P.Wp/r.width,Xn=(e.clientX-dr.x)*k/P.sc,Yn=(e.clientY-dr.y)*k/P.sc,a=RV.ang,sf=1/Math.sqrt(3),
    wx=Math.sin(a)*Xn+Math.cos(a)*Yn/sf,wy=-Math.cos(a)*Xn+Math.sin(a)*Yn/sf,q=v=>Math.round(v*4)/4,K=Room3D.FK[it.k];
   if(K.win){const w=it.w||0,dd=w%2===0?wy:wx;it.pos=Math.max(.3,Math.min(Room3D.WALL_L[w]-K.len-.3,q(dr.o.pos+dd)))}
   else{const[w,d]=Room3D.dims(it);it.x=Math.max(0,Math.min(Room3D.W-w,q(dr.o.x+wx)));it.y=Math.max(0,Math.min(Room3D.D-d,q(dr.o.y+wy)))}
   roomDraw(true,true)});
- const up=e=>{if(!dr)return;const d=dr;dr=null;if(d.k==="v"){if(!d.m&&!RV.edit&&e&&e.type==="pointerup"){const ix=hit(e);if(ix==="st")stairGo();else if(ix!=null&&fieldTap(ix)){}else if(ix==null||!manAct(ix)){const f=roomFloorAt(e);if(f){manStand();RV.mthen=null;manWalk(f[0],f[1])}}}if(!d.m&&RV.edit&&RV.sel!=null){RV.sel=null;render(true)}roomDraw(true);return}
+ const up=e=>{RV.drag=0;if(!dr)return;const d=dr;dr=null;cv.style.cursor="";if(d.k==="v"){if(!d.m&&!RV.edit&&e&&e.type==="pointerup"){const ix=hit(e);if(ix==="st")stairGo();else if(ix!=null&&fieldTap(ix)){}else if(ix==null||!manAct(ix)){const f=roomFloorAt(e);if(f){manStand();RV.mthen=null;manWalk(f[0],f[1])}}}if(!d.m&&RV.edit&&RV.sel!=null){RV.sel=null;render(true)}roomDraw(true);return}
   if(d.m)roomSave(RV.L);else if(d.was===d.idx){RV.sel=null;RV.L=null}render(true);roomDraw(true)};
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up)}
 /* PC: W A S D로 방 · 길드 건물 · 주택 안을 걷기 (화면 기준 위 · 왼쪽 · 아래 · 오른쪽) */
@@ -7813,7 +7853,7 @@ function hgInsert(ch){const i=$("#pmsg");if(!i)return;if(i.value!==hg.pre+hgComp
 
 /* ===== 초기화 ===== */
 function bsub(){const k=me&&me.party?me.party:null;if(k===bk)return;if(bunsub){bunsub();bunsub=null}bk=k;battle=null;if(!k)return;
- bunsub=db.doc("battles/"+k).onSnapshot(s=>{if(TZ&&battle&&battle.tut)return;battle=s.exists?s.data():null;settleCheck();gateFollow();try{tmpFollow()}catch(e){}if(tab==="battle")rq()},e=>note("파티 전투 연결 오류: "+errT(e)))}
+ bunsub=db.doc("battles/"+k).onSnapshot(s=>{if(TZ&&battle&&battle.tut)return;battle=s.exists?s.data():null;settleCheck();try{ptInvChk()}catch(e){}gateFollow();try{tmpFollow()}catch(e){}if(tab==="battle")rq()},e=>note("파티 전투 연결 오류: "+errT(e)))}
 let tk5=0,sgx=0,autoNote=0;
 let sy;function syncSoon(){clearTimeout(sy);sy=setTimeout(()=>{if(!me||!ld.g||!ld.p)return;const p={};
  if(me.guild){const g=guilds[me.guild],gid=me.guild;if(g&&!g.members.includes(uid))p.guild=null;else if(!g)db.doc("guilds/"+gid).get().then(s=>{const d=s.exists?s.data():null;if(me&&me.guild===gid&&(!d||!d.members.includes(uid)))upd({guild:null})}).catch(()=>{})}
@@ -7855,7 +7895,7 @@ applyBound();
   phRefresh();updDot();bsub();settleCheck();syncSoon();mySubs();if(mine||["guild","battle"].includes(tab)||!me)rq()}
  db.collection("guilds").onSnapshot(s=>{guilds={};s.docs.forEach(d=>guilds[d.id]=d.data());ld.g=1;mySubs();syncSoon();phRefresh();if(tab==="guild")rq();setTimeout(()=>{try{gSync()}catch(e){}},300)},er);
  db.collection("homes").onSnapshot(s=>{homes={};s.docs.forEach(d=>homes[d.id]=d.data());ld.hm=1;try{hmSnap()}catch(e){}},er);
- db.collection("parties").onSnapshot(s=>{parties={};s.docs.forEach(d=>parties[d.id]=d.data());ld.p=1;mySubs();syncSoon();phRefresh();if(tab==="battle")rq()},er);
+ db.collection("parties").onSnapshot(s=>{parties={};s.docs.forEach(d=>parties[d.id]=d.data());ld.p=1;try{const P=me&&me.party&&parties[me.party],L=P&&!P.tmp?P.leader:null;if(L&&window._ptL&&window._ptL.p===me.party&&window._ptL.l!==L&&L===uid)toast("파티장이 되었습니다");window._ptL=me&&me.party?{p:me.party,l:L}:null}catch(e){}mySubs();syncSoon();phRefresh();if(tab==="battle")rq()},er);
  lst("rp",150,a=>{rp=a;onMsg()},true);lst("wchat",150,a=>{wchat=a;onMsg()},true);lst("ochat",150,a=>{ochat=a;onMsg()},true);
  /* 내 것만 받기: DM · 단톡방 · 파티 · 길드 채팅 · 우편 · 전화 · 친구 요청 (같은 칸끼리 합쳐서 시간순) */
  const MYQ={},qer=e=>{};
@@ -7897,6 +7937,7 @@ applyBound();
   if(battle&&battle.st==="on"&&battle.mem&&battle.mem[uid]&&(battle.mon.nextAt<=now||dotDue(battle,now))&&!mt){mt=1;bmut(monTick).finally(()=>mt=0)}
   if(now-tk5>5000){tk5=now;lazyTick();agTick();autoTick();try{rideTick()}catch(e){}dexSync();quarTick();try{rmpTick()}catch(e){}loanTick();if(calcOnline())phRefresh();updDot();if(phoneOn&&ph.scr==="chat"&&(ph.room==="hq"||ph.room==="tav"))updPhone();
    const sd=kday(now);for(const d of[sd-1,sd]){const sg=sGate(d);if(gState(sg,now)==="open"){let sw={};try{sw=JSON.parse(localStorage.getItem("af_sw")||"{}")}catch(e){}if(!sw[sg.id]){sw[sg.id]=1;try{localStorage.setItem("af_sw",JSON.stringify(sw))}catch(e){}showSWarn(sg)}}}
+   try{partyGateFollow()}catch(e){}
    if(me.sg&&!inB()&&!sgx&&!visitAlive(me.sg)){sgx=1;const was=me.sg;upd({sg:null,gx:null}).then(()=>{if(was==="sv")return toast("생존자가 떠나 원래 자리로 돌아왔습니다");const g=gateById(was),st=g?gState(g):"gone",why=st==="clear"?"제압도 100%로 게이트가 닫혔습니다":st==="stop"?"폭주가 제압되어 게이트가 닫혔습니다":g&&g.ov?"폭주가 잦아들어 게이트가 닫혔습니다 (폭주하고 "+OVF_LIFE/6e4+"분 뒤)":"제한 시간이 지나 게이트가 닫혔습니다";try{localStorage.setItem("af_sgout",JSON.stringify({t:Date.now(),id:was,st}))}catch(e){}openPop(h("div",{c:"h0",t:g?gLabel(g):"게이트"}),h("p",{c:"sm",t:why}),h("p",{c:"xs mt",t:"원래 자리로 돌아왔습니다 · "+kfmt(Date.now())}),btn("확인",closePop,"pri full",{style:"margin-top:8px"}))}).finally(()=>sgx=0)}
    if(me.auto&&now>=me.auto.t0+me.auto.dur*6e4&&autoNote!==me.auto.t0){autoNote=me.auto.t0;toast("자동 전투가 끝났습니다 · 지도의 지역 화면 「"+(me.auto.reg!==me.loc?"자동 전투":"상시 게이트")+"」에서 정산 받으십시오")}}
   if(rdOn&&rc.st==="on"){const sg2=$("#rlcd .rseg");if(sg2){const sec=Math.round((now-rc.t0)/1000);sg2.textContent="";[...(two(Math.floor(sec/60)%100)+"-"+two(sec%60))].forEach(ch=>sg2.append(segSvg(ch)))}}
