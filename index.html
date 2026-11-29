@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129131000";
+const BUILD="20261129133000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -2360,7 +2360,7 @@ function simAuto(a,mins){let z=(a.sd>>>0)||1;const rr=()=>{z^=z<<13;z>>>=0;z^=z>
   while(hp<mh*.5){let it=a.prio&&inv[a.prio]>0?a.prio:healIt().filter(k=>inv[k]>0).sort((x,y)=>uHP(IT[y].use,mh)-uHP(IT[x].use,mh))[0];if(!it)break;inv[it]--;used[it]=(used[it]||0)+1;hp=Math.min(mh,hp+uHP(IT[it].use,mh))}
   if(hp<=0){dead=true;dm=(i+1)*2;break}wins++;
   const ar=autoRate(a.dur||60),e=ml*14*ar*(ml<lv-10?1/3:1);exp+=e;gx+=e;tan+=(100+rI(51))*(1+.03*baseLv())*(hard?1.8:1)*1.3*ar;
-  if(rr()<Math.min(.9,.5*lf))add(mmR(lf),1);if(rr()<.25)add("f_meat",1);{const ms=(R.mon||[]).concat(R.monN||[]),bf=ms.length?ms.filter(m=>isBird(m[0])).length/ms.length:0;if(bf&&rr()<.1*lf*bf)add("f_egg",1)}if(rr()<.006*lf)add("rm_"+pw2(MRW),1);
+  if(rr()<Math.min(.9,.5*lf))add(mmR(lf),1);if(rr()<.25)add("f_meat",1);{const ms=(R.mon||[]).concat(R.monN||[]),bf=ms.length?ms.filter(m=>isBird(m[0])).length/ms.length:0;if(bf&&rr()<.1*lf*bf)add("f_egg",1)}if(rr()<.011*lf)add("rm_"+pw2(MRW),1);
   while(lv<MAXLV&&exp>=xpN(lv)){exp-=xpN(lv);lv++;sp+=spFor(lv);mh=maxHp({...c,lv});hp=mh}}
  return{wins,dead,lv,exp:lv>=MAXLV?0:Math.round(exp),gx:Math.round(gx),tan:Math.round(tan),inv,got,used,hp:Math.max(1,Math.round(hp)),sp,stop,dm}}
 async function claimAuto(){const a=me.auto;if(!a)return;const m0=Math.min(a.dur,(Date.now()-a.t0)/6e4),r=simAuto(a,m0),mins=r.stop!=null?r.stop:r.dm!=null?Math.min(m0,r.dm):m0,p={auto:null,inv:r.inv,tan:me.tan+r.tan,exp:r.exp,lv:r.lv,hp:r.hp},acg=0;/* 자동 전투는 오염도가 오르지 않음 */if(acg>0)p.con=Math.min(100,Math.round((cur(me).con+acg)*10)/10);if(r.sp)p.sp=(me.sp||0)+r.sp;
@@ -2596,7 +2596,7 @@ async function fish(){if(rmpBlock()||hospBlock())return;if(jobOf("g")!=="fish")r
 async function catchGot(j,k,rt){const lf=luckF(me),T=j==="hunt"?HCATCH:FCATCH[k],inv={...me.inv},got={};let n=1;
  if(j==="fish"){if(rt>=3&&rf()<.3)n++;if(rt>=5&&rf()<.3)n++}else if(rf()<Math.min(.6,.15*lf))n++;
  for(let i=0;i<n;i++){const id=pickW(T),q=addInv(inv,id,1);if(q)got[id]=(got[id]||0)+q}
- if(rf()<Math.min(.08,.02*lf)){const L=j==="hunt"?HUNT_RC:FISH_RC,id="rc_"+L[ri(L.length)];if(addInv(inv,id,1))got[id]=1}
+ if(rf()<Math.min(.14,.035*lf)){const L=j==="hunt"?HUNT_RC:FISH_RC,id="rc_"+L[ri(L.length)];if(addInv(inv,id,1))got[id]=1}
  const p={inv};jobGain(p,"g",j,GJ_XP);cntAdd(p,j==="hunt"?"hunt":"fish");if(j==="fish"&&rt===5)cntAdd(p,"f5");await upd(p);
  const L=Object.entries(got).map(([id,q])=>iq(id,q));toast(L.length?(j==="hunt"?"수렵: ":"낚시: ")+L.join(", "):"가방이 가득 찼습니다")}
 const huntOk=id=>{const R=REG[id];return !!R&&!R.safe&&!R.raid&&!R.arena&&!!R.res};
@@ -2711,16 +2711,16 @@ async function settle(b){
     const n=gMatN();for(let i=0;i<n;i++){const k=pickW(pool);add(k==="res"?(R.res?pickW(medW(R.res)):"scrap"):k,1)}
     {const id=mmDrop(b.gate,boss,lf);if(id)add(id,1+(rf()<Math.min(.5,.12*lf)?1:0))}
     {const g0=gateById(b.gate.id);if(g0&&g0.hard&&HMAT[g0.reg]&&rf()<(boss?.06:.02)*lf)add("hm_"+g0.reg,1)}}
-   if(b.gate&&["w","s","gm"].includes(b.gate.kind)&&rf()<.04*lf*(b.gate.boss?2:1)){/* 장비 제작법: 의태종 레벨 구간 */let bd=Math.max(10,Math.min(100,Math.floor((b.mon.lv||10)/10)*10));{const g0=b.gate.kind!=="s"?gateById(b.gate.id):null;if(g0&&!g0.hard){if(g0.grade==="D"&&b.gate.boss)bd=30;else if(g0.grade==="C"&&!b.gate.boss)bd=40}}const L=NGEAR.craft[bd]||[];if(L.length)add("rp_"+L[ri(L.length)],1)}
+   if(b.gate&&["w","s","gm"].includes(b.gate.kind)&&rf()<.07*lf*(b.gate.boss?2:1)){/* 장비 제작법: 의태종 레벨 구간 · 2026-11-29 제작법 드랍 1.5배 (바벨 제외) */let bd=Math.max(10,Math.min(100,Math.floor((b.mon.lv||10)/10)*10));{const g0=b.gate.kind!=="s"?gateById(b.gate.id):null;if(g0&&!g0.hard){if(g0.grade==="D"&&b.gate.boss)bd=30;else if(g0.grade==="C"&&!b.gate.boss)bd=40}}const L=NGEAR.craft[bd]||[];if(L.length)add("rp_"+L[ri(L.length)],1)}
    if(b.fish){const mn=b.mon.n||"",rb=1+.15*((b.rod||1)-1);add("fish_meat",1+ri(2)+((b.rod||1)>=4&&rf()<.5?1:0));if(rf()<Math.min(.95,.45*lf*rb))add("fish_scale",1);if(mn.startsWith("고래")&&rf()<Math.min(.97,.6*lf*rb))add("whale_oil",1+(rf()<.3*rb?1:0));if(mn.startsWith("상어")&&rf()<Math.min(.97,.6*lf*rb))add("shark_tooth",1+(rf()<.3*rb?1:0));if(b.fish==="lake"&&rf()<Math.min(.95,.45*lf*rb))add("fish_fin",1)}
-   if(b.bb==="bbf"){add("bb_scale",1+(rf()<Math.min(.3,.08*lf)?1:0));if(rf()<Math.min(.9,.6*lf))add("bb_shark",1)}else if(b.bb){add("bb_anaconda",1+(rf()<Math.min(.3,.08*lf)?1:0))}
+   if(b.bb==="bbf"){add("bb_scale",1+(rf()<Math.min(.3,.08*lf)?1:0));if(rf()<Math.min(.9,.6*lf))add("bb_shark",1)}else if(b.bb){add("bb_anaconda",1+(rf()<Math.min(.3,.08*lf)?1:0))}    if(b.bb&&rf()<Math.min(.2,.06*lf)){const L=["fd_bb_sgrill","fd_bb_snake","fd_bb_feast"].filter(k=>!knowsR(k)&&!(me.inv||{})["rc_"+k]);if(L.length)add("rc_"+L[ri(L.length)],1)}
    if(b.hunt){add("hide",1+ri(2));if(rf()<Math.min(.9,.5*lf))add("h_tough",1+(rf()<.25?1:0));if(rf()<.45)add("h_sinew",1);if(rf()<.4)add("h_bone",1+ri(2))}
    {const mk=meatOf(b.mon&&b.mon.n),sp=!!(b.fish||b.hunt);if(mk&&rf()<Math.min(.95,(sp?.75:.3)*lf))add(mk,1+(sp&&rf()<.35?1:0))}
-   if((b.fish||b.hunt)&&rf()<Math.min(.2,.05*lf)){const L=b.hunt?HUNT_RC:FISH_RC;add("rc_"+L[ri(L.length)],1)}
-   if(rf()<.35)add("f_meat",1);if(isBird(b.mon&&b.mon.n)&&rf()<.15*lf)add("f_egg",1);if(rf()<.1)add("u_nail",1);if(rf()<.02*lf)add("u_ivory",1);if(b.gate&&["w","s","gm"].includes(b.gate.kind)&&rf()<.03*lf)add("rc_"+pickW(RCW),1);
+   if((b.fish||b.hunt)&&rf()<Math.min(.3,.09*lf)){const L=b.hunt?HUNT_RC:FISH_RC;add("rc_"+L[ri(L.length)],1)}
+   if(rf()<.35)add("f_meat",1);if(isBird(b.mon&&b.mon.n)&&rf()<.15*lf)add("f_egg",1);if(rf()<.1)add("u_nail",1);if(rf()<.02*lf)add("u_ivory",1);if(b.gate&&["w","s","gm"].includes(b.gate.kind)&&rf()<.055*lf)add("rc_"+pickW(RCW),1);
    if(b.gate&&b.gate.kind==="gm"){/* 게이트 안 의태종 */}
-   else if(b.gate&&b.gate.boss){const gk=b.gate.kind;if(rf()<(gk==="s"?.15:.07)*lf)add("rm_"+pickW(MRW),1)}
-   else if(b.gate){const gk=b.gate.kind;if(gk==="w"&&rf()<.05*lf)add("rm_"+pickW(MRW),1)}
+   else if(b.gate&&b.gate.boss){const gk=b.gate.kind;if(rf()<(gk==="s"?.24:.12)*lf)add("rm_"+pickW(MRW),1)}
+   else if(b.gate){const gk=b.gate.kind;if(gk==="w"&&rf()<.09*lf)add("rm_"+pickW(MRW),1)}
    /* 사냥 지역 전투 전리품: 합계 최대 3개 (무작위로 남김) */if(pend.length){const U=[];pend.forEach(([id,q])=>{for(let i=0;i<q;i++)U.push(id)});for(let i=U.length-1;i>0;i--){const j=ri(i+1);[U[i],U[j]]=[U[j],U[i]]}const C={};U.slice(0,HUNT_MAX).forEach(id=>C[id]=(C[id]||0)+1);Object.entries(C).forEach(([id,q])=>addR(id,q))}
    /* 장비는 게이트 전투에서만 */if(b.gate){const gd=maybeDrop(.12+tier(R.lv)*.03+H.loot*.05,b.mon.lv,R.hard);if(addGear(p,gd))got.push(gq(gd))}
     /* 2026-11-28 끝자리 0 구간(…~10 · ~20 … ~60) 지역의 심부 · 2026-11-29 종말의 섬도 같은 규칙 (~70 · ~80 · ~90 · ~100): 그 레벨대 최강 장비(전설) · 내 직업 · 부위마다 1개 · 이미 가진 건 안 나옴 */
@@ -3022,7 +3022,7 @@ function itemSrc(k){if(!srcIdx){const S={},band=lv=>[[1,2],[3,5],[6,9],[10,29],[
    ["alloy","채집",H],["alloy","전투",H],["crystal","채집",H],["crystal","전투",H],["cell","전투",H],
    ["rod1","조사 (물가)",A],["f_miyeok","낚시",A],["f_kelp","낚시",A],["f_clam","낚시",A],["f_snail","낚시",A],["f_minari","낚시",A],["h_tough","수렵",A],["h_sinew","수렵",A],["h_bone","수렵",A],["f_pheasant","수렵",A],["fm_monk","낚시",A],["fm_octo","낚시",A],["fm_squid","낚시",A],["fm_crab","낚시",A],["fm_crucian","낚시",A],["fm_carp","낚시",A],["fm_cat","낚시",A],["fm_cray","낚시",A],["fm_pike","낚시",A],["gm_boar","수렵",A],["gm_deer","수렵",A],["gm_bison","수렵",A],["gm_goat","수렵",A],["gm_elk","수렵",A],["fish_meat","낚시",A],["fish_scale","낚시",A],["whale_oil","낚시",A],["shark_tooth","낚시",A],["fish_fin","낚시",A],["glass","조사",A],["batt","조사",A],["scrap","조사",A],["herb","조사",A],["med_pk","조사",A],["med_gauze","조사",A]].forEach(([id,kd,b])=>{if(kd==="조사"&&S[id]){if(!S[id].k.includes(kd))S[id].k.push(kd)}else add(id,kd,b[0],b[1])});
   MM.forEach(([id,t])=>add(id,t>=2?"S~C급 게이트 전투":"D~F급 게이트 전투",1,100));add("rcore","S급 · 폭주 게이트 보상",1,100);add("kit","장비 분해",1,100);MRW.forEach(([id])=>add("rm_"+id,"게이트 전투",1,100));
-  RCW.forEach(([id])=>add("rc_"+id,"게이트 전투",1,100));Object.keys(HRC).forEach(id=>{if(IT["rp_"+id])add("rp_"+id,IT[id].fin?"바벨론 레이드 드랍":"게이트 전투 드랍 (상시 게이트 제외)",IT[id].bd||1,100)});
+  RCW.forEach(([id])=>add("rc_"+id,"게이트 전투",1,100));["fd_bb_sgrill","fd_bb_snake","fd_bb_feast"].forEach(id=>add("rc_"+id,"바벨론 채집 전투 (귀신상어 · 아나콘다)",100,100));Object.keys(HRC).forEach(id=>{if(IT["rp_"+id])add("rp_"+id,IT[id].fin?"바벨론 레이드 드랍":"게이트 전투 드랍 (상시 게이트 제외)",IT[id].bd||1,100)});
   srcIdx=S}
  const e=srcIdx[k];if(!e)return null;const o=["채집","조사","전투","게이트 전투","D~F급 게이트 전투","S~C급 게이트 전투"];
  return(e.lo<=1&&e.hi>=100?"모든 레벨":e.lo>=60?"Lv60+ (종말의 섬)":"주로 Lv"+e.lo+"~"+(e.hi>=100?"":e.hi)+(e.hd?" (종말의 섬 포함)":""))+" · "+e.k.slice().sort((a,b)=>o.indexOf(a)-o.indexOf(b)).join(" · ")}
@@ -5620,7 +5620,7 @@ Object.assign(IT,{bb_scale:{n:"귀신상어 비늘",rar:3,d:"바벨론 · 어부
  fd_bb_feast:{n:"에덴의 만찬",rar:3,use:{hpPct:.6,mpPct:.6,en:60,con:-20},dv:3000,d:"HP 60% · MP 60% 회복 · 에너지 60% · 오염도 -20"}});
 SELL.bb_scale={g:3,p:600};
 Object.assign(FRC,{fd_bb_sgrill:{bb_shark:1,salt:1},fd_bb_snake:{bb_anaconda:1,salt:1},fd_bb_feast:{bb_shark:1,bb_anaconda:1,rice:2}});
-["fd_bb_sgrill","fd_bb_snake","fd_bb_feast"].forEach(k=>{RCP0.add(k);IT["rc_"+k]={n:"요리법: "+IT[k].n,learn:k,bound:1,d:"숙소 부엌 인덕션에서 「"+IT[k].n+"」을(를) 만들 수 있다 · 거래 불가"};SELL[k]={g:3,p:500}});
+/* 2026-11-29 바벨 요리도 요리법 드랍 (귀신상어 · 아나콘다 전투 6% × 행운 · 최대 20%) */["fd_bb_sgrill","fd_bb_snake","fd_bb_feast"].forEach(k=>{IT["rc_"+k]={n:"요리법: "+IT[k].n,learn:k,bound:1,d:"숙소 부엌 인덕션에서 「"+IT[k].n+"」을(를) 만들 수 있다 · 거래 불가"};SELL[k]={g:3,p:500}});
 /* 바벨 장비 2차 제작에 바벨론 채집 재료: 역청 → 무기(주 장비 · 보조 장비) 전부 · 선악 씨앗 → 힐러 무기 · 귀신상어 비늘 → 탱커 상의 · 하의 */
 NGEAR.fin.forEach(id=>{const i=IT[id],n=HRC[id].need,add=(k,q)=>{n[k]=q;i.d+=" · "+IT[k].n+" "+q};if(i.slot==="main"||i.slot==="sub"){add("bb_pitch",1);if(i.role==="healer")add("bb_seed",1);if(i.role==="dealer"&&i.slot==="main")add("bb_scale",2)}if(i.role==="tank"&&(i.slot==="body"||i.slot==="legs"))add("bb_scale",1)});
 const bbOk=()=>!!(me&&REG[me.loc]&&REG[me.loc].raid&&jobOf("g")&&BB_MAT[jobOf("g")]&&jobLv("g")>=JMAX);
