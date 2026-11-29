@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129090000";
+const BUILD="20261129095000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1013,7 +1013,7 @@ const rf=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296,ri=n=>Math
 function pickW(p){let t=0;p.forEach(x=>t+=x[1]);let r=rf()*t;for(const x of p){if((r-=x[1])<0)return x[0]}return p[0][0]}
 /* 아이템 등급 색: 글자 안에 \u0001등급번호…\u0002 로 감싸면 그 등급 색으로 칠해 보임 (2026-11-28) */
 const RCH="\u0001",RCE="\u0002",rTxt=(e,v)=>{v=String(v);if(v.indexOf(RCH)<0){e.textContent=v;return}e.textContent="";const re=/\u0001([\dw])([^\u0002]*)\u0002/g;let i=0,m;while((m=re.exec(v))){if(m.index>i)e.append(v.slice(i,m.index));const sp=document.createElement("b");sp.className="rarc"+(m[1]==="w"?" warn":"");if(m[1]!=="w")sp.style.color="var(--r"+m[1]+")";sp.textContent=m[2];e.append(sp);i=re.lastIndex}if(i<v.length)e.append(v.slice(i))},
- rarOf=id=>{const i=IT[id];return i&&i.rar!=null?i.rar:0},iq=(id,q)=>{const n=(IT[id]?IT[id].n:id)+(q!=null?" ×"+q:""),r=rarOf(id);return r>0?RCH+r+n+RCE:n},gq=g=>{const n="["+RAR[g.r].n+"] "+(IT[g.id]?IT[g.id].n:"장비");return g.r>0?RCH+g.r+n+RCE:n};
+ rarOf=id=>{const i=IT[id];return i&&i.rar!=null?i.rar:0},iq=(id,q)=>{const n=(IT[id]?IT[id].n:id)+(q!=null?" ×"+q:""),r=rarOf(id);return r>0?RCH+r+n+RCE:n},gq=g=>{const n="["+RAR[g.r].n+"] "+(IT[g.id]?IT[g.id].n:"장비")+(g.up?" +"+g.up:"");return g.r>0?RCH+g.r+n+RCE:n};
 function h(t,p,...k){const e=document.createElement(t);if(p)for(const a in p){const v=p[a];if(a==="c")e.className=v;else if(a==="t")rTxt(e,v==null?"":v);else if(a.startsWith("on"))e[a]=v;else if(v!=null&&v!==false)e.setAttribute(a,v===true?"":v)}k.flat().forEach(x=>{if(x!=null&&x!==false)e.append(x)});return e}
 const ap=(el,...k)=>k.flat().forEach(x=>{if(x!=null&&x!==false)el.append(x)});
 let tmr;function toast(t){if(window.__tq){window.__tq.push(String(t==null?"":t));return}const e=$("#toast");rTxt(e,t==null?"":t);e.style.display="block";clearTimeout(tmr);tmr=setTimeout(()=>e.style.display="none",3200)}
@@ -3054,7 +3054,7 @@ let btPos=null,btEnd=0;
 function applyBtab(){const t=$("#btab");if(!t)return;if(TAB_DOCK||!btPos){t.classList.remove("free","sl","sr");t.style.left=t.style.top="";return}t.classList.add("free");t.classList.toggle("sl",btPos.side==="l");t.classList.toggle("sr",btPos.side==="r");
  const W=innerWidth,H=innerHeight,w=t.offsetWidth||44,hh=t.offsetHeight||60;t.style.left=(btPos.side==="l"?0:btPos.side==="r"?W-w:Math.round(Math.max(2,Math.min(W-w-2,btPos.x*W))))+"px";t.style.top=Math.round(Math.max(2,Math.min(H-hh-2,btPos.y*H)))+"px"}
 function eqpPop(){openPop(h("div",{c:"h0",t:"장비 프리셋"}),h("p",{c:"xs mt",style:"margin:0 0 8px",t:"지금 입은 장비를 저장해 두고 한 번에 갈아입습니다 · 채집·제작할 때는 「채집·제작」에 도구와 장비를 저장해 두십시오"}),
- ...EQP_N.map((n,i)=>{const P=(me.eqp||[])[i],cnt=P?Object.keys(P.eq||{}).length:0;return h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:n+" 프리셋"}),h("div",{c:"xs mt",t:P?"장비 "+cnt+"개 · "+Object.values(P.eq||{}).map(x=>IT[x.id]?IT[x.id].n:"?").slice(0,4).join(", ")+(cnt>4?" …":""):"비어 있음"})),btn("저장",()=>wrap(async()=>{await eqpSave(i);eqpPop()}),"sm"),btn("착용",()=>wrap(async()=>{await eqpUse(i);eqpPop()}),"pri sm",{disabled:!P}))}),
+ ...EQP_N.map((n,i)=>{const P=(me.eqp||[])[i],cnt=P?Object.keys(P.eq||{}).length:0;return h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:n+" 프리셋"}),h("div",{c:"xs mt",t:P?"장비 "+cnt+"개 · "+Object.values(P.eq||{}).map(x=>IT[x.id]?IT[x.id].n+(x.up?" +"+x.up:""):"?").slice(0,4).join(", ")+(cnt>4?" …":""):"비어 있음"})),btn("저장",()=>wrap(async()=>{await eqpSave(i);eqpPop()}),"sm"),btn("착용",()=>wrap(async()=>{await eqpUse(i);eqpPop()}),"pri sm",{disabled:!P}))}),
  btn("닫기",closePop,"full",{style:"margin-top:10px"}))}
 const rTag=q=>{const i=q&&IT[q.id];return i&&i.role&&ROLE[i.role]?"["+ROLE[i.role].n+"] ":""};
 function gearPop(gid){const q=(me.gear||[]).find(x=>x.gid===gid);if(!q)return closePop();const i=IT[q.id];
@@ -3080,7 +3080,7 @@ function stoGearCard(){const S=me.gsto||[],here=atSto(),c=h("div",{c:"card stoc 
 async function equipGear(gid,slot){const G=(me.gear||[]).slice(),k=G.findIndex(x=>x.gid===gid);if(k<0)return;const q=G[k],t=IT[q.id].slot,eq=clone(me.eq||{});{const w=eqWhy(q.id);if(w)return toast(w)}
  if(!slot)slot=t==="acc"?(!eq.acc1?"acc1":!eq.acc2?"acc2":"acc1"):t;G.splice(k,1);const old=eq[slot],inv={...me.inv};
  if(old&&old.id){if(old.gid)G.push(old);else inv[old.id]=(inv[old.id]||0)+1}
- eq[slot]=q;await upd({gear:G,eq,inv});toast(IT[q.id].n+" 장착")}
+ eq[slot]=q;await upd({gear:G,eq,inv});toast(gName(q)+" 장착")}
 async function dismantle(gid){if(hospBlock())return;const q=(me.gear||[]).find(x=>x.gid===gid);if(!q)return;const inv={...me.inv};addInv(inv,"scrap",2);if(q.r)addInv(inv,"kit",q.r);await upd({gear:(me.gear||[]).filter(x=>x.gid!==gid),inv});toast("분해: 고철 ×2"+(q.r?" · 강화 부품 ×"+q.r:""))}
 var dropArm=null;
 async function dropItem(k,q){const inv={...me.inv},n=inv[k]||0;if(!n)return;q=Math.min(q,n);inv[k]=n-q;if(!inv[k])delete inv[k];await upd({inv});toast(IT[k].n+" "+q+"개를 버렸습니다");return n-q}
@@ -3127,7 +3127,7 @@ async function dismRcp(id){if(rmpBlock()||hospBlock())return;const i=IT[id];if(!
  const inv={...me.inv};if(!inv[id])return;inv[id]--;if(!inv[id])delete inv[id];const m=pool[ri(pool.length)][0];if(!addInv(inv,m,1))return toast("가방이 가득 찼어요");await upd({inv});toast(i.n+" 분해 → "+IT[m].n+" ×1 ("+RAR[r].n+")")}
 async function learnRcp(id){if(rmpBlock()||hospBlock())return;const i=IT[id];if(!i||!i.learn)return;const R=(me.rcp||[]).slice();if(R.includes(i.learn))return toast("이미 익힌 제작법입니다");const inv={...me.inv};if(!inv[id])return;inv[id]--;R.push(i.learn);await upd({inv,rcp:R});toast("습득: "+IT[i.learn].n+(FRC[i.learn]?" (숙소 · 부엌 인덕션)":" (정비소 · 제작)"))}
 async function craftH(id){if(rmpBlock()||hospBlock())return;const r=HRC[id];if(!knowsR(id))return toast("제작법을 먼저 익히세요");{const jm=jReqMsg(r.r||0);if(jm)return toast(jm)}if(!haveAll(r.need))return toast("재료 부족");
- if((me.gear||[]).length>=MAXGEAR)return toast("장비 칸이 가득 찼습니다");{const f=craftBad(r.need);if(f){await upd(f);return toast(FAILT())}}const p=cntAdd(matTake(r.need),"cr"),g=mkGear(IT[id].bd||me.lv,IT[id].fr!=null?IT[id].fr:IT[id].cb?crRoll(IT[id].cb):craftRar(r.r,"smith"),id);jobGain(p,"c","smith",JXP[r.r||0]);addGear(p,g);crCnt(p,g);await upd(p);toastC(g)}
+ if((me.gear||[]).length>=MAXGEAR)return toast("장비 칸이 가득 찼습니다");{const f=craftBad(r.need);if(f){await upd(f);return toast(FAILT())}}const p=cntAdd(matTake(r.need),"cr"),g=mkGear(IT[id].bd||me.lv,IT[id].fr!=null?IT[id].fr:IT[id].cb?crRollI(IT[id]):craftRar(r.r,"smith"),id);jobGain(p,"c","smith",JXP[r.r||0]);addGear(p,g);crCnt(p,g);await upd(p);toastC(g)}
 /* [자동회복] 상단 상태창 · 약품만 · HP / 오염도 / 에너지 각각 효과 낮은 것부터 */
 const AH_OK=k=>{const i=IT[k],u=i&&i.use;return !!u&&invCat(k)==="med"&&!u.buf&&!u.mp&&!u.mpPct&&!u.gas&&!u.pack&&(u.hp||u.hpPct||u.en||u.con<0)};
 function ahPlan(){const inv={...me.inv},c=cur(me),mh=maxHp(me);let hp=c.hp,en=c.en,con=c.con;const used={},b={hp,en,con};
@@ -3155,7 +3155,7 @@ async function equipItem(id,slot){const t=IT[id].slot;if(!t)return;{const w=eqWh
  eq[slot]={id,dur:100,up:0,r:0};await upd({inv,eq,gear:G});toast(IT[id].n+" 장착")}
 async function unequip(slot){const eq=clone(me.eq||{}),q=eq[slot];if(!q)return;const inv={...me.inv},G=(me.gear||[]).slice();
  if(q.gid){if(G.length>=MAXGEAR)return toast("장비 칸이 가득 찼습니다");G.push(q)}else if(addInv(inv,q.id,1)<1)return toast("가방이 가득 찼습니다");
- eq[slot]=null;await upd({inv,eq,gear:G});toast(IT[q.id].n+" 해제")}
+ eq[slot]=null;await upd({inv,eq,gear:G});toast(gName(q)+" 해제")}
 
 /* ===== 장비 창 (사람 틀) ===== */
 function equipView(){
@@ -3186,7 +3186,7 @@ async function eqpUse(i){if(inB())return toast("전투 중에는 판매할 수 �
  if(G.length>MAXGEAR)return toast("장비 칸 부족 · 장비를 정리해 주십시오");if(invN(inv)>cap())return toast("가방 자리 부족");
  await upd({eq:ne,gear:G,inv});toast("「"+P.n+"」 프리셋으로 장비 변경"+(miss?" · 없는 장비 "+miss+"개는 제외":""))}
 function eqpCard(){const fix=deskOn(),op=eqpOpen||fix;const c=h("div",{c:"card eqpc"},fix?h("div",{c:"eqph"},h("h3",{style:"margin:0",t:"장비 프리셋"})):h("button",{type:"button",c:"eqph",onclick:()=>{eqpOpen=!eqpOpen;render(true)}},h("h3",{style:"margin:0",t:"장비 프리셋"}),h("span",{c:"xs mt",t:eqpOpen?"접기 ▲":"펼치기 ▼"})));if(!op)return c;c.append(h("p",{c:"xs mt",style:"margin:6px 0 8px",t:"지금 입은 장비를 저장해 두고 한 번에 갈아입습니다 · 채집할 때는 「채집」에 도구를 저장해 두십시오"}));
- EQP_N.forEach((n,i)=>{const P=(me.eqp||[])[i],cnt=P?Object.keys(P.eq||{}).length:0;c.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:n}),h("div",{c:"xs mt",t:P?"장비 "+cnt+"개 · "+Object.values(P.eq||{}).map(x=>IT[x.id]?IT[x.id].n:"?").slice(0,4).join(", ")+(cnt>4?" …":""):"비어 있음"})),btn("저장",()=>wrap(()=>eqpSave(i)),"sm"),btn("착용",()=>wrap(()=>eqpUse(i)),"pri sm",{disabled:!P})))});return c}
+ EQP_N.forEach((n,i)=>{const P=(me.eqp||[])[i],cnt=P?Object.keys(P.eq||{}).length:0;c.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:n}),h("div",{c:"xs mt",t:P?"장비 "+cnt+"개 · "+Object.values(P.eq||{}).map(x=>IT[x.id]?IT[x.id].n+(x.up?" +"+x.up:""):"?").slice(0,4).join(", ")+(cnt>4?" …":""):"비어 있음"})),btn("저장",()=>wrap(()=>eqpSave(i)),"sm"),btn("착용",()=>wrap(()=>eqpUse(i)),"pri sm",{disabled:!P})))});return c}
 function rEq(v){v.append(h("div",{c:"xpl"},h("span",{c:"xs mt",t:me.lv>=MAXLV?"Lv"+me.lv+" · 최고 레벨":"Lv"+me.lv+" · EXP "+me.exp+" / "+xpN(me.lv)}),h("div",{c:"xpb"},h("i",{style:"width:"+(me.lv>=MAXLV?100:me.exp/(xpN(me.lv))*100)+"%"}))));const mc=h("div",{c:"card mychar"},h("div",{c:"row sb",style:"align-items:center;gap:8px"},h("h3",{style:"margin:0;flex:none",t:"내 캐릭터"}),statusLine()),h("div",{c:"eqrow"},eqFx(),equipView()),h("div",{c:"sosrow"},sosBtn(),h("p",{c:"xs mt",style:"margin:0",t:"칸을 누르면 장착·해제할 수 있습니다. 장비 공격력 +"+eqStat(me,"atk")+" · 장비 방어력 +"+eqStat(me,"def")+" · 강화는 중앙 거점 정비소에서 · 수리는 정비소 또는 [자가수리]. 왼쪽은 비상구조요청송신기입니다."})),srRow(),sdRow());const IB=invBoxes();
  if(deskOn()){/* PC: 내 캐릭터(넓게) | 소지품(장비 탭 · 프리셋) | 이동수단 · 스탯 */const g=h("div",{c:"eqg wide"}),c1=h("div",{c:"hcol"}),c2=h("div",{c:"hcol"}),c3=h("div",{c:"hcol"});g.append(c1,c2,c3);v.append(g);c1.append(mc);c2.append(...IB);vehCard(c3);statCards(c3);return}
  v.append(mc);v.append(...IB);vehCard(v);statCards(v);eqFold(v)}
@@ -5449,7 +5449,7 @@ async function ensureRno(){if(!me)return;{const hm=typeof myHomeId==="function"&
 const atBase=()=>me&&me.loc==="base"&&!me.trip&&!lockMsg();
 const atHomeIsl=()=>{if(!me||me.trip||typeof myHomeId!=="function")return false;const id=myHomeId();return!!(id&&hmLot(id)&&hmLot(id).isl===me.loc)&&!lockMsg()},atSto=()=>atBase()||atHomeIsl(),stoWhere=()=>{const id=me&&typeof myHomeId==="function"&&myHomeId();return id?"집("+REG[hmLot(id).isl].n+") · 중앙 거점":"중앙 거점 숙소"};
 /* 제작 재료: 중앙 거점에서는 가방 + 숙소 보관함 (가방 먼저 씀) */
-const RCP0=new Set(["fd_berrybread","fd_gtea","fd_ebar","fd_cornsilk","bread","fd_potsoup","fd_tomsoup","fd_kimchi","fd_ccake","fd_fishgrill","fd_miyeok","fd_kelpball","fd_bonebroth","lt_tan","lt_strap","lt_pouch"]),knowsR=id=>RCP0.has(id)||(me.rcp||[]).includes(id);
+const RCP0=new Set(["fd_berrybread","fd_gtea","fd_ebar","fd_cornsilk","bread","fd_potsoup","fd_tomsoup","fd_kimchi","fd_ccake","fd_fishgrill","fd_miyeok","fd_kelpball","fd_bonebroth","lt_tan","lt_strap","lt_pouch"]),knowsR=id=>{const R=me.rcp||[];return RCP0.has(id)||R.includes(id)||(/^nC\d+_\w+_\w_2$/.test(id)&&(R.includes(id.slice(0,-1)+"0")||R.includes(id.slice(0,-1)+"1")))};/* 예전 정련된 · 개조한 제작법을 알면 의태한 ○○도 앎 */
 const haveM1=k=>((me.inv||{})[k]||0)+(atSto()?((me.store||{})[k]||0):0),haveM=k=>k==="egg"?haveM1("egg")+haveM1("f_egg"):haveM1(k);
 const haveAll=need=>Object.keys(need).every(k=>haveM(k)>=need[k]);
 function matTake(need,half){const inv={...me.inv},b=atSto(),st=b?{...(me.store||{})}:null;const one=(k,q)=>{const a=Math.min(inv[k]||0,q);inv[k]=(inv[k]||0)-a;q-=a;if(q>0&&st){const c=Math.min(st[k]||0,q);st[k]=(st[k]||0)-c;if(!st[k])delete st[k];q-=c}return q};for(const k in need){let q=half?Math.ceil(need[k]/2):need[k];q=one(k,q);if(q>0&&k==="egg")one("f_egg",q)}for(const k in inv)if(!inv[k])delete inv[k];const p={inv};if(st)p.store=st;return p}
@@ -5598,14 +5598,15 @@ async function bbGather(){if(rmpBlock()||hospBlock())return;if(!bbOk())return to
  else{await upd(p);toast(NOGOT)}}
 
 
-/* 제작 장비 정리 (2026-11-22): 3종 → 2종 · 「정련된」 고급 제작(확률로 희귀) · 「개조한」 희귀 제작(확률로 전설) · 「강화된」은 더 이상 만들지 않음 (가진 장비는 그대로) */
-GBAND.forEach(([bd])=>{NGEAR.craft[bd]=NGEAR.craft[bd].filter(id=>{const j=+id.slice(-1),i=IT[id],rp=IT["rp_"+id];
- if(j===2){delete HRC[id];i.d=ROLE[i.role].n+" 전용 · Lv"+bd+"부터 · 예전 제작 장비 (이제 만들 수 없음)";if(rp){delete rp.learn;rp.n="예전 제작법: "+i.n;rp.d="이제 쓰이지 않는 제작법 · 상점에 팔 수 있습니다"}return false}
- const b=j===0?1:2;i.cb=b;HRC[id].r=b;i.d=ROLE[i.role].n+" 전용 · Lv"+bd+"부터 · 정비소 "+RAR[b].n+" 제작 · 확률적으로 한 등급 위("+RAR[b+1].n+")";
- if(rp){rp.rar=b;rp.d=RAR[b].n+" 제작법 · 사용하면 「"+i.n+"」 제작법을 익힙니다 · "+ROLE[i.role].n+" 장비 · Lv"+bd+" 구간 · "+RAR[b].n+" (확률적으로 "+RAR[b+1].n+")"}return true})});
+/* 제작 장비 정리 (2026-11-22 → 2026-11-29): 하나로 통일 · 「의태한 ○○」(예전 「강화된」 자리) 고급 제작 → 확률로 희귀 → 다시 확률로 전설 · 「정련된」 · 「개조한」은 더 이상 만들지 않음 (가진 장비는 그대로) */
+GBAND.forEach(([bd,mt])=>{NGEAR.craft[bd]=NGEAR.craft[bd].filter(id=>{const j=+id.slice(-1),i=IT[id],rp=IT["rp_"+id];
+ if(j!==2){delete HRC[id];i.d=ROLE[i.role].n+" 전용 · Lv"+bd+"부터 · 예전 제작 장비 (이제 만들 수 없음)";if(rp){delete rp.learn;rp.n="예전 제작법: "+i.n;rp.d="이제 쓰이지 않는 제작법 · 상점에 팔 수 있습니다"}return false}
+ i.n="의태한 "+mt+" "+GNOUN[i.slot][i.role][0];i.cb=1;i.cb2=1;HRC[id].r=1;i.d=ROLE[i.role].n+" 전용 · Lv"+bd+"부터 · 정비소 고급 제작 · 확률적으로 희귀 · 희귀가 나오면 다시 확률적으로 전설";
+ if(rp){rp.learn=id;rp.rar=1;rp.n="제작법: "+({tank:"선봉의 ",dealer:"학살의 ",healer:"치유의 "}[i.role]||"")+i.n;rp.d="고급 제작법 · 사용하면 「"+({tank:"선봉의 ",dealer:"학살의 ",healer:"치유의 "}[i.role]||"")+i.n+"」 제작법을 익힙니다 · "+ROLE[i.role].n+" 장비 · Lv"+bd+" 구간 · 고급 (확률적으로 희귀 · 전설)"}return true})});
 /* 한 등급 위로 나올 확률: 기본 12% + 손재주 1당 0.6% + 지식 5마다 3% + 대장장이 레벨 보정 + 직업 장비 + 장인의 수프 · 최대 45% */
 const crUpP=()=>Math.min(.45,.12+(es(me,5)||0)*.006+Math.floor((es(me,6)||0)/5)*.03+jobBonus("smith")+jobEq("cb")+(fbOn("cu")?.05:0));
 const crRoll=b=>Math.min(3,b+(rf()<crUpP()?1:0));
+const crRollI=i=>{let r=crRoll(i.cb);if(i.cb2&&r>i.cb)r=crRoll(r);return r};
 const JMAX=30,jNeed=lv=>10+lv*5,JXP=[6,12,18,24],JREQ=[0,10,20,30],GJ_XP=3;/* 다음 레벨까지 경험치 · 제작 등급별 경험치 · 등급별 필요 레벨 · 채집 1번 성공 경험치 */
 const jobOf=t=>(me&&me.job||{})[t]||null,jobLv=t=>jobOf(t)?((me.job||{})[t+"l"]||1):0;
 const TOOLJ={pickaxe:"mine",axe:"herb",rod2:"fish",rod3:"fish",rod4:"fish",bow:"hunt"};
@@ -7821,7 +7822,7 @@ function navDots(){const hb=nav&&nav.querySelector('[data-k="home"]');if(hb)hb.c
 function onMsg(){phRefresh();updDot();try{navGMark()}catch(e){}if($("#feed"))updFeed();try{dormFeed()}catch(e){}try{const d=$("#tcdot");if(d&&me){const n=unreadOf("wc")+dmPartners(true).reduce((a,id)=>a+unreadOf("hdm:"+id),0)+myGroups(false,true).reduce((a,id)=>a+unreadOf("hgrp:"+id),0);setCnt(d,chatHub?0:n)}}catch(e){}try{pgUpd()}catch(e){}}
 /* 낚시 · 수렵 · 바벨탑 층 의태종도 같은 동물은 같은 속성으로 */
 (()=>{const fix=L=>L&&L.forEach((m,i)=>{if(MON_ATTR[m[0]])L[i]=[m[0],MON_ATTR[m[0]]]});Object.values(FISH).forEach(F=>fix(F.mon));if(typeof RMOB!=="undefined")fix(RMOB)})();
-(()=>{const P={tank:"선봉의 ",healer:"치유의 ",dealer:"학살의 "};Object.values(IT).forEach(v=>{if(v&&v.slot&&P[v.role]&&typeof v.n==="string"&&!v.n.startsWith(P[v.role]))v.n=P[v.role]+v.n})})();
+(()=>{const P={tank:"선봉의 ",healer:"치유의 ",dealer:"학살의 "};Object.values(IT).forEach(v=>{if(v&&v.slot&&!v.nrp&&P[v.role]&&typeof v.n==="string"&&!v.n.startsWith(P[v.role]))v.n=P[v.role]+v.n})})();
 Object.entries(LRC).forEach(([u,x])=>{IT[u].n="미완성된 "+IT[x.fin].n;IT[u].d=IT[u].d.replace(/「[^」]*」로 완성/,"「"+IT[x.fin].n+"」로 완성")});
 initRadio();initPager();initBag();dockTabs();
 applyBound();
