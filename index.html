@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129195000";
+const BUILD="20261129195500";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -5801,8 +5801,8 @@ async function npcIn(t){const k=call.npc,c=(t.match(/[0-9]/)||[""])[0],nm=me.nam
  if(c==="2"){if(me.hqOut){call.step="done";return npcSay(["이미 협회를 탈퇴하신 상태입니다. 재가입은 1번을 눌러 주십시오. 감사합니다."],npcEnd)}call.step="quit";
   return npcSay(["협회 탈퇴 시 기본적으로 누릴 수 있는 혜택이 모두 중단됩니다. 탈퇴 시 7일동안 재가입이 불가능하며, 게이트 내에서 실종 시 협회 구조가 불가능해집니다. 동의 하십니까?\n1. 동의\n2. 동의하지 않음"])}
  if(c==="3"){call.step="done";return npcSay([nm+"님, 게이트를 공략하시느라 언제나 고생 많으십니다. 감사합니다."],npcEnd)}
- if(c==="4"){call.step="done";if(me.hqOut)return npcSay(["페어 서류는 협회에 가입된 헌터만 신청하실 수 있습니다. 감사합니다."],npcEnd);if(me.pair)return npcSay([nm+" 헌터께선 이미 페어가 등록되어 있습니다. 감사합니다."],npcEnd);if(me.pairReq)return npcSay(["이미 접수된 페어 요청서가 처리 중입니다. 잠시만 기다려 주십시오. 감사합니다."],npcEnd);
-  return npcSay(["네, 접수되었습니다. 3일 이내로 헌터님의 숙소 우편함으로 배송될 예정이니, 작성하신 후 협회에 제출 바랍니다.","작성하신 서류를 제출하시면 바로 승인됩니다."],async()=>{npcEnd();await db.collection("payouts").add({t:Date.now(),to:uid,from:"hq",amt:0,k:"item",item:"pair_doc",qty:1,memo:"헌터 협회 · 페어 요청 서류"});toast("숙소 우편함에 페어 요청 서류가 도착했습니다")})}
+ if(c==="4"){call.step="done";if(me.hqOut)return npcSay(["페어 서류는 협회에 가입된 헌터만 신청하실 수 있습니다. 감사합니다."],npcEnd);if(me.pair)return npcSay([nm+" 헌터께선 이미 페어가 등록되어 있습니다. 감사합니다."],npcEnd);if(me.pairReq)return npcSay(["이미 접수된 페어 요청서가 심사 중입니다. 승인까지 조금만 기다려 주십시오. 감사합니다."],npcEnd);
+  return npcSay(["네, 접수되었습니다. 3일 이내로 헌터님의 숙소 우편함으로 배송될 예정이니, 작성하신 후 협회에 제출 바랍니다.","서류가 접수되더라도 페어 승인까지는 최대 3일이 소요될 수 있는 점 참고 바랍니다."],async()=>{npcEnd();await db.collection("payouts").add({t:Date.now(),to:uid,from:"hq",amt:0,k:"item",item:"pair_doc",qty:1,memo:"헌터 협회 · 페어 요청 서류"});toast("숙소 우편함에 페어 요청 서류가 도착했습니다")})}
  if(c==="5"){if(me.veh){call.step="done";return npcSay([nm+" 헌터께선 이미 "+VEH[me.veh.k].n+"을(를) 보유하고 계십니다. 이동수단은 헌터 1인당 1대만 구매하실 수 있습니다. 감사합니다."],npcEnd)}
   call.step="veh";return npcSay([VEH_MENU])}
  if(c==="6"){call.step="done";const g=myG(),A="길드 확장 신고 진행을 위해 소속 확인하겠습니다. ";
@@ -6109,7 +6109,7 @@ function relPhone(B,sec,it,pb){sec("연인 "+loversOf(uid).length+"/"+LOVE_MAX);
  else it("약혼자 · 배우자 없음","청혼은 연인에게만 · 1명",null);
  sec("페어");const Q=me.pair&&chars[me.pair.w],q=me.pairReq;
  if(Q)it("페어 · "+Q.name+" 헌터",fmtD(me.pair.at)+" 협회 승인",()=>phGo("person","dm:"+me.pair.w));
- else if(q)it("페어 심사 중 · "+((chars[q.w]||{}).name||"?")+" 헌터",fmtD(q.at)+" 접수 · 곧 승인",null);
+ else if(q)it("페어 심사 중 · "+((chars[q.w]||{}).name||"?")+" 헌터",fmtD(q.at)+" 접수 · 승인까지 최대 3일",null);
  else it("페어 없음","",null)}
 /* ===== 이혼 서류 (협회 앱) · 한쪽이 내면 상대에게 우편으로 서류 · 상대가 회신하면 이혼 ===== */
 let dvf=null;
@@ -6178,7 +6178,7 @@ async function pairSubmit(){if(!pf)return;const[an,ap,aa,ag]=pf.a,[bn,bp,ba,bg]=
  if(bad.length)return toast("협회 기록과 다른 항목이 있어요: "+bad.join(", "));
  const c=e[1];if(c.pair||(c.pairReq&&c.pairReq.w!==uid)||pairTaken(e[0],uid))return toast(c.name+" 헌터는 이미 페어가 있거나 심사 중입니다");if(pairTaken(uid,e[0]))return toast("다른 헌터가 이미 나와의 페어 요청을 넣었습니다 · 페어는 한 명만 가능합니다");
  const inv={...me.inv};inv.pair_doc--;if(!inv.pair_doc)delete inv.pair_doc;const at=Date.now();
- await upd({inv,pairReq:{id:"pr"+at.toString(36)+ri(1e4),w:e[0],at,due:at}});pf=null;closePop();toast("페어 요청서를 협회에 제출했습니다");setTimeout(relTick,1200)}/* 2026-11-29 바로 승인 */
+ await upd({inv,pairReq:{id:"pr"+at.toString(36)+ri(1e4),w:e[0],at,due:at}});pf=null;closePop();toast("페어 요청서를 협회에 제출했습니다 · 승인까지 최대 3일");setTimeout(relTick,1200)}/* 2026-11-29 바로 승인 */
 /* 페어는 한 명만: id를 페어로 두었거나 심사 중인 다른 헌터 (but 제외) */
 function pairTaken(id,but){return Object.entries(chars).some(([k,c])=>k!==id&&k!==but&&((c.pair&&c.pair.w===id)||(c.pairReq&&c.pairReq.w===id)))||(id===uid?!!me.pair:false)}
 async function pairAnn(q,aId,bId){const A=aId===uid?me:chars[aId],Bc=bId===uid?me:chars[bId];if(!A||!Bc)return;
