@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129130500";
+const BUILD="20261129131000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -5498,7 +5498,7 @@ const CJOB={smith:{n:"대장장이",d:"장비 제작 전문"},cook:{n:"요리사
    · 직업 전용 (탱커 · 딜러 · 힐러) · 착용 레벨 = 구간 시작 레벨
    · 채집 · 제작 직업 장비: 직업마다 부위 7개 · 그 직업일 때만 착용 · 채집량 / 제작 성공·등급 보너스 */
 const OLDG=["helm1","shirt1","vest","plate","pants1","boots1","arm1","ring1","neck1","pipe","sword","rifle","shield1","dagger","xblade","xhelm","xvest","xboots","lsword","lring","larmor","mg_spear","mg_dagger","mg_scalemail","mg_shellhelm","mg_shellboots","mg_nervering","mg_voiceneck","mg_heartblade","mg_lensplate","mg_heartring"];
-OLDG.forEach(k=>{if(IT[k])IT[k].old=1});
+OLDG.forEach(k=>{const i=IT[k];if(!i)return;i.old=1;/* 2026-11-29 지우지 않고 「사라진」을 붙여 그대로 착용 */if(!i.n.startsWith("사라진 "))i.n="사라진 "+i.n;i.d=(i.d?i.d+" · ":"")+"사라진 장비 (이제 얻을 수 없음 · 가진 것은 그대로 착용 가능)"});
 ["sword","vest","rifle","plate"].forEach(k=>delete RC[k]);
 Object.keys(MRC).forEach(k=>{if(k!=="gmask")delete MRC[k]});MRW.splice(0,MRW.length,["gmask",3]);
 Object.keys(HRC).forEach(k=>delete HRC[k]);
@@ -5551,7 +5551,7 @@ Object.entries(JGEAR).forEach(([j,L])=>{const g=!!GJOB[j],X=g?GJOB[j]:CJOB[j];L.
 /* 정비소: 예전 장비 대신 녹슨 기본 장비 · 직업 장비 */
 OLDG.forEach(k=>delete SHOP[k]);NGEAR.basic.forEach(id=>SHOP[id]=({head:150,body:150,legs:150,feet:120,acc:220,main:180,sub:150})[IT[id].slot]);JGEARS.forEach(id=>SHOP[id]=IT[id].tool?500:300);
 /* 착용 조건 */
-function eqWhy(id,c){c=c||me;const i=IT[id];if(!i)return"알 수 없는 장비입니다";if(i.old)return"예전 장비라 더 이상 착용할 수 없습니다";if(i.role&&c.role!==i.role)return ROLE[i.role].n+" 전용 장비입니다";if(i.lv&&(c.lv||1)<i.lv)return"Lv"+i.lv+"부터 착용할 수 있습니다";
+function eqWhy(id,c){c=c||me;const i=IT[id];if(!i)return"알 수 없는 장비입니다";if(i.role&&c.role!==i.role)return ROLE[i.role].n+" 전용 장비입니다";if(i.lv&&(c.lv||1)<i.lv)return"Lv"+i.lv+"부터 착용할 수 있습니다";
  if(i.jg&&((c.job||{}).g)!==i.jg)return GJOB[i.jg].n+" 직업 전용 장비입니다";if(i.jc&&((c.job||{}).c)!==i.jc)return CJOB[i.jc].n+" 직업 전용 장비입니다";return null}
 /* 직업 장비 효과 합 */
 const jobEq=(k,c)=>{c=c||me;let s=0;if(!c)return 0;const J=c.job||{};Object.values(c.eq||{}).forEach(q=>{const i=q&&IT[q.id];if(i&&i[k]&&((i.jg&&i.jg===J.g)||(i.jc&&i.jc===J.c)))s+=i[k]});return s};
@@ -5559,7 +5559,7 @@ const jobEq=(k,c)=>{c=c||me;let s=0;if(!c)return 0;const J=c.job||{};Object.valu
 function ownedG(){const s=new Set();(me.gear||[]).forEach(q=>q&&s.add(q.id));Object.values(me.eq||{}).forEach(q=>q&&q.id&&s.add(q.id));Object.keys(me.inv||{}).forEach(k=>s.add(k));Object.keys(me.store||{}).forEach(k=>s.add(k));return s}
 /* 예전 장비 → 같은 부위 녹슨 기본 장비 (내 직업) */
 let gMigBusy=0;
-async function gearMig(){if(!me||gMigBusy)return;const bad=k=>IT[k]&&IT[k].old,rk=GRK2[me.role]||"d",nb=k=>"nB_"+IT[k].slot+"_"+rk;
+async function gearMig(){return;/* 2026-11-29 바꾸지 않음 (사라진 장비로 그대로 둠) */if(!me||gMigBusy)return;const bad=k=>IT[k]&&IT[k].old,rk=GRK2[me.role]||"d",nb=k=>"nB_"+IT[k].slot+"_"+rk;
  const G0=me.gear||[],E0=me.eq||{},I0=me.inv||{},S0=me.store||{};if(!G0.some(q=>q&&bad(q.id))&&!Object.values(E0).some(q=>q&&bad(q.id))&&!Object.keys(I0).some(bad)&&!Object.keys(S0).some(bad))return;gMigBusy=1;
  try{const conv=q=>q&&bad(q.id)?{gid:q.gid||(Date.now().toString(36)+ri(1e9).toString(36)),id:nb(q.id),r:0,lv:1,dur:100,up:0,opts:{}}:q;const eq={};for(const s in E0)eq[s]=conv(E0[s]);
   const mv=o=>{const n={};Object.keys(o).forEach(k=>{if(bad(k)){const t=nb(k);n[t]=(n[t]||0)+o[k]}else n[k]=(n[k]||0)+o[k]});return n};
