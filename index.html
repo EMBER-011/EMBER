@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129133000";
+const BUILD="20261129191500";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -4680,11 +4680,11 @@ async function buyDeco(k){if(rmpBlock()||hospBlock())return;k=BSET[k]?k:"deco_p"
 /* 우편함: 협회(게이트 보상)에서 온 우편은 직접 받아야 함 */
 const mails=()=>payouts.filter(x=>x.to===uid&&(x.from==="hq"||x.k==="kr"||x.k==="phfw"||x.k==="phret"||x.k==="phnew")).sort((a,b)=>b.t-a.t);
 let kdraft=[],homeSub="room";
-function rHouseTab(v0,id){const H=homes[id],L=hmLot(id),D=deskOn();let v=v0,side=v0;if(D){/* PC: 집 · 생활 상자(보관함 · 우리 집 · 우편 · 방문) 나란히 */const g=h("div",{c:"homeg hm2 wide"}),c1=h("div",{c:"hcol"}),c2=h("div",{c:"hcol"});g.append(c1,c2);v0.append(g);v=c1;side=c2}
+function rHouseTab(v0,id){const H=homes[id],L=hmLot(id),D=deskOn();let v=v0,side=v0,chatC=null;if(D){/* PC: 집 · 생활 상자(보관함 · 우리 집 · 우편 · 방문) · 주택 채팅 (맨 오른쪽) */const g=h("div",{c:"homeg wide"}),c1=h("div",{c:"hcol"}),c2=h("div",{c:"hcol"}),c3=h("div",{c:"hcol hchat"});g.append(c1,c2,c3);v0.append(g);v=c1;side=c2;chatC=c3}
  v.append(h("div",{c:"rnob"},h("span",{c:"xs mt",t:REG[L.isl].n}),h("b",{t:HSZ[H.sz].n+" "+L.no+"호"}),h("span",{c:"xs mt",t:H.owner===uid?"내 집":"같이 사는 집"}),h("div",{c:"rnbw"})));RV.gbB=gbBtn("hm:"+id,hmRes(H),hmName(id));
  if(hmOwedW(H)>=HM_LOCK){if(RV.mode==="hm")roomMode("room");v.append(h("div",{c:"card"},h("h3",{t:"문이 잠겼습니다"}),h("p",{c:"sm bad",t:"집세가 "+hmOwedW(H)+"주 밀렸습니다 · 휴대폰 은행 앱에서 집세를 내면 바로 열립니다"})))}
  else{if(RV.mode!=="hm"||RV.gid!==id)roomMode("hm",id);RV.hvis=false;RV.hmFor=1;rMyRoom(v)}
- hmPairs(side,hmCard(id));rMail(side);visitCard(side)}
+ {const ch=dormChat("hm:"+id,HSZ[H.sz].n+" "+L.no+"호");if(chatC)chatC.append(ch);else v.append(ch)}hmPairs(side,hmCard(id));rMail(side);visitCard(side)}
 function rHome(v){ensureRno();
  if(RV.mode==="vis"&&RV.vid){if(!visOk()){toast("집주인이 접속을 끊어서 숙소로 돌아왔습니다");roomMode("room")}else{v.append(h("div",{c:"rnob"},h("span",{c:"xs mt",t:"방문 중"}),h("b",{t:RV.vno+"호"}),h("span",{c:"xs mt",t:visNames()+"의 집"}),h("div",{c:"rnbw"})));RV.gbB=gbBtn("r:"+RV.vno,visOwners(),RV.vno+"호");RV.visFor=1;rMyRoom(v);v.append(dormChat(RV.vno));return}}
  {const hid=myHomeId();if(hid&&homes[hid])return rHouseTab(v,hid)}
@@ -4726,8 +4726,8 @@ function visitCard(v){const mine=new Set([uid]);if(me.house&&me.house.w)mine.add
 
 /* ===== 숙소 채팅 (중앙 거점 숙소에 사는 헌터 모두) · 방명록 (방주인만 지움) ===== */
 let dormNo=null;
-function dormChat(no){dormNo=no||rnoOf()||0;const inp=h("input",{id:"dmsg",maxlength:400,placeholder:"숙소 채팅 · (괄호) 안은 지문",autocomplete:"off",onkeydown:e=>{if(e.key==="Enter")wrap(dormSend)}});
- const fold=!deskOn()&&dormFold,c=h("div",{c:"card dormc"+(fold?" fold":"")},h("div",{c:"row sb",style:"align-items:center"},h("h3",{style:"margin:0",t:"숙소 채팅 · "+dormNo+"호"}),h("span",{c:"row",style:"gap:6px;align-items:center"},h("span",{c:"xs mt",t:"이 방에 온 사람끼리"}),deskOn()?null:btn(fold?"열기 ▼":"닫기 ▲",()=>{dormFold=!dormFold;try{localStorage.setItem("af_dfold",dormFold?"1":"0")}catch(e){}render(true)},"sm"))),fold?null:h("div",{c:"feed",id:"dfeed"}),fold?null:h("div",{c:"row",style:"gap:6px;margin-top:6px"},inp,btn("보내기",()=>wrap(dormSend),"pri sm",NF)));if(!fold)setTimeout(dormFeed,0);return c}
+function dormChat(no,lab){dormNo=no||rnoOf()||0;const hm=String(dormNo).startsWith("hm:"),inp=h("input",{id:"dmsg",maxlength:400,placeholder:(hm?"주택 채팅":"숙소 채팅")+" · (괄호) 안은 지문",autocomplete:"off",onkeydown:e=>{if(e.key==="Enter")wrap(dormSend)}});
+ const fold=!deskOn()&&dormFold,c=h("div",{c:"card dormc"+(fold?" fold":"")},h("div",{c:"row sb",style:"align-items:center"},h("h3",{style:"margin:0",t:hm?"주택 채팅 · "+(lab||"우리 집"):"숙소 채팅 · "+dormNo+"호"}),h("span",{c:"row",style:"gap:6px;align-items:center"},h("span",{c:"xs mt",t:hm?"이 집에 온 사람끼리":"이 방에 온 사람끼리"}),deskOn()?null:btn(fold?"열기 ▼":"닫기 ▲",()=>{dormFold=!dormFold;try{localStorage.setItem("af_dfold",dormFold?"1":"0")}catch(e){}render(true)},"sm"))),fold?null:h("div",{c:"feed",id:"dfeed"}),fold?null:h("div",{c:"row",style:"gap:6px;margin-top:6px"},inp,btn("보내기",()=>wrap(dormSend),"pri sm",NF)));if(!fold)setTimeout(dormFeed,0);return c}
 let dormFold=false;try{dormFold=localStorage.getItem("af_dfold")==="1"}catch(e){}
 function dormFeed(){const f=$("#dfeed");if(!f)return;const r=roomRows("dorm");const s0=room;feedFill(f,r,f=>{if(!r.length)f.append(h("p",{c:"mt sm",t:"아직 대화가 없습니다. 이웃에게 인사해 보십시오."}));room="dorm";r.forEach(m=>f.append(msgEl(m)));room=s0});markSeen("dorm",lastT(r))}
 async function dormSend(){const i=$("#dmsg");if(!i)return;const t=i.value.trim();if(!t)return;i.value="";try{i.focus({preventScroll:true})}catch(e){}try{await postTo("dorm",t)}catch(e){const j=$("#dmsg");if(j&&!j.value)j.value=t;throw e}}
@@ -7242,13 +7242,15 @@ function hmExit(){hmIn=null;if(RV.mode==="hm")roomMode("room");presSend(true);re
 /* 지도 탭: 집 안 화면 */
 function rHouse(v){const id=hmIn,H=homes[id];v.className="mapv";if(RV.mode!=="hm"||RV.gid!==id){const vs=RV.hvis;roomMode("hm",id);RV.hvis=vs}
  v.append(h("div",{c:"locbar"},h("div",{c:"grow"},h("b",{t:hmName(id)}),h("div",{c:"xs mt",t:RV.hvis?"방문 중 · "+hmRes(H).map(u=>(chars[u]||{}).name||"?").join(" · ")+"의 집":"우리 집 · 안전 지대"})),btn("밖으로 나가기",hmExit,"")));
- RV.hmFor=1;if(H)RV.gbB=gbBtn("hm:"+id,hmRes(H),hmName(id));if(deskOn()&&!RV.hvis){const g=h("div",{c:"homeg hm2 wide"}),c1=h("div",{c:"hcol"}),c2=h("div",{c:"hcol"});g.append(c1,c2);v.append(g);rMyRoom(c1);c2.append(hmCard(id));return}rMyRoom(v);if(!RV.hvis)v.append(hmCard(id))}
+ RV.hmFor=1;if(H)RV.gbB=gbBtn("hm:"+id,hmRes(H),hmName(id));const lab=H&&hmLot(id)?HSZ[H.sz].n+" "+hmLot(id).no+"호":"";
+ if(deskOn()){const g=h("div",{c:"homeg wide"}),c1=h("div",{c:"hcol"}),c2=h("div",{c:"hcol"}),c3=h("div",{c:"hcol hchat"});g.append(c1,c2,c3);v.append(g);rMyRoom(c1);if(!RV.hvis)c2.append(hmCard(id));else c2.append(h("div",{c:"card"},h("h3",{t:"방문 중"}),h("p",{c:"sm mt",t:hmRes(H||{}).map(u=>(chars[u]||{}).name||"?").join(" · ")+"의 집입니다 · 이 집에 온 사람끼리 오른쪽 주택 채팅으로 이야기할 수 있습니다"})));c3.append(dormChat("hm:"+id,lab));return}rMyRoom(v);v.append(dormChat("hm:"+id,lab));if(!RV.hvis)v.append(hmCard(id))}
 function hmCard(id){const H=homes[id],c=h("div",{c:"card"},h("h3",{t:"우리 집"}));if(!H)return c;const own=H.owner===uid,res=hmRes(H),w=hmOwedW(H);
  c.append(h("div",{c:"xs "+(w>=2?"bad":"mt"),style:"margin:-4px 2px 8px",t:HSZ[H.sz].n+" · 집세 매주 "+won(HSZ[H.sz].r)+"환"+(w?" · 밀린 집세 "+won(hmOwed(H))+"환 ("+w+"주 · "+HM_LOCK+"주 밀리면 문이 잠깁니다)":" · 이번 주까지 냈습니다")+" · 은행 앱에서 냅니다"}));
  res.forEach(u=>{const P=chars[u];c.append(h("div",{c:"lrow"},P?avatar(P,"s"):null,h("div",{c:"grow"},h("b",{c:"sm",t:(P?P.name:"?")+(u===H.owner?" · 집주인":"")}))))});
  if(own){const inv=new Set(H.inv||[]),L=hsEligible().filter(x=>!res.includes(x));
   if(res.length<HM_MAX&&L.length){c.append(h("div",{c:"sm",style:"margin:10px 0 4px",t:"같이 살기 (페어 · 연인 · 약혼자 · 배우자)"}));L.forEach(x=>{const P=chars[x],mh=hmOf(x);c.append(h("div",{c:"lrow"},avatar(P,"s"),h("div",{c:"grow"},h("b",{c:"sm",t:P.name}),h("div",{c:"xs mt",t:hsWhy(x)+(mh?" · 다른 집에 사는 중":"")})),inv.has(x)?h("span",{c:"xs mt",t:"대답 기다리는 중"}):btn("같이 살자고 하기",()=>wrap(()=>hmInvite(id,x)),"sm",{disabled:!!mh})))})}
   else if(res.length>=HM_MAX)c.append(h("p",{c:"xs mt",t:"같이 사는 사람이 꽉 찼습니다 (최대 "+HM_MAX+"명)"}));
+   else c.append(h("div",{style:"margin:10px 0 4px"},h("div",{c:"sm",t:"같이 살기 (동거 · 최대 "+HM_MAX+"명)"}),h("p",{c:"xs mt",style:"margin:2px 0 0",t:"페어 · 연인 · 약혼자 · 배우자에게 같이 살자고 할 수 있습니다 · 지금은 그런 헌터가 없습니다"})));
   c.append(btn(hmArm==="sell"+id?"한 번 더 누르면 집을 내놓습니다.":"집 내놓기 (산 값의 절반 돌려받음)",()=>{if(hmArm!=="sell"+id){hmArm="sell"+id;return render(true)}hmArm=null;wrap(()=>hmSell(id))},"sm full",{style:"margin-top:10px"}))}
  else c.append(btn(hmArm==="out"+id?"한 번 더 누르면 이 집에서 나갑니다":"이 집에서 나가기",()=>{if(hmArm!=="out"+id){hmArm="out"+id;return render(true)}hmArm=null;wrap(()=>hmLeave(id))},"sm full",{style:"margin-top:10px"}));
  return c}
