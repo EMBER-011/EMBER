@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129095000";
+const BUILD="20261129100000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1275,10 +1275,11 @@ const MAP_Y0=-48,BRX=[[32,12,31.2,-14]];
 const contOf=id=>(REG[id]&&REG[id].c)||"a";
 /* 길: 인접한 지역으로만 이동 · 무너진 땅 ↔ 종말의 섬 다리 2개 · 종말의 섬 두 섬 사이 다리 2개 · 거주 섬 · 바벨론도 다리 (다리는 이동수단으로 건널 수 있음) */
 /* 2026-11-28 일반 대륙(무너진 땅) 레벨 1~60 · 지역마다 5레벨 구간 (시작 레벨 → 시작~시작+4) */
-const LVBAND={ruins:1,forest:6,harbor:6,hwy:11,marsh:11,mall:16,metro:21,desert:21,lake:26,lab:31,reactor:31,undercity:36,canyon:41,elevator:46,blacksea:51,zero:51,ark:56};
+const LVBAND={ruins:1,forest:6,harbor:6,hwy:11,marsh:11,mall:16,metro:21,desert:21,lake:26,lab:31,reactor:31,undercity:36,canyon:41,elevator:46,blacksea:51,zero:51,ark:56,
+ /* 2026-11-29 종말의 섬도 5레벨 구간 (61~100) */ h1:61,h2:66,h3:71,h4:76,h5:81,h6:86,h7:91,h8:96,h9:96,h10:96,h11:96,h12:96,h13:96};
 Object.entries(LVBAND).forEach(([k,v])=>{if(REG[k])REG[k].lv=v});
-const mLo=(R,H)=>R.lv+(R.hard||H.blv==null?H.lv:H.blv),mHi=(R,H)=>mLo(R,H)+(R.hard||H.blv==null?2:1);
-const DEEP_BEST=.05,bandEnd=R=>R&&!R.hard&&!R.safe&&R.lv?R.lv+4:0;
+const mLo=(R,H)=>R.lv+(H.blv==null?H.lv:H.blv),mHi=(R,H)=>mLo(R,H)+(H.blv==null?2:1);
+const DEEP_BEST=.05,bandEnd=R=>R&&!R.safe&&R.lv?R.lv+4:0;
 const BRIDGES=[["undercity","home_w"],["home_w","home_e"],["zero","h3"],["blacksea","h1"],["h4","h5"],["h2","h9"],["h13","babel"],["base","home_e"]],isBr=(a,b)=>BRIDGES.some(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a));
 const ROADS=[["undercity","home_w"],["home_w","home_e"],["base","arena"],["base","ruins"],["base","forest"],["base","harbor"],["base","marsh"],["base","hwy"],["base","home_e"],["ruins","metro"],["ruins","lake"],["hwy","lake"],["hwy","mall"],["marsh","desert"],["marsh","mall"],["harbor","lab"],["harbor","desert"],["forest","reactor"],["forest","metro"],["lab","reactor"],["lab","undercity"],["reactor","canyon"],["undercity","canyon"],["canyon","elevator"],["elevator","blacksea"],["blacksea","zero"],["zero","ark"],["blacksea","h1"],["zero","h3"],
  ["h1","h2"],["h1","h3"],["h2","h3"],["h3","h4"],["h4","h5"],["h5","h6"],["h6","h7"],["h6","h8"],["h7","h8"],["h7","tmpA"],["tmpA","h8"],["h8","h9"],["h8","h10"],["h2","h9"],["h9","h10"],["h10","h11"],["h11","h12"],["h7","h12"],["h12","h13"],["h7","h13"],["h13","babel"]];
@@ -1341,14 +1342,14 @@ function findRoute(a,b,ign){const d={},pv={},q=new Set(Object.keys(REG));Object.
 const TMPSP=[["plaza","광장","종말의 섬에서 숨을 돌리는 곳"],["shop","정비소","장비 구매 · 수리 · 강화 · 제작 · 이동수단"],["clinic","치료소","HP 치료 · 부상·질병 진료 · 약품"],["quar","격리실","오염도 치료 (100% → 30분)"],["tavern","주점","음식"]];
 const BASESP=[["plaza","광장","사람들이 모이는 만남의 장소"],["shop","정비소","장비 구매 · 수리 · 강화 · 제작 · 이동수단 · 가구점"],["clinic","치료소","HP 치료 · 부상·질병 진료 · 약품"],["market","시장","식재료·재료 구입, 유저 거래소"],["quar","격리실","오염도 치료 (100% → 30분)"],["tavern","주점","의뢰 게시판 · 음식"]];
 const HSP={out:{n:"외곽",lv:0,blv:0,enc:.15,con:.8,loot:0,d:"비교적 안전한 가장자리"},mid:{n:"중심부",lv:2,blv:2,enc:.25,con:1,loot:0,d:"의태종을 마주치기 쉽다."},deep:{n:"심부",lv:5,blv:3,enc:.35,con:1.4,loot:1,d:"위험하지만 전리품이 많다"},
- rlab:{n:"무너진 연구소",lv:6,enc:.3,con:1.4,loot:1,bld:1,d:"바닷가 절벽 아래 반쯤 무너진 연구소. 깨진 냉장 보관함 사이로 의태종이 드나든다"}};
+ rlab:{n:"무너진 연구소",lv:6,blv:4,enc:.3,con:1.4,loot:1,bld:1,d:"바닷가 절벽 아래 반쯤 무너진 연구소. 깨진 냉장 보관함 사이로 의태종이 드나든다"}};
 /* 무너진 연구소: 월산 항구 심부를 탐색할 때 40% 확률로 발견 · 30분 동안 (그 지역을 떠나면 사라짐) · 의태종 출몰 구역 · 조사하면 행운에 따라 드물게 EB-0K14 */
 const LAB_REG="h11",LAB_P=.4,LAB_MS=18e5,labHas=(c,loc,now)=>!!(c&&c.labF&&c.labF.loc===loc&&c.loc===loc&&!c.trip&&now<c.labF.until),
  /* 같은 지역에 연구소를 찾은 헌터가 한 명이라도 있으면 그 지역 모두에게 보임 (2026-11-27: 2명이 되면 연구소가 사라지던 버그) */
  labOn=loc=>{if(!me||me.loc!==loc)return false;const now=Date.now();if(labHas(me,loc,now))return true;try{for(const id in chars)if(id!==uid&&labHas(chars[id],loc,now))return true}catch(e){}return false};
 const FACI={plaza:"M3 20h18M5 20v-5h14v5M12 15V9M8.5 9h7M10 9V6.5a2 2 0 0 1 4 0V9M7 15v-2M17 15v-2",shop:"M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z",clinic:"M9 4h6v5h5v6h-5v5H9v-5H4V9h5z",market:"M4 9l2-5h12l2 5M4 9h16v1.5a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 10.5zM5 12v8h14v-8M10 20v-5h4v5",quar:"M4 4h16v16H4zM4 9h16M9 9v11M15 9v11M12 9v11",tavern:"M5 7h10v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM15 9h2.5a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H15M7 4c0 1 1 1 1 2M10.5 4c0 1 1 1 1 2M8 11v6M11.5 11v6",rlab:"M2.5 21h19M4.5 21V10l4.5-3.5V21M9 21V6.5l3.5-2 1 2.2L15 5.2V21M15 21v-9.5h4.5V21M11 9.5h1.5M11 13h1.5M11 16.5h1.5M6.3 13h1M6.3 16.5h1M16.8 14.5h1"};
 /* 지역 의태종 레벨 범위 = 지역 Lv + 구역 Lv + 0~2 (외곽 ~ 심부 · 건물) */
-const regRng=id=>{const R=REG[id];if(!R||R.safe)return null;if(!R.hard)return[R.lv,R.lv+4];const mx=Math.max(0,...spotsOf(id).map(k=>(HSP[k]||{}).lv||0));return[R.lv,R.lv+mx+2]};
+const regRng=id=>{const R=REG[id];if(!R||R.safe)return null;if(!R.hard||1)return[R.lv,R.lv+4];const mx=Math.max(0,...spotsOf(id).map(k=>(HSP[k]||{}).lv||0));return[R.lv,R.lv+mx+2]};
 const regLv=id=>{const r=regRng(id);return r?"적정 Lv "+r[0]+"~"+r[1]:""};
 /* 지도 범례: 색 구간마다 그 구간 지역들의 실제 의태종 레벨 범위 */
 const LV_BANDS=[[1,5],[6,10],[11,30],[31,45],[46,55],[56,999]];
@@ -2697,8 +2698,8 @@ async function settle(b){
    else if(b.gate){const gk=b.gate.kind;if(gk==="w"&&rf()<.05*lf)add("rm_"+pickW(MRW),1)}
    /* 사냥 지역 전투 전리품: 합계 최대 3개 (무작위로 남김) */if(pend.length){const U=[];pend.forEach(([id,q])=>{for(let i=0;i<q;i++)U.push(id)});for(let i=U.length-1;i>0;i--){const j=ri(i+1);[U[i],U[j]]=[U[j],U[i]]}const C={};U.slice(0,HUNT_MAX).forEach(id=>C[id]=(C[id]||0)+1);Object.entries(C).forEach(([id,q])=>addR(id,q))}
    /* 장비는 게이트 전투에서만 */if(b.gate){const gd=maybeDrop(.12+tier(R.lv)*.03+H.loot*.05,b.mon.lv,R.hard);if(addGear(p,gd))got.push(gq(gd))}
-    /* 2026-11-28 끝자리 0 구간(…~10 · ~20 … ~60) 지역의 심부 · 2026-11-29 종말의 섬 Lv70 · 80 · 90 · 100 지역 심부도: 그 레벨대 최강 장비(전설) · 내 직업 · 부위마다 1개 · 이미 가진 건 안 나옴 */
-    if(!b.gate&&b.spot==="deep"){const bd=R.hard?(R.lv>=70&&R.lv%10===0?R.lv:0):bandEnd(R);if(bd&&bd%10===0){const rk=(me.role||"d")[0],own=ownedG(),L=["head","body","legs","feet","acc","main","sub"].map(sl=>"nG"+bd+"_"+sl+"_"+rk+"_3").filter(id=>IT[id]&&!own.has(id));
+    /* 2026-11-28 끝자리 0 구간(…~10 · ~20 … ~60) 지역의 심부 · 2026-11-29 종말의 섬도 같은 규칙 (~70 · ~80 · ~90 · ~100): 그 레벨대 최강 장비(전설) · 내 직업 · 부위마다 1개 · 이미 가진 건 안 나옴 */
+    if(!b.gate&&b.spot==="deep"){const bd=bandEnd(R);if(bd&&bd%10===0){const rk=(me.role||"d")[0],own=ownedG(),L=["head","body","legs","feet","acc","main","sub"].map(sl=>"nG"+bd+"_"+sl+"_"+rk+"_3").filter(id=>IT[id]&&!own.has(id));
      if(L.length&&rf()<Math.min(.1,DEEP_BEST*luckF(me))){const id=L[ri(L.length)],g=mkGear(IT[id].bd||bd,3,id);if(addGear(p,g))got.push(gq(g))}}}
    p.inv=inv;p.tan=me.tan+tan;p.hp=Math.max(1,m.hp);let up=false,gain=0;while(lv<MAXLV&&exp>=xpN(lv)){exp-=xpN(lv);lv++;gain+=spFor(lv);up=true}if(lv>=MAXLV)exp=0;p.exp=exp;p.lv=lv;if(gain)p.sp=(me.sp||0)+gain;
    if(up)p.hp=maxHp({...me,lv});msg="승리! +"+Math.round(gx)+" EXP · +"+tan+" 환"+(got.length?" · "+got.join(", "):"")+(up?" · 레벨 업 Lv"+lv+"! 스탯 포인트 +"+gain:"")+" · 오염 +"+cg+"%"}
