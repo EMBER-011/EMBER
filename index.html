@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129195500";
+const BUILD="20261129205000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -3341,7 +3341,8 @@ async function war(tid){if(hospBlock())return;
 }
 
 /* ===== 채팅 공용 ===== */
-function rows(){if(room==="wc")return wchat.filter(m=>!m.ph);if(room==="pwc")return wchat.filter(m=>m.ph);if(room==="oc")return ochat.filter(m=>!m.ph);if(room==="poc")return ochat.filter(m=>m.ph);if(room==="hgrp")return gmsgs.filter(m=>m.room===grpId&&!m.o);if(room==="hgrpo")return gmsgs.filter(m=>m.room===grpId&&m.o);if(room==="hdmo")return dms.filter(m=>dmWith&&m.ch==="ho"&&((m.from===uid&&m.to===dmWith)||(m.from===dmWith&&m.to===uid&&!isBlk(dmWith))));if(room==="rpo")return rp.filter(m=>m.reg===me.loc&&m.o);if(room==="hq")return hqMsgs();if(room==="tav")return tavMsgs();if(room==="rp")return rp.filter(m=>(m.reg===me.loc||m.reg==="*")&&!m.o);if(room==="dorm")return rp.filter(m=>m.reg==="dorm:"+dormNo);if(room==="g")return gchat.filter(m=>m.g===me.guild&&!m.o);if(room==="owner")return me.guild?gchat.filter(m=>m.g===me.guild&&m.o):[];if(room==="grp")return gmsgs.filter(m=>m.room===grpId&&!m.o);if(room==="pt")return me.party?pchats.filter(m=>m.party===me.party):[];
+function rows(){return rows0().filter(m=>!(m&&m.ed<0))}/* 삭제한 메시지는 안 보임 */
+function rows0(){if(room==="wc")return wchat.filter(m=>!m.ph);if(room==="pwc")return wchat.filter(m=>m.ph);if(room==="oc")return ochat.filter(m=>!m.ph);if(room==="poc")return ochat.filter(m=>m.ph);if(room==="hgrp")return gmsgs.filter(m=>m.room===grpId&&!m.o);if(room==="hgrpo")return gmsgs.filter(m=>m.room===grpId&&m.o);if(room==="hdmo")return dms.filter(m=>dmWith&&m.ch==="ho"&&((m.from===uid&&m.to===dmWith)||(m.from===dmWith&&m.to===uid&&!isBlk(dmWith))));if(room==="rpo")return rp.filter(m=>m.reg===me.loc&&m.o);if(room==="hq")return hqMsgs();if(room==="tav")return tavMsgs();if(room==="rp")return rp.filter(m=>(m.reg===me.loc||m.reg==="*")&&!m.o);if(room==="dorm")return rp.filter(m=>m.reg==="dorm:"+dormNo);if(room==="g")return gchat.filter(m=>m.g===me.guild&&!m.o);if(room==="owner")return me.guild?gchat.filter(m=>m.g===me.guild&&m.o):[];if(room==="grp")return gmsgs.filter(m=>m.room===grpId&&!m.o);if(room==="pt")return me.party?pchats.filter(m=>m.party===me.party):[];
  const hb=room==="hdm",H0=((me&&me[hb?"hdmh":"dmh"])||{})[dmWith]||0;return dms.filter(m=>dmWith&&(hb?m.ch==="h":!m.ch)&&m.t>H0&&((m.from===uid&&m.to===dmWith)||(m.from===dmWith&&m.to===uid&&!isBlk(dmWith))))}
 function rpParts(b,m,plain){if(plain||m.kind==="sys")return b.append(m.text);if(m.kind==="act")return b.append("* "+m.text);if(m.kind==="ooc")return b.append(m.text);
  m.text.split(/(\([^)]*\))/).filter(p=>p.trim()).forEach(p=>{if(/^\([^)]*\)$/.test(p))b.append(h("i",{c:"mt",t:p+" "}));else b.append(p.trim()+" ")})}
@@ -3423,7 +3424,7 @@ function splitK(k){const i=k.indexOf(":");return i<0?[k,null]:[k.slice(0,i),k.sl
 function setRoom(k){const [t,id]=splitK(k);room=t;dmWith=t==="dm"||t==="hdm"||t==="hdmo"?id:null;grpId=t==="grp"||t==="hgrp"||t==="hgrpo"?id:null}
 const curK=()=>room==="dm"||room==="hdm"||room==="hdmo"?room+":"+dmWith:room==="grp"||room==="hgrp"||room==="hgrpo"?room+":"+grpId:room;
 function roomTitle(k){const [t,id]=splitK(k);if(t==="dorm")return"숙소 채팅";if(t==="hdmo")return dName(id)+" · 오너방";if(t==="hgrpo")return(groups[id]?groups[id].name:"단체")+" · 오너방";if(t==="rpo")return"지역 · "+REG[me.loc].n+" · 오너방";if(t==="oc")return"전체 · 오너방";return t==="wc"||t==="pwc"?"전체 채팅":t==="oc"||t==="poc"?"오너방 (전체)":t==="hdm"?dName(id):t==="hq"?"협회 공지":t==="tav"?"주점 사장":t==="rp"?"지역 · "+REG[me.loc].n:t==="g"?"길드 채팅 (RP)":t==="owner"?"길드 채팅 (오너)":t==="pt"?"파티 채팅":t==="dm"?dName(id):(groups[id]?groups[id].name:"단체 채팅")}
-function roomRows(k){const s0=[room,dmWith,grpId];setRoom(k);const r=rows();room=s0[0];dmWith=s0[1];grpId=s0[2];return r}
+function roomRows(k){const s0=[room,dmWith,grpId];setRoom(k);const r=rows().filter(m=>!(m&&m.ed<0));room=s0[0];dmWith=s0[1];grpId=s0[2];return r}
 function validRoom(k){let [t,id]=splitK(k);if(t==="hgrpo")t="hgrp";if(t==="hdmo")t="hdm";if(t==="rpo")return true;if(t==="g"||t==="owner")return !!myG();if(t==="grp"||t==="hgrp")return !!(groups[id]&&groups[id].members.includes(uid));if(t==="dm"||t==="hdm")return !!id&&id!==uid;if(t==="pwc"||t==="poc")return true;if(t==="pt")return !!(me.party&&parties[me.party]);return t==="rp"||t==="wc"||t==="oc"||(t==="hq"&&!me.hqOut)||t==="tav"}
 function dmPartners(hub){const ps=[],H=(me&&me[hub?"hdmh":"dmh"])||{};for(let i=dms.length-1;i>=0;i--){const m=dms[i];if(hub?m.ch!=="h":!!m.ch)continue;const o=m.from===uid?m.to:m.to===uid?m.from:null;if(o&&!ps.includes(o)&&!isBlk(o)&&!(H[o]&&m.t<=H[o]))ps.push(o)}return ps}
 /* 목록에서 꾹 → 누른 자리에 작은 메뉴 (삭제하기 · 취소) */
@@ -3845,10 +3846,12 @@ function rrFormView(v){const st=rr.form,x=st.x;
    rr.form=null;render(true)}),"pri grow")))}
 function hoClose(){if(bd.ph){bd.form=null;bdRe()}else{closePop();render(true)}}
 /* ===== 채팅 수정: 내 글을 꾹 누르면 [수정하기] ===== */
-const MCOL={rpo:"rp",hdmo:"dm",hgrpo:"gmsg",rp:"rp",wc:"wchat",oc:"ochat",pwc:"wchat",poc:"ochat",g:"gchat",owner:"gchat",pt:"pchat",grp:"gmsg",hgrp:"gmsg",dm:"dm",hdm:"dm"};
+const MCOL={dorm:"rp",rpo:"rp",hdmo:"dm",hgrpo:"gmsg",rp:"rp",wc:"wchat",oc:"ochat",pwc:"wchat",poc:"ochat",g:"gchat",owner:"gchat",pt:"pchat",grp:"gmsg",hgrp:"gmsg",dm:"dm",hdm:"dm"};
 function msgEdHook(el,m,k){if(!el||!m||!m.id||(m.uid||m.from)!==uid||m.kind==="pinv")return el;const col=MCOL[splitK(k)[0]];if(!col)return el;let t=null,st=null;
- el.addEventListener("pointerdown",e=>{st=[e.clientX,e.clientY];clearTimeout(t);t=setTimeout(()=>{el.dataset.lp="1";lpMenu(st[0],st[1],[["수정하기",()=>msgEdit(m,col)],["취소",null]])},550)});
- const cl=()=>clearTimeout(t);el.addEventListener("pointerup",cl);el.addEventListener("pointercancel",cl);el.addEventListener("pointermove",e=>{if(st&&Math.hypot(e.clientX-st[0],e.clientY-st[1])>8)cl()});el.addEventListener("contextmenu",e=>{e.preventDefault();lpMenu(e.clientX,e.clientY,[["수정하기",()=>msgEdit(m,col)],["취소",null]])});return el}
+ el.addEventListener("pointerdown",e=>{st=[e.clientX,e.clientY];clearTimeout(t);t=setTimeout(()=>{el.dataset.lp="1";lpMenu(st[0],st[1],[["수정하기",()=>msgEdit(m,col)],["삭제하기",()=>msgDel(m,col)],["취소",null]])},550)});
+ const cl=()=>clearTimeout(t);el.addEventListener("pointerup",cl);el.addEventListener("pointercancel",cl);el.addEventListener("pointermove",e=>{if(st&&Math.hypot(e.clientX-st[0],e.clientY-st[1])>8)cl()});el.addEventListener("contextmenu",e=>{e.preventDefault();lpMenu(e.clientX,e.clientY,[["수정하기",()=>msgEdit(m,col)],["삭제하기",()=>msgDel(m,col)],["취소",null]])});return el}
+/* 2026-11-29 삭제: 내용을 비우고 ed를 음수로 (규칙상 글쓴이는 text · ed만 고칠 수 있음) → 모든 채팅에서 안 보임 */
+function msgDel(m,col){openPop(h("div",{c:"h0",t:"메시지 삭제"}),h("p",{c:"sm mt",style:"margin:4px 0 0",t:(m.text||"").slice(0,80)}),h("div",{c:"row",style:"gap:6px;margin-top:12px"},btn("취소",closePop,"grow"),btn("삭제",()=>wrap(async()=>{await db.doc(col+"/"+m.id).update({text:"",ed:-Date.now()});closePop();toast("메시지를 삭제했습니다")}),"pri grow")))}
 function msgEdit(m,col){const ta=h("textarea",{autocomplete:"off",rows:3,maxlength:400});ta.value=m.text||"";openPop(h("div",{c:"h0",t:"메시지 수정"}),ta,h("div",{c:"row",style:"gap:6px;margin-top:10px"},btn("취소",closePop,"grow"),btn("저장",()=>wrap(async()=>{const t=ta.value.trim();if(!t)return toast("내용을 적어 주십시오");await db.doc(col+"/"+m.id).update({text:t.slice(0,400),ed:Date.now()});closePop();toast("메시지를 수정했습니다")}),"pri grow")));setTimeout(()=>{try{ta.focus()}catch(e){}},50)}
 /* 내 캐릭터 오른쪽 위 한 줄 상태 · 이름을 누르면 치료 방법 */
 function ailMeds(k){const a=(me.ail||{})[k]||{};return Object.keys(IT).filter(x=>(me.inv[x]||0)>0&&IT[x].med&&(IT[x].med==="pk"?["pain","fracture","sprain"].includes(k):IT[x].med==="splint"?k==="fracture"&&!a.sp:IT[x].med.includes(k)))}
@@ -6230,8 +6233,7 @@ function rentDebtNow(c){c=c||me;const d=c&&c.rdebt;if(!d||!d.p)return 0;return d
 let ecoBusy=0;
 function ecoTick(){if(!me||ecoBusy||!db)return;ecoBusy=1;ecoRun().catch(()=>{}).finally(()=>ecoBusy=0)}
 async function ecoRun(){const now=Date.now(),W=kweek(now),D=kday(now),p={},msg=[];
- const R0=me.rent;
- if(me.house)hsEco(p,msg,W,now);else if(!R0){p.rent={w:W,due:RENT,miss:0};msg.push("이번 주 집세 "+won(RENT)+"환이 청구됐습니다 · 은행 앱에서 납부할 수 있습니다.")}
+ const R0=me.rent;if(myHomeId()){/* 2026-11-29 주택에 살면 숙소 집세는 더 청구하지 않음 (밀린 건 그대로) */}else if(me.house)hsEco(p,msg,W,now);else if(!R0){p.rent={w:W,due:RENT,miss:0};msg.push("이번 주 집세 "+won(RENT)+"환이 청구됐습니다 · 은행 앱에서 납부할 수 있습니다.")}
  else if(R0.w<W){const R={...R0};let rd=me.rdebt&&me.rdebt.p?{p:rentDebtNow(),t:now}:null,toDebt=0;
   for(let w=R.w+1;w<=W;w++){if(R.due>0){if(R.miss>=1){toDebt+=R.due;rd={p:(rd?rd.p:0)+R.due,t:wkStart(w)};R.due=RENT;R.miss=0}else{R.miss=1;R.due+=RENT}}else{R.due=RENT;R.miss=0}R.w=w}
   p.rent=R;if(toDebt){p.rdebt=rd;msg.push("집세 "+won(toDebt)+"환을 2주째 못 내서 빚으로 전환됩니다. · 하루마다 이자 "+LOAN_DAY+"환")}
@@ -6247,7 +6249,9 @@ async function payRent(){const R=me.rent;if(!R||!R.due)return toast("이번 주 
  await upd(Object.assign(q,{rent:{...R,due:0,miss:0}}));toast("집세 "+won(R.due)+"환을 냈습니다");phRender()}
 async function payRentDebt(){const owe=rentDebtNow();if(!owe)return toast("집세 빚이 없습니다");const have=(me.bank||0)+me.tan;if(have<=0)return toast("갚을 돈이 없습니다");const n=Math.min(owe,have),q=payFrom(n,"집세 빚 상환");
  q.rdebt=n>=owe?null:{p:owe-n,t:Date.now()};await upd(q);toast(n>=owe?"집세 빚을 모두 갚았습니다":"집세 빚 "+won(n)+"환을 갚았습니다 · 남은 빚 "+won(owe-n)+"환");phRender()}
-function rentBank(B,it){try{hmBank(B,it)}catch(e){}if(me.house)return hsBank(B,it);const R=me.rent||{due:RENT},rd=rentDebtNow(),nx=wkStart(kweek(Date.now())+1),dd=Math.max(1,Math.ceil((nx-Date.now())/DAY_MS));
+function rentBank(B,it){if(myHomeId()){try{hmBank(B,it)}catch(e){}/* 숙소에서 이사 오기 전 밀린 집세 · 빚만 */const S=me.rent;if(S&&S.due)it("예전 숙소 집세 내기",won(S.due)+"환 남음",()=>wrap(payRent));const sd=rentDebtNow();if(sd){B.append(h("div",{c:"xs bad",style:"margin-top:6px",t:"예전 숙소 집세 빚 "+won(sd)+"환 · 하루마다 +"+LOAN_DAY+"환"}));it("집세 빚 갚기","은행 잔고 → 모자라면 지갑에서",()=>wrap(payRentDebt))}
+  if(me.house){const R2=hsCur()||{},rd2=hsDebtNow(R2);if(R2.due)it("예전 2인실 집세 내기",won(R2.due)+"환 남음",()=>wrap(hsPayRent));if(rd2)it("2인실 집세 빚 갚기",won(rd2)+"환 · 은행 잔고 → 모자라면 지갑에서",()=>wrap(hsPayDebt))}return}
+ if(me.house)return hsBank(B,it);const R=me.rent||{due:RENT},rd=rentDebtNow(),nx=wkStart(kweek(Date.now())+1),dd=Math.max(1,Math.ceil((nx-Date.now())/DAY_MS));
  B.append(h("div",{c:"xs "+(R.miss?"bad":"mt"),style:"margin-top:6px",t:"집세 · 매주 "+won(RENT)+"환 · 월요일 0시 청구"+(R.miss?" · 지난주 집세가 밀려 있습니다":"")}));
  it("집세 내기",R.due?"이번 주 "+won(R.due)+"환"+(R.miss?" (밀린 집세 포함)":"")+" · 2주째 못 내면 빚으로 전환됩니다.":"이번 주 집세 완료 · 다음 청구까지 "+dd+"일",()=>wrap(payRent));
  if(rd){B.append(h("div",{c:"xs bad",style:"margin-top:6px",t:"집세 빚 "+won(rd)+"환 · 하루마다 +"+LOAN_DAY+"환"}));it("집세 빚 갚기","은행 잔고 → 모자라면 지갑에서",()=>wrap(payRentDebt))}}
@@ -7271,7 +7275,7 @@ async function hmPayRent(){const id=myHomeId(),H=homes[id];if(!H)return;const w=
  const ok=await hmut(id,d=>{d.pw=kweek(Date.now())});if(!ok)return toast("집세를 내지 못했습니다");await upd(q);toast("주택 집세 "+won(due)+"환을 냈습니다");phRender()}
 function hmBank(B,it){const id=myHomeId(),H=homes[id];if(!H)return;const w=hmOwedW(H);
  B.append(h("div",{c:"xs "+(w>=2?"bad":"mt"),style:"margin-top:6px",t:"주택 집세 · "+hmName(id)+" · 매주 "+won(HSZ[H.sz].r)+"환"+(w>=HM_LOCK?" · 문이 잠겼습니다":w>=2?" · "+w+"주 밀렸습니다":"")}));
- it("주택 집세 내기",w?won(w*HSZ[H.sz].r)+"환 ("+w+"주)":"이번 주까지 냈습니다",()=>wrap(hmPayRent))}
+ it("집세 내기",w?"이번 주 "+won(w*HSZ[H.sz].r)+"환"+(w>1?" ("+w+"주치 · 밀린 집세 포함)":"")+" · "+HM_LOCK+"주 밀리면 문이 잠깁니다":"이번 주 집세 완료",()=>wrap(hmPayRent))}
 function hmEco(p,msg,W){const H=homes[myHomeId()||""];if(!H)return;const w=hmOwedW(H);if(w>0&&(me.hmw||0)<W){p.hmw=W;msg.push("주택 집세 "+won(w*HSZ[H.sz].r)+"환이 청구됐습니다"+(w>=2?" · "+w+"주째 밀렸습니다 ("+HM_LOCK+"주 밀리면 문이 잠깁니다)":"")+" · 은행 앱에서 납부할 수 있습니다.")}}
 /* 숙소 탭: 내 주택 안내 */
 function hmHomeCard(v){const id=myHomeId();if(!id)return;const L=hmLot(id),H=homes[id],c=h("div",{c:"card"},h("h3",{t:"내 주택"}),h("p",{c:"sm",style:"margin:-4px 0 6px",t:hmName(id)}),h("p",{c:"xs mt",t:(H.owner===uid?"집주인":"같이 사는 중")+" · 집세 매주 "+won(HSZ[H.sz].r)+"환"+(hmOwedW(H)?" · 밀린 집세 "+won(hmOwed(H))+"환":"")}));
