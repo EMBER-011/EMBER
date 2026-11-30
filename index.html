@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261130110000";
+const BUILD="20261130213100";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -858,18 +858,25 @@ const BUILD="20261130110000";
  /* ----- claude 런타임과 같은 모양의 연결 (게임 본체는 그대로 사용) ----- */
  /* 실시간 전화 신호 + 접속 표시 (Firestore 하나로 처리) */
  function mkRoom(){const me=FB.uid;let pres={u:me},peersCb=null,last=[],tick=null;
-  const gmNow=()=>!!(window.__gmView&&window.__gmView());let lastGm=gmNow();const pr=fs.doc("presence/"+me),beat=()=>{lastGm=gmNow();return pr.set(Object.assign({},pres,{t:Date.now(),gm:lastGm})).catch(()=>{})};setInterval(()=>{if(gmNow()!==lastGm)beat()},3000);
+  const gmNow=()=>!!(window.__gmView&&window.__gmView());let lastGm=gmNow();const pr=fs.doc("presence/"+me);/* 2026-11-30 읽기 줄이기: 접속 표시를 4칸짜리 묶음 문서(presence/_s0~_s3)에 모아 두고 3분마다 4번만 읽음 · 규칙이 아직 안 바뀌었으면 예전 방식으로 */
+  let legacy=false,lgUn=null,pollT=null;const shN=id=>{let x=0;for(let i=0;i<id.length;i++)x=(x*31+id.charCodeAt(i))>>>0;return x%4},sp=fs.doc("presence/_s"+shN(me));
+  const listenLegacy=()=>fs.collection("presence").onSnapshot(s=>{last=s.docs.filter(d=>!/^_s\d$/.test(d.id)).map(d=>Object.assign({id:d.id},d.data()));emitPeers()},()=>{});
+  const goLegacy=()=>{if(legacy)return;legacy=true;window.__presLegacy=true;FB.presLegacy=true;if(pollT){clearInterval(pollT);pollT=null}beat();if(peersCb&&!lgUn)lgUn=listenLegacy()};
+  const beat=()=>{lastGm=gmNow();const v=Object.assign({},pres,{t:Date.now(),gm:lastGm});if(legacy)return pr.set(v).catch(()=>{});return sp.set({[me]:{t:v.t,gm:v.gm}},{merge:true}).catch(er=>{if(er&&er.code==="permission-denied")goLegacy()})};
+  const poll=()=>{if(legacy||document.visibilityState==="hidden")return;Promise.all([0,1,2,3].map(i=>fs.doc("presence/_s"+i).get())).then(ss=>{const a=[];ss.forEach(d=>{const v=d.exists?d.data():{};for(const id in v)if(v[id]&&typeof v[id]==="object")a.push(Object.assign({id},v[id]))});if(!a.some(p=>p.id===me))a.push({id:me,t:Date.now(),gm:lastGm});last=a;emitPeers()}).catch(er=>{if(er&&er.code==="permission-denied")goLegacy()})};
+  FB.presPoll=poll;setInterval(()=>{if(gmNow()!==lastGm)beat()},3000);
   beat();setInterval(()=>{if(document.visibilityState!=="hidden")beat()},300000);/* 2026-11-30 읽기 줄이기: 접속 신호 2분 → 5분 */
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")beat()});
-  addEventListener("pagehide",()=>{pr.delete().catch(()=>{})});
-  FB.dropPresence=()=>pr.delete().catch(()=>{});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){beat();setTimeout(poll,800)}});
+  const drop=()=>{try{return legacy?pr.delete().catch(()=>{}):sp.update({[me]:firebase.firestore.FieldValue.delete()}).catch(()=>{})}catch(e){return Promise.resolve()}};
+  addEventListener("pagehide",drop);
+  FB.dropPresence=drop;
   const emitPeers=()=>{if(!peersCb)return;const now=Date.now();peersCb({peers:last.filter(p=>p.id===me||(!p.gm&&now-(p.t||0)<720000)).map(p=>({by:p.id,presence:p}))})};
   FB.gmPeer=()=>{const now=Date.now(),o=last.find(p=>p.id===FB.ownerUid&&p.id!==me&&now-(p.t||0)<720000);return o?o.id:null};window.__gmPeer=()=>FB.gmPeer();
   return{
    on(topic,fn,err){const seen=new Set();return fs.collection("signal").where("to","==",me).onSnapshot(s=>{s.docChanges().forEach(c=>{if(c.type!=="added")return;const d=c.doc,v=d.data()||{};if(seen.has(d.id))return;seen.add(d.id);d.ref.delete().catch(()=>{});
      if(v.topic!==topic||Date.now()-(v.t||0)>90000)return;try{fn({topic,data:v.data||{},by:v.by,isMe:false})}catch(e){}})},e=>{if(err)err(e)})},
    emit(topic,data){if(!data||!data.to)return Promise.resolve();return fs.collection("signal").add({to:data.to,by:me,topic,data,t:Date.now()}).then(()=>{})},
-   onPeers(cb,err){peersCb=cb;if(!tick)tick=setInterval(emitPeers,60000);return fs.collection("presence").onSnapshot(s=>{last=s.docs.map(d=>Object.assign({id:d.id},d.data()));emitPeers()},e=>{if(err)err(e)})},
+   onPeers(cb,err){peersCb=cb;if(!tick)tick=setInterval(emitPeers,60000);if(legacy){if(!lgUn)lgUn=listenLegacy()}else{setTimeout(poll,1500);if(!pollT)pollT=setInterval(poll,180000)}return()=>{if(lgUn){try{lgUn()}catch(e){}lgUn=null}if(pollT){clearInterval(pollT);pollT=null}}},
    presence(p){pres=Object.assign({u:me},p||{});return beat()},
    connected(){return true}}}
  window.claude={use:async name=>{await window.__fbReady;
@@ -1553,13 +1560,41 @@ $("#pop").onclick=e=>{if(e.target.id==="pop")closePop()};
 function openPop(...k){const b=$("#popb");b.textContent="";ap(b,k);$("#pop").style.display="flex"}
 function closePop(){dropArm=null;if(bagOn&&me&&$("#pop").style.display==="flex"&&!$("#popb .bagpop")){try{bagFill();return}catch(e){}}if(bagOn){bagOn=false;const t=$("#btab");if(t)t.classList.remove("act")}$("#pop").style.display="none"}
 let rt;function rq(){clearTimeout(rt);rt=setTimeout(render,120)}
+/* 2026-11-30 뒤로가기: 화면을 옮길 때마다 주소 뒤에 #탭 이름을 붙이고 · 휴대폰 뒤로가기(밀어서 뒤로)를 누르면 게임 안에서 한 단계 뒤로
+   순서: 작은 메뉴 → 창 → 알림 → 왼쪽 메뉴 서랍 → 핸드폰(이전 화면 → 닫기) → 게시글 → 이전 화면 · 더 갈 곳이 없으면 「한 번 더 누르면 나가기」 */
+const RT={armed:false,hist:[],last:null,lastJ:"",restoring:false,init:false};
+function rtSnap(){return{tab,gview,hubTab,hubDm,hubGrp,boardV,gsub,msub,chatHub,ocOn,plazaChat}}
+function rtNote(){if(!me)return;
+ if(!RT.init){RT.init=true;const k=decodeURIComponent((location.hash||"").slice(1));if(k&&k!=="battle"&&tab!=="battle"&&TABS.some(t=>t[0]===k))tab=k}
+ const sn=rtSnap(),j=JSON.stringify(sn);
+ if(j!==RT.lastJ){if(RT.last&&!RT.restoring&&RT.last.tab!=="battle"){RT.hist.push(RT.last);if(RT.hist.length>40)RT.hist.shift()}RT.last=sn;RT.lastJ=j}
+ RT.restoring=false;
+ const hs="#"+tab;if(location.hash!==hs)try{history.replaceState(history.state,"",hs)}catch(e){}}
+function rtRestore(sn){RT.restoring=true;tab=sn.tab;gview=sn.gview;hubTab=sn.hubTab;hubDm=sn.hubDm;hubGrp=sn.hubGrp;gsub=sn.gsub;msub=sn.msub;chatHub=sn.chatHub;ocOn=sn.ocOn;plazaChat=sn.plazaChat;
+ if(sn.boardV&&sn.boardV!==boardV){openBoard(sn.boardV);return}boardV=sn.boardV;render(true)}
+function rtBack(){const lp=$("#lpm");if(lp){lp.remove();return true}
+ if($("#pop").style.display==="flex"){closePop();return true}
+ const a=$("#ask");if(a&&a.style.display==="block"&&!a.classList.contains("out")){closeAsk();return true}
+ if(document.body.classList.contains("navo")){navOpen(false);return true}
+ if(!me)return false;
+ if(phoneOn&&$("#phone").style.display==="block"){if(ph.scr==="incall")return true;if(ph.scr!=="home")phBack();else closePhone();return true}
+ if(tab==="battle"&&inB()){toast("전투 중에는 뒤로 갈 수 없습니다");return true}
+ if(boardV&&bd&&bd.post){bd.post=null;render(true);return true}
+ while(RT.hist.length){const sn=RT.hist.pop();if(JSON.stringify(sn)===RT.lastJ||sn.tab==="battle")continue;rtRestore(sn);return true}
+ return false}
+function rtArm(){if(RT.armed)return;try{history.pushState({em:1},"",me?"#"+tab:(location.hash||"#"));RT.armed=true}catch(e){}}
+try{const st=history.state;if(!st||st.em!==0)history.replaceState({em:0},"",location.href)}catch(e){}
+addEventListener("pointerdown",rtArm,true);addEventListener("keydown",rtArm,true);
+addEventListener("popstate",e=>{const st=e.state||{};if(st.em===1){RT.armed=true;return}RT.armed=false;let did=false;try{did=rtBack()}catch(er){did=true}
+ if(did)rtArm();else if(me)toast("한 번 더 누르면 게임을 나갑니다")});
+
 /* PC: 넓은 칸은 한 줄 전체 · 나머지 상자는 여러 단으로 (사이사이 넓은 칸이 오면 새 묶음) */
 const DESK_WIDE=".gbox,.mapw,.locbar,.tripbar,.fac,.spotl,.ovfb,.rnob,.seg,.gtabs,.wide,.card.me,.xpl";
 function deskWrap(v){const K=[...v.children];v.textContent="";let cur=null;K.forEach(e=>{if(e.matches(DESK_WIDE)){v.append(e);cur=null}else{if(!cur){cur=h("div",{c:"dcols"});v.append(cur)}cur.append(e)}});
  /* 상자 수만큼만 단을 나눠 화면 양쪽까지 펼침 (2개면 2단, 1개면 가운데 넓게) */v.querySelectorAll(":scope>.dcols").forEach(d=>{const n=[...d.children].filter(e=>!e.matches("p,small,span,b,h2,h3,h4,.xs,.sub3,.row")).length;const c=Math.max(1,Math.min(v.classList.contains("d2")?2:3,n));d.classList.toggle("dc1",c===1);if(n>1&&n<=3){d.classList.add("dgrid");d.style.gridTemplateColumns="repeat("+n+",minmax(0,1fr))"}else d.style.columnCount=c})}
 const deskOn=()=>matchMedia("(min-width:1100px)").matches;let deskW=null;addEventListener("resize",()=>{const d=deskOn();if(deskW!==null&&d!==deskW){deskW=d;try{render(true)}catch(e){}}deskW=d});
 function navName(){const b=$("#nav button[data-k=home] span");if(b){const t=me&&typeof myHomeId==="function"&&myHomeId()&&homes[myHomeId()]?"주택":"숙소";if(b.textContent!==t)b.textContent=t}}
-function render(force){try{navName()}catch(e){}try{agreeCheck()}catch(e){}try{tutCheck()}catch(e){}try{seenPull();lphStart();phAuto();hsnEnsure();const pt=$("#ptab");if(pt)pt.classList.toggle("phl",!!(me&&me.phl))}catch(e){}try{fbkStart()}catch(e){}setTimeout(()=>{try{presCheck();othSync()}catch(e){}},0);
+function render(force){try{rtNote()}catch(e){}try{setTimeout(mtPop,600)}catch(e){}try{navName()}catch(e){}try{agreeCheck()}catch(e){}try{tutCheck()}catch(e){}try{seenPull();lphStart();phAuto();hsnEnsure();const pt=$("#ptab");if(pt)pt.classList.toggle("phl",!!(me&&me.phl))}catch(e){}try{fbkStart()}catch(e){}setTimeout(()=>{try{presCheck();othSync()}catch(e){}},0);
  const v=$("#view"),a=document.activeElement;
  if(force!==true&&v.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
  if(!db)return;
@@ -3708,7 +3743,10 @@ function fbkCard(){const c=h("div",{c:"card",id:"fbkc"});fbkFill(c);if(fbk===nul
 let boardV=null,bd={};
 /* 운영게시판 맨 위 고정 공지 (운영자 공지) */
 const NT_CR_UNTIL=Date.UTC(2026,10,22,20,40);
-const NOTICES=[{id:"cr1",title:"<캐릭터 생성 공지>",t:NT_CR_UNTIL,top:NT_CR_UNTIL,text:"타 웹게임 이력 캐릭터 및 기반 캐릭터는 플레이 불가.\n(잔화 웹게임 기반 1차 캐릭터만 가능)"},{id:"bg2",title:"<배경 설정 공지>",t:Date.UTC(2026,10,25,16,32),text:"잔화 설정 모음\n\n1. 핵폭탄의 연쇄 폭발 후 3번의 종말이 왔기 때문에 지금 우리의 기준으로 현대에서 즐길 수 있는 대부분을 즐길 수 없게 됐습니다.\n명품을 입거나 제철과일을 먹거나 해변을 따라 드라이브를 하고 호텔에 머물며 휴식을 취하는 등의... 게이트와 의태종 문제도 있지만 무엇보다 3번의 종말 이후 생존이 우선이 되어버렸습니다. 휴식을 취할 수 있는 곳도 숙소나 거주구역, 광장 등의 안전구역으로 한정되어 있는, 많은 것이 사라진 세상입니다. 물놀이를 즐길 수 있는 바다도 없고, 등산을 즐길 산도 없습니다. 정수 과정을 거치지 않은 물은 닿는 것도 위험합니다. 명품을 사기에는 돈이 없고, 화려한 건물을 짓기에는 짓는 것보다 의태종에 의해 무너지는 것이 더 빠릅니다. 쇼핑을 즐기기엔 더 이상 사치품을 만들지 않으니 팔 것도 없고, 친구들과 몰려다니며 놀 수 있는 환경도 아니니 오락시설도 없습니다.\n- 그렇다고 해서 아주 질 나쁜 옷만 입는 건 아닙니다. 돈이 있으니 그만큼 질 좋은 옷을 입기도 합니다. 그러나 그걸 따로 구분해서 팔지 않고 그냥 평범한 옷가게에서 조금 더 비싼 값에 팔리는 정도...\n\n2. 우리가 아는 대부분의 동식물은 사라졌습니다. 사라졌다기 보단 여러 변이를 거쳐 지금의 의태종이 되었다 보면 되겠습니다. 배경 설명에도 적혀있듯, 비늘 대신 눈이 달려있거나 하는 등의 기괴한 모습을 하고 있는 것도 있고 작고 귀여운 모습을 하고 있는 것도 있습니다. 그렇지만 의태종이기 때문에 방심해서는 안됩니다. 크기나 외모와는 관계없이 언제고 사람을 죽일 수 있는 녀석들입니다.\n식물은 의태종의 위기를 한차례 겪긴 했는데, 과거 땅속에서 살던 생존자들이 지켜낸 것들이 지금까지 이어져 그나마 지금 우리가 알고 있는 비슷한 것들을 먹을 수 있게 되었습니다. 하나 둘 셋 고마워요 조상님들~!\n- 지구는 정말로 두 조각이 났습니다. 그런데 반쪽이 된 지구가 정말 기적적으로 회복을 했어요. 그렇게 얻은 기회로 열심히 터를 닦은 것이 과거의 생존자들.\nQ. 다른 지구 반쪽은요?\nA. 언젠가 공개할 예정.\n\n3. 안전구역이 한정되어 있고, 태어난 모든 사람들은 그 구역 안에서 살아갑니다. 현재 종말의 섬에 위치한 임시 거점을 제외하면 살아갈 수 있는 곳이 거주 구역 A, B와 중앙거점이 답니다. 사람이 많으면 범죄가 생기기 마련이고, 거점은 거점 추방으로 모든 범죄를 처벌합니다. 그럼 그 범죄자들은 어디로 갈까요? 중앙 거점의 벽에 천막을 지어놓고 살아가거나 떠돌며 살아가거나, 의태종의 밥이 되고 맙니다. 각성하지 않은 민간인은 중앙 거점에서 관리를 하고, 헌터는 협회에서 관리를 합니다.\n범죄를 저지른 헌터는 협회의 법으로 처벌을 받게 됩니다. 이때 길드는 관여할 수 없습니다.\n\n4. 이 세상엔 재벌가라는 건 없습니다. 헌터가 꽤 부유한 편에 속하긴 하지만, 그렇다 해서 돈이 잘 모이는 것도 아닙니다. 협회는 돈을 후하게 주지만 그만큼 많이 거두어 갑니다. 아예 불가능한 것은 아니지만, 이걸 해내려면 가족 구성원이 모두 헌터로 각성해야 하고, 부지런히 게이트를 돌며 많은 것을 아껴 환을 모아야 합니다. 그러나 각성은 랜덤이고, 모두가 헌터인 가족을 만들려면 각성은 했으나 부모가 없는 아이를 입양하거나 하는 수밖에는 없습니다. 그러나 이런 세상에서 제 아이가 헌터로 각성한 이상 하루하루 먹고살기 바빴던 인생과는 멀어지는 것이니 헌터가 된 제 아이를 포기할 부모는 없죠. 한 가족을 포함한 그 집안 전체가 부자인 경우도 마찬가지입니다. 매우 힘든 일입니다.\n종말 이전부터 부자. 이건 가능성이 없습니다. 언어가 섞이다 하나의 새로운 언어가 만들어졌듯, 돈도 섞이다 결국 새롭게 만들어졌기 때문이기도 하고, 종말 이후로 생존이 급해 돈의 가치가 없어졌었기 때문에...\n(잔화의 아이들은 모두 한국어가 아닌 다른 언어를 씁니다. 편하게는 '대륙어'라고 부르는 공용어예요.)\n\n5. 생존에 관련된 직업이 많은 세상입니다. 우리가 할 수 있는 대장장이, 원예가, 광부, 약사 등이 여기에 포함됩니다. 그게 아니면 대륙의 관리자의 곁에서 일을 돕거나, 헌터 협회에서 일을 하는 공무원정도... 모델, 아이돌, 배우라는 직업은 사라졌으나 그 비슷한 일을 헌터가 하기도 합니다(바쁘다 바빠~!) 선생님, 과학자(연구원), 의사 등의 전문 지식에 관련된 직업도 있지만...\n아무래도 동물원사육사, 마술사... 같은 건 사라질 수밖에 없겠죠. 생존하기 바쁜 세상에 나오기엔 시대를 잘못 탄 직업이니까...\n의태종사육사는 좀.......................... 협회에서 잡아갈 거 같고...\n\n6. 이 대륙은 단 한 명이 관리를 합니다. 우리나라로 치면 대통령 같은 거죠. 우리는 그를 대륙 관리자라 부릅니다. 어떤 사람인지, 뭐 하는 사람인지, 어디서 무엇을 하는지, 어떻게, 언제부터 관리인이 된 건지 등등 밝혀진 것이 하나도 없습니다만, 그는 언제나 종말에서 살아남은 생존자들을 위하고 있으며 그들이 한정된 자원으로 모자람 없이 살 수 있도록 애를 쓰고 있습니다. 모든 단체는 이 관리자의 규칙 아래서 돌아가고 관리를 받습니다.\n대륙 관리자는 언제나 우리의 곁에 있습니다. 우리가 모를 뿐이지 지나가는 헌터가 관리자일 수도 있고, 대장장이가 관리자일 수도 있고, 주점에서 함께 웃고 떠들던 자가 관리자일 수도 있습니다.\n언제나말조심합시다.\n\n6-1. 헌터 의존도가 높은 세상입니다. 때문에 길드의 권력이 어마무시합니다. 협회가 막 세워졌을 땐 헌터가 협회에 묶여 그들의 규칙을 무조건으로 따랐는데 시간이 흐르고 길드가 탄생하면서 협회는 힘을 잃고 말았습니다. 해서 지금은 크게는 길드가 길드원(헌터)을 관리하고, 법과 행정 등으로는 협회가 관리하는... 조금 복잡한 관계가 되었습니다.\nS급은 다른 등급의 헌터보다 폭주 위험도가 높아 협회에서 추가적으로 관리하고 있습니다. 길드가 감당하기엔 어려운 부분이 많아서...\n\n7. 군번줄을 차고 다닙니다. 근데 헌터들에겐 군번줄 보단 키링이 조금 더 익숙합니다. 팍팍한 세상에 얼마 없는 아기자기.......... 세상이 수차례 망했고, 지금도 망해가는 중이지만... 역시 반짝거리는 작은 플라스틱 구슬은 예쁜 법이죠."},{id:"bg1",title:"<배경 공지>",t:Date.UTC(2026,10,22,18,20),text:"2056년 8월 유난히도 무더웠던 여름날, 이름 모를 섬에서 거대한 핵폭발이 일어났다.\n비정상적인 방법으로 제조된 핵폭탄은 한두 개가 아니었고, 그것들이 연달아 터지며 지구에 큰 타격을 주었다.\n\n처음은 미미했다. 사계절이 사라져 오직 여름과 겨울만이 존재하게 되었고, 비와 눈이 과하게 내려 많은 생물이 죽고 끝내 멸종하기도 했으나 사람들은 핵폭발로 인한 것이라고만 생각하며 그저 더위와 추위를 견디고, 폭우와 폭설에 대비하기만 했다. 각종 매체에서 지구에 이상이 일어났다 떠들어도 핵폭발로 생긴 것들을 회복하고 살아남는 것이 급해 아무도 관심을 주지 않았다.\n\n그러나 시간이 지날수록  기후 변화가 악화되고, 대비한 것으로는 넘길 수 없게 되자 뒤늦게 지구의 상태에 관심을 갖기 시작했는데, 그땐 이미 지구가 두 개로 쪼개져 뜯겨나가 있던 상태였다.\n\n이것이 1차 종말로 기록된 과거의 이야기.\n\n2120년, 1차 종말에서 살아남은 자들은 땅굴을 파기 시작했다. 그땐 땅이 많이 뒤틀려 나라의 개념은 없어지고 대륙과 지역으로만 구분하기 시작한 후였다. 이 탓에 공용언어가 새로 생겼고 인종이라는 개념 또한 사라졌다. 어느 정도 자리를 잡고 생활을 할 수 있게 됐을 때, 각 분야에서 뛰어난 자들이 모여 살 길을 찾기 위해 연구를 했지만 그 마저도 연구원들이 모두 늙어 죽고, 기술적인 한계로 막히게 되자 사람들은 있을지 모를 미래를 포기하고 눈앞에 있는 현실을 즐기며 살기를 선택했다.\n\n이것이 2차 종말로 기록된 과거의 이야기.\n\n2230년. 방독면을 쓰고 땅굴 위로 올라온 자들이 있었다. 땅굴에 먹을 것이 없어지자 살기 위해 올라온 생존자들 중 일부였다. 그들은 이동하는 길을 그리고, 발견한 것들을 그리며 엉성한 지도를 만들어 나갔다. 가는 길은 끝없고 보이는 것이라곤 정체 모를 생명체들이었으나, 종말 이전의 세상을 몰랐던 그들은 그것을 이상하게 여기지 못했다. 머리가 세 개 달린 사슴, 비늘 대신 눈이 달린 생선, 날아다니는 쥐. 눈이 뺨에 붙은... 걸어 다니는 사람 시체. 때론 잡아먹고 때론 잡아먹히며 땅 위의 세상을 경험한 그들은 땅굴로 돌아가지 않고 새로운 터를 잡기로 했다.\n\n실제로 터를 닦긴 했다. 하늘에 뚫린 구멍에서 떨어진 괴생물체에게 모두 뜯겨 죽기 전까진.\n\n이것이 기록되지 않은 3차 종말과 게이트 출현.\n\n3차 종말에도 살아남은 자가 있었다. 그것들을 피해 땅굴로 돌아온 생존자는 땅굴의 생존자들에게 위에 존재하는 괴생물의 존재를 알리려 했으나 땅굴에 도착했을 땐 이미 또 다른 괴생물체가 그 입구를 막고 선 상태였다. 땅 위의 생존자는 너무나도 살고 싶었고, 살고 싶었으며, 살고 싶었다. 그러한 생존 욕구 덕분이었을까. 그를 이루고 있는 모든 것이 거꾸로 뒤집히는 고통 속에 초월적인 힘을 얻게 되었다.\n\n이것이 각성의 시작이자,\n신인류의 시작.\n\n각성자들은 헌터라 불리게 되었고, 하늘에 뚫린 구멍은 게이트, 그곳에서 나온 괴생물체는 의태종이라 이름이 붙여졌다. 헌터를 제어하기 위해 협회가 세워졌었으나 길드가 등장함에 점차 힘을 잃고 지금은 안전과 편의 등만 관리하고 있다.\n\n능력을 각성하기 전엔 중앙 거점에서 살다 능력을 각성하면 협회의 숙소로 거처를 옮기게 되는데 그러다 돈을 모이면 거주구역으로 이사를 가기도 한다.\n중앙 거점에서 범죄를 저지르는 경우 거점 밖으로 퇴출되는데, 돌아오는 방법은 능력 각성밖에 없어 일부러 게이트 주변에서 서성거리다 목숨을 잃는 사람도 종종 발견된다.\n\n모든 헌터는 협회 소속 여부와 상관없이 군번줄을 찬다. 이는 상대를 알아보기 위한 것인데 S게이트가 최초로 발견된 날, 그 근처에서 A급 헌터의 군번줄을 차고 바닥을 기어 다니며 공격을 해대던 의태종을 본 헌터가 있다는 목격담이 있다.\n\n그것은 빼앗긴 것일까\n아니면……."}];
+/* 2026-11-30 점검 공지: 22:30(한국)까지 지도 맨 위에 고정 + 접속할 때 창으로 한 번 · 그 뒤엔 운영게시판 목록으로 */
+const NT_MT_UNTIL=Date.UTC(2026,10,30,13,40),NT_MT_TXT="<게임 점검으로 9시 40분부터 대략 30~40분정도 접속이 막힙니다.>";
+let mtShown=false;function mtPop(){if(mtShown||!me||Date.now()>=NT_MT_UNTIL)return;if($("#pop").style.display==="flex")return;mtShown=true;openPop(h("div",{c:"h0",t:"게임 점검 공지"}),h("p",{style:"margin:8px 0 0;line-height:1.6"},h("b",{t:NT_MT_TXT})),h("p",{c:"sm mt",style:"margin:6px 0 0",t:"보안 설정 작업입니다 · 점검 시간에는 전투 · 거래를 멈춰 주세요 (진행 중이던 결과가 저장되지 않을 수 있습니다) · 점검이 끝나면 새로고침해 주십시오."}),h("div",{c:"row",style:"margin-top:12px"},btn("확인",closePop,"pri grow")))}
+const NOTICES=[{id:"mt1",title:NT_MT_TXT,t:Date.UTC(2026,10,30,12,15),top:NT_MT_UNTIL,text:"보안 설정(App Check) 작업으로 잠시 접속이 막힙니다.\n점검 시간에는 전투 · 거래를 멈춰 주세요. 진행 중이던 결과가 저장되지 않을 수 있습니다.\n점검이 끝나면 새로고침(또는 게임을 껐다 켜기)해 주십시오."},{id:"cr1",title:"<캐릭터 생성 공지>",t:NT_CR_UNTIL,top:NT_CR_UNTIL,text:"타 웹게임 이력 캐릭터 및 기반 캐릭터는 플레이 불가.\n(잔화 웹게임 기반 1차 캐릭터만 가능)"},{id:"bg2",title:"<배경 설정 공지>",t:Date.UTC(2026,10,25,16,32),text:"잔화 설정 모음\n\n1. 핵폭탄의 연쇄 폭발 후 3번의 종말이 왔기 때문에 지금 우리의 기준으로 현대에서 즐길 수 있는 대부분을 즐길 수 없게 됐습니다.\n명품을 입거나 제철과일을 먹거나 해변을 따라 드라이브를 하고 호텔에 머물며 휴식을 취하는 등의... 게이트와 의태종 문제도 있지만 무엇보다 3번의 종말 이후 생존이 우선이 되어버렸습니다. 휴식을 취할 수 있는 곳도 숙소나 거주구역, 광장 등의 안전구역으로 한정되어 있는, 많은 것이 사라진 세상입니다. 물놀이를 즐길 수 있는 바다도 없고, 등산을 즐길 산도 없습니다. 정수 과정을 거치지 않은 물은 닿는 것도 위험합니다. 명품을 사기에는 돈이 없고, 화려한 건물을 짓기에는 짓는 것보다 의태종에 의해 무너지는 것이 더 빠릅니다. 쇼핑을 즐기기엔 더 이상 사치품을 만들지 않으니 팔 것도 없고, 친구들과 몰려다니며 놀 수 있는 환경도 아니니 오락시설도 없습니다.\n- 그렇다고 해서 아주 질 나쁜 옷만 입는 건 아닙니다. 돈이 있으니 그만큼 질 좋은 옷을 입기도 합니다. 그러나 그걸 따로 구분해서 팔지 않고 그냥 평범한 옷가게에서 조금 더 비싼 값에 팔리는 정도...\n\n2. 우리가 아는 대부분의 동식물은 사라졌습니다. 사라졌다기 보단 여러 변이를 거쳐 지금의 의태종이 되었다 보면 되겠습니다. 배경 설명에도 적혀있듯, 비늘 대신 눈이 달려있거나 하는 등의 기괴한 모습을 하고 있는 것도 있고 작고 귀여운 모습을 하고 있는 것도 있습니다. 그렇지만 의태종이기 때문에 방심해서는 안됩니다. 크기나 외모와는 관계없이 언제고 사람을 죽일 수 있는 녀석들입니다.\n식물은 의태종의 위기를 한차례 겪긴 했는데, 과거 땅속에서 살던 생존자들이 지켜낸 것들이 지금까지 이어져 그나마 지금 우리가 알고 있는 비슷한 것들을 먹을 수 있게 되었습니다. 하나 둘 셋 고마워요 조상님들~!\n- 지구는 정말로 두 조각이 났습니다. 그런데 반쪽이 된 지구가 정말 기적적으로 회복을 했어요. 그렇게 얻은 기회로 열심히 터를 닦은 것이 과거의 생존자들.\nQ. 다른 지구 반쪽은요?\nA. 언젠가 공개할 예정.\n\n3. 안전구역이 한정되어 있고, 태어난 모든 사람들은 그 구역 안에서 살아갑니다. 현재 종말의 섬에 위치한 임시 거점을 제외하면 살아갈 수 있는 곳이 거주 구역 A, B와 중앙거점이 답니다. 사람이 많으면 범죄가 생기기 마련이고, 거점은 거점 추방으로 모든 범죄를 처벌합니다. 그럼 그 범죄자들은 어디로 갈까요? 중앙 거점의 벽에 천막을 지어놓고 살아가거나 떠돌며 살아가거나, 의태종의 밥이 되고 맙니다. 각성하지 않은 민간인은 중앙 거점에서 관리를 하고, 헌터는 협회에서 관리를 합니다.\n범죄를 저지른 헌터는 협회의 법으로 처벌을 받게 됩니다. 이때 길드는 관여할 수 없습니다.\n\n4. 이 세상엔 재벌가라는 건 없습니다. 헌터가 꽤 부유한 편에 속하긴 하지만, 그렇다 해서 돈이 잘 모이는 것도 아닙니다. 협회는 돈을 후하게 주지만 그만큼 많이 거두어 갑니다. 아예 불가능한 것은 아니지만, 이걸 해내려면 가족 구성원이 모두 헌터로 각성해야 하고, 부지런히 게이트를 돌며 많은 것을 아껴 환을 모아야 합니다. 그러나 각성은 랜덤이고, 모두가 헌터인 가족을 만들려면 각성은 했으나 부모가 없는 아이를 입양하거나 하는 수밖에는 없습니다. 그러나 이런 세상에서 제 아이가 헌터로 각성한 이상 하루하루 먹고살기 바빴던 인생과는 멀어지는 것이니 헌터가 된 제 아이를 포기할 부모는 없죠. 한 가족을 포함한 그 집안 전체가 부자인 경우도 마찬가지입니다. 매우 힘든 일입니다.\n종말 이전부터 부자. 이건 가능성이 없습니다. 언어가 섞이다 하나의 새로운 언어가 만들어졌듯, 돈도 섞이다 결국 새롭게 만들어졌기 때문이기도 하고, 종말 이후로 생존이 급해 돈의 가치가 없어졌었기 때문에...\n(잔화의 아이들은 모두 한국어가 아닌 다른 언어를 씁니다. 편하게는 '대륙어'라고 부르는 공용어예요.)\n\n5. 생존에 관련된 직업이 많은 세상입니다. 우리가 할 수 있는 대장장이, 원예가, 광부, 약사 등이 여기에 포함됩니다. 그게 아니면 대륙의 관리자의 곁에서 일을 돕거나, 헌터 협회에서 일을 하는 공무원정도... 모델, 아이돌, 배우라는 직업은 사라졌으나 그 비슷한 일을 헌터가 하기도 합니다(바쁘다 바빠~!) 선생님, 과학자(연구원), 의사 등의 전문 지식에 관련된 직업도 있지만...\n아무래도 동물원사육사, 마술사... 같은 건 사라질 수밖에 없겠죠. 생존하기 바쁜 세상에 나오기엔 시대를 잘못 탄 직업이니까...\n의태종사육사는 좀.......................... 협회에서 잡아갈 거 같고...\n\n6. 이 대륙은 단 한 명이 관리를 합니다. 우리나라로 치면 대통령 같은 거죠. 우리는 그를 대륙 관리자라 부릅니다. 어떤 사람인지, 뭐 하는 사람인지, 어디서 무엇을 하는지, 어떻게, 언제부터 관리인이 된 건지 등등 밝혀진 것이 하나도 없습니다만, 그는 언제나 종말에서 살아남은 생존자들을 위하고 있으며 그들이 한정된 자원으로 모자람 없이 살 수 있도록 애를 쓰고 있습니다. 모든 단체는 이 관리자의 규칙 아래서 돌아가고 관리를 받습니다.\n대륙 관리자는 언제나 우리의 곁에 있습니다. 우리가 모를 뿐이지 지나가는 헌터가 관리자일 수도 있고, 대장장이가 관리자일 수도 있고, 주점에서 함께 웃고 떠들던 자가 관리자일 수도 있습니다.\n언제나말조심합시다.\n\n6-1. 헌터 의존도가 높은 세상입니다. 때문에 길드의 권력이 어마무시합니다. 협회가 막 세워졌을 땐 헌터가 협회에 묶여 그들의 규칙을 무조건으로 따랐는데 시간이 흐르고 길드가 탄생하면서 협회는 힘을 잃고 말았습니다. 해서 지금은 크게는 길드가 길드원(헌터)을 관리하고, 법과 행정 등으로는 협회가 관리하는... 조금 복잡한 관계가 되었습니다.\nS급은 다른 등급의 헌터보다 폭주 위험도가 높아 협회에서 추가적으로 관리하고 있습니다. 길드가 감당하기엔 어려운 부분이 많아서...\n\n7. 군번줄을 차고 다닙니다. 근데 헌터들에겐 군번줄 보단 키링이 조금 더 익숙합니다. 팍팍한 세상에 얼마 없는 아기자기.......... 세상이 수차례 망했고, 지금도 망해가는 중이지만... 역시 반짝거리는 작은 플라스틱 구슬은 예쁜 법이죠."},{id:"bg1",title:"<배경 공지>",t:Date.UTC(2026,10,22,18,20),text:"2056년 8월 유난히도 무더웠던 여름날, 이름 모를 섬에서 거대한 핵폭발이 일어났다.\n비정상적인 방법으로 제조된 핵폭탄은 한두 개가 아니었고, 그것들이 연달아 터지며 지구에 큰 타격을 주었다.\n\n처음은 미미했다. 사계절이 사라져 오직 여름과 겨울만이 존재하게 되었고, 비와 눈이 과하게 내려 많은 생물이 죽고 끝내 멸종하기도 했으나 사람들은 핵폭발로 인한 것이라고만 생각하며 그저 더위와 추위를 견디고, 폭우와 폭설에 대비하기만 했다. 각종 매체에서 지구에 이상이 일어났다 떠들어도 핵폭발로 생긴 것들을 회복하고 살아남는 것이 급해 아무도 관심을 주지 않았다.\n\n그러나 시간이 지날수록  기후 변화가 악화되고, 대비한 것으로는 넘길 수 없게 되자 뒤늦게 지구의 상태에 관심을 갖기 시작했는데, 그땐 이미 지구가 두 개로 쪼개져 뜯겨나가 있던 상태였다.\n\n이것이 1차 종말로 기록된 과거의 이야기.\n\n2120년, 1차 종말에서 살아남은 자들은 땅굴을 파기 시작했다. 그땐 땅이 많이 뒤틀려 나라의 개념은 없어지고 대륙과 지역으로만 구분하기 시작한 후였다. 이 탓에 공용언어가 새로 생겼고 인종이라는 개념 또한 사라졌다. 어느 정도 자리를 잡고 생활을 할 수 있게 됐을 때, 각 분야에서 뛰어난 자들이 모여 살 길을 찾기 위해 연구를 했지만 그 마저도 연구원들이 모두 늙어 죽고, 기술적인 한계로 막히게 되자 사람들은 있을지 모를 미래를 포기하고 눈앞에 있는 현실을 즐기며 살기를 선택했다.\n\n이것이 2차 종말로 기록된 과거의 이야기.\n\n2230년. 방독면을 쓰고 땅굴 위로 올라온 자들이 있었다. 땅굴에 먹을 것이 없어지자 살기 위해 올라온 생존자들 중 일부였다. 그들은 이동하는 길을 그리고, 발견한 것들을 그리며 엉성한 지도를 만들어 나갔다. 가는 길은 끝없고 보이는 것이라곤 정체 모를 생명체들이었으나, 종말 이전의 세상을 몰랐던 그들은 그것을 이상하게 여기지 못했다. 머리가 세 개 달린 사슴, 비늘 대신 눈이 달린 생선, 날아다니는 쥐. 눈이 뺨에 붙은... 걸어 다니는 사람 시체. 때론 잡아먹고 때론 잡아먹히며 땅 위의 세상을 경험한 그들은 땅굴로 돌아가지 않고 새로운 터를 잡기로 했다.\n\n실제로 터를 닦긴 했다. 하늘에 뚫린 구멍에서 떨어진 괴생물체에게 모두 뜯겨 죽기 전까진.\n\n이것이 기록되지 않은 3차 종말과 게이트 출현.\n\n3차 종말에도 살아남은 자가 있었다. 그것들을 피해 땅굴로 돌아온 생존자는 땅굴의 생존자들에게 위에 존재하는 괴생물의 존재를 알리려 했으나 땅굴에 도착했을 땐 이미 또 다른 괴생물체가 그 입구를 막고 선 상태였다. 땅 위의 생존자는 너무나도 살고 싶었고, 살고 싶었으며, 살고 싶었다. 그러한 생존 욕구 덕분이었을까. 그를 이루고 있는 모든 것이 거꾸로 뒤집히는 고통 속에 초월적인 힘을 얻게 되었다.\n\n이것이 각성의 시작이자,\n신인류의 시작.\n\n각성자들은 헌터라 불리게 되었고, 하늘에 뚫린 구멍은 게이트, 그곳에서 나온 괴생물체는 의태종이라 이름이 붙여졌다. 헌터를 제어하기 위해 협회가 세워졌었으나 길드가 등장함에 점차 힘을 잃고 지금은 안전과 편의 등만 관리하고 있다.\n\n능력을 각성하기 전엔 중앙 거점에서 살다 능력을 각성하면 협회의 숙소로 거처를 옮기게 되는데 그러다 돈을 모이면 거주구역으로 이사를 가기도 한다.\n중앙 거점에서 범죄를 저지르는 경우 거점 밖으로 퇴출되는데, 돌아오는 방법은 능력 각성밖에 없어 일부러 게이트 주변에서 서성거리다 목숨을 잃는 사람도 종종 발견된다.\n\n모든 헌터는 협회 소속 여부와 상관없이 군번줄을 찬다. 이는 상대를 알아보기 위한 것인데 S게이트가 최초로 발견된 날, 그 근처에서 A급 헌터의 군번줄을 차고 바닥을 기어 다니며 공격을 해대던 의태종을 본 헌터가 있다는 목격담이 있다.\n\n그것은 빼앗긴 것일까\n아니면……."}];
 let ntOpen={};
 const isAdm=()=>!!(window.FB&&FB.admin);
 const bdT=t=>{const d=new Date(t+9*36e5),n=Date.now()-t;return n<6e4?"방금":n<36e5?Math.floor(n/6e4)+"분 전":n<864e5?Math.floor(n/36e5)+"시간 전":(d.getUTCMonth()+1)+"/"+d.getUTCDate()};
@@ -4729,7 +4767,7 @@ function visitCard(v){const mine=new Set([uid]);if(me.house&&me.house.w)mine.add
 
 /* ===== 숙소 채팅 (중앙 거점 숙소에 사는 헌터 모두) · 방명록 (방주인만 지움) ===== */
 let dormNo=null;
-function dormChat(no,lab){dormNo=no||rnoOf()||0;const hm=String(dormNo).startsWith("hm:"),inp=h("input",{id:"dmsg",maxlength:400,placeholder:(hm?"주택 채팅":"숙소 채팅")+" · (괄호) 안은 지문",autocomplete:"off",onkeydown:e=>{if(e.key==="Enter")wrap(dormSend)}});
+function dormChat(no,lab){dormNo=no||rnoOf()||0;try{window.__rpSub&&window.__rpSub()}catch(e){}const hm=String(dormNo).startsWith("hm:"),inp=h("input",{id:"dmsg",maxlength:400,placeholder:(hm?"주택 채팅":"숙소 채팅")+" · (괄호) 안은 지문",autocomplete:"off",onkeydown:e=>{if(e.key==="Enter")wrap(dormSend)}});
  const fold=!deskOn()&&dormFold,c=h("div",{c:"card dormc"+(fold?" fold":"")},h("div",{c:"row sb",style:"align-items:center"},h("h3",{style:"margin:0",t:hm?"주택 채팅 · "+(lab||"우리 집"):"숙소 채팅 · "+dormNo+"호"}),h("span",{c:"row",style:"gap:6px;align-items:center"},h("span",{c:"xs mt",t:hm?"이 집에 온 사람끼리":"이 방에 온 사람끼리"}),deskOn()?null:btn(fold?"열기 ▼":"닫기 ▲",()=>{dormFold=!dormFold;try{localStorage.setItem("af_dfold",dormFold?"1":"0")}catch(e){}render(true)},"sm"))),fold?null:h("div",{c:"feed",id:"dfeed"}),fold?null:h("div",{c:"row",style:"gap:6px;margin-top:6px"},inp,btn("보내기",()=>wrap(dormSend),"pri sm",NF)));if(!fold)setTimeout(dormFeed,0);return c}
 let dormFold=false;try{dormFold=localStorage.getItem("af_dfold")==="1"}catch(e){}
 function dormFeed(){const f=$("#dfeed");if(!f)return;const r=roomRows("dorm");const s0=room;feedFill(f,r,f=>{if(!r.length)f.append(h("p",{c:"mt sm",t:"아직 대화가 없습니다. 이웃에게 인사해 보십시오."}));room="dorm";r.forEach(m=>f.append(msgEl(m)));room=s0});markSeen("dorm",lastT(r))}
@@ -7309,13 +7347,20 @@ async function fieldHarvest(ix){if(hospBlock())return;await roomFlush();RV.L=nul
  addInv(inv,"c_"+k,n);if(sb)addInv(inv,"sd_"+k,1);await upd(cntAdd({inv},"farm"));closePop();toast(C.n+" ×"+n+" 수확"+(sb?" · 씨앗 1개가 돌아왔습니다":""));roomDraw(true)}
 /* ===== 같은 곳(우리 집 · 길드 건물 같은 층)에 있는 사람: 접속 표시에 자리만 실어 보냄 (움직일 때 · 하기 시작/끝낼 때만) ===== */
 let peerPl={};
+/* 2026-11-30 읽기 줄이기: 방 안 자리는 rpos 문서로 · 같은 방(같은 층)에 있는 사람 것만 받음 (예전엔 모든 접속자에게 퍼짐) */
+const RPOS={k:undefined,un:null,bad:false,hook:0};
+function rposPut(o){if(!db||!uid)return;db.doc("rpos/"+uid).set(o?Object.assign({},o,{t:Date.now()}):{k:null,t:Date.now()}).catch(e=>{if(e&&e.code==="permission-denied"){RPOS.bad=true;rposWatch()}})}
+function rposWatch(){const off=!!(window.__presLegacy||RPOS.bad),k=off?null:placeKey();if(k===RPOS.k)return;if(RPOS.un){try{RPOS.un()}catch(e){}RPOS.un=null}RPOS.k=k;if(off)return;peerPl={};
+ if(!RPOS.hook){RPOS.hook=1;addEventListener("pagehide",()=>{try{if(db&&uid)db.doc("rpos/"+uid).delete()}catch(e){}})}
+ if(k)RPOS.un=db.collection("rpos").where("k","==",k).onSnapshot(s=>{const n={},now=Date.now();s.docs.forEach(d=>{const v=d.data();if(d.id!==uid&&v&&now-(v.t||0)<6*36e5)n[d.id]=v});peerPl=n;try{othSync()}catch(e){}},e=>{if(e&&e.code==="permission-denied"){RPOS.bad=true;RPOS.k=undefined}})}
+const plLive=id=>online.has(id)||(!window.__presLegacy&&!RPOS.bad&&peerPl[id]&&Date.now()-(peerPl[id].t||0)<9e5);
 function placeKey(){if(!RV.cv||!RV.cv.isConnected||!me)return null;if(RV.mode==="hm")return RV.gid?"m:"+RV.gid+":"+RV.fl:null;if(RV.mode==="gh")return RV.gid?"g:"+RV.gid+":"+RV.fl:null;if(RV.mode==="vis")return RV.vbig?"h:"+RV.vno:"r:"+RV.vid;return me.house?"h:"+me.house.no:"r:"+uid}
 function presSend(now,dest){if(!rm||!rm.presence)return;const k=placeKey(),m=RV.man;let o=null;if(k&&m){const p=dest||[m.x,m.y];o={k,x:Math.round(p[0]*100)/100,y:Math.round(p[1]*100)/100,act:m.act==null?null:m.act,side:m.side||0}}
- const sig=JSON.stringify(o);if(sig===RV.plSig)return;RV.plSig=sig;clearTimeout(RV.plT);const go=()=>{try{rm.presence({u:uid,pl:o}).catch(()=>{})}catch(e){}};if(now||!o)go();else RV.plT=setTimeout(go,600)}
+ const sig=JSON.stringify(o);if(sig===RV.plSig)return;RV.plSig=sig;clearTimeout(RV.plT);const go=()=>{try{if(window.__presLegacy||RPOS.bad)rm.presence({u:uid,pl:o}).catch(()=>{});else rposPut(o)}catch(e){}};if(now||!o)go();else RV.plT=setTimeout(go,600)}
 function presCheck(){if(RV.plSig&&RV.plSig!=="null"&&!placeKey())presSend(true)}
-function othSync(){const k=placeKey();if(!RV.oth)RV.oth={};if(!k){RV.oth={};return}const L=roomL();let ch=false;
- for(const id in RV.oth)if(!peerPl[id]||peerPl[id].k!==k||!online.has(id)){delete RV.oth[id];ch=true}
- for(const id in peerPl){const p=peerPl[id];if(id===uid||!p||p.k!==k||!online.has(id))continue;const sig=JSON.stringify(p);let o=RV.oth[id];if(o&&o.sig===sig)continue;ch=true;
+function othSync(){try{rposWatch()}catch(e){}const k=placeKey();if(!RV.oth)RV.oth={};if(!k){RV.oth={};return}const L=roomL();let ch=false;
+ for(const id in RV.oth)if(!peerPl[id]||peerPl[id].k!==k||!plLive(id)){delete RV.oth[id];ch=true}
+ for(const id in peerPl){const p=peerPl[id];if(id===uid||!p||p.k!==k||!plLive(id))continue;const sig=JSON.stringify(p);let o=RV.oth[id];if(o&&o.sig===sig)continue;ch=true;
   if(!o){o=RV.oth[id]={m:{x:p.x,y:p.y,h:Math.PI/2,ph:0,doors:{b:0,m:0},act:null},path:[],then:null}}o.sig=sig;const m=o.m;
   if(m.act!=null&&m.ax!=null){m.x=m.ax;m.y=m.ay}m.pose=null;m.act=null;m.arms=null;m.prop=null;m.water=null;m.z=0;m.side=0;
   const A=p.act!=null?Room3D.actOf(L,p.act,p.side):null,tx=A?A.a[0]:p.x,ty=A?A.a[1]:p.y;if(Math.hypot(m.x-tx,m.y-ty)>12){m.x=tx;m.y=ty}o.path=manPath(tx,ty,m);
@@ -7883,7 +7928,7 @@ applyBound();
  clearTimeout(t);
  if(!db||!user){db=null;$("#view").textContent="";$("#view").append(h("p",{c:"mt",t:"서버에 연결하지 못했습니다. 새로고침해 주세요."}));return}
  uid=await user.id();canGM=!!user.canEdit();const er=e=>note("데이터를 불러오지 못했습니다: "+errT(e));
- claude.use("room").then(r=>{if(!r)return;rm=r;try{rm.on("call",onCall,()=>{});rm.onPeers(c=>{peerSet=new Set(c.peers.map(p=>p.by||(p.presence&&p.presence.u)).filter(Boolean));calcOnline();peerPl={};c.peers.forEach(p=>{const id=p.by||(p.presence&&p.presence.u);if(id&&p.presence&&p.presence.pl)peerPl[id]=p.presence.pl});try{othSync()}catch(e){}phRefresh();if(rdOn&&rc.st==="idle")rdRender();if(tab==="guild"||tab==="map")rq()},()=>{});rm.presence({u:uid}).catch(()=>{})}catch(e){rm=null}}).catch(()=>{});
+ claude.use("room").then(r=>{if(!r)return;rm=r;try{rm.on("call",onCall,()=>{});rm.onPeers(c=>{peerSet=new Set(c.peers.map(p=>p.by||(p.presence&&p.presence.u)).filter(Boolean));calcOnline();if(window.__presLegacy||RPOS.bad){peerPl={};c.peers.forEach(p=>{const id=p.by||(p.presence&&p.presence.u);if(id&&p.presence&&p.presence.pl)peerPl[id]=p.presence.pl})}try{othSync()}catch(e){}phRefresh();if(rdOn&&rc.st==="idle")rdRender();if(tab==="guild"||tab==="map")rq()},()=>{});rm.presence({u:uid}).catch(()=>{})}catch(e){rm=null}}).catch(()=>{});
  const lst=(path,lim,fn,ids)=>db.collection(path).orderBy("t","desc").limit(lim).onSnapshot(s=>fn(s.docs.map(d=>ids?Object.assign({id:d.id},d.data()):d.data()).reverse()),er);
  /* 캐릭터: 내 문서는 실시간 · 남의 캐릭터는 접속할 때 한 번 받고, 바뀌는 건 공개 요약(pub)으로만 받음
     (가방 · 돈 · HP·MP·에너지 · 경험치처럼 자주 바뀌는 건 공개 요약에 안 올림 → 내가 움직일 때마다 모두에게 읽기가 생기지 않음) */
@@ -7893,9 +7938,17 @@ applyBound();
  window.__pubPick=pubPick;
  const charsIn=(mine)=>{if(meDoc===undefined)return;chars={};const ids=new Set([...Object.keys(BASE),...Object.keys(PUB)]);ids.forEach(id=>{if(id===uid)return;const x=Object.assign({},BASE[id]||{},PUB[id]||{});if(x.reset||!x.name)return;chars[id]=x});
   const m0=meDoc||null;if(m0&&!m0.reset)chars[uid]=m0;me=m0&&!m0.reset?m0:null;resetDoc=m0&&m0.reset?m0:null;if(meDoc!==undefined)ld.c=1;charsAfter(mine)};
- if(usePub){db.collection("chars").get().then(sn=>{sn.docs.forEach(d=>{if(d.id!==uid)BASE[d.id]=d.data()});charsIn(false)}).catch(er);
+ /* 2026-11-30 읽기 줄이기: 다른 헌터 원본(chars)은 접속할 때마다 전부 읽지 않고 · 가벼운 요약을 이 기기에 3일 보관 · 새로 보이는 헌터만 하나씩 읽음 */
+  const BC_K="ember_bc1";let bcT=0;
+  const bSlim=d=>{const o={};for(const k in d){const v=d[k];if(v==null||typeof v!=="object"){o[k]=v;continue}if(PUB_SKIP.has(k)){let j="";try{j=JSON.stringify(v)}catch(e){}if(j.length<=400)o[k]=v}else o[k]=v}if(d.inv&&d.inv.will&&!o.inv)o.inv={will:d.inv.will};return o};
+  const bcSave=()=>{try{const j=JSON.stringify({u:uid,t:bcT,d:BASE});if(j.length<3.5e6)localStorage.setItem(BC_K,j);else localStorage.removeItem(BC_K)}catch(e){}};
+  const bfAsk=new Set();const baseFill=()=>{if(!bcT)return;const miss=Object.keys(PUB).filter(id=>id!==uid&&!BASE[id]&&!bfAsk.has(id)).slice(0,40);if(!miss.length)return;miss.forEach(id=>bfAsk.add(id));Promise.all(miss.map(id=>db.doc("chars/"+id).get().catch(()=>null))).then(ds=>{let ch=false;ds.forEach(d=>{if(d&&d.exists){BASE[d.id]=bSlim(d.data());ch=true}});if(ch){bcSave();charsIn(false)}})};
+  const baseLoad=()=>{let c=null;try{c=JSON.parse(localStorage.getItem(BC_K)||"null")}catch(e){}
+   if(c&&c.u===uid&&c.d&&Date.now()-(c.t||0)<3*864e5){bcT=c.t;Object.assign(BASE,c.d);charsIn(false);baseFill();return}
+   db.collection("chars").get().then(sn=>{sn.docs.forEach(d=>{if(d.id!==uid)BASE[d.id]=bSlim(d.data())});bcT=Date.now();bcSave();charsIn(false);baseFill()}).catch(er)};
+  if(usePub){baseLoad();
   db.doc("chars/"+uid).onSnapshot(d=>{const pv=meDoc;meDoc=d.exists?d.data():null;try{if(pv&&meDoc&&Date.now()-krLocalT>8000){const oa=Object.values(pv.kra||{}).filter(Boolean),na=Object.values(meDoc.kra||{}).filter(Boolean),ok=(pv.krs||[]).map(k=>k.id),nk=(meDoc.krs||[]).map(k=>k.id),rm=[...oa.filter(x=>!na.includes(x)).map(x=>"뗌:"+x),...ok.filter(x=>!nk.includes(x)).map(x=>"없어짐:"+x)];if(rm.length)krNote("다른 기기 · 다른 곳에서 바뀜",rm)}}catch(e){}charsIn(true);pubSync()},er);
-  db.collection("pub").onSnapshot(sn=>{for(const k in PUB)delete PUB[k];sn.docs.forEach(d=>{if(d.id!==uid)PUB[d.id]=d.data()});charsIn(false)},er)}
+  db.collection("pub").onSnapshot(sn=>{for(const k in PUB)delete PUB[k];sn.docs.forEach(d=>{if(d.id!==uid)PUB[d.id]=d.data()});charsIn(false);baseFill()},er)}
  else db.collection("chars").onSnapshot(sn=>{const mine=sn.docChanges().some(c=>c.doc.id===uid);sn.docs.forEach(d=>{if(d.id===uid)meDoc=d.data();else BASE[d.id]=d.data()});if(!sn.docs.some(d=>d.id===uid))meDoc=null;charsIn(mine)},er);
  function charsAfter(mine){
   if(me){if(me.loc!==lastLoc){const first=lastLoc===null;lastLoc=me.loc;selReg=me.loc;mapCont=null;showSpots=false;
@@ -7906,7 +7959,12 @@ applyBound();
  db.collection("guilds").onSnapshot(s=>{guilds={};s.docs.forEach(d=>guilds[d.id]=d.data());ld.g=1;mySubs();syncSoon();phRefresh();if(tab==="guild")rq();setTimeout(()=>{try{gSync()}catch(e){}},300)},er);
  db.collection("homes").onSnapshot(s=>{homes={};s.docs.forEach(d=>homes[d.id]=d.data());ld.hm=1;try{hmSnap()}catch(e){}},er);
  db.collection("parties").onSnapshot(s=>{parties={};s.docs.forEach(d=>parties[d.id]=d.data());ld.p=1;try{const P=me&&me.party&&parties[me.party],L=P&&!P.tmp?P.leader:null;if(L&&window._ptL&&window._ptL.p===me.party&&window._ptL.l!==L&&L===uid)toast("파티장이 되었습니다");window._ptL=me&&me.party?{p:me.party,l:L}:null}catch(e){}mySubs();syncSoon();phRefresh();if(tab==="battle")rq()},er);
- lst("rp",80,a=>{rp=a;onMsg()},true);lst("wchat",80,a=>{wchat=a;onMsg()},true);lst("ochat",80,a=>{ochat=a;onMsg()},true);
+ /* 2026-11-30 읽기 줄이기: 지역 RP · 숙소 · 주택 채팅은 「지금 있는 지역 · 내 숙소/집 · 열어 둔 숙소」 것만 받음 (색인이 없으면 예전처럼 전부) */
+  {const RPF={sig:"",un:null,fail:false};const rpAll=()=>{if(RPF.un){try{RPF.un()}catch(e){}}RPF.un=lst("rp",80,a=>{rp=a;onMsg()},true)};
+   const rpKeys=()=>{const k=new Set(["*"]);if(me&&me.loc)k.add(String(me.loc));try{if(dormNo!=null&&dormNo!=="")k.add("dorm:"+dormNo)}catch(e){}try{const r=rnoOf();if(r)k.add("dorm:"+r)}catch(e){}try{const hm=typeof myHomeId==="function"&&myHomeId();if(hm)k.add("dorm:hm:"+hm)}catch(e){}return[...k].slice(0,30)};
+   const rpSub=()=>{if(RPF.fail||!me)return;const ks=rpKeys(),sig=ks.join("|");if(sig===RPF.sig)return;RPF.sig=sig;if(RPF.un){try{RPF.un()}catch(e){}}
+    RPF.un=db.collection("rp").where("reg","in",ks).orderBy("t","desc").limit(60).onSnapshot(s=>{rp=s.docs.map(d=>Object.assign({id:d.id},d.data())).reverse();onMsg()},e=>{console.warn("rp 지역 색인 없음 → 전부 받기",e);RPF.fail=true;rpAll()})};
+   window.__rpSub=rpSub;setInterval(rpSub,1500);setTimeout(rpSub,0)}lst("wchat",80,a=>{wchat=a;onMsg()},true);lst("ochat",80,a=>{ochat=a;onMsg()},true);
  /* 내 것만 받기: DM · 단톡방 · 파티 · 길드 채팅 · 우편 · 전화 · 친구 요청 (같은 칸끼리 합쳐서 시간순) */
  const MYQ={},qer=e=>{};
  const mySub=(key,sig,qs,fn)=>{if(MYQ[key]&&MYQ[key].sig===sig)return;if(MYQ[key])MYQ[key].un.forEach(u=>{try{u()}catch(e){}});const parts={},un=[];MYQ[key]={sig,un};
