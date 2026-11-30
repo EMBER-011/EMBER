@@ -746,14 +746,14 @@ const FB_CONFIG={
  messagingSenderId:"517945535265",
  appId:"1:517945535265:web:cb97251a55d12d9c8aec60"
 };
-/* App Check (reCAPTCHA v3 사이트 키) — 게임 화면이 아닌 곳에서 오는 요청을 막아요.
+/* App Check (reCAPTCHA Enterprise 점수 기반 키 · Google Cloud Fraud Defense에서 만든 것) — 게임 화면이 아닌 곳에서 오는 요청을 막아요.
    비어 있으면 꺼진 상태로 그냥 동작해요. 키는 공개되어도 괜찮아요. */
-const APPCHECK_KEY="";
+const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 /* 아이디는 내부적으로 이 주소를 붙여 저장됩니다 (메일은 보내지 않음) */
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261130213100";
+const BUILD="20261130214000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -802,7 +802,7 @@ const BUILD="20261130213100";
   window.addEventListener("DOMContentLoaded",paint);return}
 
  firebase.initializeApp(FB_CONFIG);
- if(APPCHECK_KEY&&firebase.appCheck){try{firebase.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(APPCHECK_KEY),true)}catch(e){console.warn("App Check",e)}}
+ if(APPCHECK_KEY&&firebase.appCheck){try{firebase.appCheck().activate(new (firebase.appCheck.ReCaptchaEnterpriseProvider||firebase.appCheck.ReCaptchaV3Provider)(APPCHECK_KEY),true)}catch(e){console.warn("App Check",e)}}
  const auth=firebase.auth(),fs=firebase.firestore();
  try{fs.settings({ignoreUndefinedProperties:true})}catch(e){}
  const FB={auth,fs,uid:null,loginId:"",admin:false,ownerUid:null};window.FB=FB;
