@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261130101500";
+const BUILD="20261130110000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -859,12 +859,12 @@ const BUILD="20261130101500";
  /* 실시간 전화 신호 + 접속 표시 (Firestore 하나로 처리) */
  function mkRoom(){const me=FB.uid;let pres={u:me},peersCb=null,last=[],tick=null;
   const gmNow=()=>!!(window.__gmView&&window.__gmView());let lastGm=gmNow();const pr=fs.doc("presence/"+me),beat=()=>{lastGm=gmNow();return pr.set(Object.assign({},pres,{t:Date.now(),gm:lastGm})).catch(()=>{})};setInterval(()=>{if(gmNow()!==lastGm)beat()},3000);
-  beat();setInterval(()=>{if(document.visibilityState!=="hidden")beat()},120000);
+  beat();setInterval(()=>{if(document.visibilityState!=="hidden")beat()},300000);/* 2026-11-30 읽기 줄이기: 접속 신호 2분 → 5분 */
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")beat()});
   addEventListener("pagehide",()=>{pr.delete().catch(()=>{})});
   FB.dropPresence=()=>pr.delete().catch(()=>{});
-  const emitPeers=()=>{if(!peersCb)return;const now=Date.now();peersCb({peers:last.filter(p=>p.id===me||(!p.gm&&now-(p.t||0)<300000)).map(p=>({by:p.id,presence:p}))})};
-  FB.gmPeer=()=>{const now=Date.now(),o=last.find(p=>p.id===FB.ownerUid&&p.id!==me&&now-(p.t||0)<300000);return o?o.id:null};window.__gmPeer=()=>FB.gmPeer();
+  const emitPeers=()=>{if(!peersCb)return;const now=Date.now();peersCb({peers:last.filter(p=>p.id===me||(!p.gm&&now-(p.t||0)<720000)).map(p=>({by:p.id,presence:p}))})};
+  FB.gmPeer=()=>{const now=Date.now(),o=last.find(p=>p.id===FB.ownerUid&&p.id!==me&&now-(p.t||0)<720000);return o?o.id:null};window.__gmPeer=()=>FB.gmPeer();
   return{
    on(topic,fn,err){const seen=new Set();return fs.collection("signal").where("to","==",me).onSnapshot(s=>{s.docChanges().forEach(c=>{if(c.type!=="added")return;const d=c.doc,v=d.data()||{};if(seen.has(d.id))return;seen.add(d.id);d.ref.delete().catch(()=>{});
      if(v.topic!==topic||Date.now()-(v.t||0)>90000)return;try{fn({topic,data:v.data||{},by:v.by,isMe:false})}catch(e){}})},e=>{if(err)err(e)})},
@@ -7756,7 +7756,7 @@ function globeOpen(){const cv=h("canvas",{c:"glbb"}),o={lon:-4,lat:24,fr:0,big:1
  openPop(h("div",{c:"h0",t:"위성 지구본"}),h("p",{c:"xs mt",style:"margin:0 0 8px",t:"끌어서 돌려 볼 수 있습니다 · 무너진 땅과 종말의 섬만 신호가 잡힙니다"}),h("div",{style:"display:flex;justify-content:center"},cv),btn("닫기",closePop,"full"));raf=requestAnimationFrame(loop)}
 let mySubs=()=>{},needMarket=()=>{},needWar=()=>{},lazyTick=()=>{};
 /* 공개 요약에서 빼는 것 (자주 바뀌거나 나만 쓰는 것) */
-const PUB_SKIP=new Set(["inv","wills","tut","gear","tan","bank","en","mp","hp","con","ts","exp","loan","debt","rent","rdebt","bint","certs","memos","mq","dose","doseStep","store","room3","beads","sp","claim","eco","lastEco","krlog"]);
+const PUB_SKIP=new Set(["blog","rcp","gsto","dlv","phs","psp","pds","fkr","hqb","hqd","sd",/* 2026-11-30 남이 안 보는 것 */"inv","wills","tut","gear","tan","bank","en","mp","hp","con","ts","exp","loan","debt","rent","rdebt","bint","certs","memos","mq","dose","doseStep","store","room3","beads","sp","claim","eco","lastEco","krlog"]);
 /* ===== 채팅 열람 동의 (처음 한 번 · 동의해야 플레이) ===== */
 const AGREE_T="안전한 서비스 운영과 신고 처리를 위해 채팅 내역이 열람될 수 있습니다. 다만, 열람은 신고 접수 시에만 제한적으로 진행되며 평상시에는 어떠한 경우에도 임의로 열람하거나 감시하지 않습니다.",AGREE_S=AGREE_T;
 const agreeKey=()=>"af_agree_"+(uid||"");
@@ -7888,8 +7888,8 @@ applyBound();
  /* 캐릭터: 내 문서는 실시간 · 남의 캐릭터는 접속할 때 한 번 받고, 바뀌는 건 공개 요약(pub)으로만 받음
     (가방 · 돈 · HP·MP·에너지 · 경험치처럼 자주 바뀌는 건 공개 요약에 안 올림 → 내가 움직일 때마다 모두에게 읽기가 생기지 않음) */
  const BASE={},PUB={};let meDoc,lastPubSig="",pubT=0;const usePub=typeof db.collection("chars").where==="function";
- const pubPick=x=>{const o={};for(const k in x)if(!PUB_SKIP.has(k))o[k]=x[k];if(x.hp!=null)o.hp=Math.round(x.hp);return o};
- const pubSync=()=>{if(!usePub||!meDoc)return;const o=pubPick(meDoc),{hp,...rest}=o,sig=JSON.stringify(rest);if(sig===lastPubSig)return;lastPubSig=sig;clearTimeout(pubT);pubT=setTimeout(()=>{db.doc("pub/"+uid).set(Object.assign(o,{pt:Date.now()})).catch(()=>{lastPubSig=""})},700)};
+ const pubPick=x=>{const o={};for(const k in x)if(!PUB_SKIP.has(k))o[k]=x[k];if(o.job&&typeof o.job==="object"){const{gx,cx,...j}=o.job;o.job=j}if(o.eq&&typeof o.eq==="object"){const e={};for(const k in o.eq){const q=o.eq[k];e[k]=q&&typeof q==="object"&&q.dur!=null?{...q,dur:q.dur>0?100:0}:q}o.eq=e}/* 내구도는 0인지 아닌지만 (전투마다 모두에게 읽기가 생기지 않게) *//* 직업 경험치는 안 올림 */if(x.hp!=null)o.hp=Math.round(x.hp);return o};
+ const pubSync=()=>{if(!usePub||!meDoc)return;const o=pubPick(meDoc),{hp,...rest}=o,sig=JSON.stringify(rest);if(sig===lastPubSig)return;lastPubSig=sig;clearTimeout(pubT);pubT=setTimeout(()=>{db.doc("pub/"+uid).set(Object.assign(o,{pt:Date.now()})).catch(()=>{lastPubSig=""})},2500)};
  window.__pubPick=pubPick;
  const charsIn=(mine)=>{if(meDoc===undefined)return;chars={};const ids=new Set([...Object.keys(BASE),...Object.keys(PUB)]);ids.forEach(id=>{if(id===uid)return;const x=Object.assign({},BASE[id]||{},PUB[id]||{});if(x.reset||!x.name)return;chars[id]=x});
   const m0=meDoc||null;if(m0&&!m0.reset)chars[uid]=m0;me=m0&&!m0.reset?m0:null;resetDoc=m0&&m0.reset?m0:null;if(meDoc!==undefined)ld.c=1;charsAfter(mine)};
@@ -7906,7 +7906,7 @@ applyBound();
  db.collection("guilds").onSnapshot(s=>{guilds={};s.docs.forEach(d=>guilds[d.id]=d.data());ld.g=1;mySubs();syncSoon();phRefresh();if(tab==="guild")rq();setTimeout(()=>{try{gSync()}catch(e){}},300)},er);
  db.collection("homes").onSnapshot(s=>{homes={};s.docs.forEach(d=>homes[d.id]=d.data());ld.hm=1;try{hmSnap()}catch(e){}},er);
  db.collection("parties").onSnapshot(s=>{parties={};s.docs.forEach(d=>parties[d.id]=d.data());ld.p=1;try{const P=me&&me.party&&parties[me.party],L=P&&!P.tmp?P.leader:null;if(L&&window._ptL&&window._ptL.p===me.party&&window._ptL.l!==L&&L===uid)toast("파티장이 되었습니다");window._ptL=me&&me.party?{p:me.party,l:L}:null}catch(e){}mySubs();syncSoon();phRefresh();if(tab==="battle")rq()},er);
- lst("rp",150,a=>{rp=a;onMsg()},true);lst("wchat",150,a=>{wchat=a;onMsg()},true);lst("ochat",150,a=>{ochat=a;onMsg()},true);
+ lst("rp",80,a=>{rp=a;onMsg()},true);lst("wchat",80,a=>{wchat=a;onMsg()},true);lst("ochat",80,a=>{ochat=a;onMsg()},true);
  /* 내 것만 받기: DM · 단톡방 · 파티 · 길드 채팅 · 우편 · 전화 · 친구 요청 (같은 칸끼리 합쳐서 시간순) */
  const MYQ={},qer=e=>{};
  const mySub=(key,sig,qs,fn)=>{if(MYQ[key]&&MYQ[key].sig===sig)return;if(MYQ[key])MYQ[key].un.forEach(u=>{try{u()}catch(e){}});const parts={},un=[];MYQ[key]={sig,un};
@@ -7932,7 +7932,7 @@ applyBound();
  const lazy=(path,lim,fn)=>{let un=null,last=0;return{need(){last=Date.now();if(!un)un=db.collection(path).orderBy("t","desc").limit(lim).onSnapshot(sn=>fn(sn.docs.map(d=>Object.assign({id:d.id},d.data()))),qer)},tick(){if(un&&Date.now()-last>60000){try{un()}catch(e){}un=null}}}};
  const LZm=lazy("market",100,a=>{market=a;if(tab==="map"&&me&&me.loc==="base"&&spot()==="market")rq()}),LZw=lazy("warlog",10,a=>{wars=a;if(tab==="guild")rq();if(phoneOn&&ph.scr==="guild")phRender()});
  needMarket=()=>LZm.need();needWar=()=>LZw.need();lazyTick=()=>{LZm.tick();LZw.tick()};
- lst("arena",150,a=>{arena=a;arProc();if(tab==="map"&&me&&REG[me.loc]&&REG[me.loc].arena)rq()},true);
+ lst("arena",60,a=>{arena=a;arProc();if(tab==="map"&&me&&REG[me.loc]&&REG[me.loc].arena)rq()},true);
  lst("gates",80,a=>{gates={};a.forEach(d=>gates[d.id]=d);Object.values(gW).forEach(o=>{if(o.d&&!gates[o.d.id])gates[o.d.id]=o.d});gver++;blkC.k=-1;procReqs();if(tab==="map")rq();if(phoneOn&&ph.scr==="chat"&&ph.room==="hq")updPhone()},true);
  lst("reqs",150,a=>{reqs=a;gver++;procReqs();if(tab==="map"&&me&&me.loc==="base"&&spot()==="tavern"){const ae=document.activeElement;if(ae&&/INPUT|SELECT/.test(ae.tagName)&&$("#view").contains(ae))rq();else render(true)}updDot()},true);
 
