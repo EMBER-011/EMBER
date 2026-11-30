@@ -753,7 +753,7 @@ const APPCHECK_KEY="";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261129205000";
+const BUILD="20261130101500";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1569,7 +1569,7 @@ function render(force){try{navName()}catch(e){}try{agreeCheck()}catch(e){}try{tu
  if(!me){nav.style.display="none";$("#dtabs").style.display="none";$("#top").style.display="none";$("#ptab").style.display="none";{const bt=$("#btab");if(bt)bt.style.display="none"}if(ld.c)rCreate(v);return}
  nav.style.display="flex";$("#dtabs").style.display="flex";dockTabs();$("#top").style.display="block";$("#ptab").style.display="flex";{const rt=$("#rtab");if(rt){rt.style.display="flex";if(rdOn&&!myG())rdRender()}const gt=$("#gtab");if(gt)gt.style.display="flex";const bt=$("#btab");if(bt)bt.style.display="flex";if(bagOn&&$("#pop").style.display==="flex"&&$("#popb .bagpop"))try{bagFill()}catch(e){}}
  nav.querySelectorAll("button[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k===(tab==="battle"?"map":tab)));navGMark();
- v.classList.remove("tripblk");if(boardV){rBoard(v);updTop();hubPanel(force);return}if(chatHub&&!deskOn()){rChatHub(v);if(pv&&chatKey&&chatKey===pk&&$("#msg"))$("#msg").value=pv;updTop();return}(lockMsg()&&(tab==="map"||tab==="battle"||me.rmp&&tab==="main")?rLock:({comm:rComm,main:rMain,map:rMap,battle:rdView()?rRaid:pvpMe()?rPvp:rBattle,bag:rBag,eq:rEq,home:rHome,guild:rGuild,me:rMe}[tab]||rMain))(v);if(tc)v.classList.add("anim");if(skBuf)try{skMark()}catch(e){}if(deskOn()&&!v.classList.contains("chat")&&tab!=="battle"){v.classList.add("desk");if(((tab==="home"||(tab==="map"&&hmIn)||(tab==="guild"&&gsub==="info"))&&v.querySelector(".roomc")))v.classList.add("d2");deskWrap(v)}
+ v.classList.remove("tripblk");if(boardV){rBoard(v);updTop();hubPanel(force);return}if(chatHub&&!deskOn()){rChatHub(v);if(pv&&chatKey&&chatKey===pk&&$("#msg"))$("#msg").value=pv;updTop();return}(lockMsg()&&(tab==="map"||tab==="battle"||me.rmp&&tab==="main")?rLock:({comm:rComm,main:rMain,map:rMap,battle:rdView()?rRaid:(pvpMe()&&!(inB()&&pvp.st!=="on"))?rPvp:rBattle,bag:rBag,eq:rEq,home:rHome,guild:rGuild,me:rMe}[tab]||rMain))(v);if(tc)v.classList.add("anim");if(skBuf)try{skMark()}catch(e){}if(deskOn()&&!v.classList.contains("chat")&&tab!=="battle"){v.classList.add("desk");if(((tab==="home"||(tab==="map"&&hmIn)||(tab==="guild"&&gsub==="info"))&&v.querySelector(".roomc")))v.classList.add("d2");deskWrap(v)}
  if(me.trip&&tab!=="me"&&!(tab==="guild"&&gsub!=="info")&&!(window.__gmView&&__gmView())){v.classList.add("tripblk");v.prepend(h("div",{c:"tripbar"},h("em",{id:"tripT",c:"tript"}),h("b",{t:"이동 중 → "+((REG[me.trip.to]||{}).n||"")+(me.trip.veh&&VEH[me.trip.veh.k]?" · "+VEH[me.trip.veh.k].n+(me.trip.ride&&chars[me.trip.ride]?" ("+chars[me.trip.ride].name+"님 운전)":""):"")}),h("span",{t:"도착할 때까지 채팅 · 내 정보 · 휴대폰(헌터 온라인 · 은행 · 메모장 · 도감)만 쓸 수 있습니다"})))}
  if(pv&&chatKey&&chatKey===pk&&$("#msg"))$("#msg").value=pv;
  v.scrollTop=tc?0:sc;updTop();try{hubPanel(force)}catch(e){}
@@ -2422,7 +2422,7 @@ function sgPanel(v){const id=me.sg;if(!visitAlive(id))return false;
   gInfo(g,st),
     h("p",{c:"xs mt",t:true?gHow(s,st):st==="ovf"?"폭주를 저지하면 기여 1위 헌터와 기여 1위 길드(참여자)에게 희귀한 핵 1개씩 · 참여자 전원 클리어 보상":"클리어하면 끝까지 남은 참여자 전원에게 "+won(GBON[s.grade])+"환 (중간에 나가면 없음) · 게이트가 닫히면 원래 자리로 돌아옵니다"}),
   h("p",{c:"xs mt",style:"margin:4px 0 0",t:"심부로 나아갈 때마다 의태종과 마주칠 수 있고, 드물게 쓰러진 헌터의 유언장이나 유품을 발견합니다. 다섯 번째에 심부에 닿으면 "+(S?"군주":"보스")+"와 싸웁니다."+(S?" 군주를 쓰러뜨리면 게이트가 닫힙니다.":"")}),
-  S&&sPrepOn()?sPrepBox(s):(()=>{const d0=gxOf(s.id);return btn(d0>GX_STEPS?(S?"군주에게 맞서기":"보스와 싸우기"):d0===GX_STEPS?"심부로 (보스)":"심부로 나아가기 ("+d0+"/"+GX_STEPS+")",()=>wrap(gateStep),"pri full",{style:"margin-top:8px"})})()));return true}
+  inB()?btn("전투 복귀",()=>{tab="battle";render(true)},"pri full",{style:"margin-top:8px"}):battle&&battle.st==="on"&&bHere(battle)&&canJ(battle)?btn("파티 전투에 합류",()=>wrap(joinBattle),"pri full",{style:"margin-top:8px"}):S&&sPrepOn()?sPrepBox(s):(()=>{const d0=gxOf(s.id);return btn(d0>GX_STEPS?(S?"군주에게 맞서기":"보스와 싸우기"):d0===GX_STEPS?"심부로 (보스)":"심부로 나아가기 ("+d0+"/"+GX_STEPS+")",()=>wrap(gateStep),"pri full",{style:"margin-top:8px"})})()));return true}
 /* 게이트에서 나가기: 맨 위 오른쪽 · 두 번 눌러야 나감 (나아가기 버튼과 떨어뜨려 실수 방지) */
 let gxArm=0;
 function gxExitBtn(){const armed=Date.now()-gxArm<3000;return btn(armed?"한 번 더 누르면 나갑니다":"게이트에서 나가기",()=>{if(Date.now()-gxArm>=3000){gxArm=Date.now();render(true);setTimeout(()=>{if(Date.now()-gxArm>=3000)render(true)},3100);return}gxArm=0;const id=me.sg;return upd({sg:null}).then(()=>{gLeaveMark(id);toast("원래 자리로 돌아왔습니다 · 제압 전 이탈로, 제압 보상은 받을 수 없습니다")})},"sm bflee")}
@@ -2619,9 +2619,9 @@ function ptInvChk(){const b=battle;if(!b||b.st!=="on"||!b.inv||!me||!b.mem||b.me
  a.append(h("p",{c:"an",t:"파티 전투"}),h("p",{c:"sub",t:"파티장 "+b.inv.bn+" 헌터가 "+b.inv.at+"에서 전투를 준비합니다."}),h("p",{c:"q"},"전투에 합류하시겠습니까? ",cd),
   h("div",{c:"btns"},h("button",{c:"yes","aria-label":"합류",onclick:()=>end(1)},svgI(ICK)),h("button",{"aria-label":"거절",onclick:()=>end(0)},svgI(ICX))));showAsk(a);
  clearInterval(ptInvT);ptInvT=setInterval(()=>{const l=b.inv.t+PT_INV_MS-Date.now();if(l<=0||!battle||battle.t!==b.t||battle.st!=="on")return end(0);cd.textContent=Math.ceil(l/1000)+"초"},250)}
-async function ptInvYes(b){if(hospBlock())return;const lk=lockMsg();if(lk)return toast(lk);if(me.ag)return toast("자동 채집 중이라 합류하지 못했습니다 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중이라 합류하지 못했습니다");
+async function ptInvYes(b){const L0=chars[b.inv.by],gxs=L0&&L0.gx&&L0.sg&&L0.gx.id===L0.sg&&(!me.gx||me.gx.id!==L0.gx.id||(me.gx.d||0)<(L0.gx.d||0))?{...L0.gx}:null;if(hospBlock())return;const lk=lockMsg();if(lk)return toast(lk);if(me.ag)return toast("자동 채집 중이라 합류하지 못했습니다 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중이라 합류하지 못했습니다");
  if(!battle||battle.t!==b.t||battle.st!=="on")return toast("이미 끝난 전투입니다");if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");const L=chars[b.inv.by];if(!L)return;
- const p={};if(me.loc!==L.loc)p.loc=L.loc;if((me.sg||null)!==(L.sg||null))p.sg=L.sg||null;if(me.trip)p.trip=null;if(Object.keys(p).length){await upd(p);for(let i=0;i<40&&!(me.loc===L.loc&&(me.sg||null)===(L.sg||null));i++)await new Promise(r=>setTimeout(r,50))}ptFol=b.inv.by;await joinBattle()}
+ const p={};if(me.loc!==L.loc)p.loc=L.loc;if((me.sg||null)!==(L.sg||null))p.sg=L.sg||null;if(me.trip)p.trip=null;if(gxs)p.gx=gxs;/* 2026-11-30 게이트 진도를 파티장에게 맞춤 */if(Object.keys(p).length){await upd(p);for(let i=0;i<40&&!(me.loc===L.loc&&(me.sg||null)===(L.sg||null));i++)await new Promise(r=>setTimeout(r,50))}ptFol=b.inv.by;await joinBattle()}
 function ptInvNo(b){toast("거절했습니다.");ptFol=null;bmut(x=>{if(x.t!==b.t||x.st!=="on")return false;lg(x,me.name+" 헌터가 합류하지 않았다.")}).catch(()=>{})}
 /* 합류하면 의태종 체력이 1명당 50%씩 늘어남 (파티장 혼자 시작한 전투 기준) */
 const ptJoinHp=b=>{if(!b.inv||!b.mon||!b.mon.b0)return;const add=Math.round(b.mon.b0*.5);b.mon.max+=add;b.mon.hp+=add};
@@ -2724,7 +2724,7 @@ async function settle(b){
    /* 사냥 지역 전투 전리품: 합계 최대 3개 (무작위로 남김) */if(pend.length){const U=[];pend.forEach(([id,q])=>{for(let i=0;i<q;i++)U.push(id)});for(let i=U.length-1;i>0;i--){const j=ri(i+1);[U[i],U[j]]=[U[j],U[i]]}const C={};U.slice(0,HUNT_MAX).forEach(id=>C[id]=(C[id]||0)+1);Object.entries(C).forEach(([id,q])=>addR(id,q))}
    /* 장비는 게이트 전투에서만 */if(b.gate){const gd=maybeDrop(.12+tier(R.lv)*.03+H.loot*.05,b.mon.lv,R.hard);if(addGear(p,gd))got.push(gq(gd))}
     /* 2026-11-28 끝자리 0 구간(…~10 · ~20 … ~60) 지역의 심부 · 2026-11-29 종말의 섬도 같은 규칙 (~70 · ~80 · ~90 · ~100): 그 레벨대 최강 장비(전설) · 내 직업 · 부위마다 1개 · 이미 가진 건 안 나옴 */
-    if(!b.gate&&b.spot==="deep"){const bd=bandEnd(R);if(bd&&bd%10===0){const rk=(me.role||"d")[0],own=ownedG(),L=["head","body","legs","feet","acc","main","sub"].map(sl=>"nG"+bd+"_"+sl+"_"+rk+"_3").filter(id=>IT[id]&&!own.has(id));
+    if(!b.gate&&b.spot==="deep"){const bd=bandEnd(R);if(bd&&bd%10===0){const rk=(me.role||"d")[0],own=ownedG(),L=["head","body","legs","feet","acc","main","sub"].map(sl=>"nG"+bd+"_"+sl+"_"+rk+"_3").filter(id=>IT[id]&&(IT[id].slot==="acc"?gCnt(id)<2:!own.has(id)));/* 2026-11-29 악세서리는 두 칸이라 2개까지 */
      if(L.length&&rf()<Math.min(.1,DEEP_BEST*luckF(me))){const id=L[ri(L.length)],g=mkGear(IT[id].bd||bd,3,id);if(addGear(p,g))got.push(gq(g))}}}
    p.inv=inv;p.tan=me.tan+tan;p.hp=Math.max(1,m.hp);let up=false,gain=0;while(lv<MAXLV&&exp>=xpN(lv)){exp-=xpN(lv);lv++;gain+=spFor(lv);up=true}if(lv>=MAXLV)exp=0;p.exp=exp;p.lv=lv;if(gain)p.sp=(me.sp||0)+gain;
    if(up)p.hp=maxHp({...me,lv});msg="승리! +"+Math.round(gx)+" EXP · +"+tan+" 환"+(got.length?" · "+got.join(", "):"")+(up?" · 레벨 업 Lv"+lv+"! 스탯 포인트 +"+gain:"")+" · 오염 +"+cg+"%"}
@@ -5120,6 +5120,8 @@ function pvResult(p,S){const ids=s=>Object.keys(S.M).filter(id=>S.M[id].side===s
  if(now>=p.t0+GW_LEN){if(!A.length&&!B.length)return"draw";if(!A.length)return"B";if(!B.length)return"A";const x=dn(A),y=dn(B);return x>y?"B":y>x?"A":"draw"}
  return null}
 const pvpCur=()=>pvp&&pvp.st==="on"&&pvp["m_"+uid]?pvp:null;
+/* 2026-11-30 끝난 모의전투 화면이 다음 게이트 · 파티 전투를 가리지 않게 */
+function pvpDropDone(){if(pvp&&pvp.st!=="on"&&!pvSpec){if(pvpUn){pvpUn();pvpUn=null}try{pvChatWatch(null)}catch(e){}pvp=null;pvpId=null}}
 const pvpMe=()=>pvp&&(pvp["m_"+uid]||(pvSpec?pvp:null))||null;
 function pvpWatch(pid){if(pvpId===pid&&pvpUn)return;if(pvpUn){pvpUn();pvpUn=null}pvpId=pid;pvp=null;pvpTgt=null;let first=true;pvChatWatch(pid);
  pvpUn=db.doc("pvp/"+pid).onSnapshot(s=>{pvp=s.exists?s.data():null;if(!pvp)return;if(pvEnt&&pvEnt.pid===pid&&pvp.st==="on"&&!pvp["m_"+uid])db.doc("pvp/"+pid).update({["m_"+uid]:pvMem(uid,pvEnt.side,"gw")}).catch(()=>{});
@@ -5392,6 +5394,7 @@ function sPrepBox(s){const P=me.sgPrep,eq=me.eq||{},fix=Object.values(eq).filter
  box.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:"장비 전체 수리"}),h("div",{c:"xs mt",t:fix?"장착 장비 내구도 100%로 · 한 개당 +"+GM_UP+"환":"수리할 장비가 없습니다"})),fix?h("span",{c:"sm gold",t:fix}):null,btn("수리",()=>wrap(gmFix),"sm",{disabled:!fix})));
  box.append(h("div",{c:"row",style:"gap:6px;margin-top:10px"},btn("퇴장",()=>wrap(async()=>{await upd({sg:null,sgPrep:null});toast("S급 게이트에서 나왔습니다 · 원래 자리로 돌아왔습니다")}),"grow"),btn("바로 출발",()=>wrap(async()=>{await upd({sgPrep:{...P,end:Date.now()}})}),"pri grow")));return box}
 async function gateStep(){if(hospBlock())return;const id=me.sg,g=gateById(id);if(!g||!visitAlive(id))return toast("이미 닫힌 게이트입니다");if(sPrepOn())return toast("정비 시간입니다 · "+Math.ceil((me.sgPrep.end-Date.now())/1000)+"초 뒤 출발합니다");{const l=lockMsg();if(l)return toast(l)}if(inB())return toast("전투 중입니다");if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");
+ {const pl=ptLock();if(pl){const pt=ptNorm(),L=pt&&chars[pt.leader];if(L&&L.sg===id&&L.gx&&L.gx.id===id&&(L.gx.d||0)>gxOf(id))await upd({gx:{...L.gx}});return toast(pl)}}/* 2026-11-30 파티원은 파티장을 따라감 */
  const d0=gxOf(id);
  {const w=gxLast+GX_CD-Date.now();if(w>0)return toast("숨을 고르는 중… "+Math.ceil(w/1000)+"초 뒤에 나아갈 수 있습니다")}
  if(d0>GX_STEPS){gxLast=Date.now();return startGateBattle({id,kind:g.kind,boss:1})}
@@ -5559,7 +5562,8 @@ function eqWhy(id,c){c=c||me;const i=IT[id];if(!i)return"알 수 없는 장비�
 /* 직업 장비 효과 합 */
 const jobEq=(k,c)=>{c=c||me;let s=0;if(!c)return 0;const J=c.job||{};Object.values(c.eq||{}).forEach(q=>{const i=q&&IT[q.id];if(i&&i[k]&&((i.jg&&i.jg===J.g)||(i.jc&&i.jc===J.c)))s+=i[k]});return s};
 /* 가진 장비 (중복 드랍 막기) */
-function ownedG(){const s=new Set();(me.gear||[]).forEach(q=>q&&s.add(q.id));Object.values(me.eq||{}).forEach(q=>q&&q.id&&s.add(q.id));Object.keys(me.inv||{}).forEach(k=>s.add(k));Object.keys(me.store||{}).forEach(k=>s.add(k));return s}
+function gCnt(id){let n=0;(me.gear||[]).forEach(q=>{if(q&&q.id===id)n++});Object.values(me.eq||{}).forEach(q=>{if(q&&q.id===id)n++});(me.gsto||[]).forEach(q=>{if(q&&q.id===id)n++});return n}
+function ownedG(){const s=new Set();(me.gear||[]).forEach(q=>q&&s.add(q.id));Object.values(me.eq||{}).forEach(q=>q&&q.id&&s.add(q.id));(me.gsto||[]).forEach(q=>q&&s.add(q.id));Object.keys(me.inv||{}).forEach(k=>s.add(k));Object.keys(me.store||{}).forEach(k=>s.add(k));return s}
 /* 예전 장비 → 같은 부위 녹슨 기본 장비 (내 직업) */
 let gMigBusy=0;
 async function gearMig(){return;/* 2026-11-29 바꾸지 않음 (사라진 장비로 그대로 둠) */if(!me||gMigBusy)return;const bad=k=>IT[k]&&IT[k].old,rk=GRK2[me.role]||"d",nb=k=>"nB_"+IT[k].slot+"_"+rk;
@@ -7752,7 +7756,7 @@ function globeOpen(){const cv=h("canvas",{c:"glbb"}),o={lon:-4,lat:24,fr:0,big:1
  openPop(h("div",{c:"h0",t:"위성 지구본"}),h("p",{c:"xs mt",style:"margin:0 0 8px",t:"끌어서 돌려 볼 수 있습니다 · 무너진 땅과 종말의 섬만 신호가 잡힙니다"}),h("div",{style:"display:flex;justify-content:center"},cv),btn("닫기",closePop,"full"));raf=requestAnimationFrame(loop)}
 let mySubs=()=>{},needMarket=()=>{},needWar=()=>{},lazyTick=()=>{};
 /* 공개 요약에서 빼는 것 (자주 바뀌거나 나만 쓰는 것) */
-const PUB_SKIP=new Set(["inv","wills","tut","gear","tan","bank","en","mp","hp","con","ts","exp","gx","loan","debt","rent","rdebt","bint","certs","memos","mq","dose","doseStep","store","room3","beads","sp","claim","eco","lastEco","krlog"]);
+const PUB_SKIP=new Set(["inv","wills","tut","gear","tan","bank","en","mp","hp","con","ts","exp","loan","debt","rent","rdebt","bint","certs","memos","mq","dose","doseStep","store","room3","beads","sp","claim","eco","lastEco","krlog"]);
 /* ===== 채팅 열람 동의 (처음 한 번 · 동의해야 플레이) ===== */
 const AGREE_T="안전한 서비스 운영과 신고 처리를 위해 채팅 내역이 열람될 수 있습니다. 다만, 열람은 신고 접수 시에만 제한적으로 진행되며 평상시에는 어떠한 경우에도 임의로 열람하거나 감시하지 않습니다.",AGREE_S=AGREE_T;
 const agreeKey=()=>"af_agree_"+(uid||"");
@@ -7859,7 +7863,7 @@ function hgInsert(ch){const i=$("#pmsg");if(!i)return;if(i.value!==hg.pre+hgComp
 
 /* ===== 초기화 ===== */
 function bsub(){const k=me&&me.party?me.party:null;if(k===bk)return;if(bunsub){bunsub();bunsub=null}bk=k;battle=null;if(!k)return;
- bunsub=db.doc("battles/"+k).onSnapshot(s=>{if(TZ&&battle&&battle.tut)return;battle=s.exists?s.data():null;settleCheck();try{ptInvChk()}catch(e){}gateFollow();try{tmpFollow()}catch(e){}if(tab==="battle")rq()},e=>note("파티 전투 연결 오류: "+errT(e)))}
+ bunsub=db.doc("battles/"+k).onSnapshot(s=>{if(TZ&&battle&&battle.tut)return;battle=s.exists?s.data():null;if(battle&&battle.st==="on"&&battle.mem&&battle.mem[uid])pvpDropDone();settleCheck();try{ptInvChk()}catch(e){}gateFollow();try{tmpFollow()}catch(e){}if(tab==="battle")rq()},e=>note("파티 전투 연결 오류: "+errT(e)))}
 let tk5=0,sgx=0,autoNote=0;
 let sy;function syncSoon(){clearTimeout(sy);sy=setTimeout(()=>{if(!me||!ld.g||!ld.p)return;const p={};
  if(me.guild){const g=guilds[me.guild],gid=me.guild;if(g&&!g.members.includes(uid))p.guild=null;else if(!g)db.doc("guilds/"+gid).get().then(s=>{const d=s.exists?s.data():null;if(me&&me.guild===gid&&(!d||!d.members.includes(uid)))upd({guild:null})}).catch(()=>{})}
