@@ -803,8 +803,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="2.0";
-const BUILD="20261202165500";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="2.2";
+const BUILD="20261202221000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -2010,6 +2010,7 @@ function facility(sp){
    if(tot>0)box.append(btn("전체 수리 ("+tot+" 환)",()=>repair(ks.map(x=>x[0])),"pri full",{style:"margin-top:8px"}))}
   else if(t==="veh")vehShop(box);
   else if(t==="dlv")shopDlv(box,row);
+  else if(t==="furn"){/* 가구점: 위에서 이미 그림 · 제작 목록은 「제작」 탭에만 */}
   else crPanel(box,row)}
  else if(sp==="clinic"){const c=cur(me),mh=maxHp(me),hc=Math.ceil((mh-c.hp)*.6)+10,rest=1000;box.append(wal);const t=subs("clinic",[["care","진료"],["med","약품"]]);
   if(t==="med"){HPOTS.concat([["mpot",MPOT_P]]).concat(Object.entries(CLN_SHOP)).forEach(([id,p])=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:IT[id].d+" · 개당 "+won(p)+"환"+((me.inv[id]||0)?" · 보유 "+me.inv[id]:"")})),qtyBuy(id,p))));
@@ -3272,7 +3273,7 @@ function itemPop(k){if(dropArm&&!dropArm.startsWith(k+":"))dropArm=null;if(k==="
  const acts2=h("div",{style:"display:flex;flex-direction:column;gap:6px;margin-top:12px"});
  if(atSto()){acts2.append(btn("보관함에 수납 ("+n+"개 전부)",()=>{closePop();wrap(()=>stoMove(k,n,true))},"full"));if(myG()&&!(i.bound&&!i.learn))acts2.append(btn("길드 창고에 수납 ("+n+"개 전부)",()=>{closePop();wrap(()=>gStoMove(k,n,true))},"full"))}
  
- {const dr=h("div",{c:"row",style:"gap:6px"}),db_=(q,t)=>btn(dropArm===k+":"+q?"정말 "+t+"? (되돌릴 수 없음)":t,()=>{if(dropArm!==k+":"+q){dropArm=k+":"+q;return itemPop(k)}dropArm=null;wrap(async()=>{const left=await dropItem(k,q==="all"?1e9:q);if(left>0)setTimeout(()=>itemPop(k),350);else closePop()})},(dropArm===k+":"+q?"pri ":"")+"grow sm");
+ {const dr=h("div",{c:"row",style:"gap:6px"}),db_=(q,t)=>btn(dropArm===k+":"+q?(q==="all"?"전부 ":"")+"버리기(되돌릴 수 없습니다.)":t,()=>{if(dropArm!==k+":"+q){dropArm=k+":"+q;return itemPop(k)}dropArm=null;wrap(async()=>{const left=await dropItem(k,q==="all"?1e9:q);if(left>0)setTimeout(()=>itemPop(k),350);else closePop()})},(dropArm===k+":"+q?"pri ":"")+"grow sm");
   dr.append(db_(1,"1개 버리기"));if(n>1)dr.append(db_("all","전부 버리기 ("+n+"개)"));acts2.append(dr)}
  const src=itemSrc(k);
  openPop(i.ico?h("div",{c:"pico"},svgI(SYR)):null,h("div",{c:"h0",t:i.n}),h("div",{c:"sm mt",t:"보유 "+n+"개"}),st?h("p",{c:"sm",t:st}):null,src?h("div",{c:"isrc"},h("span",{c:"k",t:"얻는 곳"}),src):null,
@@ -5980,7 +5981,13 @@ function vehErr(path){const v=me.veh,V=v&&VEH[v.k];if(!V)return"이동수단이 
 function vehRow(path,sec,onSel){const v=me.veh,V=v&&VEH[v.k];if(!V)return null;const err=vehErr(path);
  const b1=h("button",{type:"button",t:"걸어서\n"+fmt(sec)}),b2=h("button",{type:"button",t:V.n+"\n"+fmt(Math.round(sec*vSp(v.k))),disabled:!!err});[b1,b2].forEach(b=>b.style.whiteSpace="pre-line");
  const pick=k=>{b1.classList.toggle("on",!k);b2.classList.toggle("on",!!k);onSel(k)};b1.onclick=()=>pick(null);b2.onclick=()=>{if(!err)pick(v.k)};
- setTimeout(()=>pick(err?null:v.k),0);return h("div",{},h("div",{c:"vrow"},b1,b2),err?h("p",{c:"sub",style:"color:var(--bad,#c0473b)",t:err}):null)}
+ setTimeout(()=>pick(err?null:v.k),0);
+ /* 2026-12-02 휘발유 부족 · 가방에 휘발유가 있으면 이 자리에서 [주유] */const gas=(me.inv||{}).gas||0,low=err&&/^휘발유가 부족/.test(err)&&gas>0;
+ const wrapEl=h("div",{style:"display:flex;flex-direction:column;align-items:stretch;width:100%"},h("div",{c:"vrow"},b1,b2),err?h("p",{c:"sub",style:"color:var(--bad,#c0473b)",t:err}):null,
+  low?btn("주유 (가방 휘발유 "+gas+"개)",async()=>{const ok=await vehFillGas();if(ok){const n=vehRow(path,sec,onSel);if(n)wrapEl.replaceWith(n)}},"pri sm",{style:"margin-top:6px;width:100%;white-space:nowrap"}):null);return wrapEl}
+async function vehFillGas(){if(rmpBlock()||hospBlock())return false;const v=me.veh;if(!v)return false;const have=(me.inv||{}).gas||0,room=vMaxF(v)-(v.fuel||0),n=Math.min(have,room);
+ if(have<=0){toast("가방에 휘발유가 없습니다");return false}if(n<=0){toast("이미 휘발유가 가득합니다");return false}
+ const inv={...me.inv};inv.gas-=n;if(inv.gas<=0)delete inv.gas;const nv=Object.assign({},v,{fuel:(v.fuel||0)+n});await upd({inv,veh:nv});me.inv=inv;me.veh=nv;toast("주유 완료 · 휘발유 +"+n+" ("+((v.fuel||0)+n)+" / "+vMaxF(v)+")");return true}
 function vehBar(lab,n,col,mx){mx=mx||100;const pc=n/mx*100;return h("div",{style:"margin-top:6px"},h("div",{c:"row sb xs"},h("span",{c:"mt",t:lab}),h("b",{t:n+" / "+mx})),h("div",{style:"height:6px;border-radius:3px;background:rgba(var(--acr),.12);overflow:hidden;margin-top:3px"},h("i",{style:"display:block;height:100%;width:"+Math.max(0,Math.min(100,pc))+"%;background:"+(pc<25?"var(--bad,#c0473b)":col)})))}
 function vehInfo(box){const v=me.veh,V=v&&VEH[v.k];if(!V){box.append(h("p",{c:"sm mt",style:"white-space:pre-line",t:"협회에 전화해 구매할 수 있습니다.\n1인 차량 1대 제한."}));return}
  box.append(h("div",{c:"row",style:"gap:12px;align-items:center"},h("div",{style:"width:52px;height:52px;flex:none;border:1px solid var(--ln);border-radius:8px;display:flex;align-items:center;justify-content:center"},svgI(VEH_IC[v.k],"vehic")),
@@ -6529,7 +6536,7 @@ function lotSym(g,k,cx,cy,r){const st="fill:var(--ac);stroke:none";if(k==="dia")
  else if(k==="club"){[[0,-.45],[-.45,.08],[.45,.08]].forEach(([dx,dy])=>svE("circle",{cx:cx+dx*r,cy:cy+dy*r,r:r*.4,style:st},g));svE("path",{d:"M"+cx+" "+cy+"L"+(cx+r*.28)+" "+(cy+r)+"L"+(cx-r*.28)+" "+(cy+r)+"Z",style:st},g)}
  else{const t=svE("text",{x:cx,y:cy+r*.62,"text-anchor":"middle",style:"fill:var(--ac);font-size:"+(r*1.75)+"px;font-weight:900;font-family:Georgia,'Times New Roman',serif"},g);t.textContent="A"}}
 function lottoAsk(){if(!me.inv.lotto)return toast("럭키 복권이 없습니다");openPop(h("div",{c:"h0",t:"럭키 복권"}),h("div",{c:"sm mt",t:"보유 "+me.inv.lotto+"장"}),h("div",{c:"row",style:"gap:8px;margin-top:10px"},btn("긁기",()=>{closePop();return lottoUse()},"pri grow"),btn("취소",closePop,"grow")),
-  h("div",{style:"margin-top:8px"},btn(dropArm==="lotto:1"?"정말 1장 버리기? (되돌릴 수 없음)":"1장 버리기",()=>{if(dropArm!=="lotto:1"){dropArm="lotto:1";return lottoAsk()}dropArm=null;wrap(async()=>{const left=await dropItem("lotto",1);if(left>0)setTimeout(lottoAsk,350);else closePop()})},(dropArm==="lotto:1"?"pri ":"")+"full sm")))}
+  h("div",{style:"margin-top:8px"},btn(dropArm==="lotto:1"?"버리기(되돌릴 수 없습니다.)":"1장 버리기",()=>{if(dropArm!=="lotto:1"){dropArm="lotto:1";return lottoAsk()}dropArm=null;wrap(async()=>{const left=await dropItem("lotto",1);if(left>0)setTimeout(lottoAsk,350);else closePop()})},(dropArm==="lotto:1"?"pri ":"")+"full sm")))}
 async function lottoUse(){if(!me.inv.lotto)return toast("럭키 복권이 없습니다");if(inB())return toast("전투 중에는 긁을 수 없습니다");
  const S=[0,1,2].map(()=>LOT_S[ri(4)]),c={};S.forEach(k=>c[k]=(c[k]||0)+1);const mx=Math.max(...Object.values(c)),aaa=mx===3&&S[0]==="ace",win=aaa?0:mx===3?50000:mx===2?25000:0;
  const inv={...me.inv};inv.lotto--;if(!inv.lotto)delete inv.lotto;const p={inv};if(win){p.bank=(me.bank||0)+win;p.blog=bLog(win,"복권당첨금")}await upd(p);
