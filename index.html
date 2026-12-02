@@ -802,7 +802,7 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261202120500";
+const BUILD="20261202121000";
 /* 2026-12-02 자동 업데이트: 3분마다 (그리고 화면으로 돌아올 때) 새 버전이 올라왔는지 확인 → 전투 · 통화 · 글 쓰는 중이 아니면 알아서 새로고침 */
 (()=>{if(location.protocol==="file:")return;let pend=false,last=0;
  const busy=()=>{try{if(typeof inB==="function"&&inB())return 1;if(typeof rdIn==="function"&&rdIn())return 1;if(typeof pvpCur==="function"&&pvpCur())return 1;if(typeof call!=="undefined"&&call&&call.st&&call.st!=="idle")return 1;
@@ -4181,7 +4181,7 @@ function honNotify(){if(!me)return;const first=hoShown===null;hoShown=hoShown||n
 function rNote(app,title,sub,fn){let box=$("#rnt");if(!box){box=h("div",{id:"rnt"});document.body.append(box)}const el=h("button",{type:"button",c:"rn",onclick:()=>{el.remove();try{fn&&fn()}catch(e){}}},h("small",{t:app}),h("b",{t:title}),sub?h("span",{t:sub}):null);box.prepend(el);while(box.children.length>4)box.lastChild.remove();try{sNoti()}catch(e){}setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),400)},7000)}
 /* ===== 휴대폰 ===== */
 const APPS=[["msg","문자","M4 5h16v11H9l-4 3.5V16H4zM8 9h8M8 12h5"],["hon","헌터 온라인","M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.5 12h17M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z"],["dial","전화","M6.5 3.5l3 .5 1.2 4-2.2 1.4a11 11 0 0 0 5.6 5.6l1.4-2.2 4 1.2.5 3-2 2C11 19 5 13 4.5 5.5z"],["assoc","협회","M12 3l7 3v5.5c0 4.6-3 7.8-7 9.5-4-1.7-7-4.9-7-9.5V6zM9 12l2 2 4-4"],
- ["contacts","연락처","M6 3h12a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 18 21H6zM12 7.8a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM8.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3M4 7h2M4 12h2M4 17h2"],["weather","날씨","M8 6.5a3 3 0 0 1 5.6-1.2M6 9.5V8M3.5 8.5l1 .8M9 3V1.8M7 18h10a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 7.6 11.8A3.1 3.1 0 0 0 7 18z"],["news","신문","M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 8.5h7M7 11.5h7M7 14.5h4"],["memo","메모장","M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 17h4"],
+ ["contacts","연락처","M6 3h12a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 18 21H6zM12 7.8a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM8.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3M4 7h2M4 12h2M4 17h2"],["weather","날씨","M8 6.5a3 3 0 0 1 5.6-1.2M6 9.5V8M3.5 8.5l1 .8M9 3V1.8M7 18h10a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 7.6 11.8A3.1 3.1 0 0 0 7 18z"],["memo","메모장","M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 17h4"],
  ["bank","은행","M3 9.5L12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"],["dex","도감","M4 5.5c2.5-1 5.5-1 8 .5 2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 6v13.5M15 9.5h3M15 12.5h3"],["set","환경설정","M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"]];
 const IC_CALL=APPS.find(a=>a[0]==="dial")[2],IC_BACK="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11",IC_END="M3 14.5c5-4.6 13-4.6 18 0l-2.4 2.6-3.6-1.4V13a12 12 0 0 0-6 0v2.7L5.4 17z";
 const NUMSCR=["dial","bdep","bwd","btr1","btr2","bloan","brep"],AUTO=["home","msg","contacts","person","assoc","bank","blog","con","weather","set","memo","dial","guild"];
@@ -4451,7 +4451,7 @@ function phRender0(){const S=$("#pscr");if(!S||!me)return;S.textContent="";const
  else if(s==="nick"){const id=splitK(ph.room||"")[1],c=chars[id];if(!c||!isFr(id)){if(c)toast("별명은 친구에게만 정할 수 있습니다");ph.scr="contacts";return phRender()}hd("별명 · "+c.name);
   B.append(h("div",{c:"xs mt",t:"전화가 오면 이 별명으로 표시됩니다. (나에게만 보임)"}),h("input",{id:"pmsg",maxlength:12,placeholder:"별명 (자판 입력 가능)",autocomplete:"off",value:(me.nick&&me.nick[id])||"",onkeydown:e=>{if(e.key==="Enter")wrap(saveNick)}}),
    pb("저장",saveNick,"pri"),me.nick&&me.nick[id]?pb("별명 지우기",()=>saveNick(true)):null);hgReset()}
- else if(s==="news"){npScreen(B,hd)}
+
  else if(s==="nq"){nqScreen(B,hd,pb)}
  else if(s==="weather"){hd("날씨 · "+REG[me.loc].n);
   B.append(h("div",{c:"pwx2"},wxIco(w),h("div",{},h("b",{t:WX[w].n}),h("div",{c:"mt",style:"font-size:11px",t:WX[w].d}))),
