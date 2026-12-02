@@ -803,8 +803,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="2.3";
-const BUILD="20261202222000";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="2.5";
+const BUILD="20261202224800";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1459,14 +1459,14 @@ const SKFX={h4:{},t4:{}};
    같은 속성이거나 상대가 내 속성에 강하면(불리) 효과 절감: 확률 20% · 시간 절반 */
 const IN_P=1,IN_D=2000,DOT_P=.005,DOT_EVERY=2000,DOT_DUR=10000,ACC_DN=.3,EXP_X=1.3;
 /* 2026-11-28 개편: 풀=아군 명중률 상승 · 파동=명중률 하락+적 공격 속도 15% 감소 · 환영=명중률 하락+혼란(다음 공격 60% 자해) · 번개=마비+급소 노출 · 강철=추가 피해+쇠독 */
-const DARK_DELAY=2000,GRASS_D=6000,GRASS_MISS=.3,WAVE_FAST=1.15,CONF_P=.6;
+const PURGE_CD=60000,DARK_DELAY=2000,GRASS_D=6000,GRASS_MISS=.3,WAVE_FAST=1.15,CONF_P=.6;
 /* 2026-11-28 ② 빛=명중률 하락+광명(자해) · 풀=+결박 · 사령=2초 · 불=+정화 / 파티 짝꿍 속성이 함께 있으면 효과 1.5배 */
 const SYN_X=1.5,SYN={빛:"어둠",어둠:"빛",풀:"물",물:"풀",불:"바람",바람:"불",번개:"강철",강철:"번개",얼음:"땅",땅:"얼음",독:"사령",사령:"독",파동:"환영",환영:"파동"};
 const synOn=(b,m)=>{const pa=SYN[m.attr];return !!pa&&Object.entries(b.mem||{}).some(([k,x])=>x!==m&&x.attr===pa&&x.hp>0)};
 const INEUNG={빛:{t:"acc",conf:1,cn:"광명"},어둠:{t:"acc,eva",delay:1},풀:{ally:1,bind:1},파동:{t:"acc",fast:1},환영:{t:"acc",conf:1,cn:"혼란"},바람:{t:"acc,exp"},사령:{t:"dmg2",D:2000},
  물:{p:1,crit:1,dot:"익사"},불:{p:1,dot:"화상",purge:1},번개:{p:1,par:1,t:"exp"},땅:{p:1,crit:1,t:"exp"},얼음:{p:1,dot:"동상",slow:1},강철:{p:1,mul:1.9,dot:"쇠독"},독:{p:1,dot:"중독",acc2:1},무속성:{p:1,crit:1,mul:1.5}};
 const INEUNG_D={빛:"2초간 상대 명중률 하락 · 광명 (다음 공격 60% 확률로 자해)",어둠:"2초간 상대 명중률 · 회피율 하락 · 공격 속도 느려짐 (다음 공격 2초 늦춰짐)",풀:"6초간 아군 명중률 상승 · 결박 (한 번 공격 못 함)",파동:"2초간 명중률 하락 · 적 공격 속도 15% 감소",환영:"2초간 명중률 하락 · 혼란 (다음 공격 60% 확률로 자해)",바람:"2초간 명중률 하락 · 급소 노출",사령:"2초간 아군 모든 공격 피해 2배",
- 물:"치명타 · 익사 (지속 피해)",불:"화상 (지속 피해) · 정화 (파티원 한 명의 전투 부상 하나 치료)",번개:"마비 (한 번 공격 못 함) · 급소 노출",땅:"치명타 · 급소 노출",얼음:"동상 (공격 속도 하락 · 지속 피해)",강철:"피해 추가 (×1.9) · 쇠독 (지속 피해)",독:"중독 (명중률 하락 · 지속 피해)",무속성:"치명타의 1.5배 피해 · 파티: 모든 속성과 짝꿍 → 파티 전원 MP 회복 1.5배"};
+ 물:"치명타 · 익사 (지속 피해)",불:"화상 (지속 피해) · 정화 (파티원 한 명의 전투 부상 하나 치료 · 60초에 한 번)",번개:"마비 (한 번 공격 못 함) · 급소 노출",땅:"치명타 · 급소 노출",얼음:"동상 (공격 속도 하락 · 지속 피해)",강철:"피해 추가 (×1.9) · 쇠독 (지속 피해)",독:"중독 (명중률 하락 · 지속 피해)",무속성:"치명타의 1.5배 피해 · 파티: 모든 속성과 짝꿍 → 파티 전원 MP 회복 1.5배"};
 function inRoll(a,ma,b,m){const x=INEUNG[a];if(!x)return null;const red=a===ma||elm(a,ma)<1,sy=!!(b&&m&&synOn(b,m)),k=(red?.5:1)*(sy?SYN_X:1),D0=x.D||IN_D;return{x,red,sy,k,on:!x.p||rf()<(red?IN_P/2:IN_P),D:Math.round(D0*k),DD:Math.round(DOT_DUR*k)}}
 function inApply(b,m,R0){if(!R0||!R0.on||b.mon.hp<=0)return;const x=R0.x,t=Date.now(),M=b.mon,ef=[];
  const tt=(x.t||"").split(",").filter(Boolean);tt.forEach(k=>{M[k]=t+R0.D});
@@ -1477,7 +1477,8 @@ function inApply(b,m,R0){if(!R0||!R0.on||b.mon.hp<=0)return;const x=R0.x,t=Date.
  if(x.fast){M.fast=t+R0.D;ef.push("공격 속도 15% 감소")}
  /* 2026-12-02 어둠: 적의 다음 공격을 2초 늦춤 (짝꿍 있으면 1.5배 · 불리하면 절반) */if(x.delay){const D=Math.round(DARK_DELAY*R0.k);M.nextAt=Math.max(M.nextAt||t,t)+D;ef.push("공격 속도 느려짐 ("+(D/1000).toFixed(1).replace(/\.0$/,"")+"초)")}
  if(x.conf){M.conf=1;M.confN=x.cn||"혼란";M.confX=R0.sy?SYN_X:1;ef.push(M.confN)}
- if(x.purge){const L=Object.values(b.mem||{}).filter(q=>q.hp>0&&(q.hurt||[]).length);if(L.length){const q=L[ri(L.length)],k=q.hurt[ri(q.hurt.length)];q.hurt=q.hurt.filter(z=>z!==k);lg(b,"정화 — "+q.n+"의 "+(AIL[k]?AIL[k].n:k)+" 치료")}}
+ /* 2026-12-02 불 정화: 쓴 사람마다 60초에 한 번 (전투마다) */if(x.purge&&t<((b.pgT||{})[m.id||m.n]||0))lg(b,"정화 — 아직 쓸 수 없다 ("+Math.ceil(((b.pgT||{})[m.id||m.n]-t)/1000)+"초)");
+ else if(x.purge){const L=Object.values(b.mem||{}).filter(q=>q.hp>0&&(q.hurt||[]).length);if(L.length){(b.pgT||(b.pgT={}))[m.id||m.n]=t+PURGE_CD;const q=L[ri(L.length)],k=q.hurt[ri(q.hurt.length)];q.hurt=q.hurt.filter(z=>z!==k);lg(b,"정화 — "+q.n+"의 "+(AIL[k]?AIL[k].n:k)+" 치료")}}
  if(x.dot){M.dots=(M.dots||[]).filter(d=>d.k!==x.dot&&d.until>t);M.dots.push({k:x.dot,by:uid,until:t+R0.DD,last:t,x:R0.sy?SYN_X:1});ef.push(x.dot);if(x.slow){M.slow=t+R0.DD;ef.push("공격 속도 하락")}if(x.acc2){M.acc=Math.max(M.acc||0,t+R0.DD);ef.push("명중률 하락")}}
  if(ef.length)lg(b,M.n+" — "+ef.join(" · "))}
 function dotTick(b,now){const M=b.mon;if(!M||!M.dots||!M.dots.length||b.st!=="on")return false;let ch=false;
