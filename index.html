@@ -768,6 +768,7 @@ body>#ptab:not(.free){height:82px}body>#rtab:not(.free){height:70px;top:calc(33%
 #top #tme .tnm .tgld{font-size:calc(11.5px*var(--fz,1));color:var(--mt);flex:none;white-space:nowrap}#top #tme .tnm .ttl{flex:none;margin:0}
 .licw{cursor:pointer;transition:transform .17s ease-in}.licw.fx{transform:scaleX(0)}
 .fbsec>.ntb{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:8px;width:100%;box-sizing:border-box}.fbsec>.ntb>b{flex:1}.fbsec>.ntb>span{flex:none}.fbsec .fbit{border-top:1px solid var(--ln,rgba(255,255,255,.12));padding:10px 0 4px;margin-top:8px}
+.phed{position:relative;overflow:hidden;border:1px solid var(--ac);border-radius:6px;background:#000;touch-action:none;cursor:grab}.phedc{position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.45);outline:1px dashed rgba(255,255,255,.5)}
 </style></head>
 <body>
 <div id="auth"><div class="acard"><p class="mt sm" style="text-align:center">연결 중…</p></div></div>
@@ -804,8 +805,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="2.8";
-const BUILD="20261202232500";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="2.9";
+const BUILD="20261203004000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1518,7 +1519,7 @@ const addGear=(pp,g)=>{if(g&&(me.gear||[]).length<MAXGEAR){pp.gear=(me.gear||[])
 let db,uid,canGM=false,me=null,chars={},guilds={},parties={},battle=null,rp=[],wchat=[],ochat=[],gchat=[],dms=[],wars=[],pchats=[],groups={},gmsgs=[],market=[],calls=[],payouts=[],freqs=[];
 let resetDoc=null,resetArm=false,lastTab=null,tab="main",gsub="info",msub="info",fsub={},selReg=null,lastLoc=null,room="rp",dmWith=null,grpId=null,chatKey=null,showSpots=false;
 let ocBack=null,chatHub=false,hubTab="wc",hubDm=null,hubGrp=null,hubNew=false;
-let ld={},cds={},gcd=0,settling=false,arr=false,mt=false,bk=null,bunsub=null,pendPhoto=null,pendEnc=null,phoneOn=false,gform={name:"",sel:[]};
+let ld={},cds={},gcd=0,settling=false,arr=false,mt=false,bk=null,bunsub=null,pendPhoto=null,pendSrc=null,pendEnc=null,phoneOn=false,gform={name:"",sel:[]};
 let cr={name:"",role:"tank",pts:[0,0,0,0,0,0,0],ok:false,attr:null};
 let redArm=false,doseArm=false;
 let rm=null,online=new Set(),T0=Date.now();let peerSet=new Set();
@@ -3692,6 +3693,28 @@ async function postTo(k,t){if(/^hdm/.test(splitK(k)[0])&&!isFr(splitK(k)[1]))ret
 async function sendMsg(){const i=$("#msg"),t=i.value.trim();if(!t)return;i.value="";try{i.focus({preventScroll:true})}catch(e){}try{await postTo(curK(),t)}catch(e){const j=$("#msg");if(j&&!j.value)j.value=t;throw e}}
 
 /* ===== 내 정보 (정보 · 장비 · 프로필) ===== */
+/* 프로필 사진 조정 (2026-12-03): 끌어서 위치 · 슬라이더/휠/두 손가락으로 크기 · 적용하면 160×160 정사각 */
+function readSrc(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(f)})}
+function photoEdit(src,done){const im=new Image();im.onload=()=>{const F=Math.min(260,Math.round(window.innerWidth*.7)),W=im.width,H=im.height,base=F/Math.min(W,H);let z=1,x=0,y=0;
+  const img=h("img",{src,alt:"",draggable:"false",style:"position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none"}),
+   fr=h("div",{c:"phed",style:"width:"+F+"px;height:"+F+"px"},img,h("div",{c:"phedc"})),
+   zr=h("input",{type:"range",min:"1",max:"4",step:"0.01",value:"1",style:"width:100%"});
+  const lim=()=>{const k=base*z,w=W*k,hh=H*k;x=Math.min(0,Math.max(F-w,x));y=Math.min(0,Math.max(F-hh,y))},
+   draw=()=>{lim();img.style.width=W*base*z+"px";img.style.height=H*base*z+"px";img.style.transform="translate("+x+"px,"+y+"px)";zr.value=z},
+   zoomAt=(nz,cx,cy)=>{nz=Math.max(1,Math.min(4,nz));const r=nz/z;x=cx-(cx-x)*r;y=cy-(cy-y)*r;z=nz;draw()};
+  {const k=base;x=(F-W*k)/2;y=(F-H*k)/2}draw();
+  zr.oninput=()=>zoomAt(+zr.value,F/2,F/2);
+  fr.addEventListener("wheel",e=>{e.preventDefault();const b=fr.getBoundingClientRect();zoomAt(z*(e.deltaY<0?1.08:1/1.08),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+  const P=new Map();let pd=0,pz=1;
+  fr.addEventListener("pointerdown",e=>{fr.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const[a,b]=[...P.values()];pd=Math.hypot(a.x-b.x,a.y-b.y);pz=z}});
+  fr.addEventListener("pointermove",e=>{const o=P.get(e.pointerId);if(!o)return;const n={x:e.clientX,y:e.clientY};
+   if(P.size===1){x+=n.x-o.x;y+=n.y-o.y;P.set(e.pointerId,n);draw()}else{P.set(e.pointerId,n);const[a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=fr.getBoundingClientRect();if(pd)zoomAt(pz*d/pd,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)pd=0};fr.addEventListener("pointerup",up);fr.addEventListener("pointercancel",up);
+  openPop(h("div",{c:"h0",t:"사진 위치 · 크기 조정"}),h("p",{c:"xs mt",style:"margin:0 0 8px",t:"끌어서 위치를 옮기고, 아래 막대(또는 두 손가락 · 마우스 휠)로 크기를 바꿉니다"}),
+   h("div",{style:"display:flex;justify-content:center"},fr),h("div",{c:"row",style:"gap:8px;align-items:center;margin:10px 0 4px"},h("span",{c:"xs mt",style:"white-space:nowrap",t:"작게"}),zr,h("span",{c:"xs mt",style:"white-space:nowrap",t:"크게"})),
+   h("div",{c:"row",style:"gap:6px;margin-top:8px"},btn("처음대로",()=>{z=1;const k=base;x=(F-W*k)/2;y=(F-H*k)/2;draw()},"grow"),btn("취소",closePop,"grow"),
+    btn("적용",()=>{const O=160,c=document.createElement("canvas");c.width=c.height=O;const k=base*z,g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(im,-x/k,-y/k,F/k,F/k,0,0,O,O);closePop();done(c.toDataURL("image/jpeg",.8))},"pri grow")))};
+ im.onerror=()=>toast("이미지를 읽지 못했습니다");im.src=src}
 function readPhoto(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d"),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);res(c.toDataURL("image/jpeg",.7))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(f)})}
 let spBusy=false;
 /* 전투 스탯은 레벨업 포인트(sp) · 채집·제작 스탯(행운 · 손재주 · 지식)은 직업 레벨업 포인트(sp2) */
@@ -4135,8 +4158,8 @@ function setCard(){const c=h("div",{c:"card setc"},h("h3",{t:"설정"}),h("div",
 function rMe(v){
  const nm=h("input",{autocomplete:"off",maxlength:24,value:me.name,placeholder:"이름 (1~"+NAME_MAX+"자)"}),bio=h("textarea",{autocomplete:"off",rows:3,maxlength:120,placeholder:"캐릭터 소개 (최대 120자)"});bio.value=me.bio||"";
  const sx=h("input",{autocomplete:"off",maxlength:4,placeholder:"성별",value:me.sex||""}),ag=h("input",{autocomplete:"off",maxlength:3,inputmode:"numeric",placeholder:"나이",value:me.age||""}),hg=h("input",{autocomplete:"off",maxlength:5,inputmode:"decimal",placeholder:"키 (cm)",value:me.ht||""});
- const prev=h("div",{id:"pv"},avatar(pendPhoto==="__del"?{name:me.name}:pendPhoto?{photo:pendPhoto,name:me.name}:me,"l")),file=h("input",{type:"file",accept:"image/*",style:"display:none",onchange:async e=>{const f=e.target.files[0];if(!f)return;try{pendPhoto=await readPhoto(f);prev.textContent="";prev.append(avatar({photo:pendPhoto,name:me.name},"l"))}catch(x){toast("이미지를 읽지 못했습니다")}}});
- v.append(h("div",{c:"card"},h("div",{c:"row sb",style:"align-items:center;margin-bottom:6px"},h("h3",{style:"margin:0",t:"프로필 수정 (언제든 가능)"}),btn("헌터 등록증",licPop,"sm licb")),h("div",{c:"row",style:"gap:12px;align-items:center"},prev,h("div",{c:"grow"},h("div",{c:"row",style:"gap:6px;flex-wrap:wrap"},btn("프로필 사진 고르기",()=>file.click(),"sm"),(me.photo||(pendPhoto&&pendPhoto!=="__del"))?btn("사진 삭제",()=>{pendPhoto="__del";prev.textContent="";prev.append(avatar({name:me.name},"l"));toast("[저장]을 누르면 사진이 지워집니다")},"sm"):null),h("div",{c:"xs mt",style:"margin-top:4px",t:"고르거나 지운 사진은 [저장]을 눌러야 바뀝니다"}))),h("div",{style:"height:8px"}),nm,h("div",{style:"height:8px"}),h("div",{c:"row pfx",style:"gap:6px"},sx,ag,hg),h("div",{style:"height:8px"}),bio,h("div",{style:"height:10px"}),
+ const prev=h("div",{id:"pv"},avatar(pendPhoto==="__del"?{name:me.name}:pendPhoto?{photo:pendPhoto,name:me.name}:me,"l")),file=h("input",{type:"file",accept:"image/*",style:"display:none",onchange:async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const src=await readSrc(f);pendSrc=src;photoEdit(src,setPh)}catch(x){toast("이미지를 읽지 못했습니다")}}}),setPh=d=>{pendPhoto=d;prev.textContent="";prev.append(avatar({photo:pendPhoto,name:me.name},"l"));toast("[저장]을 누르면 사진이 바뀝니다")};
+ v.append(h("div",{c:"card"},h("div",{c:"row sb",style:"align-items:center;margin-bottom:6px"},h("h3",{style:"margin:0",t:"프로필 수정 (언제든 가능)"}),btn("헌터 등록증",licPop,"sm licb")),h("div",{c:"row",style:"gap:12px;align-items:center"},prev,h("div",{c:"grow"},h("div",{c:"row",style:"gap:6px;flex-wrap:wrap"},btn("프로필 사진 고르기",()=>file.click(),"sm"),(me.photo||(pendPhoto&&pendPhoto!=="__del"))&&pendPhoto!=="__del"?btn("위치 · 크기 조정",()=>photoEdit(pendSrc||pendPhoto||me.photo,setPh),"sm"):null,(me.photo||(pendPhoto&&pendPhoto!=="__del"))?btn("사진 삭제",()=>{pendPhoto="__del";prev.textContent="";prev.append(avatar({name:me.name},"l"));toast("[저장]을 누르면 사진이 지워집니다")},"sm"):null),h("div",{c:"xs mt",style:"margin-top:4px",t:"고르거나 지운 사진은 [저장]을 눌러야 바뀝니다"}))),h("div",{style:"height:8px"}),nm,h("div",{style:"height:8px"}),h("div",{c:"row pfx",style:"gap:6px"},sx,ag,hg),h("div",{style:"height:8px"}),bio,h("div",{style:"height:10px"}),
   btn("저장",async()=>{const n=normName(nm.value);if(!n||n.length>NAME_MAX)return toast("이름은 1~"+NAME_MAX+"자");if(Object.entries(chars).some(([id,c])=>id!==uid&&c.name===n))return toast("이미 사용 중인 이름");
    const p={name:n,bio:bio.value.trim(),sex:sx.value.trim().slice(0,4),age:ag.value.trim().slice(0,3),ht:hg.value.trim().slice(0,5)};if(pendPhoto==="__del")p.photo="";else if(pendPhoto)p.photo=pendPhoto;await upd(p);pendPhoto=null;toast("프로필 저장 완료");render(true)},"pri full"),
   h("div",{c:"row sb",style:"margin-top:12px;border-top:1px solid var(--ln);padding-top:10px"},h("div",{c:"grow"},h("b",{c:"sm",t:"부재중 안내"}),h("div",{c:"xs mt",t:"숙소 · 주택에 없을 때 노크한 헌터에게 보여 줄 문구"})),btn("설정",awayPop,"sm"))));
