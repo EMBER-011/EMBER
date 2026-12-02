@@ -805,8 +805,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="2.9";
-const BUILD="20261203004000";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="3.0";
+const BUILD="20261203003500";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -4112,7 +4112,7 @@ function ailPop(k){const cl=btn("닫기",closePop,"full",{style:"margin-top:10px
  openPop(h("div",{c:"h0",t:AIL[k].n+(k==="fracture"&&a.sp?" (부목 고정)":"")}),h("p",{c:"sm mt",t:AIL[k].d}),h("p",{c:"sm",t:"치료: "+AIL[k].cure}),left?h("p",{c:"xs mt",t:"남은 시간 "+hmT(left)}):null,
   meds.length?h("div",{c:"row",style:"gap:6px;flex-wrap:wrap;margin-top:6px"},...meds.map(x=>btn(IT[x].n+" 사용",()=>wrap(async()=>{await useMed(x);ailList(me).includes(k)?ailPop(k):closePop()}),"pri sm"))):h("p",{c:"xs mt",t:"가방에 이 증상에 쓸 수 있는 치료제가 없습니다."}),
   k==="fracture"?h("div",{style:"margin-top:8px"},redBtn(),h("p",{c:"xs mt",style:"margin:4px 0 0",t:"도수정복: 행운·힘이 높을수록 성공. 성공하든 실패하든 HP 30% 감소, 실패하면 극심한 통증(1시간)."})):null,cl)}
-function resetCard(){return h("div",{c:"card",style:"border-color:var(--bad)"},h("h3",{t:"캐릭터 초기화"}),h("p",{c:"sm mt",t:"레벨 · 스탯 · 소지품 · 장비 · 환 · 은행 · 메모 · 부상 · 질병 · 정신 증상 · 약물 투약 기록 · 직업 · 관계 · 주택 · 거래소 매물이 모두 사라지고 캐릭터 생성 화면으로 돌아갑니다. 능력(속성) · 등급 · 전화번호만 그대로 남습니다."}),
+function resetCard(){return h("div",{c:"card",style:"border-color:var(--bad)"},h("h3",{t:"캐릭터 초기화"}),h("p",{c:"sm mt",t:"능력(속성) · 등급 · 전화번호는 초기화되지 않습니다."}),
  btn(resetArm?"정말로 초기화하시겠습니까? (되돌릴 수 없음)":"초기화",async()=>{if(!resetArm){resetArm=true;render(true);return}await doReset()},resetArm?"pri full":"full"))}
 async function doReset(){if(inB())return toast("전투 중에는 초기화할 수 없습니다");if(me.trip)return toast("이동 중에는 초기화할 수 없습니다");
  if(me.party&&parties[me.party])await leaveParty().catch(()=>{});
