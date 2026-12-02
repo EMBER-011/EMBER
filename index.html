@@ -328,7 +328,7 @@ button.tile:hover{background:rgba(var(--acr),.1)}
 .ntbh{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--ac)}.ntbh span{font-size:13px;letter-spacing:.04em;color:var(--mt)}
 .ntbx{background:transparent;border:0;color:var(--tx);font-size:22px;line-height:1;padding:0 2px;cursor:pointer}
 .ntbt .tly{vertical-align:middle;margin:2px 0}.ntbt{white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;font-size:15px;line-height:1.8;color:var(--tx);padding:14px 2px;border-bottom:1px solid var(--ac)}
-.gnote .gnr{padding:6px 0;border-top:1px dashed var(--ln)}.gnote .gnr p{margin:0}.gnote input{flex:1;min-width:0}
+.gnote .gnme{color:var(--ac2)}.gnote .gnreps{margin:4px 0 0 10px;padding-left:8px;border-left:1px solid var(--ln);display:flex;flex-direction:column;gap:3px}.gnote .gnrp{line-height:1.5}.gnote .gnr{padding:6px 0;border-top:1px dashed var(--ln)}.gnote .gnr p{margin:0}.gnote input{flex:1;min-width:0}
 .ctm{font-weight:400;opacity:.55;font-size:calc(10px*var(--fz,1));margin-left:6px;white-space:nowrap;color:var(--mt,inherit)}
 .gl .ctm{display:inline-block}#pfeed .pl.me .pn{color:var(--gold)}
 #pmsg{margin-top:4px;padding:4px 6px;font-size:calc(13px*var(--fz,1));border-radius:2px;background:var(--sf);flex:none}
@@ -803,8 +803,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="1.3";
-const BUILD="20261202124000";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="1.6";
+const BUILD="20261202134000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1863,6 +1863,8 @@ function rMap(v){
   h("div",{style:"margin-top:6px"},h("span",{c:"xs mt",style:"margin-right:4px",t:slotName()+" 의태종"}),monNow(R).map(m=>h("span",{c:"chip",style:"border-color:"+ACOL[m[1]],t:m[0]})),(R.monW||[]).length?h("span",{c:"xs mt",style:"margin:0 4px 0 6px",t:R.wt==="f"?"민물":"바다"}):null,(R.monW||[]).map(m=>h("span",{c:"chip",style:"border-color:"+ACOL[m[1]],t:m[0]}))),
   h("div",{c:"sm mt",style:"margin-top:6px",t:"지역 특색 "+regTraits(me.loc).join(" · ")+" · "+(Object.keys(GK).map(k=>{const o=gkRes(R,k);return Object.keys(o).length?GK[k].n+": "+Object.keys(o).map(x=>IT[x].n).join(", "):null}).filter(Boolean).join(" · ")||"채집할 것 없음")+" · 성공률 "+Math.round(gRate(me)*100)+"% · 1회 에너지 "+GATHER_EN}),
   conBlocked()?h("p",{c:"bad sm",t:"오염도 100% — 이곳에서는 활동할 수 없습니다. 중앙 거점 격리실에서 치료하십시오."}):null))}
+ /* 2026-12-02 쪽지는 게이트 대신 지역 탐색에서: 구역 구분 없이 그 지역 전체 쪽지 · 한 사람 1장 */
+ if(!inB()&&!R.safe&&!R.home&&!R.raid&&!R.arena)try{gnBox(v,"R_"+me.loc,"R")}catch(e){}
  if(!inB())gateCards(v)
 }
 function pickRegion(id){
@@ -2536,22 +2538,33 @@ function sgPanel(v){const id=me.sg;if(!visitAlive(id))return false;
   gInfo(g,st),
     h("p",{c:"xs mt",t:true?gHow(s,st):st==="ovf"?"폭주를 저지하면 기여 1위 헌터와 기여 1위 길드(참여자)에게 희귀한 핵 1개씩 · 참여자 전원 클리어 보상":"클리어하면 끝까지 남은 참여자 전원에게 "+won(GBON[s.grade])+"환 (중간에 나가면 없음) · 게이트가 닫히면 원래 자리로 돌아옵니다"}),
   h("p",{c:"xs mt",style:"margin:4px 0 0",t:"심부로 나아갈 때마다 의태종과 마주칠 수 있고, 드물게 쓰러진 헌터의 유언장이나 유품을 발견합니다. 다섯 번째에 심부에 닿으면 "+(S?"군주":"보스")+"와 싸웁니다."+(S?" 군주를 쓰러뜨리면 게이트가 닫힙니다.":"")}),
-  inB()?btn("전투 복귀",()=>{tab="battle";render(true)},"pri full",{style:"margin-top:8px"}):battle&&battle.st==="on"&&bHere(battle)&&canJ(battle)?btn("파티 전투에 합류",()=>wrap(joinBattle),"pri full",{style:"margin-top:8px"}):S&&sPrepOn()?sPrepBox(s):(()=>{const d0=gxOf(s.id);return btn(d0>GX_STEPS?(S?"군주에게 맞서기":"보스와 싸우기"):d0===GX_STEPS?"심부로 (보스)":"심부로 나아가기 ("+d0+"/"+GX_STEPS+")",()=>wrap(gateStep),"pri full",{style:"margin-top:8px"})})()));try{gnBox(v,s.id,Math.min(gxOf(s.id),GX_STEPS+1))}catch(e){}return true}
+  inB()?btn("전투 복귀",()=>{tab="battle";render(true)},"pri full",{style:"margin-top:8px"}):battle&&battle.st==="on"&&bHere(battle)&&canJ(battle)?btn("파티 전투에 합류",()=>wrap(joinBattle),"pri full",{style:"margin-top:8px"}):S&&sPrepOn()?sPrepBox(s):(()=>{const d0=gxOf(s.id);return btn(d0>GX_STEPS?(S?"군주에게 맞서기":"보스와 싸우기"):d0===GX_STEPS?"심부로 (보스)":"심부로 나아가기 ("+d0+"/"+GX_STEPS+")",()=>wrap(gateStep),"pri full",{style:"margin-top:8px"})})()));return true}
 /* ===== 2026-12-01 게이트 쪽지: 지금 구간에 쪽지를 남기면 같은 게이트에 들어온 다른 헌터가 같은 구간에서 봄 (게이트가 닫히면 함께 사라짐 · 한 구간에 한 사람 1장 · 60자) ===== */
 const GN={},GN_MAX=60;let gnDraft="";
 const gnZone=d=>d<=0?"입구":d>GX_STEPS?"심부":d+"구간";
-function gnLoad(id){if(GN[id]||!db)return;GN[id]={busy:1,L:[]};db.collection("gnote").where("g","==",id).limit(60).get().then(q=>{GN[id]={L:q.docs.map(x=>Object.assign({id:x.id},x.data())).sort((a,b)=>a.t-b.t)};if(me&&me.sg===id)rq()}).catch(()=>{GN[id]={L:[],err:1}})}
-function gnBox(v,id,d){if(!id||id==="sv")return;gnLoad(id);const G=GN[id]||{L:[]},here=G.L.filter(n=>n.d===d),mine=here.find(n=>n.by===uid);
- const box=h("div",{c:"card gnote"},h("div",{c:"row sb",style:"align-items:baseline"},h("h3",{t:"남겨진 쪽지 · "+gnZone(d)}),h("span",{c:"xs mt",t:G.busy?"불러오는 중…":here.length+"장"})));
+function gnLoad(id){if(GN[id]||!db)return;GN[id]={busy:1,L:[]};db.collection("gnote").where("g","==",id).limit(200).get().then(q=>{GN[id]={L:q.docs.map(x=>Object.assign({id:x.id},x.data())).sort((a,b)=>a.t-b.t)};/* 하루 지난 쪽지 · 답글은 지움 */const c=Date.now()-GN_TTL;GN[id].L.filter(n=>(n.t||0)<=c).slice(0,40).forEach(n=>db.doc("gnote/"+n.id).delete().catch(()=>{}));rq()}).catch(()=>{GN[id]={L:[],err:1}})}
+/* 2026-12-02 지역 쪽지: 하루(24시간) 뒤 사라짐 · 답글 가능 (60자) · 이름은 남지 않음 (내 쪽지만 「내 쪽지」 표시) */
+const GN_TTL=864e5;let gnRe=null,gnReDraft="";
+const gnLive=G=>{const c=Date.now()-GN_TTL;return G.L.filter(n=>(n.t||0)>c)};
+function gnBox(v,id,d){if(!id||id==="sv")return;gnLoad(id);const G=GN[id]||{L:[]},L=gnLive(G),here=L.filter(n=>n.d===d&&!n.p),mine=here.find(n=>n.by===uid);
+ const reps=pid=>L.filter(n=>n.p===pid).sort((a,b)=>a.t-b.t);
+ const box=h("div",{c:"card gnote"},h("div",{c:"row sb",style:"align-items:baseline"},h("h3",{t:"남겨진 쪽지 · "+(d==="R"?REG[me.loc].n:typeof d==="string"?spotName(me.loc,d):gnZone(d))}),h("span",{c:"xs mt",t:G.busy?"불러오는 중…":here.length+"장 · 하루 뒤 사라짐"})));
  if(!here.length&&!G.busy)box.append(h("p",{c:"xs mt",t:"쪽지 작성하기."}));
- here.slice(-8).forEach(n=>box.append(h("div",{c:"gnr"},h("p",{c:"sm",t:"“"+n.text+"”"}),h("div",{c:"xs mt"},(n.name||"?")+" 헌터",(n.by===uid||canGM)?h("button",{c:"plink",type:"button",t:"지우기",style:"margin-left:8px",onclick:()=>wrap(()=>gnDel(id,n))}):null))));
- if(!mine){const inp=h("input",{autocomplete:"off",maxlength:GN_MAX,placeholder:"예) 이 앞 보스 불 속성 · 회복약 챙기세요",value:gnDraft,oninput:e=>{gnDraft=e.target.value}});
+ here.slice(-8).forEach(n=>{const R=reps(n.id),row=h("div",{c:"gnr"},h("p",{c:"sm",t:"“"+n.text+"”"}),
+   h("div",{c:"xs mt"},n.by===uid?h("span",{c:"gnme",t:"내 쪽지"}):null,h("span",{t:(n.by===uid?" · ":"")+ago(n.t)}),h("button",{c:"plink",type:"button",t:gnRe===n.id?"답글 닫기":"답글"+(R.length?" "+R.length:""),style:"margin-left:8px",onclick:()=>{gnRe=gnRe===n.id?null:n.id;gnReDraft="";render(true)}}),
+    (n.by===uid||canGM)?h("button",{c:"plink",type:"button",t:"지우기",style:"margin-left:8px",onclick:()=>wrap(()=>gnDel(id,n))}):null));
+  if(R.length)row.append(h("div",{c:"gnreps"},...R.map(x=>h("div",{c:"gnrp"},h("span",{c:"sm",t:"↳ "+x.text}),h("small",{c:"xs mt",t:" · "+(x.by===uid?"내 답글 · ":"")+ago(x.t)}),(x.by===uid||canGM)?h("button",{c:"plink",type:"button",t:"지우기",style:"margin-left:6px",onclick:()=>wrap(()=>gnDel(id,x))}):null))));
+  if(gnRe===n.id){const ri=h("input",{autocomplete:"off",maxlength:GN_MAX,placeholder:"답글 (60자)",value:gnReDraft,oninput:e=>{gnReDraft=e.target.value}});row.append(h("div",{c:"row",style:"gap:6px;margin-top:4px"},ri,btn("달기",()=>wrap(()=>gnAdd(id,d,ri.value,n.id)),"pri sm")))}
+  box.append(row)});
+ if(!mine){const inp=h("input",{autocomplete:"off",maxlength:GN_MAX,placeholder:"예) 심부 의태종 불 속성 · 회복약 챙기세요",value:gnDraft,oninput:e=>{gnDraft=e.target.value}});
   box.append(h("div",{c:"row",style:"gap:6px;margin-top:6px"},inp,btn("남기기",()=>wrap(()=>gnAdd(id,d,inp.value)),"pri sm")))}
- else box.append(h("p",{c:"xs mt",style:"margin-top:4px",t:"이 구간에는 이미 쪽지를 남겼습니다"}));
+ else box.append(h("p",{c:"xs mt",style:"margin-top:4px",t:d==="R"?"이 지역에는 이미 쪽지를 남겼습니다":"이 구간에는 이미 쪽지를 남겼습니다"}));
  v.append(box)}
-async function gnAdd(id,d,t){t=(t||"").replace(/\s+/g," ").trim().slice(0,GN_MAX);if(!t)return toast("쪽지 내용을 적어 주십시오");const G=GN[id];if(G&&G.L.some(n=>n.d===d&&n.by===uid))return toast("이 구간에는 이미 쪽지를 남겼습니다");
- const o={g:id,d,text:t,by:uid,name:me.name,t:Date.now()};const r=await db.collection("gnote").add(o);(GN[id]||(GN[id]={L:[]})).L.push(Object.assign({id:r.id},o));gnDraft="";toast("쪽지를 남겼습니다 · 이 게이트에 들어온 다른 헌터가 볼 수 있습니다");render(true)}
-async function gnDel(id,n){await db.doc("gnote/"+n.id).delete();const G=GN[id];if(G)G.L=G.L.filter(x=>x.id!==n.id);toast("쪽지를 지웠습니다");render(true)}
+async function gnAdd(id,d,t,pid){t=(t||"").replace(/\s+/g," ").trim().slice(0,GN_MAX);if(!t)return toast(pid?"답글 내용을 적어 주십시오":"쪽지 내용을 적어 주십시오");const G=GN[id];
+ if(!pid&&G&&gnLive(G).some(n=>n.d===d&&!n.p&&n.by===uid))return toast(d==="R"?"이 지역에는 이미 쪽지를 남겼습니다":"이 구간에는 이미 쪽지를 남겼습니다");
+ const o={g:id,d,text:t,by:uid,t:Date.now()};if(pid)o.p=pid;const r=await db.collection("gnote").add(o);(GN[id]||(GN[id]={L:[]})).L.push(Object.assign({id:r.id},o));
+ if(pid){gnReDraft="";toast("답글을 달았습니다")}else{gnDraft="";toast("쪽지를 남겼습니다 · 이 지역에 온 다른 헌터가 볼 수 있습니다")}render(true)}
+async function gnDel(id,n){await db.doc("gnote/"+n.id).delete();const G=GN[id];if(G){const kids=G.L.filter(x=>x.p===n.id);G.L=G.L.filter(x=>x.id!==n.id&&x.p!==n.id);kids.forEach(x=>{if(x.by===uid||canGM)db.doc("gnote/"+x.id).delete().catch(()=>{})})}toast(n.p?"답글을 지웠습니다":"쪽지를 지웠습니다");render(true)}
 /* 게이트에서 나가기: 맨 위 오른쪽 · 두 번 눌러야 나감 (나아가기 버튼과 떨어뜨려 실수 방지) */
 let gxArm=0;
 function gxExitBtn(){const armed=Date.now()-gxArm<3000;return btn(armed?"한 번 더 누르면 나갑니다":"게이트에서 나가기",()=>{if(Date.now()-gxArm>=3000){gxArm=Date.now();render(true);setTimeout(()=>{if(Date.now()-gxArm>=3000)render(true)},3100);return}gxArm=0;const id=me.sg;return upd({sg:null}).then(()=>{gLeaveMark(id);toast("원래 자리로 돌아왔습니다 · 제압 전 이탈로, 제압 보상은 받을 수 없습니다")})},"sm bflee")}
