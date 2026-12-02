@@ -803,8 +803,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="1.9";
-const BUILD="20261202141000";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="2.0";
+const BUILD="20261202165500";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -6095,7 +6095,9 @@ function nqText(q,k){const W=NQ_WHO[q.w]||NQ_WHO[0],I=(IT[q.it]||{}).n||q.it||""
 function nqMake(d,force){const sd=hsh(d*131+(uid||"").split("").reduce((a,c)=>a+c.charCodeAt(0),0));if(force==null&&sd>=NQ_P)return null;
  const W=force!=null?force:Math.floor(hsh(d*7+3+sd*1e3)*NQ_WHO.length)%NQ_WHO.length,L=nqItems(me.lv||1),it=NQ_WHO[W].card?null:L[Math.floor(hsh(d*11+sd*977)*L.length)%L.length],n=NQ_WHO[W].card?1:3+Math.floor(hsh(d*13+sd*31)*4),
   rew=Math.round(((NQ_WHO[W].card?5:n*Math.max(15,sellP(it)||15))*4+150+(me.lv||1)*10)/10)*10;
- return{d,w:W,it,n,rew,st:"open",t:Date.now(),c:"wait",at:Date.now()+(force!=null?2000:(30+Math.floor(hsh(d*17+sd*7)*90))*1000)}}
+ return{d,w:W,it,n,rew,st:"open",t:Date.now(),c:"wait",at:force!=null?Date.now()+2000:nqAt(d,sd)}}
+/* 2026-12-02 전화 오는 시각은 사람마다 제각각: 그날(한국 시간) 오전 8시 ~ 밤 11시 30분 사이 무작위 · 그 시각에 접속해 있지 않으면 다음에 접속했을 때 (그날 안에) */
+function nqAt(d,sd){const d0=d*864e5-9*3600e3,now=Date.now(),a=Math.max(now+180e3,d0+8*3600e3),b=d0+23.5*3600e3;if(a>=b)return now+180e3;return Math.round(a+hsh(d*29+sd*1e4+7)*(b-a))}
 let nqBusy=0;
 function nqTick(){if(!me||nqBusy||(me.lv||1)<NQ_LV)return;const d=kday(Date.now());
  if(me.nq&&me.nq.d===d){const q=me.nq;if(q.c==="wait"&&q.st==="open"&&Date.now()>=q.at&&call.st==="idle"&&!inB()&&!inGateNow()&&document.visibilityState!=="hidden")nqRing();return}
