@@ -802,17 +802,16 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-const BUILD="20261202121000";
-/* 2026-12-02 자동 업데이트: 3분마다 (그리고 화면으로 돌아올 때) 새 버전이 올라왔는지 확인 → 전투 · 통화 · 글 쓰는 중이 아니면 알아서 새로고침 */
-(()=>{if(location.protocol==="file:")return;let pend=false,last=0;
- const busy=()=>{try{if(typeof inB==="function"&&inB())return 1;if(typeof rdIn==="function"&&rdIn())return 1;if(typeof pvpCur==="function"&&pvpCur())return 1;if(typeof call!=="undefined"&&call&&call.st&&call.st!=="idle")return 1;
-   const a=document.activeElement;if(a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT")&&a.value)return 1}catch(e){}return 0};
- const go=()=>{if(!pend)return;if(busy())return;try{sessionStorage.setItem("ember_upd",BUILD)}catch(e){}location.reload()};
- const chk=async()=>{const now=Date.now();if(now-last<60e3)return go();last=now;
-  try{const r=await fetch(location.pathname+"?v="+now,{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/const BUILD="(\d+)"/);
-   if(m&&m[1]>BUILD){if(!pend){pend=true;try{if(busy())toast("새 버전이 올라왔습니다 · 전투나 통화가 끝나면 자동으로 새로고침됩니다")}catch(e){}}go()}}catch(e){}};
- setInterval(chk,180e3);setInterval(go,15e3);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});setTimeout(chk,30e3);
- window.addEventListener("load",()=>{try{if(sessionStorage.getItem("ember_upd")){sessionStorage.removeItem("ember_upd");setTimeout(()=>{try{toast("새 버전으로 업데이트되었습니다")}catch(e){}},2500)}}catch(e){}})})();
+const BUILD="20261202121500";
+/* 2026-12-02 업데이트 안내 (수동): 새 버전이 올라오면 화면 아래에 [새로고침] 안내만 띄움 · 저절로 새로고침하지 않음 */
+(()=>{if(location.protocol==="file:")return;let shown="",last=0;
+ const bar=v=>{if(shown===v)return;shown=v;let b=document.getElementById("updbar");if(b)b.remove();b=document.createElement("div");b.id="updbar";
+  b.innerHTML='<span>새 버전이 올라왔습니다</span>';const r=document.createElement("button");r.type="button";r.textContent="새로고침";r.onclick=()=>location.reload();
+  const x=document.createElement("button");x.type="button";x.className="ux";x.textContent="나중에";x.onclick=()=>b.remove();b.append(r,x);document.body.append(b)};
+ const chk=async()=>{const now=Date.now();if(now-last<60e3)return;last=now;
+  try{const r=await fetch(location.pathname+"?v="+now,{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/const BUILD="(\d+)"/);if(m&&m[1]>BUILD)bar(m[1])}catch(e){}};
+ setInterval(chk,180e3);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});setTimeout(chk,30e3);
+ const st=document.createElement("style");st.textContent="#updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:9500;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border:1px solid var(--ac);border-radius:10px;background:var(--sf,#111);color:var(--tx,#fff);font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.5);white-space:nowrap}#updbar button{font:inherit;font-size:12px;padding:5px 10px;border-radius:7px;border:1px solid var(--ac);background:var(--ac);color:var(--onac,#fff);cursor:pointer}#updbar .ux{background:transparent;color:var(--mt,#aaa);border-color:var(--ln,#444)}";document.head.append(st)})();
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
