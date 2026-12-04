@@ -772,6 +772,7 @@ body>#ptab:not(.free){height:82px}body>#rtab:not(.free){height:70px;top:calc(33%
 .phed{position:relative;overflow:hidden;border:1px solid var(--ac);border-radius:6px;background:#000;touch-action:none;cursor:grab}.phedc{position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.45);outline:1px dashed rgba(255,255,255,.5)}
 .ntbl .ntbt2{white-space:pre-line}.ntbl .ntimg{display:block;max-width:100%;max-height:70vh;margin:10px auto;border-radius:6px;cursor:zoom-in}.ned{display:flex;flex-direction:column;gap:8px}.nedb{border:1px dashed var(--bd);border-radius:6px;padding:6px}.nedb .ntimg{display:block;max-width:100%;max-height:260px;margin:6px auto 0;border-radius:4px}.nedb textarea{width:100%;box-sizing:border-box;margin-top:4px}
 html.ios{overflow:hidden;overscroll-behavior:none;touch-action:manipulation}html.ios body{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;overscroll-behavior:none}
+.phrh{display:flex;align-items:baseline;gap:6px;width:100%;margin:14px 0 4px;padding:8px 0;border:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:none;color:var(--ac2);text-align:left;font:inherit;cursor:pointer}.phrh.off{cursor:default}.phrh>.grow{flex:1}
 </style></head>
 <body>
 <div id="auth"><div class="acard"><p class="mt sm" style="text-align:center">연결 중…</p></div></div>
@@ -808,8 +809,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.0";
-const BUILD="20261204210000";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.1";
+const BUILD="20261204212500";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1531,7 +1532,7 @@ let resetDoc=null,resetArm=false,lastTab=null,tab="main",gsub="info",msub="info"
 let ocBack=null,chatHub=false,hubTab="wc",hubDm=null,hubGrp=null,hubNew=false,hubAdd=false;
 let ld={},cds={},gcd=0,settling=false,arr=false,mt=false,bk=null,bunsub=null,pendPhoto=null,pendSrc=null,pendEnc=null,phoneOn=false,gform={name:"",sel:[]};
 let cr={name:"",role:"tank",pts:[0,0,0,0,0,0,0],ok:false,attr:null};
-let redArm=false,doseArm=false;
+let redArm=false,doseArm=false,phrOpen=false;
 let rm=null,online=new Set(),T0=Date.now();let peerSet=new Set();
 /* 숨김 상태인 운영자 캐릭터도 같은 파티·길드원에게는 접속 중으로 잡힘 (통화·PCHAT·게이트 동행용) */
 function calcOnline(){const o=new Set(peerSet);try{const g=typeof window.__gmPeer==="function"?window.__gmPeer():null;if(g&&me&&chars[g]){const p=me.party&&parties[me.party],gd=me.guild&&guilds[me.guild];if(p&&p.members.includes(g)||gd&&gd.members.includes(g))o.add(g)}}catch(e){}const ch=o.size!==online.size||[...o].some(x=>!online.has(x));online=o;return ch}
@@ -2028,15 +2029,19 @@ function facility(sp){
   else if(t==="dlv")shopDlv(box,row);
   else if(t==="furn"){/* 가구점: 위에서 이미 그림 · 제작 목록은 「제작」 탭에만 */}
   else crPanel(box,row)}
- else if(sp==="clinic"){const c=cur(me),mh=maxHp(me),hc=Math.ceil((mh-c.hp)*.6)+10,rest=1000;box.append(wal);const t=subs("clinic",[["care","진료"],["med","약품"]]);
-  if(t==="med"){HPOTS.concat([["mpot",MPOT_P]]).concat(Object.entries(CLN_SHOP)).forEach(([id,p])=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:IT[id].d+" · 개당 "+won(p)+"환"+((me.inv[id]||0)?" · 보유 "+me.inv[id]:"")})),qtyBuy(id,p))));
-   box.append(h("div",{c:"sm",style:"margin:14px 0 2px;color:var(--ac2)",t:"조제"}),h("div",{c:"xs mt",style:"margin-bottom:4px",t:"재료를 모아 직접 만들 수 있습니다"}));
+ else if(sp==="clinic"){const c=cur(me),mh=maxHp(me),hc=Math.ceil((mh-c.hp)*.6)+10,rest=1000;box.append(wal);const t=subs("clinic",[["care","진료"],["med","약품"],["mix","조제"]]);
+  if(t==="mix"){/* 2026-12-04 조제를 탭으로 · 약사 조제는 접고 펴기 (약사만) · 만들 수 있는 레벨이 된 조제법만 */
+   box.append(h("div",{c:"sm",style:"margin:2px 0 2px;color:var(--ac2)",t:"조제"}),h("div",{c:"xs mt",style:"margin-bottom:4px",t:"재료를 모아 직접 만들 수 있습니다"}));
    Object.entries(MED_RC).forEach(([id,need])=>{const ok=Object.keys(need).every(k=>haveM(k)>=need[k]);box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs "+(ok?"ok":"mt"),t:Object.entries(need).map(([k,q])=>IT[k].n+" "+haveM(k)+"/"+q).join(" · ")})),btn("조제",()=>craft(id),"pri sm",{disabled:!ok})))});
-   box.append(h("div",{c:"sm",style:"margin:14px 0 2px;color:var(--ac2)",t:"약사 조제 (힐러 · 약사 직업)"}),h("div",{c:"xs mt",style:"margin-bottom:4px",t:jobOf("c")==="pharm"?"약사 Lv"+jobLv("c")+" · 고급 Lv10 · 희귀 Lv20 · 전설 Lv30부터 만들 수 있습니다":"약사 직업(힐러만)이 있어야 만들 수 있습니다 · 내 정보 → 직업"}));
-   Object.entries(PHR).forEach(([id,x])=>{const jl=jobOf("c")==="pharm"?jobLv("c"):0,lvOk=jl>=JREQ[x.r],ok=lvOk&&Object.keys(x.need).every(k=>haveM(k)>=x.need[k]);box.append(row(h("div",{c:"grow"},h("b",{c:"sm",style:"color:"+RAR[x.r].c,t:"["+RAR[x.r].n+"] "+IT[id].n}),h("div",{c:"xs "+(ok?"ok":"mt"),t:(lvOk?"":"약사 Lv"+JREQ[x.r]+" 필요 · ")+Object.entries(x.need).map(([k,q])=>IT[k].n+" "+haveM(k)+"/"+q).join(" · ")+" · "+IT[id].d})),btn("조제",()=>wrap(()=>craftP(id)),"pri sm",{disabled:!ok})))});
+   const isPh=me.role==="healer"&&jobOf("c")==="pharm";
+   if(!isPh)box.append(h("div",{c:"phrh off"},h("b",{t:"약사 조제"}),h("span",{c:"xs mt",t:" · 힐러 전용 직업."})));
+   else{const jl=jobLv("c"),L=Object.entries(PHR).filter(([id,x])=>jl>=JREQ[x.r]);box.append(h("button",{c:"phrh",type:"button",onclick:()=>{phrOpen=!phrOpen;render(true)}},h("b",{t:"약사 조제"}),h("span",{c:"xs mt grow",t:" · 약사 Lv"+jl+" · "+L.length+"종"}),h("span",{c:"xs mt",t:phrOpen?"접기 ▲":"펼치기 ▼"})));
+    if(phrOpen){if(!L.length)box.append(h("p",{c:"xs mt",t:"아직 만들 수 있는 조제법이 없습니다. (고급 Lv10 · 희귀 Lv20 · 전설 Lv30)"}));
+     L.forEach(([id,x])=>{const ok=Object.keys(x.need).every(k=>haveM(k)>=x.need[k]);box.append(row(h("div",{c:"grow"},h("b",{c:"sm",style:"color:"+RAR[x.r].c,t:"["+RAR[x.r].n+"] "+IT[id].n}),h("div",{c:"xs "+(ok?"ok":"mt"),t:Object.entries(x.need).map(([k,q])=>IT[k].n+" "+haveM(k)+"/"+q).join(" · ")+" · "+IT[id].d})),btn("조제",()=>wrap(()=>craftP(id)),"pri sm",{disabled:!ok})))})}}}
+  if(t==="med"){HPOTS.concat([["mpot",MPOT_P]]).concat(Object.entries(CLN_SHOP)).forEach(([id,p])=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:IT[id].d+" · 개당 "+won(p)+"환"+((me.inv[id]||0)?" · 보유 "+me.inv[id]:"")})),qtyBuy(id,p))));
    box.append(h("div",{c:"sm",style:"margin:14px 0 2px;color:var(--ac2)",t:"치료제 구매"}))}
   if(t==="med")Object.entries(MED_SHOP).forEach(([id,p])=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:IT[id].d+((me.inv[id]||0)?" · 보유 "+me.inv[id]:"")})),h("span",{c:"sm gold",t:won(p)}),btn("구매",()=>buy(id,p),"sm"))));
-  else{box.append(h("div",{c:"sm",style:"margin:2px 0 2px;color:var(--ac2)",t:"치료"}),
+  else if(t==="care"){box.append(h("div",{c:"sm",style:"margin:2px 0 2px;color:var(--ac2)",t:"치료"}),
    row(h("div",{c:"grow"},h("b",{c:"sm",t:"HP 치료"}),h("div",{c:"xs mt",t:"HP를 모두 회복 ("+Math.round(c.hp)+" / "+mh+")"})),btn(hc+" 환",()=>clinic("heal",hc),"sm",{disabled:c.hp>=mh})),
    h("div",{c:"sm",style:"margin:14px 0 2px;color:var(--ac2)",t:"부상 · 질병"}));const L=ailList(me);if(!L.length)box.append(h("p",{c:"sm mt",t:"치료가 필요한 부상이나 질병이 없습니다."}));
    L.forEach(k=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:AIL[k].n}),h("div",{c:"xs mt",t:AIL[k].d})),btn("진료 "+won(AIL[k].cl)+"환",()=>clinicCure(k),"sm"))));
