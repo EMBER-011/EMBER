@@ -808,8 +808,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="3.3";
-const BUILD="20261203173000";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.0";
+const BUILD="20261204210000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1235,7 +1235,7 @@ const AIL={bleed:{n:"열상",d:"출혈 · HP 자연 회복 멈춤 · 최대 HP -
  infect:{n:"감염",d:"상처 감염으로 고열 · 최대 HP -15% · 에너지 회복 절반",cure:"항생제 · 치료소",cl:50},
  cold:{n:"감기",d:"몸살 · 에너지 회복 -30% · 최대 MP -10%",cure:"해열제 · 1시간 뒤 자연 회복",nat:36e5,cl:50}};
 /* 약물과다 (정신적 증상 · 치료 불가) */
-const OD=["환통","환청","환시","이명","감각과민"],ODE={환통:"명중률·민첩·공격력 하락",환청:"명중률·민첩·공격력 상승 · 높은 확률로 아군이나 자신을 공격",환시:"명중률·민첩·공격력 상승 · 높은 확률로 아군이나 자신을 공격",이명:"명중률·민첩·공격력 하락 · 가끔 자신을 공격 · 가끔 5초간 공격 불가",감각과민:"명중률·민첩·공격력 하락 · 가끔 자신을 공격"};
+const OD=["환통","환청","환시","이명","감각과민"],ODE={환통:"명중률·민첩·공격력 하락",환청:"명중률·민첩·공격력 상승 · 받는 피해 +12%",환시:"명중률·민첩·공격력 상승 · 받는 피해 +12%",이명:"명중률·민첩·공격력 하락 · 확률적으로 스스로를 공격 · 확률적으로 2초 동안 공격 불가",감각과민:"명중률·민첩·공격력 하락 · 확률적으로 스스로를 공격"};
 const DOSE_NEED={F:10,E:15,D:25,C:40,B:60};
 const SYR="M15.2 3.3l5.5 5.5M18 6l-2.6 2.6M13.6 6.2l4.2 4.2M14.8 7.4L6.6 15.6l-1.7.3.3-1.7 8.2-8.2M5.2 15.6l-.9 2.2 1.9 1.9 2.2-.9M4.3 19.7L2.2 21.8M11.3 9.5l1.2 1.2M9.6 11.2l1.2 1.2M7.9 12.9l1.2 1.2";
 const ELM_ADV=1.1;/* 유리한 속성에게 주는 피해 배율 */
@@ -1250,7 +1250,7 @@ const IT={scrap:{n:"고철"},wire:{n:"전선"},cloth:{n:"천 조각"},water:{n:"
  ring1:{n:"녹슨 반지",slot:"acc",atk:2},neck1:{n:"방진 목걸이",slot:"acc",def:2},
  pipe:{n:"쇠파이프",slot:"main",atk:4},sword:{n:"고철 검",slot:"main",atk:6},rifle:{n:"전지 소총",slot:"main",atk:12},
  shield1:{n:"판자 방패",slot:"sub",def:3},pickaxe:{n:"곡괭이",slot:"sub",atk:1,tool:"mine",d:"보조 장비에 착용하면 채광할 수 있습니다"},axe:{n:"도끼",slot:"sub",atk:1,tool:"wood",d:"보조 장비에 착용하면 벌목할 수 있습니다"},dagger:{n:"보조 단검",slot:"sub",atk:2},
- eb0k14:{n:"EB-0K14",dose:1,bound:1,d:"출처 불명의 주사 앰플. 맞을수록 각성 등급이 오른다는 불법 약물 · 거래 불가(귀속) · S등급은 될 수 없음 · 50회부터 약물과다 (증상 하나 2시간 · 그 뒤로 발작 위험)"},
+ eb0k14:{n:"EB-0K14",dose:1,bound:1,d:"출처 불명의 주사 앰플. 맞을수록 각성 등급이 오른다는 불법 약물 · 거래 불가(귀속) · 50회부터 약물과다 (증상 하나 2시간)"},
  med_pk:{n:"진통제",med:"pk",d:"극심한 통증을 없애고 30분 동안 골절·염좌 증상을 절반으로 줄임"},med_fever:{n:"해열제",med:["cold"],d:"감기 치료"},
  med_gauze:{n:"지혈 붕대",med:["bleed"],d:"열상(출혈) 치료"},med_wrap:{n:"압박 붕대",med:["sprain"],d:"염좌 치료"},med_burn:{n:"화상 연고",med:["burn"],d:"화상 치료"},
  med_anti:{n:"항독 혈청",med:["poison"],d:"중독 치료"},med_abx:{n:"항생제",med:["infect"],d:"감염 치료"},med_splint:{n:"부목",med:"splint",d:"골절 부위 고정 · 골절 증상 절반 · 30분 뒤 회복"},
@@ -1554,8 +1554,8 @@ function eff(c){const now=Date.now(),on=k=>ailOn(c,k),pk=(c&&c.pk||0)>now,hf=x=>
  if(on("poison")){hp-=.08;hreg=0}if(on("infect")){hp-=.15;ereg*=.5}if(on("cold")){ereg*=.7;mp-=.1}
  /* 약물과다: 환통=약화 · 환시/환청=강화+높은 확률 아군·자신 공격 · 감각과민=약화+자해 · 이명=감각과민+5초 공격 불가 */
  if(c&&c.rmpd&&c.rmpd.u>now)miss+=.12;
- [...new Set(odState(c).map(o=>o.k).concat(rmpSym(c)))].forEach(k=>{if(k==="환시"||k==="환청"){miss-=.08;st[2]+=.2;atk*=1.25;cf=1-(1-cf)*(1-.35)}else{miss+=.08;st[2]-=.2;atk*=.85;if(k!=="환통")sh=1-(1-sh)*(1-.15);if(k==="이명")stn=.2}});
- return{hp:Math.max(.4,hp),mp:Math.max(.4,mp),st:st.map(x=>Math.max(.3,x)),miss:Math.max(-.15,miss),cdm,vul,hreg,ereg,atk,cf:Math.min(.6,cf),sh:Math.min(.45,sh),stn:Math.min(.45,stn)}}
+ [...new Set(odState(c).map(o=>o.k).concat(rmpSym(c)))].forEach(k=>{/* 2026-12-04 조정: 환시 · 환청은 아군 공격 대신 받는 피해 +12% · 자해 하나 1.5% · 둘 3% · 이명 10% 2초 */if(k==="환시"||k==="환청"){miss-=.08;st[2]+=.2;atk*=1.25;vul+=.12}else{miss+=.08;st[2]-=.2;atk*=.85;if(k!=="환통")sh+=.015;if(k==="이명")stn=.1}});
+ return{hp:Math.max(.4,hp),mp:Math.max(.4,mp),st:st.map(x=>Math.max(.3,x)),miss:Math.max(-.15,miss),cdm,vul,hreg,ereg,atk,cf:Math.min(.6,cf),sh:Math.min(.03,sh),stn:Math.min(.1,stn)}}
 const es=(c,i)=>{const r=rawS(c,i);if(!(c.ail||c.od||c.pk||c.rmpd))return r;const m=eff(c).st[i];return m==null?r:Math.round(r*m)};
 const ssum=c=>c.s.reduce((a,b)=>a+b,0);
 const maxHp=c=>Math.max(1,Math.round(((60+c.lv*10+es(c,0)*6)*gdef(c)*rmul(c,"hp")+eqStat(c,"hp"))*(c.ail||c.od?eff(c).hp:1))),maxMp=c=>Math.round((30+es(c,3)*5+c.lv*2+eqStat(c,"mp"))*(c.ail||c.od?eff(c).mp:1));
@@ -2040,8 +2040,7 @@ function facility(sp){
    row(h("div",{c:"grow"},h("b",{c:"sm",t:"HP 치료"}),h("div",{c:"xs mt",t:"HP를 모두 회복 ("+Math.round(c.hp)+" / "+mh+")"})),btn(hc+" 환",()=>clinic("heal",hc),"sm",{disabled:c.hp>=mh})),
    h("div",{c:"sm",style:"margin:14px 0 2px;color:var(--ac2)",t:"부상 · 질병"}));const L=ailList(me);if(!L.length)box.append(h("p",{c:"sm mt",t:"치료가 필요한 부상이나 질병이 없습니다."}));
    L.forEach(k=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:AIL[k].n}),h("div",{c:"xs mt",t:AIL[k].d})),btn("진료 "+won(AIL[k].cl)+"환",()=>clinicCure(k),"sm"))));
-   if(L.includes("fracture"))box.append(h("div",{style:"height:8px"}),redBtn());
-   box.append(h("p",{c:"xs mt",style:"margin:8px 0 0",t:"약물과다 같은 정신적 증상은 치료소에서 치료할 수 없습니다. 약품 탭의 약으로 직접 치료할 수도 있습니다."}))}}
+   box.append(h("p",{c:"xs mt",style:"margin:8px 0 0",t:"약물과다는 치료가 불가능합니다."}))}}
  else if(sp==="market"){needMarket();box.append(wal);const t=subs("market",[["shop","상점"],["sell","판매"],["mat","재료"],["seed","씨앗"],["ex","거래소"],["dlv","납품"]]);
   if(t==="seed"){box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"주택 마당 밭에 심습니다 · 밭을 눌러서 심고, 다 자라면 거둡니다 · 손재주가 높을수록 씨앗이 잘 돌아옵니다"}));Object.entries(SEED_SHOP).forEach(([id,p])=>{const k=id.slice(3),Q=CROPS[k];box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:(Q.g/36e5)+"시간 · 수확 "+(Q.y[0]===Q.y[1]?Q.y[0]+"개":Q.y[0]+"~"+Q.y[1]+"개")+" · "+IT["c_"+k].n+" 상점 판매가 "+sellP("c_"+k)+"환"})),h("span",{c:"sm gold",t:p}),qtyBuy(id,p)))})}
 
@@ -2078,11 +2077,14 @@ function qtyBuy(id,p,fn){const inp=h("input",{type:"number",min:1,max:999,value:
 async function buy(id,p,n){if(rmpBlock()||hospBlock())return;if(TOOLJ[id]&&jobOf("g")!==TOOLJ[id])return toast(GJOB[TOOLJ[id]].n+" 직업만 살 수 있습니다. · 내 정보 → 직업");n=n||1;const cost=p*n;if(me.tan<cost)return toast("환이 부족합니다");const inv={...me.inv};if(addInv(inv,id,n)<n)return toast("가방이 가득 찼습니다");await upd({inv,tan:me.tan-cost});toast(IT[id].n+" ×"+n+" 구매")}
 async function clinicCure(k){if(hospBlock())return;const cost=AIL[k].cl;if(me.tan<cost)return toast("환이 부족합니다");const A=clone(me.ail||{});delete A[k];if(k==="fracture")delete A.pain;await upd({ail:A,tan:me.tan-cost});toast(AIL[k].n+" 진료 완료 (-"+won(cost)+" 환)")}
 const redRate=c=>Math.min(.85,.2+(rawS(c,1)+rawS(c,0))*.012);
-function redBtn(){return btn(redArm?"정말로 도수정복을 시도하시겠습니까?":"도수정복 시도 · 성공률 "+Math.round(redRate(me)*100)+"% · HP -30%",async()=>{if(!redArm){redArm=true;render(true);return}redArm=false;await reduceFx()},redArm?"pri full":"full")}
+/* 2026-12-04 도수정복: 한 번 누르면 바로 시도 · 실패하면 350초 동안 다시 못 함 */const RED_CD=35e4,redLeft=()=>{const f=(me.ail||{}).fracture;return f&&f.rdT?Math.max(0,f.rdT-Date.now()):0};
+function redBtn(){const sub=h("small",{style:"display:block;font-weight:400;opacity:.8"}),lab=h("span",{}),b=h("button",{c:"full",type:"button",onclick:()=>wrap(async()=>{if(redLeft())return;closePop();await reduceFx()})},lab,sub);
+ const up=()=>{const w=redLeft();lab.textContent="도수정복";sub.textContent=w?"재시도 "+Math.ceil(w/1000)+"초":"성공률 "+Math.round(redRate(me)*100)+"%";b.disabled=!!w;b.classList.toggle("pri",!w);return w};
+ if(up()){const iv=setInterval(()=>{if(!b.isConnected||!up())clearInterval(iv)},1000)}return b}
 async function reduceFx(){if(inB())return toast("전투 중에는 할 수 없습니다");if(!ailOn(me,"fracture"))return toast("골절이 없습니다");
  const A=clone(me.ail||{}),now=Date.now(),c=cur(me),mh=maxHp(me),ok=rf()<redRate(me),hp=Math.max(1,Math.round(c.hp-mh*.3));
- if(ok)delete A.fracture;else A.pain={t:now,u:now+36e5};
- await upd({ail:A,hp});toast(ok?"도수정복 성공! 어긋난 뼈를 맞췄다 · HP -30%":"도수정복 실패… 극심한 통증 (1시간 · 행운 하락) · HP -30%")}
+ if(ok)delete A.fracture;else{A.pain={t:now,u:now+36e5};A.fracture=Object.assign({},A.fracture,{rdT:now+RED_CD})}
+ await upd({ail:A,hp});toast(ok?"도수정복 성공! 어긋난 뼈를 맞췄다 · HP -30%":"도수정복 실패… 극심한 통증 (1시간 · 행운 하락) · HP -30% · 350초 뒤 재시도할 수 있다")}
 async function useMed(k){if(rmpBlock()||hospBlock())return;if(inB())return toast("전투 중에는 사용할 수 없습니다");const i=IT[k],inv={...me.inv};if(!inv[k])return;const A=clone(me.ail||{}),now=Date.now(),on=x=>ailOn(me,x),p={};
  if(i.med==="pk"){if(!on("pain")&&!on("fracture")&&!on("sprain"))return toast("가라앉힐 통증이 없습니다");delete A.pain;p.pk=now+18e5}
  else if(i.med==="splint"){if(!on("fracture"))return toast("골절이 없습니다");if(A.fracture.sp)return toast("이미 부목으로 고정했습니다");A.fracture.sp=1;A.fracture.u=now+18e5}
@@ -2831,7 +2833,7 @@ function useSk(sk){
    if(cn>=100&&rf()<.25){const al=Object.values(b.mem).filter(x=>x.hp>0),tg=al[ri(al.length)],dd=Math.max(1,Math.round(m.pw*sk.m*.4));tg.hp=Math.max(0,tg.hp-dd);lg(b,jo(m.n)+" 오염으로 인해 "+(tg===m?"자신을":eul(tg.n))+" 공격! "+dd+" 피해");if(!Object.values(b.mem).some(x=>x.hp>0)){b.st="lost";lg(b,"전원 쓰러졌다…")}return}
    const hitX=(tg,why)=>{const dd=Math.max(1,Math.round(m.pw*sk.m*.4));tg.hp=Math.max(0,tg.hp-dd);lg(b,jo(m.n)+" "+why+" "+(tg===m?"자신을":(w=>{const c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3?w+((c-0xAC00)%28?"을":"를"):w+"을(를)"})(tg.n))+" 공격! "+dd+" 피해");if(!Object.values(b.mem).some(x=>x.hp>0)){b.st="lost";lg(b,"전원 쓰러졌다…")}};
    if((m.stunT||0)>Date.now())return false;
-   if(m.stn&&rf()<m.stn){m.stunT=Date.now()+5000;lg(b,m.n+"의 귀를 찢는 이명에 순간적으로 휘청인다.");return}
+   if(m.stn&&rf()<m.stn){m.stunT=Date.now()+2000;lg(b,m.n+"의 귀를 찢는 이명에 순간적으로 휘청인다.");return}
    if(m.sh&&rf()<m.sh)return hitX(m,"감각이 폭주해");
    if(m.cf&&rf()<m.cf){const al=Object.values(b.mem).filter(x=>x.hp>0);return hitX(al[ri(al.length)],"환각에 사로잡혀")}
    dotTick(b,Date.now());if(b.st!=="on")return;
@@ -3811,7 +3813,8 @@ function tutSteps(){const role=me.role||"dealer",S=[];const ok=(t,el)=>S.push({t
  /* 메뉴 이동은 실제로 누르게: (휴대폰 화면) ☰ → 메뉴 항목 · (PC) 왼쪽 메뉴 항목 · 길드는 누르면 하위 메뉴가 열림 */
  const D=deskOn(),tClean=()=>{hidePhone();closeRadio();closePager();closeAsk();window.scrollTo(0,0)},
   menu=pre=>{if(!D)S.push({t:(pre||"")+"왼쪽 위 ☰ 버튼을 눌러 메뉴를 열어 주십시오.",el:()=>tq("#tmenu"),m:"press",init:()=>{tClean();navOpen(false)},done:()=>document.body.classList.contains("navo")})},
-  navSteps=(k,lab,pre)=>{menu(pre);S.push({t:(D?(pre||""):"")+(D?"왼쪽 ":"")+"메뉴에서 ["+lab+"]을(를) 눌러 주십시오.",el:()=>tq('#nav button[data-k="'+k+'"]'),m:"press",init:D?tClean:null,done:k==="guild"?()=>navG||tab==="guild":k==="me"?()=>navS||tab==="me":()=>tab===k})},
+  navSteps=(k,lab,pre)=>{menu(pre);S.push({t:(D?(pre||""):"")+(D?"왼쪽 ":"")+"메뉴에서 ["+lab+"]을(를) 눌러 주십시오.",el:()=>tq('#nav button[data-k="'+k+'"]'),m:"press",init:D?tClean:null,done:k==="guild"?()=>navG||tab==="guild":k==="me"?()=>navS||tab==="me":k==="eq"?()=>navE||tab==="eq":()=>tab===k});
+   /* 2026-12-04 내 정보도 하위 메뉴가 생겨 튜토리얼이 멈추던 것: 열린 하위 메뉴의 [내 정보]까지 누르게 */if(k==="eq"){S.push({t:"아래에 열린 [내 정보]를 눌러 주십시오.",el:()=>tq('#nav .nvs[data-sub="eq"][data-gv="info"]'),m:"press",init:()=>{navE=true;navGMark();if(!D&&!document.body.classList.contains("navo"))navOpen(true)},done:()=>tab==="eq"})}},
   navSub=(gv,lab,pre)=>{if(!D)menu(pre);S.push({t:(D?(pre||""):"")+"길드 아래에 열린 ["+lab+"]을(를) 눌러 주십시오.",el:()=>tq('#nav .nvs[data-sub="guild"][data-gv="'+gv+'"]'),m:"press",init:()=>{navG=true;navGMark()},done:()=>tab==="guild"&&gview===gv})};
  S.push({t:"각성하신 것을 축하드립니다.\n저희 '중앙헌터관리협회(CHMA)'에서 헌터의 빠른 적응을 돕고자 간단하게 안내를 드리고자 합니다.",m:"ok",init:()=>{tab="main";render(true)}});
  S.push({t:"메인 화면 — 운영자 게시판의 공지와, 오늘의 지역(날씨 · 봉쇄 · 시각)을 볼 수 있습니다. 메뉴는 "+(deskOn()?"왼쪽":"왼쪽 위 ☰ 버튼")+"에 있습니다.",el:()=>tq("#view .maing"),m:"ok",init:()=>{tab="main";render(true)}});
@@ -4155,11 +4158,11 @@ function statusLine(){const L=ailList(me),O=odState(me),d=me.dose||0,R=rmpD();if
  return w}
 function ailPop(k){const cl=btn("닫기",closePop,"full",{style:"margin-top:10px"});
  if(k==="_rmp"){if(!rmpD())return closePop();return openPop(h("div",{c:"h0",style:"color:var(--ac)",t:"폭주 후유증"}),h("p",{c:"sm",t:"S급 폭주의 후유증 · 이명 · 감각과민 · 골절 · 두통"}),h("p",{c:"xs mt",t:"남은 시간 "+hmT(rmpLeft())+" · 자동 채집 · 자동 전투 불가 (수동 게이트 제압 · 탐색 · 수동 전투는 가능)"}),h("p",{c:"sm",t:"치료: 격리실에 입원하면 30분마다 30분씩 줄어듭니다 (최대 2번 · 1시간). 줄일 수 있는 시간이 남아 있으면 오염도와 상관없이 입원할 수 있습니다."}),cl)}
- if(k==="_od"){const O=odState(me),d=me.dose||0;return openPop(h("div",{c:"h0",t:O.length?"약물과다":"EB-0K14 투약"}),...O.map(o=>h("p",{c:"sm",style:o.p?"color:var(--ac)":"",t:o.k+(o.p?" (영구)":" (일시)")+" — "+ODE[o.k]})),O.length?h("p",{c:"xs mt",t:"정신적 증상이라 치료할 수 없습니다. 일시 증상은 2시간 뒤 사라집니다."}):null,d?h("p",{c:"xs mt",t:"EB-0K14 누적 투약 "+d+"회 · "+doseNext(me)}):null,cl)}
+ if(k==="_od"){const O=odState(me),d=me.dose||0;return openPop(h("div",{c:"h0",t:O.length?"약물과다":"EB-0K14 투약"}),...O.map(o=>h("p",{c:"sm",style:o.p?"color:var(--ac)":"",t:o.k+(o.p?" (영구)":" (일시)")+" — "+ODE[o.k]})),O.length?h("p",{c:"xs mt",t:"약물과다는 의료실에서 치료가 불가능합니다."}):null,(()=>{const tm=(me.od&&me.od.tmp)||{},now=Date.now(),L=O.filter(o=>!o.p&&(tm[o.k]||0)>now);return L.length?h("p",{c:"xs mt",t:"일시적 증상: "+L.map(o=>o.k+" "+hmT(tm[o.k]-now)+" 남음").join(" · ")}):null})(),!O.length&&d?h("p",{c:"xs mt",t:"EB-0K14 누적 투약 "+d+"회 · "+doseNext(me)}):null,cl)}
  const a=(me.ail||{})[k];if(!a||!AIL[k])return closePop();const left=a.u?Math.max(0,a.u-Date.now()):0,meds=ailMeds(k);
  openPop(h("div",{c:"h0",t:AIL[k].n+(k==="fracture"&&a.sp?" (부목 고정)":"")}),h("p",{c:"sm mt",t:AIL[k].d}),h("p",{c:"sm",t:"치료: "+AIL[k].cure}),left?h("p",{c:"xs mt",t:"남은 시간 "+hmT(left)}):null,
   meds.length?h("div",{c:"row",style:"gap:6px;flex-wrap:wrap;margin-top:6px"},...meds.map(x=>btn(IT[x].n+" 사용",()=>wrap(async()=>{await useMed(x);ailList(me).includes(k)?ailPop(k):closePop()}),"pri sm"))):h("p",{c:"xs mt",t:"가방에 이 증상에 쓸 수 있는 치료제가 없습니다."}),
-  k==="fracture"?h("div",{style:"margin-top:8px"},redBtn(),h("p",{c:"xs mt",style:"margin:4px 0 0",t:"도수정복: 행운·힘이 높을수록 성공. 성공하든 실패하든 HP 30% 감소, 실패하면 극심한 통증(1시간)."})):null,cl)}
+  k==="fracture"?h("div",{style:"margin-top:8px"},redBtn(),h("p",{c:"xs mt",style:"margin:4px 0 0",t:"행운·힘이 높을수록 성공 · 성공해도 HP -30% · 실패하면 HP -30% · 극심한 통증(1시간) · 실패하면 350초 뒤 재시도"})):null,cl)}
 function resetCard(){return h("div",{c:"card",style:"border-color:var(--bad)"},h("h3",{t:"캐릭터 초기화"}),h("p",{c:"sm mt",t:"능력(속성) · 등급 · 전화번호는 초기화되지 않습니다."}),
  btn(resetArm?"정말로 초기화하시겠습니까? (되돌릴 수 없음)":"초기화",async()=>{if(!resetArm){resetArm=true;render(true);return}await doReset()},resetArm?"pri full":"full"))}
 async function doReset(){if(inB())return toast("전투 중에는 초기화할 수 없습니다");if(me.trip)return toast("이동 중에는 초기화할 수 없습니다");
@@ -5041,7 +5044,13 @@ let gbArm=null;
 /* 노크: 집주인이 방에 있으면 「문을 열어주시겠습니까?」 · 외출 중 · 입원 중이면 안내 */
 let knk={no:null,to:null,t:0},knkT=null;
 const homeKey=id=>{const c=chars[id];return c&&c.house&&c.house.no?"h:"+c.house.no:"r:"+id};
-function homeSt(id){const c=chars[id];if(!c||!online.has(id))return"off";if((c.hosp&&Date.now()<c.hosp)||c.quar)return"hosp";const p=peerPl[id];return p&&p.k===homeKey(id)?"home":"out"}
+/* 2026-12-04 다른 곳에 있는 사람의 방 안 자리: 11-30부터 같은 방 사람 것만 받아서 밖에서 보면 늘 「외출 중」이던 버그 · 나 자신은 지금 화면 · 남은 rpos 문서를 직접 읽음 (20초 보관) */
+const RPC={};
+function rposOf(x){if(x===uid){const k=placeKey();return k?{k,t:Date.now()}:null}if(peerPl[x])return peerPl[x];const c=RPC[x];if(c&&(c.p||Date.now()-c.t<20000))return c.v;
+ RPC[x]={v:c?c.v:null,t:c?c.t:0,p:1};db.doc("rpos/"+x).get().then(d=>{const old=JSON.stringify((RPC[x]||{}).v||null),v=d.exists?d.data():null;RPC[x]={v,t:Date.now()};if(JSON.stringify(v)!==old){const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA/.test(a.tagName))&&!$("#pop").style.display.includes("flex"))render(true)}}).catch(()=>{RPC[x]={v:null,t:Date.now()}});return c?c.v:null}
+async function rposFresh(ids){await Promise.all(ids.filter(x=>x!==uid&&!peerPl[x]).map(x=>db.doc("rpos/"+x).get().then(d=>{RPC[x]={v:d.exists?d.data():null,t:Date.now()}}).catch(()=>{})))}
+const rposAt=(x,pre)=>{const p=rposOf(x);return!!(p&&typeof p.k==="string"&&(pre?p.k.indexOf(pre)===0:false))};
+function homeSt(id){const c=chars[id];if(!c||!online.has(id))return"off";if((c.hosp&&Date.now()<c.hosp)||c.quar)return"hosp";const p=rposOf(id);return p&&p.k===homeKey(id)?"home":"out"}
 /* 부재중 안내: 집주인이 직접 적은 문구 (없으면 기본 문구) */
 const awayDef=(nm,st)=>nm+(st==="hosp"?"헌터는 현재 입원 중입니다. 잠시 후 다시 방문 바랍니다.":"헌터는 현재 외출 중입니다. 잠시 후 다시 방문 바랍니다.");
 const awayTxt=(id,st)=>{const c=chars[id]||{},a=c.away||{},t=(a[st==="hosp"?"hosp":"out"]||"").trim();return t||awayDef(c.name||"",st)};
@@ -5049,7 +5058,7 @@ function awayPop(){const a=me.away||{},o=h("textarea",{autocomplete:"off",rows:3
  openPop(h("div",{c:"h0",t:"부재중 안내 설정"}),h("p",{c:"xs mt",style:"margin:4px 0 10px",t:"내가 숙소 방 화면에 없을 때 노크한 헌터에게 보여 줄 문구입니다. 비워 두면 기본 문구가 나갑니다."}),
   h("div",{c:"sm",style:"margin:4px 0"},"외출 중일 때"),o,h("div",{c:"sm",style:"margin:10px 0 4px"},"입원 중일 때"),p,
   h("div",{c:"row",style:"gap:6px;margin-top:12px"},btn("기본으로",()=>{o.value="";p.value=""},"grow"),btn("취소",closePop,"grow"),btn("저장",()=>wrap(async()=>{await upd({away:{out:o.value.trim().slice(0,100),hosp:p.value.trim().slice(0,100)}});closePop();toast("부재중 안내를 저장했습니다")}),"pri grow")))}
-function knock(e){if(knk.no)return toast("노크하고 기다리는 중...");const S=e.ids.map(x=>[x,homeSt(x)]),hm=S.find(x=>x[1]==="home");
+async function knock(e){if(knk.no)return toast("노크하고 기다리는 중...");await rposFresh(e.ids);const S=e.ids.map(x=>[x,homeSt(x)]),hm=S.find(x=>x[1]==="home");
  if(!hm){const hp=S.find(x=>x[1]==="hosp"),on=S.find(x=>x[1]==="out"),w=hp||on||S[0],nm=chars[w[0]].name;return openPop(h("div",{c:"h0",t:e.no+"호"}),h("p",{c:"sm",style:"margin:8px 0 12px;white-space:pre-line",t:w[1]==="off"?nm+"헌터는 지금 접속 중이 아닙니다.":awayTxt(w[0],w[1])}),btn("확인",closePop,"pri full"))}
  knk={no:e.no,to:hm[0],t:Date.now()};sig(hm[0],{ty:"k_knock",no:e.no});toast("똑똑… "+e.no+"호 문을 두드립니다");render(true);
  clearTimeout(knkT);knkT=setTimeout(()=>{if(knk.no===e.no){knk={no:null};toast("아무도 문을 열어주지 않았습니다...");render(true)}},30000)}
@@ -5062,8 +5071,8 @@ function onKnock(msg){const d=msg.data||{},from=msg.by||d.from;if(!me||!chars[fr
  if(d.ty==="k_away"){render(true);openPop(h("div",{c:"h0",t:no+"호"}),h("p",{c:"sm",style:"margin:8px 0 12px;white-space:pre-line",t:awayTxt(from,d.st)}),btn("확인",closePop,"pri full"))}}
 
 /* 주택 노크: 집 안(층 · 마당 어디든)에 있는 사람에게 · 열어 주면 방문 (가구는 써 볼 수 있지만 저장 안 됨) */
-function hmSt(x,id){const c=chars[x];if(!c||!online.has(x))return"off";if((c.hosp&&Date.now()<c.hosp)||c.quar)return"hosp";const p=peerPl[x];return p&&typeof p.k==="string"&&p.k.indexOf("m:"+id+":")===0?"home":"out"}
-function hmKnock(id){const H=homes[id];if(!H)return;if(knk.no)return toast("노크하고 기다리는 중...");const S=hmRes(H).map(x=>[x,hmSt(x,id)]),hm=S.find(x=>x[1]==="home"),lab=hmName(id);
+function hmSt(x,id){const c=chars[x];if(!c||!online.has(x))return"off";if((c.hosp&&Date.now()<c.hosp)||c.quar)return"hosp";return rposAt(x,"m:"+id+":")?"home":"out"}
+async function hmKnock(id){const H=homes[id];if(!H)return;if(knk.no)return toast("노크하고 기다리는 중...");await rposFresh(hmRes(H));const S=hmRes(H).map(x=>[x,hmSt(x,id)]),hm=S.find(x=>x[1]==="home"),lab=hmName(id);
  if(!hm){const hp=S.find(x=>x[1]==="hosp"),on=S.find(x=>x[1]==="out"),w=hp||on||S[0],nm=(chars[w[0]]||{}).name||"";return openPop(h("div",{c:"h0",t:lab}),h("p",{c:"sm",style:"margin:8px 0 12px;white-space:pre-line",t:w[1]==="off"?nm+"헌터는 지금 접속 중이 아닙니다.":awayTxt(w[0],w[1])}),btn("확인",closePop,"pri full"))}
  closePop();knk={no:lab,to:hm[0],t:Date.now(),hm:id};sig(hm[0],{ty:"k_knock",hm:id});toast("똑똑… "+lab+" 문을 두드립니다");render(true);
  clearTimeout(knkT);knkT=setTimeout(()=>{if(knk.no===lab){knk={no:null};toast("아무도 문을 열어주지 않았습니다...")}},30000)}
@@ -5291,7 +5300,7 @@ const rmpD=c=>{c=c||me;return !!(c&&c.rmpd&&c.rmpd.u>Date.now())};
 const rmpLeft=()=>Math.max(0,((me.rmpd&&me.rmpd.u)||0)-Date.now());
 const hmT=ms=>{const m=Math.ceil(ms/6e4);return(m>=60?Math.floor(m/60)+"시간 ":"")+(m%60)+"분"};
 const RMP_MSG=()=>"폭주 후유증 — 자동 채집 · 자동 전투를 할 수 없습니다 (남은 시간 "+hmT(rmpLeft())+") · 게이트 · 탐색 · 수동 전투는 할 수 있습니다";
-const RMP_DB=[["이명","귀를 찢는 소리 · 가끔 5초 동안 공격 불가"],["감각과민","명중률 · 민첩 · 공격력 하락 · 가끔 자신을 공격"],["골절","이동 시간 +40% · 이동수단 탈 수 없음"],["두통","명중률 하락"],["폭주 후유증","자동 채집 · 자동 전투 불가 (게이트 · 탐색 · 수동 전투는 가능) · 격리실에 입원하면 30분마다 30분씩 줄어듦 (최대 2번 · 1시간)"]];
+const RMP_DB=[["이명","귀를 찢는 소리 · 가끔 2초 동안 공격 불가"],["감각과민","명중률 · 민첩 · 공격력 하락 · 확률적으로 스스로를 공격"],["골절","이동 시간 +40% · 이동수단 탈 수 없음"],["두통","명중률 하락"],["폭주 후유증","자동 채집 · 자동 전투 불가 (게이트 · 탐색 · 수동 전투는 가능) · 격리실에 입원하면 30분마다 30분씩 줄어듦 (최대 2번 · 1시간)"]];
 const rmps=()=>Object.values(gates).filter(d=>d.k==="rmp"&&d.st==="on"&&Date.now()<d.t+RMP_LIFE);
 function expPatch(P,e){let lv=me.lv,exp=me.exp,gain=0,up=false;if(lv<MAXLV){exp+=e;while(lv<MAXLV&&exp>=xpN(lv)){exp-=xpN(lv);lv++;gain+=spFor(lv);up=true}if(lv>=MAXLV)exp=0}P.exp=exp;P.lv=lv;if(gain)P.sp=(me.sp||0)+gain;if(up)P.hp=maxHp({...me,lv});return up}
 let rmpBusy=0,rmpAft=0,rmpHs=0;
@@ -5347,7 +5356,7 @@ async function bossDo(pid){const ref=db.doc("pvp/"+pid),s=await ref.get();if(!s.
    else if(sk.t==="guard")E({k:"guard",txt:m.n+" 철벽 태세 (받는 피해 60% 감소)"});
    else if(sk.t==="heal"||sk.t==="healAll"){const q=Math.round((m.hl||10)*(sk.t==="heal"?1.4:.7)*2);E({k:"heal",to:bid,v:q,txt:m.n+"의 "+sk.n+" → 스스로 +"+q})}}}
  await ref.update({["e_"+bid]:evs.slice(-300),bcd:cd,bnx:now+RMP_ACT})}
-function sdRow(){if(!isS(me)&&!rmpD()&&!me.rmp)return null;const d=kday(Date.now()),n=isS(me)&&me.sd&&me.sd.d===d?me.sd.n:0,ok=n>=SD_N,bad=me.rmp||rmpD();
+function sdRow(){if(!isS(me)&&!rmpD()&&!me.rmp){/* 2026-12-04 S급이 아니면 이 자리에 EB-0K14 누적 투약 */const d=me.dose||0;if(!d)return null;return h("button",{c:"eqsd",type:"button",onclick:()=>ailPop("_od")},h("b",{t:"EB-0K14"}),h("span",{c:"eqsdt",t:"누적 투약 "+d+"회 · "+doseNext(me)}))}const d=kday(Date.now()),n=isS(me)&&me.sd&&me.sd.d===d?me.sd.n:0,ok=n>=SD_N,bad=me.rmp||rmpD();
  const t=me.rmp?"폭주 중 · 다른 헌터들이 제압하러 오고 있습니다":rmpD()?"폭주 후유증 · 남은 시간 "+hmT(rmpLeft()):"B급 이상 게이트 심부 클리어 · "+(ok?"오늘 의무 완료":"못 채우면 내일 오염도 +"+SD_PEN+"%");
  return h("button",{c:"eqsd"+(bad?" bad":ok?" ok":""),type:"button",onclick:()=>{const c=sdCard();if(c)openPop(c,btn("닫기",closePop,"full",{style:"margin-top:8px"}))}},
   h("b",{t:isS(me)?"S급 의무":"S급 헌터"}),h("span",{c:"eqsdt",t}),isS(me)?h("span",{c:"eqsdn",t:Math.min(n,SD_N)+" / "+SD_N}):null)}
@@ -5468,7 +5477,7 @@ async function pvDo(sk,cost){const ref=db.doc("pvp/"+pvpId),s=await ref.get();if
  const foes=Object.entries(S.M).filter(([id,x])=>x.side!==side&&x.hp>0);
  if(sk.t==="atk"){if(!foes.length)return;let tg=pvpTgt&&S.M[pvpTgt]&&S.M[pvpTgt].side!==side&&S.M[pvpTgt].hp>0?pvpTgt:null;
   if(!tg){const tk=foes.filter(([id,x])=>x.role==="tank"),pool=tk.length?tk:foes;tg=pool[ri(pool.length)][0]}const d=S.M[tg],sv=x=>Math.max(1,Math.round(m.pw*sk.m*.4));
-  if(m.stn&&rf()<m.stn){m2.stunT=now+5000;E({k:"note",txt:m.n+"의 귀를 찢는 이명… 손이 굳어 공격할 기회를 놓쳤다."})}
+  if(m.stn&&rf()<m.stn){m2.stunT=now+2000;E({k:"note",txt:m.n+"의 귀를 찢는 이명… 손이 굳어 공격할 기회를 놓쳤다."})}
   else if(m.sh&&rf()<m.sh){const v=sv();E({k:"hit",to:uid,v,txt:jo(m.n)+" 감각이 폭주해 자신을 공격! "+v+" 피해"})}
   else if(m.cf&&rf()<m.cf){const al=Object.entries(S.M).filter(([id,x])=>x.hp>0),pk=al[ri(al.length)][0],v=sv();E({k:"hit",to:pk,v,txt:jo(m.n)+" 환각에 사로잡혀 "+(pk===uid?"자신을":eul(S.M[pk].n))+" 공격! "+v+" 피해"})}
   else if(rf()<Math.max(0,m.miss||0)+Math.min(.25,(d.agi||0)*.012))E({k:"note",txt:m.n+"의 "+sk.n+" — "+jo(d.n)+" 피했다!"});
@@ -6243,8 +6252,8 @@ function npcCall(num){if(call.st!=="idle")return toast("이미 통화 중입니�
  call={st:"out",dir:"out",peer:"npc:"+k,npc:k,num,cid:"n"+Date.now().toString(36),t0:Date.now(),msgs:[],step:"menu",busy:false};phShow("incall");startRB();
  const cid=call.cid;npcT.push(setTimeout(()=>{if(call.cid!==cid||call.st!=="out")return;call.st="on";call.t0=Date.now();phShow("incall");phRender();
   npcSay(k==="carp"?["무엇을 도와드릴까요?","보관함 확장은 1, 용건 없음은 2, 기타는 3을 눌러 주십시오"]:["안녕하세요, 중앙헌터관리협회입니다. 무엇을 도와드릴까요?\n1. 중앙헌터관리협회 가입\n2. 중앙헌터관리협회 탈퇴\n3. 사담\n4. 페어 서류 요청\n5. 이동수단 구매\n6. 길드 확장 신고\n7. 용건 없음"])},3000))}
-function npcSay(lines,then){const cid=call.cid,fq=call.npc==="nq";/* 모르는 번호 의뢰는 답이 빠르게 */call.busy=true;let d=fq?350:900;lines.forEach(l=>{const at=d;npcT.push(setTimeout(()=>{if(call.cid!==cid||call.st!=="on")return;call.msgs.push({me:false,t:Date.now(),text:l});try{sMsg()}catch(e){}updCall()},at));d+=fq?Math.min(1500,500+l.length*14):Math.min(3200,1000+l.length*30)});
- npcT.push(setTimeout(()=>{if(call.cid!==cid||call.st!=="on")return;call.busy=false;if(then)then();else if(call.pend){const x=call.pend;call.pend=null;npcIn(x)}},d+(fq?150:400)))}
+function npcSay(lines,then){const cid=call.cid,fq=call.npc==="nq";/* 모르는 번호 의뢰는 답이 빠르게 */call.busy=true;let d=fq?650:900;lines.forEach(l=>{const at=d;npcT.push(setTimeout(()=>{if(call.cid!==cid||call.st!=="on")return;call.msgs.push({me:false,t:Date.now(),text:l});try{sMsg()}catch(e){}updCall()},at));d+=fq?Math.min(2400,800+l.length*22):Math.min(3200,1000+l.length*30)});/* 2026-12-04 모르는 번호 답이 너무 빨라 조금 늦춤 (예전 0.35초 시작 · 줄마다 최대 1.5초) */
+ npcT.push(setTimeout(()=>{if(call.cid!==cid||call.st!=="on")return;call.busy=false;if(then)then();else if(call.pend){const x=call.pend;call.pend=null;npcIn(x)}},d+(fq?250:400)))}
 function npcEnd(){npcClear();if(call.npc)endCall("상대가 전화를 끊었습니다","peer")}
 async function npcIn(t){const k=call.npc,c=(t.match(/[0-9]/)||[""])[0],nm=me.name;if(call.busy){call.pend=t;return}
  if(k==="nq"){if(call.step!=="ask")return;return nqPick(c)}
