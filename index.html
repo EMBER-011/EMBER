@@ -173,7 +173,7 @@ button.slot:hover{background:rgba(var(--acr),.1)}
 .stat{display:flex;align-items:center;gap:8px;margin:8px 0}.stat .n{width:64px}.stat b{min-width:26px;text-align:center}
 .mb{flex:1;height:8px;background:var(--sf);border:1px solid var(--ln);border-radius:4px;overflow:hidden}.mb i{display:block;height:100%;background:var(--ac)}
 .stat button{width:38px;padding:6px 0}
-.mapw{border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.mapw{position:relative;border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:8px}
 .holow{position:relative}.holow canvas.holo{display:block;width:100%;height:min(34vh,320px);min-height:210px;touch-action:none;cursor:grab}
 .hmt{position:absolute;right:8px;top:8px;display:flex;gap:5px;z-index:2}.rdmons{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:8px 0}.rdmon{display:block;text-align:left;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:inherit;font:inherit}.rdmon.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}.rdmon.dead{opacity:.4}
 .rarc.warn{color:#ffd23f;font-weight:700}
@@ -773,6 +773,7 @@ body>#ptab:not(.free){height:82px}body>#rtab:not(.free){height:70px;top:calc(33%
 .ntbl .ntbt2{white-space:pre-line}.ntbl .ntimg{display:block;max-width:100%;max-height:70vh;margin:10px auto;border-radius:6px;cursor:zoom-in}.ned{display:flex;flex-direction:column;gap:8px}.nedb{border:1px dashed var(--bd);border-radius:6px;padding:6px}.nedb .ntimg{display:block;max-width:100%;max-height:260px;margin:6px auto 0;border-radius:4px}.nedb textarea{width:100%;box-sizing:border-box;margin-top:4px}
 html.ios{overflow:hidden;overscroll-behavior:none;touch-action:manipulation}html.ios body{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;overscroll-behavior:none}
 .phrh{display:flex;align-items:baseline;gap:6px;width:100%;margin:14px 0 4px;padding:8px 0;border:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:none;color:var(--ac2);text-align:left;font:inherit;cursor:pointer}.phrh.off{cursor:default}.phrh>.grow{flex:1}
+.dormgo{position:absolute;left:10px;bottom:40px;z-index:3;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--ac);border-radius:999px;background:rgba(0,0,0,.72);color:var(--tx);font:inherit;font-size:13px;cursor:pointer}.dormgo svg{width:16px;height:16px;stroke:var(--ac);fill:none;stroke-width:1.8}
 </style></head>
 <body>
 <div id="auth"><div class="acard"><p class="mt sm" style="text-align:center">연결 중…</p></div></div>
@@ -809,8 +810,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.1";
-const BUILD="20261204212500";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.3";
+const BUILD="20261205163800";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1500,9 +1501,9 @@ function dotTick(b,now){const M=b.mon;if(!M||!M.dots||!M.dots.length||b.st!=="on
 const dotDue=(b,now)=>!!(b&&b.mon&&b.mon.dots&&b.mon.dots.some(d=>d.last+DOT_EVERY<=Math.min(now,d.until)));
 function skFx(b,m,sk){const x=(SKFX[sk.id]||{})[m.attr];if(!x||!x.f)return;try{x.f(b,m);if(x.d)lg(b,m.attr+" 속성 — "+x.d)}catch(e){}}
 const SNARE_P=.05,SNARE_GX=2.2,VITAL_STUN=2000,FGATE_DT=1.15;/* 발목잡기 피해 비율 · 다음 광탄 배율 · 급소 기절 시간 · F급 게이트 의태종이 받는 피해 배율 */
-const TABS=[["main","메인"],["map","지도"],["eq","내 정보"],["home","숙소"],["guild","길드"],["comm","커뮤니티"],["me","설정"]];
+const TABS=[["main","메인"],["map","지도"],["eq","내 정보"],["mail","우편"],["guild","길드"],["comm","커뮤니티"],["me","설정"]];
 /* 왼쪽 메뉴 아이콘 */
-const TAB_IC={notes:"M6 4h9l3 3v13H6zM15 4v3h3M9 11h6M9 14h6M9 17h3",jnl:"M6 4h11a1 1 0 0 1 1 1v15H7a1 1 0 0 1-1-1zM6 17h12M9 8h6M9 11h4",comm:"M4 5h16v11H9l-4 3.5V16H4zM8 9.5h8M8 12.5h5",main:"M3.5 11L12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5",map:"M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2zM9 4.5v13M15 6.5v13",bag:"M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",eq:"M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7zM5 20c.6-4 3.4-6 7-6s6.4 2 7 6",home:"M4 20V9l8-5 8 5v11zM9.5 20v-6h5v6",guild:"M6 21V4M6 4h11l-2.5 3.5L17 11H6",me:"M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"};
+const TAB_IC={mail:"M3 6h18v12H3zM3 7l9 6 9-6",notes:"M6 4h9l3 3v13H6zM15 4v3h3M9 11h6M9 14h6M9 17h3",jnl:"M6 4h11a1 1 0 0 1 1 1v15H7a1 1 0 0 1-1-1zM6 17h12M9 8h6M9 11h4",comm:"M4 5h16v11H9l-4 3.5V16H4zM8 9.5h8M8 12.5h5",main:"M3.5 11L12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5",map:"M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2zM9 4.5v13M15 6.5v13",bag:"M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",eq:"M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7zM5 20c.6-4 3.4-6 7-6s6.4 2 7 6",home:"M4 20V9l8-5 8 5v11zM9.5 20v-6h5v6",guild:"M6 21V4M6 4h11l-2.5 3.5L17 11H6",me:"M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"};
 
 /* ===== 장비 등급 · 드랍 ===== */
 const RAR=[{n:"일반",c:"var(--r0)"},{n:"고급",c:"var(--r1)"},{n:"희귀",c:"var(--r2)"},{n:"전설",c:"var(--r3)"}];
@@ -1604,7 +1605,7 @@ function updTop(){if(!me)return;const c=cur(me);let hp=c.hp,mp=c.mp;const mh=max
  {const tb=document.querySelector("#view>.tripbar");if(tb){const tp=$("#top").getBoundingClientRect();tb.style.top=Math.max(8,Math.round(tp.bottom+10))+"px";const tt=$("#tripT");if(tt&&me.trip)tt.textContent="도착까지 "+fmt(Math.max(0,Math.ceil((me.trip.at-Date.now())/1000)))}}
  $("#tloc").textContent="현재 위치: "+(me.mis?"실종 · "+me.mis.lab+" 안":me.hosp&&Date.now()<me.hosp?"중앙 거점 · 격리실 입원 중":loc);
  {const tm=$("#tme");if(tm){const top=me.lv>=MAXLV,need=xpN(me.lv),pct=top?100:Math.min(100,me.exp/need*100),nM=mails().length,k=[(me.photo||"").length+(me.photo||"").slice(-32),me.name,me.lv,gradeL(me),me.attr,me.exp,me.tan,nM,pw(me),me.guild&&guilds[me.guild]&&guilds[me.guild].name].join("|");
-  if(tm.dataset.k!==k){tm.dataset.k=k;tm.textContent="";{const ph=$("#tph");if(ph){ph.textContent="";ph.append(me.photo?h("img",{src:me.photo,alt:""}):h("span",{t:(me.name||"?")[0]}))}}tm.append(h("div",{c:"tin"},h("div",{c:"tnm"},h("b",{t:me.name}),(()=>{const g=me.guild&&guilds[me.guild];return g&&g.name?h("span",{c:"tgld",t:"["+String(g.name).slice(0,GNAME_MAX)+"]"}):null})(),nM?h("button",{c:"tmail",type:"button","aria-label":"우편 "+nM+"통",title:"우편 "+nM+"통",onclick:()=>{chatHub=false;tab="home";homeSub="mail";hidePhone();render(true);setTimeout(()=>{const m=document.getElementById("mailbox");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},50)}},svgI("M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5")):null,h("em",{t:"Lv"+me.lv})),h("div",{c:"tsb"},h("span",{c:"tsg",t:"등급 "+gradeL(me)+" · 능력 "+me.attr}),h("span",{c:"tsg"},h("i",{c:"tsd0",t:" · "}),h("b",{c:"tatk",t:"공격력 "+pw(me)})," · ",h("span",{c:"twal",t:"지갑 "+won(me.tan)+"환"}))),h("div",{c:"txp"},h("div",{c:"thin"},h("i",{style:"width:"+pct+"%"})),h("small",{t:top?"최고 레벨":"EXP "+me.exp+" / "+need}))))}}}
+  if(tm.dataset.k!==k){tm.dataset.k=k;tm.textContent="";{const ph=$("#tph");if(ph){ph.textContent="";ph.append(me.photo?h("img",{src:me.photo,alt:""}):h("span",{t:(me.name||"?")[0]}))}}tm.append(h("div",{c:"tin"},h("div",{c:"tnm"},h("b",{t:me.name}),(()=>{const g=me.guild&&guilds[me.guild];return g&&g.name?h("span",{c:"tgld",t:"["+String(g.name).slice(0,GNAME_MAX)+"]"}):null})(),nM?h("button",{c:"tmail",type:"button","aria-label":"우편 "+nM+"통",title:"우편 "+nM+"통",onclick:()=>{chatHub=false;tab="mail";mailSub="box";hidePhone();render(true);setTimeout(()=>{const m=document.getElementById("mailbox");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},50)}},svgI("M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5")):null,h("em",{t:"Lv"+me.lv})),h("div",{c:"tsb"},h("span",{c:"tsg",t:"등급 "+gradeL(me)+" · 능력 "+me.attr}),h("span",{c:"tsg"},h("i",{c:"tsd0",t:" · "}),h("b",{c:"tatk",t:"공격력 "+pw(me)})," · ",h("span",{c:"twal",t:"지갑 "+won(me.tan)+"환"}))),h("div",{c:"txp"},h("div",{c:"thin"},h("i",{style:"width:"+pct+"%"})),h("small",{t:top?"최고 레벨":"EXP "+me.exp+" / "+need}))))}}}
  const L=ailList(me),O=odState(me),ts=$("#tst");
  if(ts){ts.textContent="";if(L.length)ts.append(h("span",{},h("span",{c:"k",t:"부상·질병"}),L.map(k=>AIL[k].n+(k==="fracture"&&me.ail[k].sp?"(부목)":"")).join(", ")));
   if(ovfOn())ts.append(h("span",{},h("span",{c:"k",t:"게이트"}),h("span",{c:"perm",t:"폭주 중"})));
@@ -1696,7 +1697,7 @@ function render(force){try{rtNote()}catch(e){}try{npCheck();nqTick()}catch(e){}t
  if(!me){nav.style.display="none";$("#dtabs").style.display="none";$("#top").style.display="none";$("#ptab").style.display="none";{const bt=$("#btab");if(bt)bt.style.display="none"}if(ld.c)rCreate(v);return}
  nav.style.display="flex";$("#dtabs").style.display="flex";dockTabs();$("#top").style.display="block";$("#ptab").style.display="flex";{const rt=$("#rtab");if(rt){rt.style.display="flex";if(rdOn&&!myG())rdRender()}const gt=$("#gtab");if(gt)gt.style.display="flex";const bt=$("#btab");if(bt)bt.style.display="flex";if(bagOn&&$("#pop").style.display==="flex"&&$("#popb .bagpop"))try{bagFill()}catch(e){}}
  nav.querySelectorAll("button[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k===(tab==="battle"?"map":tab)));navGMark();
- v.classList.remove("tripblk");if(boardV){rBoard(v);updTop();hubPanel(force);return}if(chatHub&&!deskOn()){rChatHub(v);if(pv&&chatKey&&chatKey===pk&&$("#msg"))$("#msg").value=pv;updTop();return}(lockMsg()&&(tab==="map"||tab==="battle"||me.rmp&&tab==="main")?rLock:({comm:rComm,main:rMain,map:rMap,battle:rdView()?rRaid:(pvpMe()&&!(inB()&&pvp.st!=="on"))?rPvp:rBattle,bag:rBag,eq:rEq,notes:rNotes,jnl:rJnl,home:rHome,guild:rGuild,me:rMe}[tab]||rMain))(v);if(tc)v.classList.add("anim");if(skBuf)try{skMark()}catch(e){}if(deskOn()&&!v.classList.contains("chat")&&tab!=="battle"){v.classList.add("desk");if(((tab==="home"||(tab==="map"&&hmIn)||(tab==="guild"&&gsub==="info"))&&v.querySelector(".roomc")))v.classList.add("d2");deskWrap(v)}
+ v.classList.remove("tripblk");if(boardV){rBoard(v);updTop();hubPanel(force);return}if(chatHub&&!deskOn()){rChatHub(v);if(pv&&chatKey&&chatKey===pk&&$("#msg"))$("#msg").value=pv;updTop();return}(lockMsg()&&(tab==="map"||tab==="battle"||me.rmp&&tab==="main")?rLock:({comm:rComm,main:rMain,map:rMap,battle:rdView()?rRaid:(pvpMe()&&!(inB()&&pvp.st!=="on"))?rPvp:rBattle,bag:rBag,eq:rEq,notes:rNotes,jnl:rJnl,home:rHome,mail:rMailTab,guild:rGuild,me:rMe}[tab]||rMain))(v);if(tc)v.classList.add("anim");if(skBuf)try{skMark()}catch(e){}if(deskOn()&&!v.classList.contains("chat")&&tab!=="battle"){v.classList.add("desk");if(((tab==="home"||(tab==="map"&&hmIn)||(tab==="guild"&&gsub==="info"))&&v.querySelector(".roomc")))v.classList.add("d2");deskWrap(v)}
  if(me.trip&&tab!=="me"&&!(tab==="guild"&&gsub!=="info")&&!(window.__gmView&&__gmView())){v.classList.add("tripblk");v.prepend(h("div",{c:"tripbar"},h("em",{id:"tripT",c:"tript"}),h("b",{t:"이동 중 → "+((REG[me.trip.to]||{}).n||"")+(me.trip.veh&&VEH[me.trip.veh.k]?" · "+VEH[me.trip.veh.k].n+(me.trip.ride&&chars[me.trip.ride]?" ("+chars[me.trip.ride].name+"님 운전)":""):"")}),h("span",{t:"도착할 때까지 채팅 · 내 정보 · 휴대폰(헌터 온라인 · 은행 · 메모장 · 도감)만 쓸 수 있습니다"})))}
  if(pv&&chatKey&&chatKey===pk&&$("#msg"))$("#msg").value=pv;
  v.scrollTop=tc?0:sc;updTop();try{hubPanel(force)}catch(e){}
@@ -1848,7 +1849,7 @@ function rMap(v){
  v.className="mapv";
  if(!selReg||!REG[selReg])selReg=me.loc;
  allNT().filter(n=>n.top&&Date.now()<n.top).forEach(n=>v.append(h("div",{c:"card wide ntc ntop"},h("span",{c:"xs"},h("b",{c:"ntk",t:"공지"})),h("b",{c:"ntt",t:n.title}),nbBody(n,"margin-top:6px"))));
- v.append(mapBox(selReg));if(ovfOn())v.append(h("div",{c:"ovfb",t:"게이트 폭주 중 — 모든 지역 의태종 출몰 ×1.5 · 의태종 폭주 상태 · 헌터 오염도 상승"}));{const B=blocks(),K=Object.keys(B);if(K.length)v.append(h("div",{c:"ovfb",t:"봉쇄 중 — "+K.map(k=>REG[k].n+" ("+kfmt(B[k])+"까지)").join(" · ")}))}
+ {const mb=mapBox(selReg);if(!me.trip)mb.append(h("button",{c:"dormgo",type:"button",onclick:goDorm},svgI("M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"),h("b",{t:"숙소"})));v.append(mb)}if(ovfOn())v.append(h("div",{c:"ovfb",t:"게이트 폭주 중 — 모든 지역 의태종 출몰 ×1.5 · 의태종 폭주 상태 · 헌터 오염도 상승"}));{const B=blocks(),K=Object.keys(B);if(K.length)v.append(h("div",{c:"ovfb",t:"봉쇄 중 — "+K.map(k=>REG[k].n+" ("+kfmt(B[k])+"까지)").join(" · ")}))}
  if(!me.trip&&me.sg&&sgPanel(v))return;
  if(!me.trip&&!inB())openGates(v);
  const chatB=!me.trip&&!REG[me.loc].safe?btn("지역 채팅 · "+REG[me.loc].n+(unreadOf("rp")?" · 새 "+unreadOf("rp"):""),()=>openHub("rp"),"lchat"):null;
@@ -1884,8 +1885,18 @@ function rMap(v){
  if(!inB()&&!R.safe&&!R.home&&!R.raid&&!R.arena)try{gnBox(v,"R_"+me.loc,"R")}catch(e){}
  if(!inB())gateCards(v)
 }
+/* 2026-12-05 숙소 · 거주구역: 이동 시간 없이 「이동하시겠습니까?」만 묻고 바로 감 */
+function tpErr(){if(me.hosp&&Date.now()<me.hosp)return"입원 중에는 이동할 수 없습니다";{const _l=lockMsg();if(_l)return _l}if(pvpCur())return"결투 중에는 이동할 수 없습니다.";if(me.trip)return"이동 중입니다";if(me.ag)return"자동 채집 중이에요 · 행동을 중단하십시오.";if(me.auto)return"자동 전투 중에는 이동할 수 없습니다.";if(me.sg)return"게이트 안에 있습니다. 게이트 밖으로 이동해 주십시오.";if(inB())return"전투 중에는 이동할 수 없습니다";return""}
+async function tpTo(loc){const e=tpErr();if(e){toast(e);return false}if(me.loc!==loc){await upd({loc});me.loc=loc}selReg=loc;if(hmIn){hmIn=null;if(RV.mode==="hm")roomMode("room")}try{presSend(true)}catch(x){}return true}
+function tpAsk(title,sub,q,fn){const a=$("#ask");a.textContent="";a.append(h("p",{c:"an",t:title}),sub?h("p",{c:"sub",t:sub}):null,h("p",{c:"q",t:q}),h("div",{c:"btns"},h("button",{c:"yes","aria-label":"이동 확인",onclick:()=>{closeAsk();wrap(fn)}},svgI(ICK)),h("button",{"aria-label":"취소",onclick:()=>{closeAsk();if(tab==="map"){selReg=me.loc;render(true)}}},svgI(ICX))));showAsk(a)}
+function goDorm(){const e=tpErr();if(e)return toast(e);tpAsk("숙소","중앙 거점 숙소 · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("base"))return;stoOpen=false;tab="home";render(true)})}
+function dormExit(){if(RV.mode==="vis")roomMode("room");tab="map";selReg=me.loc;render(true)}
+function homeAsk(id){const e=tpErr();if(e)return toast(e);
+ if(me.loc===id&&!me.trip){selReg=id;closeAsk();if(hmIn){hmIn=null;if(RV.mode==="hm")roomMode("room")}tab="map";render(true);return}
+ tpAsk(REG[id].n,"이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo(id))return;tab="map";render(true)})}
 function pickRegion(id){
  if(locked(id))return toast("정보 없음. · Lv"+HARD_LV+"이 되면 종말의 섬 전체가 해금됩니다.");
+ if(REG[id]&&REG[id].home)return homeAsk(id);
  if(blkUntil(id)&&id!==me.loc&&me.veh&&!me.trip&&!inB()){selReg=id;render(true);return askBlk(id)}
  if(blkUntil(id)&&id!==me.loc){selReg=id;render(true);const a=$("#ask");a.textContent="";a.append(h("p",{c:"an",t:REG[id].n}),trEl(id),h("p",{c:"sub",style:"color:var(--bad,#c0473b)",t:"봉쇄 중 · 오염도가 비정상적으로 높아 들어갈 수 없습니다 · "+kfmt(blkUntil(id))+"까지"}),h("div",{c:"btns"},h("button",{type:"button","aria-label":"닫기",onclick:closeAsk,t:"닫기",style:"width:auto;padding:0 12px"})));showAsk(a);return}
  if(id===me.loc){selReg=id;closeAsk();render(true);return}
@@ -2015,7 +2026,7 @@ function facility(sp){
   const here=Object.entries(chars).filter(([id,c])=>!(window.__hideGM&&__hideGM(id))&&c.loc===me.loc&&(c.spot||"plaza")==="plaza"&&!c.trip);
   box.append(btn("광장 채팅",()=>{plazaChat=true;render(true)},"pri full"),h("div",{c:"sm mt",style:"margin:10px 0 4px",t:"광장에 있는 주민 "+here.length+"명"}));
   here.forEach(([id,c])=>box.append(row(h("span",{c:"dot"+(online.has(id)?" on":"")}),h("span",{c:"grow sm",t:c.name+" · "+ROLE[c.role].n+" Lv"+c.lv+(isFr(id)?" · 친구":"")}),id===uid?null:btn("프로필",()=>openPhone("person","dm:"+id),"sm"))))}
- else if(sp==="shop"){box.append(wal);if(me.phl)box.append(h("div",{c:"lrow",style:"display:block;border:1px solid var(--bad,#c0473b);border-radius:8px;padding:9px 10px;margin:0 0 10px"},h("b",{c:"sm",t:"핸드폰 분실"}),h("p",{c:"xs mt",style:"margin:3px 0 8px",t:(REG[me.phl.reg]?REG[me.phl.reg].n+" 근처를 탐색하면 찾을 수 있을지도 모릅니다 · ":"")+(me.hqOut?"새 핸드폰을 사면 번호는 그대로입니다":"협회 회원")}),me.hqOut?btn("새 핸드폰 사기 · "+won(PH_NEW)+"환",()=>wrap(phBuy),"pri sm"):h("p",{c:"xs",t:me.phl.ml?"협회가 새 핸드폰을 우편으로 보냈습니다 · 숙소 우편함에서 받으십시오":"1시간 안에 못 찾으면 협회가 새 핸드폰을 우편으로 보내 줍니다 (번호 그대로)"})));const t=subs("shop",[["buy","구매"],["fix","수리·강화"],["veh","이동수단"],["craft","제작"]].concat(REG[me.loc].tmpb?[]:[["furn","가구점"]]).concat([["dlv","납품"]]));if(t==="furn")furnShop(box,row);
+ else if(sp==="shop"){box.append(wal);if(me.phl)box.append(h("div",{c:"lrow",style:"display:block;border:1px solid var(--bad,#c0473b);border-radius:8px;padding:9px 10px;margin:0 0 10px"},h("b",{c:"sm",t:"핸드폰 분실"}),h("p",{c:"xs mt",style:"margin:3px 0 8px",t:(REG[me.phl.reg]?REG[me.phl.reg].n+" 근처를 탐색하면 찾을 수 있을지도 모릅니다 · ":"")+(me.hqOut?"새 핸드폰을 사면 번호는 그대로입니다":"협회 회원")}),me.hqOut?btn("새 핸드폰 사기 · "+won(PH_NEW)+"환",()=>wrap(phBuy),"pri sm"):h("p",{c:"xs",t:me.phl.ml?"협회가 새 핸드폰을 우편으로 보냈습니다 · 우편함에서 받으십시오":"1시간 안에 못 찾으면 협회가 새 핸드폰을 우편으로 보내 줍니다 (번호 그대로)"})));const t=subs("shop",[["buy","구매"],["fix","수리·강화"],["veh","이동수단"],["craft","제작"]].concat(REG[me.loc].tmpb?[]:[["furn","가구점"]]).concat([["dlv","납품"]]));if(t==="furn")furnShop(box,row);
   if(t==="craft"){const N=ROD_MOD.need;box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:"낚시대 개조 → "+IT.rod5.n}),h("div",{c:"xs mt",t:IT.rod5.d}),h("div",{c:"xs mt",t:Object.keys(N).map(k=>IT[k].n+" "+((me.inv||{})[k]||0)+"/"+N[k]).join(" · ")})),h("span",{c:"sm gold",t:ROD_MOD.cost}),btn("개조",()=>wrap(rodMod),"sm")))}
   if(t==="buy"){if(!SHOP_CAT[shopCat])shopCat=me.role||"tank";const sg=h("div",{c:"seg",style:"margin-bottom:8px;flex-wrap:wrap"});Object.entries(SHOP_CAT).forEach(([k,n])=>sg.append(h("button",{c:shopCat===k?"on":"",t:n,onclick:()=>{shopCat=k;render(true)}})));box.append(sg);
    if(shopCat==="misc")box.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:IT.gas.n}),h("div",{c:"xs mt",t:"이동수단 연료 · 1개 = 휘발유 1 · 가방 "+((me.inv||{}).gas||0)+"개"+(me.veh?" · 지금 "+(me.veh.fuel||0)+" / "+vMaxF(me.veh):"")})),h("span",{c:"sm gold",t:VEH_FUEL_P}),qtyBuy("gas",VEH_FUEL_P)))}
@@ -3842,12 +3853,14 @@ function tutSteps(){const role=me.role||"dealer",S=[];const ok=(t,el)=>S.push({t
  ok("분류 — 음식 · 치료제 · 재료 · 의태종 재료 · 귀중품, 그리고 [장비] 탭이 있습니다. 장비 탭에서는 머리 · 상의 · 하의 · 신발 · 악세서리 · 무기로 나눠 볼 수 있습니다.",()=>{const c=tq("#view .card.bagc");return c?c.querySelector(".gtabs.inv"):null});
  ok("프리셋 — 전투용 · 채집·제작용 장비를 저장해 두고 한 번에 갈아입을 수 있습니다.",()=>tBtn(tq("#view .card.bagc"),"프리셋"));
  ok("스탯 — 레벨이 오르면 받는 포인트로 능력치를 올릴 수 있습니다. [채집 · 제작]에서 직업을 고를 수도 있습니다. 능력치마다 효과가 다르니 적절한 곳에 포인트를 잘 배분하는 것이 중요합니다.",()=>tCard("스탯"));
- navSteps("home","숙소","다음은 [숙소]입니다. ");
- ok("내 방 — 협회가 제공하는 숙소입니다. 가구의 구조는 바꿀 수 있으나 방의 구조는 바꿀 수 없다는 점 참고 바랍니다.",()=>tq("#view .card.roomc"));
+ navSteps("mail","우편","다음은 [우편]입니다. ");
+ ok("우편함 — 게이트 보상 · 당첨금 · 협회 서류 같은 우편을 받는 곳입니다. 다른 헌터에게 우편을 보낼 수도 있습니다. 중앙 거점에서만 쓸 수 있습니다.",()=>tq("#view .mailtabs"));
+ ok("배달 — 어디에 있든 가방의 물건을 숙소 · 주택 보관함으로 보내 가방을 비울 수 있습니다.",()=>tq('#view .mailtabs [data-ms="dlv"]'));
+ S.push({t:"숙소는 지도의 [숙소]를 누르면 이동 시간 없이 바로 갑니다. 거주구역 A · B도 누르면 바로 가고, 거기서 집을 골라 들어갑니다.",el:()=>tq("#view .dormgo"),m:"ok",init:()=>{if(tab!=="map"){tab="map";render(true)}}});
+ S.push({t:"내 방 — 협회가 제공하는 숙소입니다. 가구의 구조는 바꿀 수 있으나 방의 구조는 바꿀 수 없다는 점 참고 바랍니다.",el:()=>tq("#view .card.roomc"),m:"ok",init:()=>{if(tab!=="home"){tab="home";render(true)}}});
  ok("방명록 — 방 이름 아래 버튼으로 방명록을 보고 남길 수 있습니다. 내 방명록의 글은 내가 지울 수 있습니다.",()=>tq("#view .rnob .gbb"));
  ok("숙소 채팅 — 숙소에 사는 헌터들끼리 이야기하는 곳입니다.",()=>tq("#view .dormc"));
  ok("보관함 — 중요한 물건을 보관할 수 있습니다.",()=>tCard("보관함"));
- ok("우편함 — 게이트 보상 · 당첨금 · 협회 서류 같은 우편을 받는 곳입니다. 다른 헌터에게 우편을 보낼 수도 있습니다.",()=>tq("#mailbox"));
  ok("방문하기 — 층을 고르면 그 층의 호실이 나옵니다. 노크해서 다른 헌터의 방에 방문할 수 있습니다.",()=>tCard("방문하기"));
  navSteps("guild","길드","다음은 [길드]입니다. ");
  S.push({t:"길드는 누르면 [내 길드] · [길드 목록]이 열립니다. [내 길드]를 눌러 주십시오.",el:()=>tq('#nav .nvs[data-sub="guild"][data-gv="mine"]'),m:"press",init:()=>{navG=true;navGMark()},done:()=>tab==="guild"&&gview==="mine"});
@@ -3909,7 +3922,7 @@ let phAutoBusy=false;
 let phAutoT=0;
 async function phAuto(){if(phAutoBusy||!me||!me.phl||me.hqOut||Date.now()-(me.phl.t||0)<LPH_MS||Date.now()-phAutoT<60000)return;
  if(payouts.some(x=>x.to===uid&&(x.k==="phnew"||(x.k==="item"&&x.item==="ph_new"))))return;phAutoBusy=true;phAutoT=Date.now();
- try{await db.collection("payouts").add({t:Date.now(),to:uid,from:uid,amt:0,k:"phnew",memo:"협회 · 핸드폰 재발급 (번호 그대로)"});if(!me.phl.ml)await upd({phl:Object.assign({},me.phl,{ml:1})});toast("협회에서 새 핸드폰을 우편으로 보냈습니다 · 숙소 우편함에서 받으십시오")}catch(e){}finally{phAutoBusy=false}}
+ try{await db.collection("payouts").add({t:Date.now(),to:uid,from:uid,amt:0,k:"phnew",memo:"협회 · 핸드폰 재발급 (번호 그대로)"});if(!me.phl.ml)await upd({phl:Object.assign({},me.phl,{ml:1})});toast("협회에서 새 핸드폰을 우편으로 보냈습니다 · 우편함에서 받으십시오")}catch(e){}finally{phAutoBusy=false}}
 let LPH=[],lphSub=null;
 function lphStart(){if(lphSub||!me||!uid)return;try{lphSub=db.collection("lostph").onSnapshot(q=>{LPH=q.docs.map(d=>Object.assign({id:d.id},d.data()))},()=>{})}catch(e){}}
 const iceOf=c=>{const id=c&&c.ice;return id&&chars[id]?id:null};const phOwnN=id=>chars[id]?chars[id].name:"알 수 없음";
@@ -4995,11 +5008,11 @@ function rHouseTab(v0,id){const H=homes[id],L=hmLot(id),D=deskOn();let v=v0,side
  {const ch=dormChat("hm:"+id,HSZ[H.sz].n+" "+L.no+"호");if(chatC)chatC.append(ch);else v.append(ch)}hmPairs(side,hmCard(id));rMail(side);visitCard(side)}
 function rHome(v){ensureRno();
  if(RV.mode==="vis"&&RV.vid){if(!visOk()){toast("집주인이 접속을 끊어서 숙소로 돌아왔습니다");roomMode("room")}else{v.append(h("div",{c:"rnob"},h("span",{c:"xs mt",t:"방문 중"}),h("b",{t:RV.vno+"호"}),h("span",{c:"xs mt",t:visNames()+"의 집"}),h("div",{c:"rnbw"})));RV.gbB=gbBtn("r:"+RV.vno,visOwners(),RV.vno+"호");RV.visFor=1;rMyRoom(v);v.append(dormChat(RV.vno));return}}
- {const hid=myHomeId();if(hid&&homes[hid])return rHouseTab(v,hid)}
- roomMode("room");const no=rnoOf();RV.gbB=no?gbBtn("r:"+no,[uid].concat(me.house&&me.house.w?[me.house.w]:[]),no+"호"):null;const own=[uid].concat(me.house&&me.house.w?[me.house.w]:[]),rb=h("div",{c:"rnob"},h("span",{c:"xs mt",t:"중앙 거점 숙소"}),h("b",{t:no?no+"호":"방 배정 중…"}),h("span",{c:"xs mt",t:no?Math.floor(no/100)+"층"+(me.house?" · 2인실":""):""}),h("div",{c:"rnbw"},btn(RV.edit?"배치 끝내기":"가구 배치",()=>{RV.edit=!RV.edit;RV.sel=null;render(true)},"sm"+(RV.edit?" pri":""))));
+ {const hid=myHomeId();if(hid&&homes[hid]){/* 2026-12-05 주택에 사는 헌터: 숙소 방은 없고 보관함만 */roomMode("room");v.append(h("div",{c:"rnob"},h("span",{c:"xs mt",t:"중앙 거점 숙소"}),h("b",{t:"보관함"}),h("span",{c:"xs mt",t:hmName(hid)+"에 살고 있습니다"}),h("div",{c:"rnbw"},btn("밖으로 나가기",dormExit,"sm"))));v.append(h("p",{c:"xs mt",style:"margin:6px 2px 8px",t:"주택에 살고 있어 숙소 방은 없습니다 · 중앙 거점에서는 여기서 보관함을 열 수 있습니다 · 집은 지도의 "+REG[hmLot(hid).isl].n+"을(를) 누르면 갑니다"}));rStore(v);if(stoOpen)v.append(stoGearCard());return}}
+ roomMode("room");const no=rnoOf();RV.gbB=no?gbBtn("r:"+no,[uid].concat(me.house&&me.house.w?[me.house.w]:[]),no+"호"):null;const own=[uid].concat(me.house&&me.house.w?[me.house.w]:[]),rb=h("div",{c:"rnob"},h("span",{c:"xs mt",t:"중앙 거점 숙소"}),h("b",{t:no?no+"호":"방 배정 중…"}),h("span",{c:"xs mt",t:no?Math.floor(no/100)+"층"+(me.house?" · 2인실":""):""}),h("div",{c:"rnbw"},btn(RV.edit?"배치 끝내기":"가구 배치",()=>{RV.edit=!RV.edit;RV.sel=null;render(true)},"sm"+(RV.edit?" pri":"")),btn("밖으로 나가기",dormExit,"sm")));
  if(deskOn()){/* PC: 방 · 생활 상자 · 숙소 채팅 (맨 오른쪽) */const g=h("div",{c:"homeg wide"}),c1=h("div",{c:"hcol"}),c2=h("div",{c:"hcol"}),c3=h("div",{c:"hcol hchat"});g.append(c1,c2,c3);v.append(g);
-  c1.append(rb);rMyRoom(c1);rStore(c2);if(stoOpen)c2.append(stoGearCard());rMail(c2);visitCard(c2);c2.append(hsCard());hmHomeCard(c2);c3.append(dormChat());return}
- v.append(rb);rMyRoom(v);rStore(v);if(stoOpen)v.append(stoGearCard());rMail(v);v.append(dormChat());visitCard(v);v.append(hsCard());hmHomeCard(v)}
+  c1.append(rb);rMyRoom(c1);rStore(c2);if(stoOpen)c2.append(stoGearCard());visitCard(c2);c2.append(hsCard());hmHomeCard(c2);c3.append(dormChat());return}
+ v.append(rb);rMyRoom(v);rStore(v);if(stoOpen)v.append(stoGearCard());v.append(dormChat());visitCard(v);v.append(hsCard());hmHomeCard(v)}
 function hmPairs(v,top,noSto){if(!noSto){rStore(v);if(stoOpen)v.append(stoGearCard())}v.append(top)}
 /* ===== 방문하기: 다른 헌터의 방에 놀러 감 (집주인이 접속 중일 때만) ===== */
 const visOwners=()=>{const c=chars[RV.vid];if(!c)return[];const L=[RV.vid];if(c.house&&c.house.w&&chars[c.house.w])L.push(c.house.w);return L};
@@ -5116,6 +5129,20 @@ function rMail(v){const L=mails(),c=h("div",{c:"card",id:"mailbox"},h("div",{c:"
  if(!L.length)c.append(h("p",{c:"sm mt",t:"도착한 우편이 없습니다. 게이트를 제압하면 보상이 우편으로 옵니다."}));
  L.forEach(p=>c.append(h("div",{c:"mail"},svgI("M3 6h18v12H3zM3 7l9 6 9-6","mico"),h("div",{c:"grow"},h("b",{c:"sm",t:p.memo||"협회 우편"}),p.body?h("p",{c:"xs",style:"margin:4px 0 2px;line-height:1.55",t:p.body}):null,h("div",{c:"xs mt",t:(p.k==="kr"||p.k==="phfw"||(p.k==="phret"&&p.memo==="맡아 둔 핸드폰")?((chars[p.from]||{}).name||"헌터")+" 헌터":"협회")+" · "+kfmt(p.t)}),h("div",{c:"xs gold",t:p.k==="kr"?"키링 1개":p.k==="phret"?"내 핸드폰":p.k==="phnew"?"새 핸드폰 (재발급 · 번호 그대로)":p.k==="phfw"?"주운 핸드폰 (주인: "+phOwnN(p.own)+")":p.k==="item"?(IT[p.item]?IT[p.item].n:p.item)+" ×"+(p.qty||1):p.k==="gear"&&p.gear?"장비 「"+gName(p.gear)+"」":won(p.amt)+" 환 (은행으로 입금)"})),btn("받기",()=>claimOne(p),"sm"))));
  v.append(c)}
+/* ===== 2026-12-05 메뉴 [우편]: 우편함(중앙 거점에서만) · 배달(어디서나 가방 → 숙소 · 주택 보관함) ===== */
+let mailSub="box";
+function rMailTab(v){const nM=mails().length,tb=h("div",{c:"seg mailtabs",style:"margin:0 0 10px"});[["box","우편함"+(nM?" · "+nM:"")],["dlv","배달"]].forEach(([k,n])=>tb.append(h("button",{c:mailSub===k?"on":"","data-ms":k,type:"button",t:n,onclick:()=>{mailSub=k;render(true)}})));v.append(tb);
+ if(mailSub==="dlv")return rDeliver(v);
+ if(!atBase()){v.append(h("div",{c:"card",id:"mailbox"},h("h3",{t:"우편함"}),h("p",{c:"sm mt",t:"우편은 중앙 거점에서만 받고 보낼 수 있습니다."}),h("p",{c:"xs mt",t:nM?"도착한 우편 "+nM+"통이 기다리고 있습니다.":"도착한 우편이 없습니다."}),h("p",{c:"xs mt",t:"가방을 비우고 싶다면 [배달]로 숙소 · 주택 보관함에 물건을 보낼 수 있습니다."})));return}
+ rMail(v)}
+const dlvOk=k=>IT[k]&&!IT[k].slot&&(me.inv[k]||0)>0;
+function rDeliver(v){const c=h("div",{c:"card"},h("h3",{t:"배달"}),h("p",{c:"xs mt",style:"margin:-4px 0 8px",t:"어디에 있든 가방의 물건을 "+(myHomeId()?"주택 · 숙소":"숙소")+" 보관함으로 보냅니다 · 보관함 "+Object.values(me.store||{}).reduce((a,b)=>a+b,0)+" / "+stoCap()}));
+ if(inB())c.append(h("p",{c:"sm bad",t:"전투 중에는 배달을 맡길 수 없습니다."}));
+ const L=Object.keys(me.inv||{}).filter(dlvOk).sort((a,b)=>IT[a].n.localeCompare(IT[b].n,"ko"));
+ if(!L.length)c.append(h("p",{c:"sm mt",t:"보낼 물건이 없습니다."}));
+ L.forEach(k=>{const n=me.inv[k];c.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:IT[k].n}),h("div",{c:"xs mt",t:"가방 "+n+"개"+((me.store||{})[k]?" · 보관함 "+me.store[k]+"개":"")})),btn("1개",()=>dlvSend(k,1),"sm",{disabled:inB()}),n>1?btn("모두",()=>dlvSend(k,n),"sm pri",{disabled:inB()}):null))});
+ v.append(c)}
+async function dlvSend(k,n){if(inB())return toast("전투 중에는 배달을 맡길 수 없습니다");const inv={...me.inv},st={...(me.store||{})};n=Math.min(n,inv[k]||0);if(n<=0)return;const q=addTo(st,k,n,stoCap(),1e9);if(q<=0)return toast("보관함이 가득 찼습니다");inv[k]-=q;if(!inv[k])delete inv[k];await upd({inv,store:st});toast(IT[k].n+" ×"+q+" 보관함으로 보냈습니다");render(true)}
 const FURN=[["fu_closet","옻칠 장롱"],["fu_cabinet","상아 장식장"],["fu_bed","철제 침대"],["fu_sofa","가죽 소파"],["fu_chair","판자 의자"]];
 function roomSvg(R){const v=svE("svg",{viewBox:"0 0 320 190",class:"roomv"});
  svE("rect",{x:0,y:0,width:320,height:122,class:"rm-wall"},v);svE("polygon",{points:"0,122 320,122 320,190 0,190",class:"rm-floor"},v);
@@ -5252,7 +5279,7 @@ function debtAdd(n){const d=me.debt,now=Date.now();if(!d||!d.p)return{p:n,t:now}
 const sosAsked=new Set();
 function sosIco(cls){const v=svE("svg",{viewBox:"0 0 24 24",class:cls||"sosi"});svE("path",{d:"M8.5 7V2.2M6.6 7h9.3a1.6 1.6 0 0 1 1.6 1.6v11.8a1.6 1.6 0 0 1-1.6 1.6H6.6A1.6 1.6 0 0 1 5 20.4V8.6A1.6 1.6 0 0 1 6.6 7zM8 10h6.5v3.6H8zM8 16.6h6.5M8 18.8h6.5M17.5 10.5h1.2v3h-1.2"},v);svE("circle",{cx:14.4,cy:4.6,r:1.3,class:"sosl"},v);return v}
 function sosBtn(){if(!sosAvail())return h("div",{c:"sosb off",title:me.hqOut?"협회 탈퇴로 회수됨":"우편함에서 받으면 돌아옵니다."},h("small",{t:me.hqOut?"회수됨":"배송 중"}));const m=me.mis,ready=!!m;return h("button",{c:"sosb"+(m?" on":"")+(ready?" go":""),type:"button","aria-label":"비상구조요청송신기",onclick:sosUse},sosIco(),h("small",{t:"SOS"}))}
-function sosUse(){if(!sosAvail())return toast(me.hqOut?"협회를 탈퇴해서 비상구조요청송신기가 없습니다":"비상구조요청송신기를 숙소 우편함에서 받아야 합니다");const m=me.mis,now=Date.now();
+function sosUse(){if(!sosAvail())return toast(me.hqOut?"협회를 탈퇴해서 비상구조요청송신기가 없습니다":"비상구조요청송신기를 우편함에서 받아야 합니다");const m=me.mis,now=Date.now();
  if(!m)return openPop(h("div",{c:"h0",t:"비상구조요청송신기"}),h("p",{c:"sm",t:"모든 헌터에게 지급되는 송신기입니다. 게이트 안에서 쓰러졌을 때 언제든, 협회에 구조를 요청할 수 있습니다."}),
   h("p",{c:"xs mt",t:"구조 비용 "+won(SOS_FEE)+"환 · 환이 모자라면 은행 빚으로 달리고, 갚지 않으면 하루마다 "+DEBT_DAY+"환씩 이자가 붙습니다."}),debtNow()?h("p",{c:"sm bad",t:"현재 은행 빚 "+won(debtNow())+"환 · 휴대폰 은행 앱에서 갚을 수 있습니다"}):null,btn("닫기",closePop,"full",{style:"margin-top:10px"}));
  const short=me.tan<SOS_FEE;
@@ -6286,13 +6313,13 @@ async function npcIn(t){const k=call.npc,c=(t.match(/[0-9]/)||[""])[0],nm=me.nam
  if(call.step!=="menu")return;
  if(c==="1"){call.step="done";const out=me.hqOut;if(!out)return npcSay([nm+" 헌터께선 이미 협회에 가입되신 것으로 확인됩니다.\n감사합니다. "+nm+" 헌터님, 좋은 하루 되십시오."],npcEnd);
   if(Date.now()<out+7*DAY_MS)return npcSay([nm+"께선 "+fmtDT(out)+"경에 협회를 탈퇴하신 것으로 확인됩니다. 재가입이 가능한 날은 "+fmtD(out+7*DAY_MS)+"부터입니다. 참고 바랍니다."],npcEnd);
-  return npcSay(["안녕하세요, "+nm+". 중앙헌터관리협회로 다시 돌아오신 것을 환영합니다.\n협회에 가입하신 적이 있으시니 협회 이용 설명은 생략하도록 하겠습니다. 비상구조요청송신기는 3일 이내로 숙소 우편함으로 배송될 예정이니 수령바랍니다. 감사합니다."],async()=>{npcEnd();
-   await upd({hqOut:null,sosOff:true});await db.collection("payouts").add({t:Date.now(),to:uid,from:"hq",amt:0,k:"item",item:"sos_tx",qty:1,memo:"중앙헌터관리협회 · 비상구조요청송신기 재지급"});toast("중앙헌터관리협회 재가입 · 숙소 우편함을 확인하십시오")})}
+  return npcSay(["안녕하세요, "+nm+". 중앙헌터관리협회로 다시 돌아오신 것을 환영합니다.\n협회에 가입하신 적이 있으시니 협회 이용 설명은 생략하도록 하겠습니다. 비상구조요청송신기는 3일 이내로 우편함으로 배송될 예정이니 수령바랍니다. 감사합니다."],async()=>{npcEnd();
+   await upd({hqOut:null,sosOff:true});await db.collection("payouts").add({t:Date.now(),to:uid,from:"hq",amt:0,k:"item",item:"sos_tx",qty:1,memo:"중앙헌터관리협회 · 비상구조요청송신기 재지급"});toast("중앙헌터관리협회 재가입 · 우편함을 확인하십시오")})}
  if(c==="2"){if(me.hqOut){call.step="done";return npcSay(["이미 협회를 탈퇴하신 상태입니다. 재가입은 1번을 눌러 주십시오. 감사합니다."],npcEnd)}call.step="quit";
   return npcSay(["협회 탈퇴 시 기본적으로 누릴 수 있는 혜택이 모두 중단됩니다. 탈퇴 시 7일동안 재가입이 불가능하며, 게이트 내에서 실종 시 협회 구조가 불가능해집니다. 동의 하십니까?\n1. 동의\n2. 동의하지 않음"])}
  if(c==="3"){call.step="done";return npcSay([nm+"님, 게이트를 제압하시느라 언제나 고생 많으십니다. 감사합니다."],npcEnd)}
  if(c==="4"){call.step="done";if(me.hqOut)return npcSay(["페어 서류는 협회에 가입된 헌터만 신청하실 수 있습니다. 감사합니다."],npcEnd);if(me.pair)return npcSay([nm+" 헌터께선 이미 페어가 등록되어 있습니다. 감사합니다."],npcEnd);if(me.pairReq)return npcSay(["이미 접수된 페어 요청서가 심사 중입니다. 승인까지 조금만 기다려 주십시오. 감사합니다."],npcEnd);
-  return npcSay(["네, 접수되었습니다. 3일 이내로 헌터님의 숙소 우편함으로 배송될 예정이니, 작성하신 후 협회에 제출 바랍니다.","서류가 접수되더라도 페어 승인까지는 최대 3일이 소요될 수 있는 점 참고 바랍니다."],async()=>{npcEnd();await db.collection("payouts").add({t:Date.now(),to:uid,from:"hq",amt:0,k:"item",item:"pair_doc",qty:1,memo:"중앙헌터관리협회 · 페어 요청 서류"});toast("숙소 우편함에 페어 요청 서류가 도착했습니다")})}
+  return npcSay(["네, 접수되었습니다. 3일 이내로 헌터님의 우편함으로 배송될 예정이니, 작성하신 후 협회에 제출 바랍니다.","서류가 접수되더라도 페어 승인까지는 최대 3일이 소요될 수 있는 점 참고 바랍니다."],async()=>{npcEnd();await db.collection("payouts").add({t:Date.now(),to:uid,from:"hq",amt:0,k:"item",item:"pair_doc",qty:1,memo:"중앙헌터관리협회 · 페어 요청 서류"});toast("우편함에 페어 요청 서류가 도착했습니다")})}
  if(c==="5"){if(me.veh){call.step="done";return npcSay([nm+" 헌터께선 이미 "+VEH[me.veh.k].n+"을(를) 보유하고 계십니다. 이동수단은 헌터 1인당 1대만 구매하실 수 있습니다. 감사합니다."],npcEnd)}
   call.step="veh";return npcSay([VEH_MENU])}
  if(c==="6"){call.step="done";const g=myG(),A="길드 확장 신고 진행을 위해 소속 확인하겠습니다. ";
@@ -6302,7 +6329,7 @@ async function npcIn(t){const k=call.npc,c=(t.match(/[0-9]/)||[""])[0],nm=me.nam
   const q=payWB(GEXP_P,"중앙헌터관리협회 · 길드 확장 신고서");
   if(!q)return npcSay([A+"..."+g.name+"길드의 길드장님이셨군요.","죄송합니다. 신고서 비용 "+won(GEXP_P)+"환이 지갑과 은행 잔액을 합쳐도 모자랍니다. 감사합니다."],npcEnd);
   return npcSay([A+"..."+g.name+"길드의 길드장님이셨군요.","소속 확인했습니다. 확장 신고에 필요한 서류를 우편으로 보내드렸으니 작성 후 협회에 제출 바랍니다. 감사합니다."],async()=>{npcEnd();
-   await upd(q);await db.collection("payouts").add({t:Date.now(),to:uid,from:"hq",amt:0,k:"item",item:"gexp_doc",qty:1,memo:"중앙헌터관리협회 · 길드 확장 신고서"});toast("길드 확장 신고서 · "+won(GEXP_P)+"환 · 숙소 우편함을 확인하십시오")})}
+   await upd(q);await db.collection("payouts").add({t:Date.now(),to:uid,from:"hq",amt:0,k:"item",item:"gexp_doc",qty:1,memo:"중앙헌터관리협회 · 길드 확장 신고서"});toast("길드 확장 신고서 · "+won(GEXP_P)+"환 · 우편함을 확인하십시오")})}
  if(c==="7"){call.step="done";return npcSay(["중앙헌터관리협회였습니다. 전화 주셔서 감사합니다."],npcEnd)}
  return npcSay(["1, 2, 3, 4, 5, 6, 7 중에 눌러 주십시오."])}
 /* 전파 없음 */
@@ -6380,7 +6407,7 @@ function fkrPop(id){const k=(me.fkr||[]).find(x=>x.id===id);if(!k)return closePo
  openPop(h("div",{c:"h0",t:krName(k)}),h("div",{c:"krpv"},strapSvg(k.b,1.4,k.pm)),h("p",{c:"xs mt",t:"주인을 찾아 돌려주면 명성이 5 오릅니다."}),
   h("div",{c:"col",style:"display:flex;flex-direction:column;gap:6px;margin-top:8px"},
    btn("같은 지역 헌터에게 건네기 (거래)",()=>{closePop();tradePick(krName(k),to=>giveOffer(to,"fkr",k))},"pri full"),
-   btn("우편으로 보내기",()=>{closePop();mailSend={on:true,to:"",what:"kr",item:k.id,amt:""};homeSub="mail";tab="home";render(true)},"full"),
+   btn("우편으로 보내기",()=>{closePop();mailSend={on:true,to:"",what:"kr",item:k.id,amt:""};mailSub="box";tab="mail";render(true)},"full"),
    h("div",{c:"row"},pr,btn("거래소에 올리기",()=>wrap(async()=>{await listKr(k.id,+pr.value);closePop()}),"grow"))),btn("닫기",closePop,"full",{style:"margin-top:8px"}))}
 async function listKr(id,price){price=Math.floor(price)||0;if(price<1)return toast("가격을 확인하십시오");const k=(me.fkr||[]).find(x=>x.id===id);if(!k)return;
  await upd({fkr:(me.fkr||[]).filter(x=>x.id!==id)});await db.collection("market").add({t:Date.now(),seller:uid,item:"fkr",qty:1,unit:price,kr:k});toast(krName(k)+"을(를) 거래소에 올렸습니다")}
@@ -7768,7 +7795,7 @@ function hmExit(){hmIn=null;if(RV.mode==="hm")roomMode("room");presSend(true);re
 function rHouse(v){const id=hmIn,H=homes[id];v.className="mapv";if(RV.mode!=="hm"||RV.gid!==id){const vs=RV.hvis;roomMode("hm",id);RV.hvis=vs}
  v.append(h("div",{c:"locbar"},h("div",{c:"grow"},h("b",{t:hmName(id)}),h("div",{c:"xs mt",t:RV.hvis?"방문 중 · "+hmRes(H).map(u=>(chars[u]||{}).name||"?").join(" · ")+"의 집":"우리 집 · 안전 지대"})),btn("밖으로 나가기",hmExit,"")));
  RV.hmFor=1;if(H)RV.gbB=gbBtn("hm:"+id,hmRes(H),hmName(id));const lab=H&&hmLot(id)?HSZ[H.sz].n+" "+hmLot(id).no+"호":"";
- if(deskOn()){const g=h("div",{c:"homeg wide"}),c1=h("div",{c:"hcol"}),c2=h("div",{c:"hcol"}),c3=h("div",{c:"hcol hchat"});g.append(c1,c2,c3);v.append(g);rMyRoom(c1);if(!RV.hvis)c2.append(hmCard(id));else c2.append(h("div",{c:"card"},h("h3",{t:"방문 중"}),h("p",{c:"sm mt",t:hmRes(H||{}).map(u=>(chars[u]||{}).name||"?").join(" · ")+"의 집입니다 · 이 집에 온 사람끼리 오른쪽 주택 채팅으로 이야기할 수 있습니다"})));c3.append(dormChat("hm:"+id,lab));return}rMyRoom(v);v.append(dormChat("hm:"+id,lab));if(!RV.hvis)v.append(hmCard(id))}
+ if(deskOn()){const g=h("div",{c:"homeg wide"}),c1=h("div",{c:"hcol"}),c2=h("div",{c:"hcol"}),c3=h("div",{c:"hcol hchat"});g.append(c1,c2,c3);v.append(g);rMyRoom(c1);if(!RV.hvis){c2.append(hmCard(id));rStore(c2);if(stoOpen)c2.append(stoGearCard());visitCard(c2)}else c2.append(h("div",{c:"card"},h("h3",{t:"방문 중"}),h("p",{c:"sm mt",t:hmRes(H||{}).map(u=>(chars[u]||{}).name||"?").join(" · ")+"의 집입니다 · 이 집에 온 사람끼리 오른쪽 주택 채팅으로 이야기할 수 있습니다"})));c3.append(dormChat("hm:"+id,lab));return}rMyRoom(v);v.append(dormChat("hm:"+id,lab));if(!RV.hvis){v.append(hmCard(id));rStore(v);if(stoOpen)v.append(stoGearCard());visitCard(v)}}
 function hmCard(id){const H=homes[id],c=h("div",{c:"card"},h("h3",{t:"우리 집"}));if(!H)return c;const own=H.owner===uid,res=hmRes(H),w=hmOwedW(H);
  c.append(h("div",{c:"xs "+(w>=2?"bad":"mt"),style:"margin:-4px 2px 8px",t:HSZ[H.sz].n+" · 집세 매주 "+won(HSZ[H.sz].r)+"환"+(w?" · 밀린 집세 "+won(hmOwed(H))+"환 ("+w+"주 · "+HM_LOCK+"주 밀리면 문이 잠깁니다)":" · 이번 주까지 냈습니다")+" · 은행 앱에서 냅니다"}));
  res.forEach(u=>{const P=chars[u];c.append(h("div",{c:"lrow"},P?avatar(P,"s"):null,h("div",{c:"grow"},h("b",{c:"sm",t:(P?P.name:"?")+(u===H.owner?" · 집주인":"")}))))});
@@ -8394,7 +8421,7 @@ let sy;function syncSoon(){clearTimeout(sy);sy=setTimeout(()=>{if(!me||!ld.g||!l
  if(me.guild){const g=guilds[me.guild],gid=me.guild;if(g&&!g.members.includes(uid))p.guild=null;else if(!g)db.doc("guilds/"+gid).get().then(s=>{const d=s.exists?s.data():null;if(me&&me.guild===gid&&(!d||!d.members.includes(uid)))upd({guild:null})}).catch(()=>{})}
  if(me.party){const q=parties[me.party],pid=me.party;if(q&&!q.members.includes(uid))p.party=null;else if(!q)db.doc("parties/"+pid).get().then(s=>{const d=s.exists?s.data():null;if(me&&me.party===pid&&(!d||!d.members.includes(uid)))upd({party:null})}).catch(()=>{})}
  if(Object.keys(p).length)db.doc("chars/"+uid).update(p)},2500)}
-function navDots(){const hb=nav&&nav.querySelector('[data-k="home"]');if(hb)hb.classList.toggle("unr",!!(me&&mails().length));const gb=nav&&nav.querySelector('[data-k="guild"]');if(gb)gb.classList.toggle("unr",!!(me&&myG()&&(unreadOf("g")+unreadOf("owner"))>0&&!(tab==="guild"&&$("#feed"))))}
+function navDots(){const hb=nav&&nav.querySelector('[data-k="mail"]');if(hb)hb.classList.toggle("unr",!!(me&&mails().length));const gb=nav&&nav.querySelector('[data-k="guild"]');if(gb)gb.classList.toggle("unr",!!(me&&myG()&&(unreadOf("g")+unreadOf("owner"))>0&&!(tab==="guild"&&$("#feed"))))}
 function onMsg(){phRefresh();updDot();try{navGMark()}catch(e){}if($("#feed"))updFeed();try{dormFeed()}catch(e){}try{const d=$("#tcdot");if(d&&me){const n=unreadOf("wc")+dmPartners(true).reduce((a,id)=>a+unreadOf("hdm:"+id),0)+myGroups(false,true).reduce((a,id)=>a+unreadOf("hgrp:"+id),0);setCnt(d,chatHub?0:n)}}catch(e){}try{pgUpd()}catch(e){}}
 /* 낚시 · 수렵 · 바벨탑 층 의태종도 같은 동물은 같은 속성으로 */
 (()=>{const fix=L=>L&&L.forEach((m,i)=>{if(MON_ATTR[m[0]])L[i]=[m[0],MON_ATTR[m[0]]]});Object.values(FISH).forEach(F=>fix(F.mon));if(typeof RMOB!=="undefined")fix(RMOB)})();
@@ -8455,12 +8482,12 @@ applyBound();
  mySubs=()=>{if(!uid)return;
   if(!canWhere){if(oldSub)return;oldSub=true;/* where 가 없는 저장소: 예전처럼 목록 전체 */
    lst("gchat",150,a=>{gchat=a;onMsg()},true);lst("dm",200,a=>{dms=a;onMsg()},true);lst("gmsg",300,a=>{gmsgs=a;onMsg()},true);lst("pchat",150,a=>{pchats=a;onMsg();ptFeedUpd()},true);
-   lst("payouts",100,a=>{payouts=a;claimPayouts();navDots();if(tab==="home")render(true)},true);lst("freq",200,a=>{freqs=a;procFreq().catch(()=>{});fqInit=true;updDot()},true);lst("calls",100,a=>{calls=a;updDot()});return}
+   lst("payouts",100,a=>{payouts=a;claimPayouts();navDots();if(tab==="mail")render(true)},true);lst("freq",200,a=>{freqs=a;procFreq().catch(()=>{});fqInit=true;updDot()},true);lst("calls",100,a=>{calls=a;updDot()});return}
   mySub("dm",uid,ft("dm"),a=>{dms=a.slice(-400);onMsg()});
   mySub("hoc",uid,[db.collection("hoc").where("to","==",uid)],a=>{hoNt=a.filter(x=>x.by!==uid&&x.bd!=="rp");rrNt=a.filter(x=>x.by!==uid&&x.bd==="rp");honNotify()});
   mySub("calls",uid,ft("calls"),a=>{calls=a.slice(-100);if(phoneOn&&(ph.scr==="dial"||ph.scr==="home"))phRender();updDot()});
   mySub("freq",uid,ft("freq"),a=>{freqs=a.slice(-200);procFreq().catch(()=>{});fqInit=true;if(phoneOn&&["contacts","person","home","newgrp"].includes(ph.scr)&&!(document.activeElement&&document.activeElement.id==="pmsg"))phRender();updDot()});
-  mySub("payouts",uid,ft("payouts"),a=>{payouts=a;claimPayouts();navDots();if(tab==="home")render(true)});
+  mySub("payouts",uid,ft("payouts"),a=>{payouts=a;claimPayouts();navDots();if(tab==="mail")render(true)});
   const gid=me&&me.guild&&guilds[me.guild]&&(guilds[me.guild].members||[]).includes(uid)?me.guild:"";mySub("gchat",gid,gid?[db.collection("gchat").where("g","==",gid)]:[],a=>{gchat=a.slice(-300);onMsg()});
   const pid=me&&me.party&&parties[me.party]&&(parties[me.party].members||[]).includes(uid)?me.party:"";mySub("pchat",pid,pid?[db.collection("pchat").where("party","==",pid)]:[],a=>{pchats=a.slice(-200);onMsg();ptFeedUpd()});
   const gr=Object.keys(groups).filter(id=>(groups[id].members||[]).includes(uid)).sort();mySub("gmsg",gr.join(","),gr.map(id=>db.collection("gmsg").where("room","==",id)),a=>{gmsgs=a.slice(-500);onMsg()})};
