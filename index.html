@@ -773,7 +773,8 @@ body>#ptab:not(.free){height:82px}body>#rtab:not(.free){height:70px;top:calc(33%
 .ntbl .ntbt2{white-space:pre-line}.ntbl .ntimg{display:block;max-width:100%;max-height:70vh;margin:10px auto;border-radius:6px;cursor:zoom-in}.ned{display:flex;flex-direction:column;gap:8px}.nedb{border:1px dashed var(--bd);border-radius:6px;padding:6px}.nedb .ntimg{display:block;max-width:100%;max-height:260px;margin:6px auto 0;border-radius:4px}.nedb textarea{width:100%;box-sizing:border-box;margin-top:4px}
 html.ios{overflow:hidden;overscroll-behavior:none;touch-action:manipulation}html.ios body{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;overscroll-behavior:none}
 .phrh{display:flex;align-items:baseline;gap:6px;width:100%;margin:14px 0 4px;padding:8px 0;border:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:none;color:var(--ac2);text-align:left;font:inherit;cursor:pointer}.phrh.off{cursor:default}.phrh>.grow{flex:1}
-.dormgo{position:absolute;left:10px;bottom:40px;z-index:3;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--ac);border-radius:999px;background:rgba(0,0,0,.72);color:var(--tx);font:inherit;font-size:13px;cursor:pointer}.dormgo svg{width:16px;height:16px;stroke:var(--ac);fill:none;stroke-width:1.8}
+
+#view.desk #ogbox .gcell{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;row-gap:0;padding:5px 7px 6px}#view.desk #ogbox .gcell>b{grid-column:1}#view.desk #ogbox .gcell .gr{grid-column:2;text-align:right}#view.desk #ogbox .gcell>small{grid-column:auto}#view.desk #ogbox .gcell>small+small{text-align:right}#view.desk #ogbox .gcell>button{grid-column:1/-1;margin-top:4px;padding:2px 0}
 </style></head>
 <body>
 <div id="auth"><div class="acard"><p class="mt sm" style="text-align:center">연결 중…</p></div></div>
@@ -810,8 +811,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.3";
-const BUILD="20261205163800";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.5";
+const BUILD="20261205174500";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1849,7 +1850,7 @@ function rMap(v){
  v.className="mapv";
  if(!selReg||!REG[selReg])selReg=me.loc;
  allNT().filter(n=>n.top&&Date.now()<n.top).forEach(n=>v.append(h("div",{c:"card wide ntc ntop"},h("span",{c:"xs"},h("b",{c:"ntk",t:"공지"})),h("b",{c:"ntt",t:n.title}),nbBody(n,"margin-top:6px"))));
- {const mb=mapBox(selReg);if(!me.trip)mb.append(h("button",{c:"dormgo",type:"button",onclick:goDorm},svgI("M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"),h("b",{t:"숙소"})));v.append(mb)}if(ovfOn())v.append(h("div",{c:"ovfb",t:"게이트 폭주 중 — 모든 지역 의태종 출몰 ×1.5 · 의태종 폭주 상태 · 헌터 오염도 상승"}));{const B=blocks(),K=Object.keys(B);if(K.length)v.append(h("div",{c:"ovfb",t:"봉쇄 중 — "+K.map(k=>REG[k].n+" ("+kfmt(B[k])+"까지)").join(" · ")}))}
+ v.append(mapBox(selReg));if(ovfOn())v.append(h("div",{c:"ovfb",t:"게이트 폭주 중 — 모든 지역 의태종 출몰 ×1.5 · 의태종 폭주 상태 · 헌터 오염도 상승"}));{const B=blocks(),K=Object.keys(B);if(K.length)v.append(h("div",{c:"ovfb",t:"봉쇄 중 — "+K.map(k=>REG[k].n+" ("+kfmt(B[k])+"까지)").join(" · ")}))}
  if(!me.trip&&me.sg&&sgPanel(v))return;
  if(!me.trip&&!inB())openGates(v);
  const chatB=!me.trip&&!REG[me.loc].safe?btn("지역 채팅 · "+REG[me.loc].n+(unreadOf("rp")?" · 새 "+unreadOf("rp"):""),()=>openHub("rp"),"lchat"):null;
@@ -1868,7 +1869,9 @@ function rMap(v){
   if(R.res)g.append(btn("자동 채집",agPop,"sm"));lrow.append(g)}
  if(lrow.childNodes.length)bar.append(lrow);
  if(me.ag){const a=me.ag,d=agDone(a);v.append(h("div",{c:"card agc"},h("div",{c:"row sb",style:"align-items:center;gap:8px"},h("div",{c:"grow"},h("b",{c:"sm",t:"자동 "+((GK[a.k]||GK.mine).n)+" 중 · "+d+" / "+a.n+"회"}),h("div",{c:"xs mt"},(REG[a.reg]||{}).n+" · 끝까지 ",h("b",{"data-u":a.t0+a.n*AG_IV,t:""}))),btn(d>=a.n?"결과 받기":"그만두기",()=>wrap(agClaim),"sm")),pbar(d,a.n,"en","")))}
- if(R.safe&&!inB()&&!R.home&&!R.raid){const s=h("div",{c:"fac"});(R.arena?ARSP:R.tmpb?TMPSP:BASESP).forEach(([k,n,d])=>s.append(h("button",{c:"facb"+(k===sp?" on":""),onclick:()=>wrap(()=>moveSpot(k))},svgI(FACI[k]),h("b",{t:n}),h("small",{t:d}))));v.append(s)}
+ if(R.safe&&!inB()&&!R.home&&!R.raid){const s=h("div",{c:"fac"});(R.arena?ARSP:R.tmpb?TMPSP:BASESP).forEach(([k,n,d])=>s.append(h("button",{c:"facb"+(k===sp?" on":""),onclick:()=>wrap(()=>moveSpot(k))},svgI(FACI[k]),h("b",{t:n}),h("small",{t:d}))));
+  /* 2026-12-05 중앙 거점: 주점 아래 숙소(주택이 있으면 주택) · 아레나 · 이동 시간 없음 */if(me.loc==="base"){const hid=myHomeId(),hh=hid&&homes[hid]&&hmLot(hid);s.append(h("button",{c:"facb","data-k":"dorm",onclick:()=>hh?houseGo():goDorm()},svgI("M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5"),h("b",{t:hh?"주택":"숙소"}),h("small",{t:hh?hmName(hid)+" · 이동 시간 없음":"내 방 · 보관함 · 이동 시간 없음"})),h("button",{c:"facb","data-k":"arena",onclick:arenaAsk},svgI("M5 19L17 7M17 7h-4M17 7v4M19 19L7 7M7 7h4M7 7v4"),h("b",{t:"아레나"}),h("small",{t:"모의 결투장 · 이동 시간 없음"})))}
+  v.append(s)}
  else if(!inB()&&!R.home&&!R.raid){const s=h("div",{c:"spotl"}),fb=h("div",{c:"fac"});spotsOf(me.loc).forEach(k=>{const H=HSP[k],on=k===sp;if(H.bld){fb.append(h("button",{c:"facb"+(on?" on":""),onclick:()=>wrap(()=>moveSpot(k))},svgI(FACI[k]),h("b",{t:H.n}),h("small",{t:on?"현재 위치 · 눌러서 더 탐색":"건물"})));return}s.append(h("button",{c:on?"on here":"",onclick:()=>wrap(()=>moveSpot(k))},h("span",{c:"grow"},h("b",{t:H.n+(on?" · 현재 위치":"")}),h("small",{t:H.d+" · 의태종 Lv "+mLo(R,H)+"~"+mHi(R,H)})),h("em",{t:(on?"더 탐색 · ":"")+"출몰 "+Math.round(encRate(H.enc)*100)+"%"})))});v.append(s);if(fb.childNodes.length)v.append(fb)}
  if(R.home){if(!inB())v.append(homeFac(me.loc))}
  else if(R.raid)v.append(raidFac());
@@ -1890,6 +1893,8 @@ function tpErr(){if(me.hosp&&Date.now()<me.hosp)return"입원 중에는 이동�
 async function tpTo(loc){const e=tpErr();if(e){toast(e);return false}if(me.loc!==loc){await upd({loc});me.loc=loc}selReg=loc;if(hmIn){hmIn=null;if(RV.mode==="hm")roomMode("room")}try{presSend(true)}catch(x){}return true}
 function tpAsk(title,sub,q,fn){const a=$("#ask");a.textContent="";a.append(h("p",{c:"an",t:title}),sub?h("p",{c:"sub",t:sub}):null,h("p",{c:"q",t:q}),h("div",{c:"btns"},h("button",{c:"yes","aria-label":"이동 확인",onclick:()=>{closeAsk();wrap(fn)}},svgI(ICK)),h("button",{"aria-label":"취소",onclick:()=>{closeAsk();if(tab==="map"){selReg=me.loc;render(true)}}},svgI(ICX))));showAsk(a)}
 function goDorm(){const e=tpErr();if(e)return toast(e);tpAsk("숙소","중앙 거점 숙소 · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("base"))return;stoOpen=false;tab="home";render(true)})}
+function houseGo(){const e=tpErr();if(e)return toast(e);const hid=myHomeId(),L=hid&&homes[hid]&&hmLot(hid);if(!L)return goDorm();tpAsk("주택",hmName(hid)+" · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo(L.isl))return;hmEnter(hid)})}
+function arenaAsk(){const e=tpErr();if(e)return toast(e);if(me.loc==="arena"){selReg="arena";closeAsk();tab="map";render(true);return}tpAsk(REG.arena.n,"모의 결투장 · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("arena"))return;tab="map";render(true)})}
 function dormExit(){if(RV.mode==="vis")roomMode("room");tab="map";selReg=me.loc;render(true)}
 function homeAsk(id){const e=tpErr();if(e)return toast(e);
  if(me.loc===id&&!me.trip){selReg=id;closeAsk();if(hmIn){hmIn=null;if(RV.mode==="hm")roomMode("room")}tab="map";render(true);return}
@@ -1897,6 +1902,8 @@ function homeAsk(id){const e=tpErr();if(e)return toast(e);
 function pickRegion(id){
  if(locked(id))return toast("정보 없음. · Lv"+HARD_LV+"이 되면 종말의 섬 전체가 해금됩니다.");
  if(REG[id]&&REG[id].home)return homeAsk(id);
+ if(REG[id]&&REG[id].arena&&!locked(id))return arenaAsk();
+ /* 2026-12-05 아레나 ↔ 중앙 거점 · 거주구역: 이동 시간 없음 */if(me.loc==="arena"&&id==="base"&&!me.trip){const e=tpErr();if(e)return toast(e);selReg=id;render(true);return tpAsk(REG.base.n,"이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("base"))return;tab="map";render(true)})}
  if(blkUntil(id)&&id!==me.loc&&me.veh&&!me.trip&&!inB()){selReg=id;render(true);return askBlk(id)}
  if(blkUntil(id)&&id!==me.loc){selReg=id;render(true);const a=$("#ask");a.textContent="";a.append(h("p",{c:"an",t:REG[id].n}),trEl(id),h("p",{c:"sub",style:"color:var(--bad,#c0473b)",t:"봉쇄 중 · 오염도가 비정상적으로 높아 들어갈 수 없습니다 · "+kfmt(blkUntil(id))+"까지"}),h("div",{c:"btns"},h("button",{type:"button","aria-label":"닫기",onclick:closeAsk,t:"닫기",style:"width:auto;padding:0 12px"})));showAsk(a);return}
  if(id===me.loc){selReg=id;closeAsk();render(true);return}
@@ -3856,7 +3863,7 @@ function tutSteps(){const role=me.role||"dealer",S=[];const ok=(t,el)=>S.push({t
  navSteps("mail","우편","다음은 [우편]입니다. ");
  ok("우편함 — 게이트 보상 · 당첨금 · 협회 서류 같은 우편을 받는 곳입니다. 다른 헌터에게 우편을 보낼 수도 있습니다. 중앙 거점에서만 쓸 수 있습니다.",()=>tq("#view .mailtabs"));
  ok("배달 — 어디에 있든 가방의 물건을 숙소 · 주택 보관함으로 보내 가방을 비울 수 있습니다.",()=>tq('#view .mailtabs [data-ms="dlv"]'));
- S.push({t:"숙소는 지도의 [숙소]를 누르면 이동 시간 없이 바로 갑니다. 거주구역 A · B도 누르면 바로 가고, 거기서 집을 골라 들어갑니다.",el:()=>tq("#view .dormgo"),m:"ok",init:()=>{if(tab!=="map"){tab="map";render(true)}}});
+ S.push({t:"숙소는 중앙 거점 메뉴의 [숙소]를 누르면 이동 시간 없이 바로 갑니다. (주택이 있으면 [주택]) 아레나 · 거주구역도 이동 시간 없이 바로 갑니다.",el:()=>tq('#view .facb[data-k="dorm"]'),m:"ok",init:()=>{if(tab!=="map"){tab="map";render(true)}}});
  S.push({t:"내 방 — 협회가 제공하는 숙소입니다. 가구의 구조는 바꿀 수 있으나 방의 구조는 바꿀 수 없다는 점 참고 바랍니다.",el:()=>tq("#view .card.roomc"),m:"ok",init:()=>{if(tab!=="home"){tab="home";render(true)}}});
  ok("방명록 — 방 이름 아래 버튼으로 방명록을 보고 남길 수 있습니다. 내 방명록의 글은 내가 지울 수 있습니다.",()=>tq("#view .rnob .gbb"));
  ok("숙소 채팅 — 숙소에 사는 헌터들끼리 이야기하는 곳입니다.",()=>tq("#view .dormc"));
