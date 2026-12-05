@@ -811,8 +811,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="6.2";
-const BUILD="20261206020931";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="6.4";
+const BUILD="20261206022132";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1917,18 +1917,18 @@ function rMap(v){
 function tpErr(){if(me.hosp&&Date.now()<me.hosp)return"입원 중에는 이동할 수 없습니다";{const _l=lockMsg();if(_l)return _l}if(pvpCur())return"결투 중에는 이동할 수 없습니다.";if(me.trip)return"이동 중입니다";if(me.ag)return"자동 채집 중이에요 · 행동을 중단하십시오.";if(me.auto)return"자동 전투 중에는 이동할 수 없습니다.";if(me.sg)return"게이트 안에 있습니다. 게이트 밖으로 이동해 주십시오.";if(inB())return"전투 중에는 이동할 수 없습니다";return""}
 async function tpTo(loc){const e=tpErr();if(e){toast(e);return false}if(me.loc!==loc){await upd({loc});me.loc=loc}selReg=loc;if(hmIn){hmIn=null;if(RV.mode==="hm")roomMode("room")}try{presSend(true)}catch(x){}return true}
 function tpAsk(title,sub,q,fn){const a=$("#ask");a.textContent="";a.append(h("p",{c:"an",t:title}),sub?h("p",{c:"sub",t:sub}):null,h("p",{c:"q",t:q}),h("div",{c:"btns"},h("button",{c:"yes","aria-label":"이동 확인",onclick:()=>{closeAsk();wrap(fn)}},svgI(ICK)),h("button",{"aria-label":"취소",onclick:()=>{closeAsk();if(tab==="map"){selReg=me.loc;render(true)}}},svgI(ICX))));showAsk(a)}
-function goDorm(){const e=tpErr();if(e)return toast(e);tpAsk("숙소","중앙 거점 숙소 · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("base"))return;stoOpen=false;tab="home";render(true)})}
-function houseGo(){const e=tpErr();if(e)return toast(e);const hid=myHomeId(),L=hid&&homes[hid]&&hmLot(hid);if(!L)return goDorm();tpAsk("주택",hmName(hid)+" · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo(L.isl))return;hmEnter(hid)})}
-function arenaAsk(){const e=tpErr();if(e)return toast(e);if(me.loc==="arena"){selReg="arena";closeAsk();tab="map";render(true);return}tpAsk(REG.arena.n,"모의 결투장 · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("arena"))return;tab="map";render(true)})}
+/* 2026-12-06 중앙 거점 · 거주구역 A/B · 아레나(+숙소)끼리만 이동 시간 없음 · 다른 지역에서 오면 보통 이동 */const TP4=["base","arena","home_w","home_e"],tp4=id=>!!me&&TP4.includes(id)&&TP4.includes(me.loc)&&!me.trip,tpFar=to=>{if(me&&TP4.includes(me.loc))return false;pickRegion(to);return true};
+function goDorm(){if(tpFar("base"))return;const e=tpErr();if(e)return toast(e);tpAsk("숙소","중앙 거점 숙소 · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("base"))return;stoOpen=false;tab="home";render(true)})}
+function houseGo(){const hid=myHomeId(),L=hid&&homes[hid]&&hmLot(hid);if(!L)return goDorm();if(tpFar(L.isl))return;const e=tpErr();if(e)return toast(e);tpAsk("주택",hmName(hid)+" · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo(L.isl))return;hmEnter(hid)})}
+function arenaAsk(){if(me.loc!=="arena"&&tpFar("arena"))return;const e=tpErr();if(e)return toast(e);if(me.loc==="arena"){selReg="arena";closeAsk();tab="map";render(true);return}tpAsk(REG.arena.n,"모의 결투장 · 이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("arena"))return;tab="map";render(true)})}
 function dormExit(){if(RV.mode==="vis")roomMode("room");tab="map";selReg=me.loc;render(true)}
-function homeAsk(id){const e=tpErr();if(e)return toast(e);
+function homeAsk(id){if(me.loc!==id&&tpFar(id))return;const e=tpErr();if(e)return toast(e);
  if(me.loc===id&&!me.trip){selReg=id;closeAsk();if(hmIn){hmIn=null;if(RV.mode==="hm")roomMode("room")}tab="map";render(true);return}
  tpAsk(REG[id].n,"이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo(id))return;tab="map";render(true)})}
 function pickRegion(id){
  if(locked(id))return toast("정보 없음. · Lv"+HARD_LV+"이 되면 종말의 섬 전체가 해금됩니다.");
- if(REG[id]&&REG[id].home)return homeAsk(id);
- if(REG[id]&&REG[id].arena&&!locked(id))return arenaAsk();
- /* 2026-12-05 아레나 ↔ 중앙 거점 · 거주구역: 이동 시간 없음 */if(me.loc==="arena"&&id==="base"&&!me.trip){const e=tpErr();if(e)return toast(e);selReg=id;render(true);return tpAsk(REG.base.n,"이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("base"))return;tab="map";render(true)})}
+ if(REG[id]&&(REG[id].home||REG[id].arena)&&(id===me.loc||tp4(id)))return REG[id].home?homeAsk(id):arenaAsk();
+ /* 2026-12-06 거주구역 · 아레나 → 중앙 거점: 이동 시간 없음 */if(id==="base"&&me.loc!=="base"&&tp4(id)){const e=tpErr();if(e)return toast(e);selReg=id;render(true);return tpAsk(REG.base.n,"이동 시간 없음","이동하시겠습니까?",async()=>{if(!await tpTo("base"))return;tab="map";render(true)})}
  if(blkUntil(id)&&id!==me.loc&&me.veh&&!me.trip&&!inB()){selReg=id;render(true);return askBlk(id)}
  if(blkUntil(id)&&id!==me.loc){selReg=id;render(true);const a=$("#ask");a.textContent="";a.append(h("p",{c:"an",t:REG[id].n}),trEl(id),h("p",{c:"sub",style:"color:var(--bad,#c0473b)",t:"봉쇄 중 · 오염도가 비정상적으로 높아 들어갈 수 없습니다 · "+kfmt(blkUntil(id))+"까지"}),h("div",{c:"btns"},h("button",{type:"button","aria-label":"닫기",onclick:closeAsk,t:"닫기",style:"width:auto;padding:0 12px"})));showAsk(a);return}
  if(id===me.loc){selReg=id;closeAsk();render(true);return}
@@ -1963,7 +1963,7 @@ async function travel(to,s,vk,bx){if(hospBlock())return;{const _l=lockMsg();if(_
  if(["snow","rain","rainfog","storm"].includes(wx0)&&rf()<.05)ailTry(tp,"cold",wx0==="snow"?"snow":"rain","으슬으슬 춥다 — 감기");
  if((wx0==="snow"||wx0==="storm")&&rf()<.04)ailTry(tp,"hypo","","몸이 얼어붙는다 — 저체온증");if(wx0==="heat"&&rf()<.05)ailTry(tp,"heat","","뙤약볕에 머리가 핑 돈다 — 열사병");
  if(FLOOD_REG.includes(to)&&rf()<.04)ailTry(tp,"dys","water","물에 잠긴 길을 건너다 오염된 물을 마셨다 — 이질");
- if(vp)tp.veh=vp;if(fine)Object.assign(tp,fine);await upd(tp);toast((fine?(fineN?"벌금 "+won(fineN)+"환 · ":"")+"봉쇄 구역 통과 · ":"")+REG[to].n+"(으)로 출발"+(vk?" · "+VEH[vk].n:"")+(RT.path.length>2?" · "+RT.path.slice(1,-1).map(k=>REG[k].n).join(" · ")+" 경유":"")+(sick?" · 궂은 날씨에 감기에 걸렸다":""))}
+ if(vp)tp.veh=vp;if(fine)Object.assign(tp,fine);await upd(tp);toast((fine?(fineN?"벌금 "+won(fineN)+"환 · ":"")+"봉쇄 구역 통과 · ":"")+REG[to].n+"(으)로 출발"+(vk?" · "+VEH[vk].n:"")+(RT.path.length>2?" · "+RT.path.slice(1,-1).map(k=>REG[k].n).join(" · ")+" 경유":""))}
 async function moveSpot(k){if(hospBlock())return;
 {const _l=lockMsg();if(_l)return toast(_l)} if(me.trip)return toast("이동 중입니다");if(inB())return toast("전투 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(me.sg)return toast("게이트(섬) 안에 있습니다");const again=k===spot();if(again&&REG[me.loc].safe)return;if(again){if(Date.now()<gcd)return;gcd=Date.now()+1200}
  const c=cur(me),safe=REG[me.loc].safe,cost=safe?0:Math.ceil(INV_EN*enX());if(c.en<cost)return toast("에너지가 부족합니다 ("+cost+" 필요)");
