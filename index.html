@@ -811,8 +811,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.6";
-const BUILD="20261205223000";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.7";
+const BUILD="20261205231000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1011,6 +1011,15 @@ const BUILD="20261205223000";
   await fs.doc("invites/"+code).set({t:Date.now(),exp:AD.exp?Date.now()+AD.exp*864e5:null,max:AD.max||null,n:0,by:FB.uid,lastAt:null,lastId:null});
   copyText(linkOf(code),"게임 링크를");await adLoad()}
  async function adRevoke(c){await fs.doc("invites/"+c).delete();toast("초대코드를 취소했습니다");await adLoad()}
+ /* 2026-12-05 계정 삭제: 캐릭터 · 공개 정보 · 주택 · 거래소 매물 · 길드/단체방/파티 자리까지 지우고 회원에서 뺌 */
+ async function adDelete(u){const k="del_"+u.uid;if(AD.arm!==k){AD.arm=k;render(true);return}AD.arm=null;const id=u.uid,ign=p=>p.catch(()=>{});toast(u.id+" 삭제 중…");
+  for(const [hid,H] of Object.entries(homes||{})){if(!H)continue;if(H.owner===id)await ign(fs.doc("homes/"+hid).delete());else if((H.mates||[]).includes(id)||(H.inv||[]).includes(id))await ign(fs.doc("homes/"+hid).update({mates:(H.mates||[]).filter(x=>x!==id),inv:(H.inv||[]).filter(x=>x!==id)}))}
+  try{const q=await fs.collection("market").where("seller","==",id).get();for(const d of q.docs)await ign(d.ref.delete())}catch(e){}
+  for(const [gid,G] of Object.entries(guilds||{})){if(!G||!(G.members||[]).includes(id))continue;const ms=G.members.filter(x=>x!==id);if(!ms.length)await ign(fs.doc("guilds/"+gid).delete());else await ign(fs.doc("guilds/"+gid).update(Object.assign({members:ms},G.leader===id?{leader:ms[0]}:{})))}
+  for(const [gid,G] of Object.entries(groups||{})){if(!G||!(G.members||[]).includes(id))continue;const ms=G.members.filter(x=>x!==id);if(!ms.length)await ign(fs.doc("groups/"+gid).delete());else await ign(fs.doc("groups/"+gid).update(Object.assign({members:ms},G.owner===id?{owner:ms[0]}:{})))}
+  for(const [pid,P] of Object.entries(parties||{})){if(!P||!(P.members||[]).includes(id))continue;const ms=P.members.filter(x=>x!==id);if(!ms.length)await ign(fs.doc("parties/"+pid).delete());else await ign(fs.doc("parties/"+pid).update(Object.assign({members:ms},P.leader===id?{leader:ms[0]}:{})))}
+  await ign(fs.doc("pub/"+id).delete());await ign(fs.doc("lostph/"+id).delete());await fs.doc("chars/"+id).delete();await fs.doc("users/"+id).delete();
+  toast(u.id+" 계정을 삭제했습니다");await adLoad()}
  async function adBlock(u){if(AD.arm!==u.uid){AD.arm=u.uid;render(true);return}AD.arm=null;await fs.doc("users/"+u.uid).delete();toast(u.id+" 차단 — 새 초대코드를 받아야 다시 들어올 수 있습니다.");await adLoad()}
  window.__fbCards=function(){const out=[];
   out.push(h("div",{c:"card"},h("h3",{t:"계정"}),h("div",{c:"sm mt",t:"로그인 아이디 "+FB.loginId+(FB.admin?" · 운영자":"")}),h("div",{style:"height:8px"}),
@@ -1032,10 +1041,10 @@ const BUILD="20261205223000";
   const m=h("div",{c:"card"},h("h3",{t:"회원 "+(AD.users?AD.users.length+"명":"")}));
   {const L=(AD.users||[]).map(u=>chSt(AD.cs[u.uid]||chars[u.uid])).filter(Boolean),dn=L.filter(x=>x.down).length;if(L.length)m.append(h("div",{c:"sm",style:"margin:2px 0 6px"},h("b",{c:dn?"bad":"ok",t:"쓰러진 캐릭터 "+dn+"명"}),h("span",{c:"mt",t:" · 멀쩡한 캐릭터 "+(L.length-dn)+"명"})))}
   (AD.users||[]).slice().sort((a,b)=>{const f=u=>{const s=chSt(AD.cs[u.uid]||chars[u.uid]);return s&&s.down?0:1};return f(a)-f(b)}).forEach(u=>{const ch=chars[u.uid]||AD.cs[u.uid],self=u.uid===FB.uid,st=chSt(AD.cs[u.uid]||ch),rv=AD.rev[u.uid];
-   m.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:u.id+(u.owner?" · 운영자":"")}),u.invite?h("span",{c:"xs mt",t:" "+u.invite}):null,h("div",{c:"xs mt",t:(ch?ch.name+" · Lv"+ch.lv:"캐릭터 없음")+" · 가입 "+day(u.t)+(online.has(u.uid)?" · 접속 중":"")}),
+   m.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:u.id+(u.owner?" · 운영자":"")}),u.invite?h("span",{c:"xs mt",t:" "+u.invite}):null,h("div",{c:"xs mt",t:(ch?ch.name+" · Lv"+ch.lv:"캐릭터 없음")+" · 가입 "+day(u.t)}),h("div",{c:"xs "+(online.has(u.uid)?"ok":"mt"),t:online.has(u.uid)?"● 접속 중":"마지막 접속 "+(ch&&ch.seen?day(ch.seen)+" "+new Date(ch.seen).toTimeString().slice(0,5)+" · "+agoT(ch.seen):"기록 없음 (이번 업데이트 전)")}),
      st?h("div",{c:"xs "+(st.down?"bad":"ok"),t:(st.down?"● ":"○ ")+st.t}):null,rv?h("div",{c:"xs ok",t:"↺ 살렸어요 · "+new Date(rv).toTimeString().slice(0,5)}):null),
-    ch?btn("살리기",()=>wrap(()=>adRevive(u.uid)),st&&st.down?"pri sm":"sm"):null,ch?btn((ch.grade||"?")+"급",()=>adGradePop(u.uid,ch),"sm"):null,ch?btn("Lv"+(ch.lv||1),()=>adLvPop(u.uid,ch),"sm"):null,self?null:btn(AD.arm===u.uid?"정말 차단":"차단",()=>adBlock(u),AD.arm===u.uid?"pri sm":"sm")))});
-  m.append(h("div",{c:"xs mt",style:"margin-top:6px",t:"빨간 ● 표시는 쓰러진 캐릭터(실종 · 입원 · HP 0 · 오염도 100%)예요. 쓰러진 캐릭터가 위에 먼저 보여요. 살리기: 실종·입원을 풀고 HP·MP·에너지를 가득 채워 중앙 거점 광장으로 보내요. "}),h("div",{c:"xs mt",style:"margin-top:4px",t:"아이디 옆 코드는 가입할 때 쓴 초대코드예요. 차단하면 그 회원은 게임에 들어올 수 없어요. 캐릭터는 남아 있어서, 새 초대코드로 다시 입장하면 이어서 할 수 있어요. 비밀번호를 잊은 회원은 새 아이디로 가입해야 합니다."}));
+    ch?btn("살리기",()=>wrap(()=>adRevive(u.uid)),st&&st.down?"pri sm":"sm"):null,ch?btn((ch.grade||"?")+"급",()=>adGradePop(u.uid,ch),"sm"):null,ch?btn("Lv"+(ch.lv||1),()=>adLvPop(u.uid,ch),"sm"):null,self?null:btn(AD.arm===u.uid?"정말 차단":"차단",()=>adBlock(u),AD.arm===u.uid?"pri sm":"sm"),self?null:btn(AD.arm==="del_"+u.uid?"정말 삭제":"계정 삭제",()=>wrap(()=>adDelete(u)),AD.arm==="del_"+u.uid?"pri sm":"sm")))});
+  m.append(h("div",{c:"xs mt",style:"margin-top:6px",t:"빨간 ● 표시는 쓰러진 캐릭터(실종 · 입원 · HP 0 · 오염도 100%)예요. 쓰러진 캐릭터가 위에 먼저 보여요. 살리기: 실종·입원을 풀고 HP·MP·에너지를 가득 채워 중앙 거점 광장으로 보내요. "}),h("div",{c:"xs mt",style:"margin-top:4px",t:"아이디 옆 코드는 가입할 때 쓴 초대코드예요. 차단하면 그 회원은 게임에 들어올 수 없어요. 캐릭터는 남아 있어서, 새 초대코드로 다시 입장하면 이어서 할 수 있어요. 계정 삭제는 캐릭터 · 주택 · 거래소 매물 · 길드 · 단체방 자리까지 모두 지우고 되돌릴 수 없어요. 비밀번호를 잊은 회원은 새 아이디로 가입해야 합니다."}));
   out.push(m);out.push(ntAdmin());out.push(fbkAdmin());out.push(cvCard());out.push(wipeCard());return out};
  /* ----- 운영자: 대화 열람 (신고 처리용) ----- */
  const CV={u:"",data:null,busy:false};
@@ -1094,6 +1103,8 @@ const errT=e=>(e&&(e.message||e.code))||String(e);
 async function wrap(fn){try{await fn()}catch(e){toast("처리 실패: "+errT(e))}}
 const btn=(t,fn,c,x)=>h("button",Object.assign({c:c||"",t,onclick:()=>wrap(fn)},x||{}));
 /* 전송 버튼: 눌러도 입력칸 초점을 빼앗지 않음 (휴대폰 키패드가 닫히고 화면이 튀는 것 방지) */
+/* 2026-12-05 마지막 접속: 내 캐릭터에 seen(접속 시각)을 10분마다 남김 (운영 화면 표시용) */
+let seenW=0;setInterval(()=>{try{if(!me||!uid||!db||document.visibilityState==="hidden")return;const n=Date.now();if(n-seenW<6e5)return;seenW=n;db.doc("chars/"+uid).update({seen:n}).catch(()=>{seenW=0})}catch(e){}},15000);
 /* 2026-12-03 아이폰: 화면이 확대 · 밀림 · 튕김으로 움직이지 않게 고정 */
 (()=>{const ua=navigator.userAgent||"",IOS=/iP(hone|ad|od)/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);if(!IOS)return;document.documentElement.classList.add("ios");
  ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>{if(!(e.target&&e.target.closest&&e.target.closest("canvas")))e.preventDefault()},{passive:false}));
