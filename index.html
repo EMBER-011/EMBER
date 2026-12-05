@@ -811,8 +811,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="6.6";
-const BUILD="20261206022837";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="6.9";
+const BUILD="20261206025909";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1240,27 +1240,27 @@ const AICO={빛:"M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.6 2.6M16.1 16.
  사령:"M12.7 21C8.6 21 5.7 18.2 4.6 15.4C3.8 13.5 3.4 11.6 3.4 9.8C3.5 6.2 5.9 3.2 9.6 3C12.4 2.8 14.4 4.6 15.5 6.9C16.1 8.3 16.1 10.2 16 12.4C15.9 13.6 15.6 14.6 15.9 15.4C16.4 16.3 17.6 16.4 18.2 15.6C18.6 15 18.6 14.2 18.2 14C17.8 13.9 17.4 14.2 17.2 14.6C17.4 13.7 18 12.9 18.8 13C19.6 13.2 19.9 14.3 19.8 15.5C19.6 17.5 18.1 19.5 15.8 20.5C14.8 20.8 13.8 21 12.7 21zM7.8 9.4h.2M11.5 9.4h.2",
  무속성:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 3a4.5 4.5 0 0 0 0 9a4.5 4.5 0 0 1 0 9M12 6.6a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8zM12 15.6a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8z"};
 /* 부상·질병 (물리적 증상만 치료 가능) · nat=자연 회복 시간(ms) · cl=치료소 진료비 */
-const AIL={bleed:{n:"열상",d:"출혈 · HP 자연 회복 멈춤 · 최대 HP -10% · 오래 두면 감염될 수 있음",cure:"지혈 붕대 · 치료소 봉합",cl:100},
- sprain:{n:"염좌",d:"민첩 -30% · 이동 속도 하락",cure:"압박 붕대 · 1시간 뒤 자연 회복",nat:36e5,cl:100},
- fracture:{n:"골절",d:"힘 -40% (공격력도 함께 하락) · 민첩 -30%",cure:"부목 고정 · 자가치료 · 치료소 깁스",cl:100},
- cast:{n:"깁스 중",d:"이동 속도 하락 · 공격 속도 하락",cure:"30분 뒤 깁스를 풂",nat:18e5,cl:0,info:1},
- rdf:{n:"치료실패 후유증",d:"자가치료를 할 수 없음",cure:"350초 뒤 사라짐",nat:35e4,cl:0,info:1},
- pain:{n:"극심한 통증",d:"행운 -40% · 명중률 하락 · 회피율 하락",cure:"소염진통제 · 1시간 뒤 사라짐",nat:36e5,cl:100},
- burn:{n:"화상",d:"최대 HP -12% · HP 자연회복 속도 절반",cure:"화상 연고 · 1시간 30분 뒤 자연 회복",nat:54e5,cl:100},
- conc:{n:"뇌진탕",d:"명중률 -12% · 지능 -30%",cure:"45분 휴식 · 치료소 진찰",nat:27e5,cl:100},
- poison:{n:"중독",d:"HP 자연 회복 멈춤 · 최대 HP -8%",cure:"해독제 · 40분 뒤 자연 해독",nat:24e5,cl:100},
- infect:{n:"감염",d:"상처 감염으로 고열 · 최대 HP -15% · 에너지 회복 절반",cure:"소염진통제 · 치료소",cl:100},
- cold:{n:"감기",d:"몸살 · 에너지 회복 -30% · 최대 MP -10% · 옮을 수 있음",cure:"감기약 · 1시간 뒤 자연 회복",nat:36e5,cl:100},
- tetanus:{n:"파상풍",d:"민첩 -30% · 가끔 근육이 굳어 한 턴 행동 불가",cure:"파상풍 혈청 (연구 시설이 있던 곳에서 파밍) · 치료소 (자연 회복 없음)",cl:100},
- dys:{n:"이질",d:"에너지 회복 절반 · 음식 회복량 -50% · 옮을 수 있음",cure:"수액 (약사 조제) · 항생제 (약국이 있었을 법한 곳에서 파밍)",cl:0},
- hypo:{n:"저체온증",d:"공격 속도 하락 · 명중률 하락 · 최대 HP -10%",cure:"담요 (사람이 살던 곳에서 파밍) · 따뜻한 음식 · 격리실 10분 · 중앙 거점에서 30분 (광장 채팅 한 줄마다 5분 단축 · 최대 2번)",cl:0},
- heat:{n:"열사병",d:"에너지 소모 1.5배 · 명중률 하락",cure:"정화수 · 격리실 10분 · 중앙 거점에서 30분 (광장 채팅 한 줄마다 5분 단축 · 최대 2번)",cl:0},
- scurvy:{n:"괴혈병",d:"열상 · 감염이 더디게 나음 (치료해도 30분 뒤에 나음)",cure:"산딸기 · 채소 요리",cl:0},
- tb:{n:"결핵",d:"최대 MP -15% · 가끔 기침으로 한 턴 행동 불가 · 옮을 수 있음",cure:"항생제 (약국이 있었을 법한 곳에서 파밍) · 격리실 30분 입원 5번 (걸린 뒤부터 누적)",cl:0},
- rabies:{n:"광견병",d:"잠복기 · 30분 안에 종합 백신을 맞지 않으면 광란으로 악화",cure:"종합 백신 (연구 시설이 있던 곳에서 파밍 · 물린 뒤 30분 안에)",cl:0},
- shock:{n:"약물 쇼크",d:"EB-0K14를 너무 많이 맞아 쇼크 · 격리실에 5분 입원",cure:"5분 입원 뒤 퇴원 · 퇴원하면 쇼크 후유증이 3시간 남음",nat:3e5,cl:0,info:1},
- shockx:{n:"쇼크 후유증",d:"근육이완 (이동 시간 · 공격 쿨타임 증가) · 수전증 (제작 · 탐색 성공 확률 하락) · 몽롱함 (명중률 하락)",cure:"3시간 뒤 사라짐",nat:108e5,cl:0,info:1},
- frenzy:{n:"광란",d:"탐색 중 의태종을 만날 확률 상승 · 명중률 하락 · MP 소모 2배 · 공격력 하락",cure:"격리실 30분 입원 3번 (걸린 뒤부터 누적 · 광장 채팅 한 줄마다 5분 단축 · 최대 2번)",cl:0}};
+const AIL={bleed:{n:"열상",d:"출혈, HP 자연 회복 멈춤, 최대 HP -10%, 방치 시 감염.",cure:"지혈 붕대 · 치료소",cl:100},
+ sprain:{n:"염좌",d:"민첩 -30%, 이동 속도 하락.",cure:"압박 붕대 · 자연 회복 1시간",nat:36e5,cl:100},
+ fracture:{n:"골절",d:"힘 -40%, 민첩 -30%",cure:"부목 · 자가치료 · 치료소",cl:100},
+ cast:{n:"깁스 중",d:"이동 속도 하락 · 공격 속도 하락",cure:"시간 경과 30분",nat:18e5,cl:0,info:1},
+ rdf:{n:"치료실패 후유증",d:"자가치료를 할 수 없음",cure:"시간 경과 350초",nat:35e4,cl:0,info:1},
+ pain:{n:"극심한 통증",d:"행운 -40% · 명중률 하락 · 회피율 하락",cure:"소염진통제 · 자연 회복 1시간",nat:36e5,cl:100},
+ burn:{n:"화상",d:"최대 HP -12% · HP 자연회복 속도 절반",cure:"화상 연고 · 자연 회복 1시간 30분",nat:54e5,cl:100},
+ conc:{n:"뇌진탕",d:"명중률 -12% · 지능 -30%",cure:"휴식 45분 · 치료소",nat:27e5,cl:100},
+ poison:{n:"중독",d:"HP 자연 회복 불가, 최대 HP -8%",cure:"해독제 · 자연 회복 40분",nat:24e5,cl:100},
+ infect:{n:"감염",d:"상처 감염으로 고열, 최대 HP -15%, 에너지 회복 효과 감소.",cure:"소염진통제 · 치료소",cl:100},
+ cold:{n:"감기",d:"몸살, 에너지 회복 -30%, 최대 MP -10%, 전염 가능.",cure:"감기약 · 자연 회복 1시간",nat:36e5,cl:100},
+ tetanus:{n:"파상풍",d:"민첩 -30%, 확률적으로 한 번 공격 불가",cure:"파상풍 혈청 · 치료소",cl:100},
+ dys:{n:"이질",d:"에너지 회복 절반, 음식 회복량 -50%, 전염 가능",cure:"수액 · 항생제",cl:0},
+ hypo:{n:"저체온증",d:"공격 속도 하락 · 명중률 하락 · 최대 HP -10%",cure:"담요 · 따뜻한 음식 · 격리실 10분 · 중앙 거점에서 30분",cl:0},
+ heat:{n:"열사병",d:"에너지 소모 1.5배 · 명중률 하락",cure:"정화수 · 격리실 10분 · 중앙 거점에서 30분",cl:0},
+ scurvy:{n:"괴혈병",d:"열상, 감염 치료에 영향을 줌.",cure:"산딸기 · 채소 요리",cl:0},
+ tb:{n:"결핵",d:"최대 MP -15%, 확률적으로 한 턴 행동 불가, 전염 가능.",cure:"항생제 · 격리실 30분 5번",cl:0},
+ rabies:{n:"광견병",d:"잠복기, 악화하면 광란.",cure:"종합 백신 (30분 안에)",cl:0},
+ shock:{n:"약물 쇼크",d:"EB-0K14를 너무 많이 맞아 쇼크 · 격리실에 5분 입원",cure:"격리실 입원 5분",nat:3e5,cl:0,info:1},
+ shockx:{n:"쇼크 후유증",d:"근육이완 (이동 시간 · 공격 쿨타임 증가) · 수전증 (제작 · 탐색 성공 확률 하락) · 몽롱함 (명중률 하락)",cure:"시간 경과 3시간",nat:108e5,cl:0,info:1},
+ frenzy:{n:"광란",d:"탐색 중 의태종을 만날 확률 상승 · 명중률 하락 · MP 소모 2배 · 공격력 하락",cure:"격리실 30분 3번",cl:0}};
 /* 약물과다 (정신적 증상 · 치료 불가) */
 const OD=["환통","환청","환시","이명","감각과민"],ODE={환통:"명중률·민첩·공격력 하락",환청:"명중률·민첩·공격력 상승 · 받는 피해 +12%",환시:"명중률·민첩·공격력 상승 · 받는 피해 +12%",이명:"명중률·민첩·공격력 하락 · 확률적으로 스스로를 공격 · 확률적으로 2초 동안 공격 불가",감각과민:"명중률·민첩·공격력 하락 · 확률적으로 스스로를 공격"};
 const DOSE_NEED={F:10,E:15,D:25,C:40,B:60};
@@ -2095,7 +2095,7 @@ function facility(sp){
   else if(t==="care"){box.append(h("div",{c:"sm",style:"margin:2px 0 2px;color:var(--ac2)",t:"치료"}),
    row(h("div",{c:"grow"},h("b",{c:"sm",t:"HP 치료"}),h("div",{c:"xs mt",t:"HP를 모두 회복 ("+Math.round(c.hp)+" / "+mh+")"})),btn(hc+" 환",()=>clinic("heal",hc),"sm",{disabled:c.hp>=mh})),
    h("div",{c:"sm",style:"margin:14px 0 2px;color:var(--ac2)",t:"부상 · 질병"}));const L=ailList(me);if(!L.length)box.append(h("p",{c:"sm mt",t:"치료가 필요한 부상이나 질병이 없습니다."}));
-   L.forEach(k=>{const hl=me.ail[k]&&me.ail[k].hl;box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:AIL[k].n}),h("div",{c:"xs mt",t:hl?"치료 중 · 괴혈병 때문에 더디게 아물고 있습니다":AIL[k].cl?AIL[k].d:AIL[k].d+" · "+(AIL[k].info?AIL[k].cure:"치료: "+AIL[k].cure)})),AIL[k].cl&&!hl?btn((k==="fracture"?"깁스 ":"진료 ")+won(AIL[k].cl)+"환",()=>clinicCure(k),"sm"):h("span",{c:"xs mt",t:AIL[k].info||hl?"":"치료소 치료 불가"})))});
+   L.forEach(k=>{const hl=me.ail[k]&&me.ail[k].hl;box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:AIL[k].n}),h("div",{c:"xs mt",t:hl?"치료 중 · 괴혈병 때문에 더디게 아물고 있습니다":AIL[k].cl?cmT(AIL[k].d):cmT(AIL[k].d)+" / 치료: "+cmT(AIL[k].cure)})),AIL[k].cl&&!hl?btn((k==="fracture"?"깁스 ":"진료 ")+won(AIL[k].cl)+"환",()=>clinicCure(k),"sm"):h("span",{c:"xs mt",t:AIL[k].info||hl?"":"치료소 치료 불가"})))});
    box.append(h("p",{c:"xs mt",style:"margin:8px 0 0",t:"결핵 · 광견병 · 괴혈병 · 이질 · 약물과다는 치료소에서 치료할 수 없습니다. 골절은 깁스를 하면 30분 뒤에 낫습니다 (그동안 이동 · 공격 속도 하락)."}))}}
  else if(sp==="market"){needMarket();box.append(wal);const t=subs("market",[["shop","상점"],["sell","판매"],["mat","재료"],["seed","씨앗"],["ex","거래소"],["dlv","납품"]]);
   if(t==="seed"){box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"주택 마당 밭에 심습니다 · 밭을 눌러서 심고, 다 자라면 거둡니다 · 손재주가 높을수록 씨앗이 잘 돌아옵니다"}));Object.entries(SEED_SHOP).forEach(([id,p])=>{const k=id.slice(3),Q=CROPS[k];box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:(Q.g/36e5)+"시간 · 수확 "+(Q.y[0]===Q.y[1]?Q.y[0]+"개":Q.y[0]+"~"+Q.y[1]+"개")+" · "+IT["c_"+k].n+" 상점 판매가 "+sellP("c_"+k)+"환"})),h("span",{c:"sm gold",t:p}),qtyBuy(id,p)))})}
@@ -4229,11 +4229,12 @@ function statusLine(){const L=ailList(me),O=odState(me),d=me.dose||0,R=rmpD();if
  if(R)it("폭주 후유증",hmT(rmpLeft())+" 남음",()=>ailPop("_rmp"));
  if(O.length)it("약물과다",O.map(o=>o.k).join(", "),()=>ailPop("_od"));else if(d)it("투약",d+"회",()=>ailPop("_od"));if(supLeft())it("발작 억제",hmT(supLeft())+" 남음",()=>ailPop("_od"));
  return w}
+const cmT=t=>String(t||"").replace(/ · /g,", ");
 function ailPop(k){const cl=btn("닫기",closePop,"full",{style:"margin-top:10px"});
  if(k==="_rmp"){if(!rmpD())return closePop();return openPop(h("div",{c:"h0",style:"color:var(--ac)",t:"폭주 후유증"}),h("p",{c:"sm",t:"S급 폭주의 후유증 · 이명 · 감각과민 · 골절 · 두통"}),h("p",{c:"xs mt",t:"남은 시간 "+hmT(rmpLeft())+" · 자동 채집 · 자동 전투 불가 (수동 게이트 제압 · 탐색 · 수동 전투는 가능)"}),h("p",{c:"sm",t:"치료: 격리실에 입원하면 30분마다 30분씩 줄어듭니다 (최대 2번 · 1시간). 줄일 수 있는 시간이 남아 있으면 오염도와 상관없이 입원할 수 있습니다."}),cl)}
  if(k==="_od"){const O=odState(me),d=me.dose||0;return openPop(h("div",{c:"h0",t:O.length?"약물과다":"EB-0K14 투약"}),...O.map(o=>h("p",{c:"sm",style:o.p?"color:var(--ac)":"",t:o.k+(o.p?" (영구)":" (일시)")+" — "+ODE[o.k]})),O.length?h("p",{c:"xs mt",t:"약물과다는 의료실에서 치료가 불가능합니다."}):null,(()=>{const tm=(me.od&&me.od.tmp)||{},now=Date.now(),L=O.filter(o=>!o.p&&(tm[o.k]||0)>now);return L.length?h("p",{c:"xs mt",t:"일시적 증상: "+L.map(o=>o.k+" "+hmT(tm[o.k]-now)+" 남음").join(" · ")}):null})(),!O.length&&d?h("p",{c:"xs mt",t:"EB-0K14 누적 투약 "+d+"회 · "+doseNext(me)}):null,supLeft()?h("p",{c:"xs mt",t:"발작 억제제 효과 "+hmT(supLeft())+" 남음 · 그동안 발작이 오지 않습니다"}):null,(me.inv.od_sup||0)>0?btn("발작 억제제 사용 ("+me.inv.od_sup+"개)",()=>wrap(async()=>{await useMed("od_sup");ailPop("_od")}),"pri sm",{style:"margin-top:6px"}):null,cl)}
  const a=(me.ail||{})[k];if(!a||!AIL[k])return closePop();const left=a.u?Math.max(0,a.u-Date.now()):0,meds=ailMeds(k);
- openPop(h("div",{c:"h0",t:AIL[k].n+(k==="fracture"&&a.sp?" (부목 고정)":"")}),h("p",{c:"sm",t:"효과: "+AIL[k].d}),h("p",{c:"sm",t:"치료: "+AIL[k].cure}),left?h("p",{c:"xs mt",t:"남은 시간 "+hmT(left)}):null,dzProg(k,a),
+ openPop(h("div",{c:"h0",t:AIL[k].n+(k==="fracture"&&a.sp?" (부목 고정)":"")}),h("p",{c:"sm",t:"효과: "+cmT(AIL[k].d)}),h("p",{c:"sm",t:"치료: "+cmT(AIL[k].cure)}),left?h("p",{c:"xs mt",t:"남은 시간 "+hmT(left)}):null,
   meds.length?h("div",{c:"row",style:"gap:6px;flex-wrap:wrap;margin-top:6px"},...meds.map(x=>btn(IT[x].n+" 사용",()=>wrap(async()=>{await useMed(x);ailList(me).includes(k)?ailPop(k):closePop()}),"pri sm"))):h("p",{c:"xs mt",t:"가방에 이 증상에 쓸 수 있는 치료제가 없습니다."}),
   k==="fracture"?h("div",{style:"margin-top:8px"},redBtn(),h("p",{c:"xs mt",style:"margin:4px 0 0",t:"행운·힘이 높을수록 성공 · 성공해도 HP -30% · 실패하면 HP -30% · 골절 유지 · 극심한 통증(30분) · 치료실패 후유증(350초 동안 자가치료 불가)"})):null,cl)}
 function resetCard(){return h("div",{c:"card",style:"border-color:var(--bad)"},h("h3",{t:"캐릭터 초기화"}),h("p",{c:"sm mt",t:"능력(속성) · 등급 · 전화번호는 초기화되지 않습니다."}),
