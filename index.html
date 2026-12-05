@@ -124,7 +124,7 @@ button.slot:hover{background:rgba(var(--acr),.1)}
 @media (min-width:900px){#btab{left:max(0px,calc(50% - 480px))}}
 #pop #popb:has(.hmrm){width:min(620px,100%)!important;max-width:620px!important}
 #popb:has(.bagpop){width:min(640px,100%)!important;max-width:640px!important}.bagpop .card{margin:0 0 10px}.bagpop .card.bagc{box-shadow:none}.gtabs.gsub{margin-top:6px}.gtabs.gsub .gtab{font-size:calc(11px*var(--fz,1))}
-.stl{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:flex-end;align-items:center;min-width:0;margin-left:auto}.stl button{background:none;border:0;padding:0;font-size:calc(11.5px*var(--fz,1));color:var(--tx);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}.stl button b{color:var(--ac);font-weight:600}
+.stl{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:flex-end;align-items:center;min-width:0;margin-left:auto}.stl button{background:none;border:0;padding:0;font-size:calc(11.5px*var(--fz,1));color:var(--tx);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}.stl button b{color:var(--ac);font-weight:600} #tst .ailk{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 #gtab{position:fixed;left:0;top:calc(33% + 140px);width:40px;height:56px;padding:0;border-left:0;border-radius:0 12px 12px 0;background:var(--sf);z-index:8;display:none;align-items:center;justify-content:center}
 #phone,#radio,#pager{touch-action:none;color:var(--tx)}#phone.dmov,#radio.dmov,#pager.dmov{opacity:.93;cursor:grabbing;transition:none}
 #gtab{touch-action:none;user-select:none;-webkit-user-select:none}#gtab.free{border-left:1px solid var(--bd);border-radius:12px;width:44px;height:52px;box-shadow:0 2px 10px rgba(0,0,0,.35)}#gtab.free.sl{border-left:0;border-radius:0 12px 12px 0;width:40px;height:56px;box-shadow:none}#gtab.free.sr{border-left:1px solid var(--bd);border-right:0;border-radius:12px 0 0 12px;width:40px;height:56px;box-shadow:none}#gtab.drag{opacity:.75}
@@ -811,8 +811,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.7";
-const BUILD="20261205231000";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="5.2";
+const BUILD="20261206001637";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -1198,7 +1198,7 @@ const MUT_RW=1.2,MUT_DAY=.4;
 function mutGate(){if(tSlot().k!=="nt")return null;const d=kday(Date.now());if(hsh(d*71+5)>=MUT_DAY)return null;let best=null,bv=2;
  liveGates().forEach(g=>{if(g.kind!=="w"||g.st!=="open"||g.hard)return;const v=hsh(d*13+String(g.id).split("").reduce((a,c)=>a*31+c.charCodeAt(0)&0xffffff,7));if(v<bv){bv=v;best=g.id}});return best}
 const isMut=id=>!!id&&mutGate()===id;
-const encRate=b=>Math.min(.95,(b+(RF()?.35:0))*(db&&me&&ovfOn()?1.5:1));
+const encRate=b=>Math.min(.95,(b+(RF()?.35:0))*(db&&me&&ovfOn()?1.5:1)*(me&&me.ail&&ailOn(me,"frenzy")?1.5:1));
 const WXP={clear:"M12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 1 0 0-7.6zM12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8",
  heat:"M12 4.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7zM12 1v1.5M5.5 8H4M20 8h-1.5M7.2 3.2l1 1M16.8 3.2l-1 1M4 16c1.6-1.2 2.4 1.2 4 0s2.4 1.2 4 0s2.4 1.2 4 0s2.4 1.2 4 0M4 20c1.6-1.2 2.4 1.2 4 0s2.4 1.2 4 0s2.4 1.2 4 0s2.4 1.2 4 0",
  snow:"M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2l2.5-2M9.5 20l2.5-2l2.5 2",
@@ -1239,15 +1239,25 @@ const AICO={빛:"M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.6 2.6M16.1 16.
  사령:"M12.7 21C8.6 21 5.7 18.2 4.6 15.4C3.8 13.5 3.4 11.6 3.4 9.8C3.5 6.2 5.9 3.2 9.6 3C12.4 2.8 14.4 4.6 15.5 6.9C16.1 8.3 16.1 10.2 16 12.4C15.9 13.6 15.6 14.6 15.9 15.4C16.4 16.3 17.6 16.4 18.2 15.6C18.6 15 18.6 14.2 18.2 14C17.8 13.9 17.4 14.2 17.2 14.6C17.4 13.7 18 12.9 18.8 13C19.6 13.2 19.9 14.3 19.8 15.5C19.6 17.5 18.1 19.5 15.8 20.5C14.8 20.8 13.8 21 12.7 21zM7.8 9.4h.2M11.5 9.4h.2",
  무속성:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 3a4.5 4.5 0 0 0 0 9a4.5 4.5 0 0 1 0 9M12 6.6a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8zM12 15.6a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8z"};
 /* 부상·질병 (물리적 증상만 치료 가능) · nat=자연 회복 시간(ms) · cl=치료소 진료비 */
-const AIL={bleed:{n:"열상",d:"출혈 · HP 자연 회복 멈춤 · 최대 HP -10% · 오래 두면 감염될 수 있음",cure:"지혈 붕대 · 치료소 봉합",cl:50},
- sprain:{n:"염좌",d:"민첩 -30%",cure:"압박 붕대 · 1시간 뒤 자연 회복",nat:36e5,cl:50},
- fracture:{n:"골절",d:"힘 -40% (공격력도 함께 하락) · 민첩 -30%",cure:"부목 고정 · 도수정복 · 치료소 깁스",cl:50},
- pain:{n:"극심한 통증",d:"행운 -40%",cure:"진통제 · 1시간 뒤 사라짐",nat:36e5,cl:50},
- burn:{n:"화상",d:"최대 HP -12% · HP 회복 절반",cure:"화상 연고 · 1시간 30분 뒤 자연 회복",nat:54e5,cl:50},
- conc:{n:"뇌진탕",d:"명중률 -12% · 지능 -30%",cure:"45분 휴식 · 치료소 진찰",nat:27e5,cl:50},
- poison:{n:"중독",d:"HP 자연 회복 멈춤 · 최대 HP -8%",cure:"항독 혈청 · 40분 뒤 자연 해독",nat:24e5,cl:50},
- infect:{n:"감염",d:"상처 감염으로 고열 · 최대 HP -15% · 에너지 회복 절반",cure:"항생제 · 치료소",cl:50},
- cold:{n:"감기",d:"몸살 · 에너지 회복 -30% · 최대 MP -10%",cure:"해열제 · 1시간 뒤 자연 회복",nat:36e5,cl:50}};
+const AIL={bleed:{n:"열상",d:"출혈 · HP 자연 회복 멈춤 · 최대 HP -10% · 오래 두면 감염될 수 있음",cure:"지혈 붕대 · 치료소 봉합",cl:100},
+ sprain:{n:"염좌",d:"민첩 -30% · 이동 속도 하락",cure:"압박 붕대 · 1시간 뒤 자연 회복",nat:36e5,cl:100},
+ fracture:{n:"골절",d:"힘 -40% (공격력도 함께 하락) · 민첩 -30%",cure:"부목 고정 · 자가치료 · 치료소 깁스",cl:100},
+ cast:{n:"깁스 중",d:"이동 속도 하락 · 공격 속도 하락",cure:"30분 뒤 깁스를 풂",nat:18e5,cl:0,info:1},
+ rdf:{n:"치료실패 후유증",d:"자가치료를 할 수 없음",cure:"350초 뒤 사라짐",nat:35e4,cl:0,info:1},
+ pain:{n:"극심한 통증",d:"행운 -40% · 명중률 하락 · 회피율 하락",cure:"소염진통제 · 1시간 뒤 사라짐",nat:36e5,cl:100},
+ burn:{n:"화상",d:"최대 HP -12% · HP 자연회복 속도 절반",cure:"화상 연고 · 1시간 30분 뒤 자연 회복",nat:54e5,cl:100},
+ conc:{n:"뇌진탕",d:"명중률 -12% · 지능 -30%",cure:"45분 휴식 · 치료소 진찰",nat:27e5,cl:100},
+ poison:{n:"중독",d:"HP 자연 회복 멈춤 · 최대 HP -8%",cure:"해독제 · 40분 뒤 자연 해독",nat:24e5,cl:100},
+ infect:{n:"감염",d:"상처 감염으로 고열 · 최대 HP -15% · 에너지 회복 절반",cure:"소염진통제 · 치료소",cl:100},
+ cold:{n:"감기",d:"몸살 · 에너지 회복 -30% · 최대 MP -10% · 옮을 수 있음",cure:"감기약 · 1시간 뒤 자연 회복",nat:36e5,cl:100},
+ tetanus:{n:"파상풍",d:"민첩 -30% · 가끔 근육이 굳어 한 턴 행동 불가",cure:"파상풍 혈청 (연구 시설이 있던 곳에서 파밍) · 치료소 (자연 회복 없음)",cl:100},
+ dys:{n:"이질",d:"에너지 회복 절반 · 음식 회복량 -50% · 옮을 수 있음",cure:"수액 (약사 조제) · 항생제 (약국이 있었을 법한 곳에서 파밍)",cl:0},
+ hypo:{n:"저체온증",d:"공격 속도 하락 · 명중률 하락 · 최대 HP -10%",cure:"담요 (사람이 살던 곳에서 파밍) · 따뜻한 음식 · 격리실 10분 · 중앙 거점에서 30분 (광장 채팅 한 줄마다 5분 단축 · 최대 2번)",cl:0},
+ heat:{n:"열사병",d:"에너지 소모 1.5배 · 명중률 하락",cure:"정화수 · 격리실 10분 · 중앙 거점에서 30분 (광장 채팅 한 줄마다 5분 단축 · 최대 2번)",cl:0},
+ scurvy:{n:"괴혈병",d:"열상 · 감염이 더디게 나음 (치료해도 30분 뒤에 나음)",cure:"산딸기 · 채소 요리",cl:0},
+ tb:{n:"결핵",d:"최대 MP -15% · 가끔 기침으로 한 턴 행동 불가 · 옮을 수 있음",cure:"항생제 (약국이 있었을 법한 곳에서 파밍) · 격리실 30분 입원 5번 (걸린 뒤부터 누적)",cl:0},
+ rabies:{n:"광견병",d:"잠복기 · 30분 안에 종합 백신을 맞지 않으면 광란으로 악화",cure:"종합 백신 (연구 시설이 있던 곳에서 파밍 · 물린 뒤 30분 안에)",cl:0},
+ frenzy:{n:"광란",d:"탐색 중 의태종을 만날 확률 상승 · 명중률 하락 · MP 소모 2배 · 공격력 하락",cure:"격리실 30분 입원 3번 (걸린 뒤부터 누적 · 광장 채팅 한 줄마다 5분 단축 · 최대 2번)",cl:0}};
 /* 약물과다 (정신적 증상 · 치료 불가) */
 const OD=["환통","환청","환시","이명","감각과민"],ODE={환통:"명중률·민첩·공격력 하락",환청:"명중률·민첩·공격력 상승 · 받는 피해 +12%",환시:"명중률·민첩·공격력 상승 · 받는 피해 +12%",이명:"명중률·민첩·공격력 하락 · 확률적으로 스스로를 공격 · 확률적으로 2초 동안 공격 불가",감각과민:"명중률·민첩·공격력 하락 · 확률적으로 스스로를 공격"};
 const DOSE_NEED={F:10,E:15,D:25,C:40,B:60};
@@ -1258,16 +1268,16 @@ const elm=(a,d)=>BEAT[a]&&BEAT[a].includes(d)?ELM_ADV:(BEAT[d]&&BEAT[d].includes
 const IT={scrap:{n:"고철"},wire:{n:"전선"},cloth:{n:"천 조각"},water:{n:"오염수"},herb:{n:"약초"},mush:{n:"방사 버섯"},glass:{n:"유리 조각"},batt:{n:"전지"},hide:{n:"변이 가죽"},core:{n:"변이핵"},
  can:{n:"통조림",d:"요리 재료"},rice:{n:"쌀",d:"요리 재료"},salt:{n:"소금",d:"요리 재료"},kit:{n:"강화 부품",d:"정비소에서 장비 강화에 사용"},
  bandage:{n:"응급 붕대",use:{hp:40},d:"HP +40"},ration:{n:"영양바",use:{hp:15,en:20},d:"HP +15 · 에너지 +20"},purified:{n:"정화수",use:{en:35,mp:10},d:"에너지 +35 · MP +10"},
- riceball:{n:"주먹밥",use:{hp:10,mp:10},d:"한 입 크기다. 소금간을 해서 짭쪼롬하다. · HP +10 · MP +10"},lunch:{n:"여행 도시락",use:{hp:20,mp:40},d:"먼 길 가는 헌터라면 필수로 챙겨야 한다. 맛은 없으나 영양은 확실하다. · HP +20 · MP +40"},bread:{n:"빵",use:{hp:5,mp:15},d:"물 없이 먹으면 목이 막힌다. 잼이 생각나는 맛. · HP +5 · MP +15"},stew:{n:"통조림 스튜",use:{hp:60,en:30,mp:20},d:"HP +60 · 에너지 +30 · MP +20"},detox:{n:"해독제",use:{con:-15},d:"오염도 -15%"},
+ riceball:{n:"주먹밥",use:{hp:10,mp:10},d:"한 입 크기다. 소금간을 해서 짭쪼롬하다. · HP +10 · MP +10"},lunch:{n:"여행 도시락",use:{hp:20,mp:40},d:"먼 길 가는 헌터라면 필수로 챙겨야 한다. 맛은 없으나 영양은 확실하다. · HP +20 · MP +40"},bread:{n:"빵",use:{hp:5,mp:15},d:"물 없이 먹으면 목이 막힌다. 잼이 생각나는 맛. · HP +5 · MP +15"},stew:{n:"통조림 스튜",use:{hp:60,en:30,mp:20},d:"HP +60 · 에너지 +30 · MP +20"},detox:{n:"오염 중화제",use:{con:-15},d:"오염도 -15%"},
  helm1:{n:"낡은 헬멧",slot:"head",def:2},gmask:{n:"방독면",slot:"head",def:1,cres:1,d:"오염된 공기를 걸러 주는 마스크 · 오염 저항 일반 30% · 고급 45% · 희귀 55% · 전설 65%"},shirt1:{n:"작업복 상의",slot:"body",def:2},vest:{n:"가죽 갑옷",slot:"body",def:5},plate:{n:"변이핵 갑옷",slot:"body",def:12},
  pants1:{n:"작업복 바지",slot:"legs",def:2},boots1:{n:"고무 장화",slot:"feet",def:1},arm1:{n:"가죽 토시",slot:"acc",def:1,atk:1},
  ring1:{n:"녹슨 반지",slot:"acc",atk:2},neck1:{n:"방진 목걸이",slot:"acc",def:2},
  pipe:{n:"쇠파이프",slot:"main",atk:4},sword:{n:"고철 검",slot:"main",atk:6},rifle:{n:"전지 소총",slot:"main",atk:12},
  shield1:{n:"판자 방패",slot:"sub",def:3},pickaxe:{n:"곡괭이",slot:"sub",atk:1,tool:"mine",d:"보조 장비에 착용하면 채광할 수 있습니다"},axe:{n:"도끼",slot:"sub",atk:1,tool:"wood",d:"보조 장비에 착용하면 벌목할 수 있습니다"},dagger:{n:"보조 단검",slot:"sub",atk:2},
  eb0k14:{n:"EB-0K14",dose:1,bound:1,d:"출처 불명의 주사 앰플. 맞을수록 각성 등급이 오른다는 불법 약물 · 거래 불가(귀속) · 50회부터 약물과다 (증상 하나 2시간)"},
- med_pk:{n:"진통제",med:"pk",d:"극심한 통증을 없애고 30분 동안 골절·염좌 증상을 절반으로 줄임"},med_fever:{n:"해열제",med:["cold"],d:"감기 치료"},
+ med_pk:{n:"소염진통제",med:"pk",d:"극심한 통증 · 감염 치료 · 30분 동안 골절·염좌 증상을 절반으로 줄임"},med_fever:{n:"감기약",med:["cold"],d:"감기 치료"},
  med_gauze:{n:"지혈 붕대",med:["bleed"],d:"열상(출혈) 치료"},med_wrap:{n:"압박 붕대",med:["sprain"],d:"염좌 치료"},med_burn:{n:"화상 연고",med:["burn"],d:"화상 치료"},
- med_anti:{n:"항독 혈청",med:["poison"],d:"중독 치료"},med_abx:{n:"항생제",med:["infect"],d:"감염 치료"},med_splint:{n:"부목",med:"splint",d:"골절 부위 고정 · 골절 증상 절반 · 30분 뒤 회복"},
+ med_anti:{n:"해독제",med:["poison"],d:"중독 치료"},med_abx:{n:"항생제",med:["dys","tb"],d:"이질 · 결핵 치료 · 약국이 있었을 법한 곳에서 가끔"},med_serum:{n:"파상풍 혈청",med:["tetanus"],d:"파상풍 치료 · 연구 시설이 있던 곳에서 가끔"},med_vac:{n:"종합 백신",med:["rabies"],d:"광견병 치료 (물린 뒤 30분 안에) · 연구 시설이 있던 곳에서 가끔"},med_iv:{n:"수액",med:["dys"],d:"이질 치료 · 약사 조제 (정화수 2 · 소금 1 · 설탕 1)"},blanket:{n:"담요",med:["hypo"],d:"저체온증 치료 · 사람이 살던 곳에서 가끔"},med_splint:{n:"부목",med:"splint",d:"골절 부위 고정 · 골절 증상 절반 · 30분 뒤 회복"},
  alloy:{n:"흑철 합금",d:"희귀 장비 제작 재료 · 종말의 섬에서 드물게 발견"},crystal:{n:"공허 결정",d:"희귀·전설 장비 제작 재료 · 종말의 섬에서 드물게 발견"},cell:{n:"원초 세포",d:"전설 장비 제작 재료 · 종말의 섬에서 아주 드물게 발견"},
  xblade:{n:"흑철 대검",slot:"main",atk:13,cr:1},xhelm:{n:"흑철 투구",slot:"head",def:6,cr:1},xvest:{n:"공허 흉갑",slot:"body",def:11,cr:1},xboots:{n:"공허 장화",slot:"feet",def:4,cr:1},
  lsword:{n:"원초의 검",slot:"main",atk:16,cr:1},lring:{n:"원초의 반지",slot:"acc",atk:6,cr:1},larmor:{n:"원초의 갑주",slot:"body",def:15,cr:1}};
@@ -1291,7 +1301,7 @@ Object.keys(HRC).forEach(k=>IT["rp_"+k]={n:"제작서: "+IT[k].n,learn:k,d:"사�
 const RC={amp2:{mm_voice:1,herb:2,water:1},amp3:{mm_nerve:1,mm_heart:1,herb:3},bandage:{herb:2,cloth:1},purified:{water:2,glass:1},ration:{mush:2,herb:1},riceball:{rice:2,salt:1},stew:{can:1,rice:1,salt:1},
  sword:{scrap:6,wire:2},vest:{hide:4,cloth:3},rifle:{scrap:8,wire:4,batt:2},plate:{core:2,hide:5,scrap:6}};
 const SHOP={pickaxe:200,axe:200,helm1:150,shirt1:150,pants1:150,boots1:120,arm1:120,ring1:220,neck1:220,pipe:180,shield1:150,dagger:150,kit:120,gmask:400};
-const MED_SHOP={med_pk:200,med_fever:200,med_gauze:200,med_wrap:250,med_burn:300,med_anti:350,med_abx:500,med_splint:450};
+const MED_SHOP={med_pk:200,med_fever:200,med_gauze:200,med_wrap:250,med_burn:300,med_anti:350,med_splint:450};
 IT.hpot={n:"기본 회복약",use:{hpPct:.3},d:"최대 HP의 30% 회복 · 전투 중에도 사용 가능"};const HPOT_P=5;IT.hpot2={n:"중급 회복약",use:{hpPct:.5},d:"최대 HP의 50% 회복 · 전투 중에도 사용 가능"};IT.hpot3={n:"고급 회복약",use:{hpPct:.7},d:"최대 HP의 70% 회복 · 전투 중에도 사용 가능"};const HPOTS=[["hpot",HPOT_P],["hpot2",10],["hpot3",20]];
 const uHP=(u,mh)=>(u&&((u.hp||0)+(u.hpPct?mh*u.hpPct:0)))||0;IT.mpot={n:"마나 회복약",use:{mp:20},d:"MP 20 회복 · 전투 중에도 사용 가능"};const MPOT_P=10;
 IT.pure_all={n:"오염 정화제",use:{con:-100},d:"오염도를 모두 없앱니다 · 협회 임무 보상"};
@@ -1300,7 +1310,7 @@ IT.mpot2={n:"중급 마나약",use:{mpPct:.4},d:"최대 MP의 40% 회복 · 전�
 IT.hpot4={n:"생명의 정수",use:{hpPct:1},d:"HP를 모두 회복 · 전투 중에도 사용 가능",rar:3};IT.mpot4={n:"마나의 정수",use:{mpPct:1},d:"MP를 모두 회복 · 전투 중에도 사용 가능",rar:3};
 IT.pure2={n:"약초 정화탕",use:{con:-25},d:"오염도 25% 회복",rar:1};IT.pure3={n:"고급 정화제",use:{con:-50},d:"오염도 50% 회복",rar:2};IT.pure4={n:"완전 정화제",use:{con:-100},d:"오염도를 모두 없앱니다",rar:3};
 /* 약사 조제법: 약사 직업이면 처음부터 앎 · 고급 Lv10 · 희귀 Lv20 · 전설 Lv30 */
-const PHR={hpot2:{r:1,need:{herb:2,moss:1,water:1}},mpot2:{r:1,need:{herb:2,mush:2}},pure2:{r:1,need:{herb:2,reed:2,water:1}},
+const PHR={med_iv:{r:0,need:{purified:2,salt:1,sugar:1}},hpot2:{r:1,need:{herb:2,moss:1,water:1}},mpot2:{r:1,need:{herb:2,mush:2}},pure2:{r:1,need:{herb:2,reed:2,water:1}},
  hpot3:{r:2,need:{herb:3,f_honey:1,mush:1}},mpot3:{r:2,need:{herb:3,mush:2,moss:2}},pure3:{r:2,need:{herb:3,moss:2,reed:2}},
  hpot4:{r:3,need:{herb:5,f_truffle:1,f_honey:2}},mpot4:{r:3,need:{herb:5,f_truffle:1,reed:3}},pure4:{r:3,need:{herb:5,f_truffle:1,moss:3}}};
 /* 주점 음식 (조리실 음식 · 납품가의 1.5배) */
@@ -1561,21 +1571,23 @@ const ailList=c=>Object.keys(AIL).filter(k=>ailOn(c,k));
 /* 폭주 후유증(S급)과 약물과다(EB-0K14)는 따로 · 폭주 후유증의 이명 · 감각과민은 rmpd(폭주 후유증 기간) 동안만 */const RMP_SYM=["이명","감각과민"],rmpSym=c=>c&&c.rmpd&&c.rmpd.u>Date.now()?RMP_SYM:[];
 function odState(c){const now=Date.now(),o=(c&&c.od)||{},perm=o.perm||[],tmp=o.tmp||{};return OD.filter(k=>perm.includes(k)||(tmp[k]||0)>now).map(k=>({k,p:perm.includes(k)}))}
 /* 부상·질병·약물과다 효과 합산 */
-function eff(c){const now=Date.now(),on=k=>ailOn(c,k),pk=(c&&c.pk||0)>now,hf=x=>pk?x/2:x;let hp=1,mp=1,miss=0,cdm=1,vul=0,hreg=1,ereg=1,atk=1,cf=0,sh=0,stn=0;const st=[1,1,1,1,1,1];
- if(on("bleed")){hp-=.10;hreg=0}if(on("sprain"))st[2]-=hf(.3);
+function eff(c){const now=Date.now(),on=k=>ailOn(c,k),pk=(c&&c.pk||0)>now,hf=x=>pk?x/2:x;let hp=1,mp=1,miss=0,cdm=1,vul=0,hreg=1,ereg=1,atk=1,cf=0,sh=0,stn=0,mv=1,eva=0,tk=0,tkN="",mpx=1,enx=1;const st=[1,1,1,1,1,1];
+ if(on("bleed")){hp-=.10;hreg=0}if(on("sprain")){st[2]-=hf(.3);mv*=1.2}if(on("cast")){mv*=1.3;cdm*=1.25}
  if(on("fracture")){const f=c.ail.fracture.sp?.5:1;st[0]-=hf(.4*f);st[2]-=hf(.3*f)}
- if(on("pain"))st[1]-=hf(.4);if(on("burn")){hp-=.12;hreg=Math.min(hreg,.5)}if(on("conc")){miss+=.12;st[3]-=.3}
+ if(on("pain")){st[1]-=hf(.4);miss+=.08;eva+=.3}if(on("burn")){hp-=.12;hreg=Math.min(hreg,.5)}if(on("conc")){miss+=.12;st[3]-=.3}
  if(on("poison")){hp-=.08;hreg=0}if(on("infect")){hp-=.15;ereg*=.5}if(on("cold")){ereg*=.7;mp-=.1}
+ /* 2026-12-06 새 질병 */if(on("tetanus")){st[2]-=.3;tk+=.06;tkN="근육이 굳어 몸이 말을 듣지 않는다."}if(on("dys"))ereg*=.5;if(on("hypo")){cdm*=1.25;miss+=.1;hp-=.1}if(on("heat")){enx=1.5;miss+=.1}if(on("tb")){mp-=.15;tk+=.06;tkN=tkN||"기침이 터져 나와 공격하지 못했다."}if(on("frenzy")){miss+=.1;mpx=2;atk*=.85}
  /* 약물과다: 환통=약화 · 환시/환청=강화+높은 확률 아군·자신 공격 · 감각과민=약화+자해 · 이명=감각과민+5초 공격 불가 */
  if(c&&c.rmpd&&c.rmpd.u>now)miss+=.12;
  [...new Set(odState(c).map(o=>o.k).concat(rmpSym(c)))].forEach(k=>{/* 2026-12-04 조정: 환시 · 환청은 아군 공격 대신 받는 피해 +12% · 자해 하나 1.5% · 둘 3% · 이명 10% 2초 */if(k==="환시"||k==="환청"){miss-=.08;st[2]+=.2;atk*=1.25;vul+=.12}else{miss+=.08;st[2]-=.2;atk*=.85;if(k!=="환통")sh+=.015;if(k==="이명")stn=.1}});
- return{hp:Math.max(.4,hp),mp:Math.max(.4,mp),st:st.map(x=>Math.max(.3,x)),miss:Math.max(-.15,miss),cdm,vul,hreg,ereg,atk,cf:Math.min(.6,cf),sh:Math.min(.03,sh),stn:Math.min(.1,stn)}}
+ return{hp:Math.max(.4,hp),mp:Math.max(.4,mp),st:st.map(x=>Math.max(.3,x)),miss:Math.max(-.15,miss),cdm,vul,hreg,ereg,atk,cf:Math.min(.6,cf),sh:Math.min(.03,sh),stn:Math.min(.1,stn),mv,eva:Math.min(.6,eva),tk:Math.min(.12,tk),tkN,mpx,enx}}
+const enX=()=>me&&me.ail?eff(me).enx:1,mvX=()=>me&&me.ail?eff(me).mv:1;
 const es=(c,i)=>{const r=rawS(c,i);if(!(c.ail||c.od||c.pk||c.rmpd))return r;const m=eff(c).st[i];return m==null?r:Math.round(r*m)};
 const ssum=c=>c.s.reduce((a,b)=>a+b,0);
 const maxHp=c=>Math.max(1,Math.round(((60+c.lv*10+es(c,0)*6)*gdef(c)*rmul(c,"hp")+eqStat(c,"hp"))*(c.ail||c.od?eff(c).hp:1))),maxMp=c=>Math.round((30+es(c,3)*5+c.lv*2+eqStat(c,"mp"))*(c.ail||c.od?eff(c).mp:1));
 const mpMult=c=>{let t=0;for(let i=0;i<6;i++)t+=es(c,i);return Math.max(.5,Math.min(1.25,1.25-(es(c,3)/t)*1.5))};
-const mpCost=(c,sk)=>Math.max(1,Math.ceil(sk.mp*mpMult(c)));
-const pw=c=>Math.round((es(c,0)*5+c.lv*2+eqStat(c,"atk")+((fbS(c)||{}).pw||0))*gmul(c)*rmul(c,"a")*(c.od?eff(c).atk:1));/* 공격력 = 힘×5 · 직업 배율 */
+const mpCost=(c,sk)=>Math.max(1,Math.ceil(sk.mp*mpMult(c)*(c&&c.ail?eff(c).mpx:1)));
+const pw=c=>Math.round((es(c,0)*5+c.lv*2+eqStat(c,"atk")+((fbS(c)||{}).pw||0))*gmul(c)*rmul(c,"a")*(c.od||c.ail?eff(c).atk:1));/* 공격력 = 힘×5 · 직업 배율 */
 const hl=c=>Math.round((es(c,3)*3+c.lv*2+8)*gmul(c)*rmul(c,"h"));
 const df=c=>Math.round((es(c,4)+es(c,0)*.3+c.lv*.5+eqStat(c,"def")+((fbS(c)||{}).df||0))*gdef(c)*rmul(c,"d"));
 /* 제작 성공률 (손재주) · 실패하면 재료 절반을 잃음 */
@@ -1594,7 +1606,7 @@ function krNote(why,rm){try{const L=JSON.parse(localStorage.getItem("af_krlog_"+
 function krWhy(){const st=(new Error().stack||"").split("\n").map(x=>x.trim().replace(/^at\s+/,"").split(" ")[0]).filter(x=>x&&!/^(krWhy|upd|Error|async|new|Object|Array|Promise)/.test(x));return st.slice(0,3).join(" < ")||"?"}
 let krLocalT=0;
 async function upd(p){if(me&&(p.krs!==undefined||p.kra!==undefined)){const oa=Object.values(me.kra||{}).filter(Boolean),na=p.kra!==undefined?Object.values(p.kra||{}).filter(Boolean):oa,ok=(me.krs||[]).map(k=>k.id),nk=p.krs!==undefined?(p.krs||[]).map(k=>k.id):ok,rm=[...oa.filter(x=>!na.includes(x)).map(x=>"뗌:"+x),...ok.filter(x=>!nk.includes(x)).map(x=>"없어짐:"+x)];krLocalT=Date.now();if(rm.length){const w=krWhy();krNote(w,rm);p.krlog=(me.krlog||[]).concat([{t:Date.now(),why:w.slice(0,60),rm}]).slice(-8)}}
- p=ttlScan(dexNew(garnish(p)));const c=cur(me);if(p.con!=null&&!p.noSx&&isS(me)&&p.con>c.con)p.con=Math.min(100,Math.round((c.con+(p.con-c.con)*S_CONX)*10)/10);delete p.noSx;await db.doc("chars/"+uid).update(Object.assign({hp:Math.round(c.hp),en:Math.round(c.en),mp:Math.round(c.mp),con:Math.round(c.con*10)/10,ts:Date.now()},p))}
+ p=ttlScan(dexNew(garnish(fdHook(p))));const c=cur(me);if(p.con!=null&&!p.noSx&&isS(me)&&p.con>c.con)p.con=Math.min(100,Math.round((c.con+(p.con-c.con)*S_CONX)*10)/10);delete p.noSx;await db.doc("chars/"+uid).update(Object.assign({hp:Math.round(c.hp),en:Math.round(c.en),mp:Math.round(c.mp),con:Math.round(c.con*10)/10,ts:Date.now()},p))}
 const myG=()=>me&&me.guild&&guilds[me.guild];
 const isOff=g=>g&&(g.leader===uid||(g.officers||[]).includes(uid));
 const gCap=g=>Math.min(GEXP_MAX,(g&&g.cap)||20),gJm=g=>g&&g.jm==="ok"?"ok":"free",GJM={free:"자유가입",ok:"승인 후 가입"},GEXP_P=15000,GEXP_N=5,GEXP_MAX=50;let gLocalT=0;
@@ -1619,7 +1631,7 @@ function updTop(){if(!me)return;const c=cur(me);let hp=c.hp,mp=c.mp;const mh=max
  {const tm=$("#tme");if(tm){const top=me.lv>=MAXLV,need=xpN(me.lv),pct=top?100:Math.min(100,me.exp/need*100),nM=mails().length,k=[(me.photo||"").length+(me.photo||"").slice(-32),me.name,me.lv,gradeL(me),me.attr,me.exp,me.tan,nM,pw(me),me.guild&&guilds[me.guild]&&guilds[me.guild].name].join("|");
   if(tm.dataset.k!==k){tm.dataset.k=k;tm.textContent="";{const ph=$("#tph");if(ph){ph.textContent="";ph.append(me.photo?h("img",{src:me.photo,alt:""}):h("span",{t:(me.name||"?")[0]}))}}tm.append(h("div",{c:"tin"},h("div",{c:"tnm"},h("b",{t:me.name}),(()=>{const g=me.guild&&guilds[me.guild];return g&&g.name?h("span",{c:"tgld",t:"["+String(g.name).slice(0,GNAME_MAX)+"]"}):null})(),nM?h("button",{c:"tmail",type:"button","aria-label":"우편 "+nM+"통",title:"우편 "+nM+"통",onclick:()=>{chatHub=false;tab="mail";mailSub="box";hidePhone();render(true);setTimeout(()=>{const m=document.getElementById("mailbox");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},50)}},svgI("M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5")):null,h("em",{t:"Lv"+me.lv})),h("div",{c:"tsb"},h("span",{c:"tsg",t:"등급 "+gradeL(me)+" · 능력 "+me.attr}),h("span",{c:"tsg"},h("i",{c:"tsd0",t:" · "}),h("b",{c:"tatk",t:"공격력 "+pw(me)})," · ",h("span",{c:"twal",t:"지갑 "+won(me.tan)+"환"}))),h("div",{c:"txp"},h("div",{c:"thin"},h("i",{style:"width:"+pct+"%"})),h("small",{t:top?"최고 레벨":"EXP "+me.exp+" / "+need}))))}}}
  const L=ailList(me),O=odState(me),ts=$("#tst");
- if(ts){ts.textContent="";if(L.length)ts.append(h("span",{},h("span",{c:"k",t:"부상·질병"}),L.map(k=>AIL[k].n+(k==="fracture"&&me.ail[k].sp?"(부목)":"")).join(", ")));
+ if(ts){ts.textContent="";if(L.length)ts.append(h("span",{},h("span",{c:"k",t:"부상·질병"}),...L.flatMap((k,i)=>[i?", ":"",h("span",{c:"ailk",role:"button",tabindex:0,onclick:e=>{e.stopPropagation();ailPop(k)},t:AIL[k].n+(k==="fracture"&&me.ail[k].sp?"(부목)":"")})])));
   if(ovfOn())ts.append(h("span",{},h("span",{c:"k",t:"게이트"}),h("span",{c:"perm",t:"폭주 중"})));
   if(rmpD())ts.append(h("span",{},h("span",{c:"k",t:"폭주 후유증"}),h("span",{c:"perm",t:"이명, 감각과민, 골절, 두통 · "+hmT(rmpLeft())})));
   if(O.length){const sp=h("span",{},h("span",{c:"k",t:"약물과다"}));O.forEach((o,i)=>{if(i)sp.append(", ");sp.append(h("span",{c:o.p?"perm":"",t:o.k}))});ts.append(sp)}}
@@ -1943,16 +1955,21 @@ function askTravel(to,s){
  a.append(h("p",{c:"an",t:REG[to].n}),trEl(to),tline,vehRow([me.loc,to],s,k=>{vk=k;setT()}),h("p",{c:"q",t:"이동하시겠습니까?"}),
   h("div",{c:"btns"},h("button",{c:"yes","aria-label":"이동 확인",onclick:()=>{closeAsk();wrap(()=>travel(to,s,vk))}},svgI(ICK)),h("button",{"aria-label":"취소",onclick:()=>{closeAsk();if(tab==="map"){selReg=me.loc;render(true)}}},svgI(ICX))));
  showAsk(a)}
-async function travel(to,s,vk,bx){if(hospBlock())return;{const _l=lockMsg();if(_l)return toast(_l)}if(pvpCur())return toast("결투 중에는 이동할 수 없습니다.");if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중에는 이동할 수 없습니다.");if(me.sg)return toast("게이트 안에 있습니다. 게이트 밖으로 이동해 주십시오.");if(to===me.loc)return toast("이미 이 지역에 있습니다");const RT=isAdj(me.loc,to)?{path:[me.loc,to],sec:s}:findRoute(me.loc,to,!!bx);if(!RT)return toast("갈 수 있는 길이 없습니다");if(bx&&!vk)return toast("봉쇄 구역은 이동수단으로만 지나갈 수 있습니다");let fine=null,fineN=0;if(bx&&RT.path.some(k=>blkUntil(k))){if(blkFree(vk))fine={};else{fine=payWB(BLK_FINE,"봉쇄 구역 통과 벌금");fineN=BLK_FINE;if(!fine)return toast("벌금 "+won(BLK_FINE)+"환이 없습니다 (지갑 · 은행)")}}s=RT.sec;const NE=MOVE_EN*(RT.path.length-1);let VS=1,vp=null;if(vk&&rmpD())return toast("골절 — 이동수단을 탈 수 없습니다.");if(vk){const e=vehErr(RT.path);if(e)return toast(e);const V=VEH[vk],hops=RT.path.length-1;VS=vSp(vk);s=Math.round(s*VS);vp=Object.assign({},me.veh,{fuel:me.veh.fuel-V.fuel*hops,dur:Math.max(0,me.veh.dur-V.wear*hops)})}if(rmpD()){VS*=1.4;s=Math.round(s*1.4)}if(locked(to))return toast("Lv"+HARD_LV+"이 되면 해금되는 지역입니다");if(blkUntil(to)&&!fine)return toast(blkMsg(to));if(inB())return toast("전투 중에는 이동할 수 없습니다");
+async function travel(to,s,vk,bx){if(hospBlock())return;{const _l=lockMsg();if(_l)return toast(_l)}if(pvpCur())return toast("결투 중에는 이동할 수 없습니다.");if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중에는 이동할 수 없습니다.");if(me.sg)return toast("게이트 안에 있습니다. 게이트 밖으로 이동해 주십시오.");if(to===me.loc)return toast("이미 이 지역에 있습니다");const RT=isAdj(me.loc,to)?{path:[me.loc,to],sec:s}:findRoute(me.loc,to,!!bx);if(!RT)return toast("갈 수 있는 길이 없습니다");if(bx&&!vk)return toast("봉쇄 구역은 이동수단으로만 지나갈 수 있습니다");let fine=null,fineN=0;if(bx&&RT.path.some(k=>blkUntil(k))){if(blkFree(vk))fine={};else{fine=payWB(BLK_FINE,"봉쇄 구역 통과 벌금");fineN=BLK_FINE;if(!fine)return toast("벌금 "+won(BLK_FINE)+"환이 없습니다 (지갑 · 은행)")}}s=RT.sec;const NE=Math.ceil(MOVE_EN*(RT.path.length-1)*enX());let VS=1,vp=null;if(vk&&rmpD())return toast("골절 — 이동수단을 탈 수 없습니다.");if(vk){const e=vehErr(RT.path);if(e)return toast(e);const V=VEH[vk],hops=RT.path.length-1;VS=vSp(vk);s=Math.round(s*VS);vp=Object.assign({},me.veh,{fuel:me.veh.fuel-V.fuel*hops,dur:Math.max(0,me.veh.dur-V.wear*hops)})}if(rmpD()){VS*=1.4;s=Math.round(s*1.4)}{const mx=mvX();if(mx>1){VS*=mx;s=Math.round(s*mx)}}if(locked(to))return toast("Lv"+HARD_LV+"이 되면 해금되는 지역입니다");if(blkUntil(to)&&!fine)return toast(blkMsg(to));if(inB())return toast("전투 중에는 이동할 수 없습니다");
  const c=cur(me);if(c.en<NE)return toast("에너지가 부족합니다 ("+NE+" 필요)");
- selReg=to;showSpots=false;const tp={trip:Object.assign({to,at:Date.now()+s*1000,from:me.loc,dur:s*1000},RT.path.length>2?{path:RT.path,segs:RT.path.slice(1).map((k,i)=>Math.round(tsec(RT.path[i],k)*1000*VS))}:{},vk?{veh:{k:vk,by:uid}}:{}),quar:false,en:Math.round(c.en-NE)},sick=["snow","rain","rainfog","storm"].includes(wxNow())&&!ailOn(me,"cold")&&rf()<.05;
- if(sick){const A=clone(me.ail||{});A.cold={t:Date.now(),u:Date.now()+AIL.cold.nat};tp.ail=A}
+ selReg=to;showSpots=false;const tp={trip:Object.assign({to,at:Date.now()+s*1000,from:me.loc,dur:s*1000},RT.path.length>2?{path:RT.path,segs:RT.path.slice(1).map((k,i)=>Math.round(tsec(RT.path[i],k)*1000*VS))}:{},vk?{veh:{k:vk,by:uid}}:{}),quar:false,en:Math.round(c.en-NE)},wx0=wxNow();
+ if(["snow","rain","rainfog","storm"].includes(wx0)&&rf()<.05)ailTry(tp,"cold",wx0==="snow"?"snow":"rain","으슬으슬 춥다 — 감기");
+ if((wx0==="snow"||wx0==="storm")&&rf()<.04)ailTry(tp,"hypo","","몸이 얼어붙는다 — 저체온증");if(wx0==="heat"&&rf()<.05)ailTry(tp,"heat","","뙤약볕에 머리가 핑 돈다 — 열사병");
+ if(FLOOD_REG.includes(to)&&rf()<.04)ailTry(tp,"dys","water","물에 잠긴 길을 건너다 오염된 물을 마셨다 — 이질");
  if(vp)tp.veh=vp;if(fine)Object.assign(tp,fine);await upd(tp);toast((fine?(fineN?"벌금 "+won(fineN)+"환 · ":"")+"봉쇄 구역 통과 · ":"")+REG[to].n+"(으)로 출발"+(vk?" · "+VEH[vk].n:"")+(RT.path.length>2?" · "+RT.path.slice(1,-1).map(k=>REG[k].n).join(" · ")+" 경유":"")+(sick?" · 궂은 날씨에 감기에 걸렸다":""))}
 async function moveSpot(k){if(hospBlock())return;
 {const _l=lockMsg();if(_l)return toast(_l)} if(me.trip)return toast("이동 중입니다");if(inB())return toast("전투 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(me.sg)return toast("게이트(섬) 안에 있습니다");const again=k===spot();if(again&&REG[me.loc].safe)return;if(again){if(Date.now()<gcd)return;gcd=Date.now()+1200}
- const c=cur(me),safe=REG[me.loc].safe,cost=safe?0:INV_EN;if(c.en<cost)return toast("에너지가 부족합니다 ("+cost+" 필요)");
+ const c=cur(me),safe=REG[me.loc].safe,cost=safe?0:Math.ceil(INV_EN*enX());if(c.en<cost)return toast("에너지가 부족합니다 ("+cost+" 필요)");
  if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");
  const pp={spot:k,en:Math.round(c.en-cost),quar:false},fm=safe?null:expMat(me.loc,k),got=false,gd=null;if(fm){const inv={...me.inv},q=addInv(inv,fm[0],fm[1]);if(q){pp.inv=inv;fm[1]=q}else fm[1]=0}
+ if(!safe){if(TB_REG.includes(me.loc)&&rf()<.015)ailTry(pp,"tb","ruin","폐허의 먼지를 들이마셨다… 기침이 멎지 않는다 — 결핵");if(wxNow()==="heat"&&rf()<.03)ailTry(pp,"heat","","열기에 머리가 핑 돈다 — 열사병");if(rf()<.01)ailTry(pp,"tetanus","","녹슨 철근에 긁혔다 — 파상풍");
+  if(BLK_REG.includes(me.loc)&&rf()<Math.min(.25,.06*luckF(me))){const iv=pp.inv||{...me.inv};if(addInv(iv,"blanket",1)){pp.inv=iv;setTimeout(()=>toast("탐색 중 발견: "+IT.blanket.n+" ×1"),1400)}}
+  if(me.loc==="lab"&&rf()<Math.min(.2,.05*luckF(me))){const iv=pp.inv||{...me.inv};if(addInv(iv,"med_serum",1)){pp.inv=iv;setTimeout(()=>toast("탐색 중 발견: "+IT.med_serum.n+" ×1"),1400)}}}
  let labNew=false;if(me.loc===LAB_REG&&k==="deep"&&!labOn(me.loc)&&rf()<LAB_P){pp.labF={loc:me.loc,until:Date.now()+LAB_MS};labNew=true}
  await upd(pp);showSpots=false;if(!safe)phFind().catch(()=>{});
  if(!safe)toast(labNew?"심부 깊은 곳에서 무너진 연구소를 발견했다! (30분 동안 들어갈 수 있음)":again?spotName(me.loc,k)+" 더 깊이 탐색":spotName(me.loc,k)+"(으)로 이동");if(fm&&fm[1])setTimeout(()=>toast("탐색 중 발견: "+IT[fm[0]].n+" ×"+fm[1]),900);
@@ -1973,10 +1990,10 @@ async function gather(k){k=k||gKind;if(!GK[k])k="mine";gKind=k;if(rmpBlock()||ho
 {const _l=lockMsg();if(_l)return toast(_l)} if(me.trip)return toast("이동 중입니다");if(inB())return toast("전투 중입니다");
  if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(me.sg)return toast("게이트(섬) 안에 있습니다");const R=REG[me.loc];if(!R.res)return toast(R.n+"에서는 채집할 수 없습니다");if(Date.now()<gcd)return;
  if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");
- const c=cur(me),GEN=Math.max(1,GATHER_EN-(fbOn("ge")?2:0));if(c.en<GEN)return toast("에너지가 부족합니다 ("+GEN+" 필요)");gcd=Date.now()+1500;
+ const c=cur(me),GEN=Math.ceil(Math.max(1,GATHER_EN-(fbOn("ge")?2:0))*enX());if(c.en<GEN)return toast("에너지가 부족합니다 ("+GEN+" 필요)");gcd=Date.now()+1500;
  const H=HSP[spot()],inv={...me.inv},gc={},ok=gRoll(inv,gc,R,H,k);
  const got=Object.entries(gc).map(([id,q])=>iq(id,q));
- {const p={inv,en:Math.round(c.en-GEN)};if(ok)jobGain(p,"g",gNeedJob(k),GJ_XP);await upd(p)}
+ {const p={inv,en:Math.round(c.en-GEN)};if(ok)jobGain(p,"g",gNeedJob(k),GJ_XP);if(gc.water&&rf()<.03)ailTry(p,"dys","water","오염수가 입에 튀었다 — 이질");await upd(p)}
  toast(!ok?NOGOT:got.length?GK[k].n+": "+got.join(", "):"가방이 가득 찼습니다");
  if(rf()<encRate(H.enc+.1))await encounter()}
 const GMAXK=4,GMAXN=3;/* 채집 1번에 얻는 재료 합계 최대 3개 ·  채집 1번에 나오는 재료 최대 종류 수 */
@@ -2025,12 +2042,13 @@ function gearTag(k){const i=IT[k];if(!i||!i.slot)return null;if(i.role&&ROLE[i.r
 const SHOP_CAT={tank:"탱커",dealer:"딜러",healer:"힐러",gat:"채집",cra:"제작",misc:"잡화"};let shopCat=null;
 function shopCatOf(k){const i=IT[k];if(!i)return"misc";if(i.role&&SHOP_CAT[i.role])return i.role;const m=/^nJ_([a-z]+)_/.exec(k);if(m)return["herb","fish","mine","hunt"].includes(m[1])?"gat":"cra";if(TOOLJ[k]||i.tool||i.rod)return"gat";return"misc"}
 async function investigate(){if(hospBlock())return;{const _l=lockMsg();if(_l)return toast(_l)}if(me.trip)return toast("이동 중입니다");if(inB())return toast("전투 중입니다");if(Date.now()<gcd)return;
- const c=cur(me);if(c.en<INV_EN)return toast("에너지가 부족합니다 ("+INV_EN+" 필요)");gcd=Date.now()+1500;
+ const c=cur(me),IEN=Math.ceil(INV_EN*enX());if(c.en<IEN)return toast("에너지가 부족합니다 ("+IEN+" 필요)");gcd=Date.now()+1500;
  const inv={...me.inv},lf=luckF(me);let msg="아무것도 찾지 못했다";
  if(rf()<Math.min(.08,.025*lf)){msg=addInv(inv,"eb0k14",1)?"깨진 냉장 보관함에서 수상한 주사 앰플을 찾았다… EB-0K14 ×1":"가방이 가득 차서 앰플을 챙기지 못했다"}
  
  else if(rf()<.5){const id=pickW([["glass",4],["batt",3],["scrap",3],["herb",3]]),q=addInv(inv,id,1);msg=q?"조사: "+IT[id].n+" ×1":"가방이 가득 찼습니다"}
- await upd({inv,en:Math.round(c.en-INV_EN)});toast(msg);
+ if(rf()<Math.min(.12,.03*lf)&&addInv(inv,"med_vac",1))msg=msg.startsWith("조사: ")?msg+", "+IT.med_vac.n+" ×1":"조사: "+IT.med_vac.n+" ×1";
+ await upd({inv,en:Math.round(c.en-IEN)});toast(msg);
  if(rf()<encRate(HSP.rlab.enc))await encounter("rlab")}
 async function encounter(sp){if(hospBlock())return;if(ptLock())return;if(!me||inB()||me.trip||me.auto||me.sg||REG[me.loc].safe||conBlocked())return;if(await startBattle(true,sp)){hidePhone();closeAsk();tab="battle";render(true);toast(RF()?"비와 안개 속에서 의태종이 나타났다!":"의태종이 나타났다!")}}
 
@@ -2073,8 +2091,8 @@ function facility(sp){
   else if(t==="care"){box.append(h("div",{c:"sm",style:"margin:2px 0 2px;color:var(--ac2)",t:"치료"}),
    row(h("div",{c:"grow"},h("b",{c:"sm",t:"HP 치료"}),h("div",{c:"xs mt",t:"HP를 모두 회복 ("+Math.round(c.hp)+" / "+mh+")"})),btn(hc+" 환",()=>clinic("heal",hc),"sm",{disabled:c.hp>=mh})),
    h("div",{c:"sm",style:"margin:14px 0 2px;color:var(--ac2)",t:"부상 · 질병"}));const L=ailList(me);if(!L.length)box.append(h("p",{c:"sm mt",t:"치료가 필요한 부상이나 질병이 없습니다."}));
-   L.forEach(k=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:AIL[k].n}),h("div",{c:"xs mt",t:AIL[k].d})),btn("진료 "+won(AIL[k].cl)+"환",()=>clinicCure(k),"sm"))));
-   box.append(h("p",{c:"xs mt",style:"margin:8px 0 0",t:"약물과다는 치료가 불가능합니다."}))}}
+   L.forEach(k=>{const hl=me.ail[k]&&me.ail[k].hl;box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:AIL[k].n}),h("div",{c:"xs mt",t:hl?"치료 중 · 괴혈병 때문에 더디게 아물고 있습니다":AIL[k].cl?AIL[k].d:AIL[k].d+" · "+(AIL[k].info?AIL[k].cure:"치료: "+AIL[k].cure)})),AIL[k].cl&&!hl?btn((k==="fracture"?"깁스 ":"진료 ")+won(AIL[k].cl)+"환",()=>clinicCure(k),"sm"):h("span",{c:"xs mt",t:AIL[k].info||hl?"":"치료소 치료 불가"})))});
+   box.append(h("p",{c:"xs mt",style:"margin:8px 0 0",t:"결핵 · 광견병 · 괴혈병 · 이질 · 약물과다는 치료소에서 치료할 수 없습니다. 골절은 깁스를 하면 30분 뒤에 낫습니다 (그동안 이동 · 공격 속도 하락)."}))}}
  else if(sp==="market"){needMarket();box.append(wal);const t=subs("market",[["shop","상점"],["sell","판매"],["mat","재료"],["seed","씨앗"],["ex","거래소"],["dlv","납품"]]);
   if(t==="seed"){box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"주택 마당 밭에 심습니다 · 밭을 눌러서 심고, 다 자라면 거둡니다 · 손재주가 높을수록 씨앗이 잘 돌아옵니다"}));Object.entries(SEED_SHOP).forEach(([id,p])=>{const k=id.slice(3),Q=CROPS[k];box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:(Q.g/36e5)+"시간 · 수확 "+(Q.y[0]===Q.y[1]?Q.y[0]+"개":Q.y[0]+"~"+Q.y[1]+"개")+" · "+IT["c_"+k].n+" 상점 판매가 "+sellP("c_"+k)+"환"})),h("span",{c:"sm gold",t:p}),qtyBuy(id,p)))})}
 
@@ -2102,27 +2120,30 @@ function facility(sp){
 }}
  else if(sp==="tavern")tavernFac(box,subs,row,wal);
  else if(sp==="quar"){const c=cur(me);box.append(pbar(c.con,100,"con","오염도 "+c.con.toFixed(1)+"%"),
-  h("p",{c:"sm mt",t:me.quar?"치료 중 · 완치까지 약 "+fmt(Math.ceil(c.con/(100/1800)))+" (100% 기준 30분)":"입원하면 오염도가 빠르게 내려갑니다. 100%에서 완치까지 30분, 언제든 퇴원할 수 있습니다."}),
-  me.quar?h("div",{},h("p",{c:"xs mt",style:"margin:0 0 6px",t:"입원 치료 중에는 숙소 · 길드 건물 꾸미기 · 휴대폰 · 무전기 · 삐삐 채팅만 할 수 있습니다 (전투 · 제작 · 아이템 사용 · 사고팔기 · 이동 · 파티 신청/가입 불가)"}),btn("퇴원",()=>upd({quar:false}).then(()=>toast("퇴원했습니다")),"full")):btn("입원 치료 시작",()=>upd(cntAdd({quar:true,quarT:Date.now()},"quar")).then(()=>toast(c.con<=0&&rmpD()?"입원했습니다 · 30분마다 폭주 후유증이 30분씩 줄어듭니다 (최대 2번 · 1시간)":"격리 치료를 시작합니다")),"pri full",{disabled:c.con<=0&&!(rmpD()&&(me.rmpd.hr||0)<RMP_HMAX)}),rmpD()&&!me.quar?h("p",{c:"xs mt",style:"margin:6px 0 0",t:(me.rmpd.hr||0)<RMP_HMAX?"폭주 후유증 단축이 남아 있어 오염도와 상관없이 입원할 수 있습니다 · 30분 입원마다 후유증 30분 단축 (남은 횟수 "+(RMP_HMAX-(me.rmpd.hr||0))+"번)":"폭주 후유증 단축 2번을 모두 썼습니다"}):null)}
+  h("p",{c:"sm mt",t:(me.quar?"치료 중 · 완치까지 약 "+fmt(Math.ceil(c.con/(100/1800)))+" (100% 기준 30분)":"입원하면 오염도가 빠르게 내려갑니다. 100%에서 완치까지 30분, 언제든 퇴원할 수 있습니다.")+(quarNeed()?" · 결핵 · 광란 · 저체온증 · 열사병은 오염도와 상관없이 입원해 치료할 수 있습니다 (상단 상태창에서 누적 시간 확인).":"")}),
+  me.quar?h("div",{},h("p",{c:"xs mt",style:"margin:0 0 6px",t:"입원 치료 중에는 숙소 · 길드 건물 꾸미기 · 휴대폰 · 무전기 · 삐삐 채팅만 할 수 있습니다 (전투 · 제작 · 아이템 사용 · 사고팔기 · 이동 · 파티 신청/가입 불가)"}),btn("퇴원",()=>upd({quar:false}).then(()=>toast("퇴원했습니다")),"full")):btn("입원 치료 시작",()=>upd(cntAdd({quar:true,quarT:Date.now()},"quar")).then(()=>toast(c.con<=0&&rmpD()?"입원했습니다 · 30분마다 폭주 후유증이 30분씩 줄어듭니다 (최대 2번 · 1시간)":"격리 치료를 시작합니다")),"pri full",{disabled:c.con<=0&&!(rmpD()&&(me.rmpd.hr||0)<RMP_HMAX)&&!quarNeed()}),rmpD()&&!me.quar?h("p",{c:"xs mt",style:"margin:6px 0 0",t:(me.rmpd.hr||0)<RMP_HMAX?"폭주 후유증 단축이 남아 있어 오염도와 상관없이 입원할 수 있습니다 · 30분 입원마다 후유증 30분 단축 (남은 횟수 "+(RMP_HMAX-(me.rmpd.hr||0))+"번)":"폭주 후유증 단축 2번을 모두 썼습니다"}):null)}
  return box}
 /* 개수 입력 구매: 1 ~ 999 */
 function qtyBuy(id,p,fn){const inp=h("input",{type:"number",min:1,max:999,value:1,inputmode:"numeric",c:"dnq","aria-label":(IT[id]?IT[id].n:"")+" 개수"});
  return h("span",{c:"qbuy"},inp,btn("구매",()=>{const n=Math.floor(+inp.value||0);if(n<1)return toast("개수를 적어 주십시오.");if(n>999)return toast("한 번에 999개까지 구매가 가능합니다.");return fn?fn(id,p,n):buy(id,p,n)},"pri sm"))}
 async function buy(id,p,n){if(rmpBlock()||hospBlock())return;if(TOOLJ[id]&&jobOf("g")!==TOOLJ[id])return toast(GJOB[TOOLJ[id]].n+" 직업만 살 수 있습니다. · 내 정보 → 직업");n=n||1;const cost=p*n;if(me.tan<cost)return toast("환이 부족합니다");const inv={...me.inv};if(addInv(inv,id,n)<n)return toast("가방이 가득 찼습니다");await upd({inv,tan:me.tan-cost});toast(IT[id].n+" ×"+n+" 구매")}
-async function clinicCure(k){if(hospBlock())return;const cost=AIL[k].cl;if(me.tan<cost)return toast("환이 부족합니다");const A=clone(me.ail||{});delete A[k];if(k==="fracture")delete A.pain;await upd({ail:A,tan:me.tan-cost});toast(AIL[k].n+" 진료 완료 (-"+won(cost)+" 환)")}
+async function clinicCure(k){if(hospBlock())return;const cost=AIL[k].cl;if(!cost)return toast("치료소에서 치료할 수 없습니다");if(me.tan<cost)return toast("환이 부족합니다");const A=clone(me.ail||{}),now=Date.now();
+ if(k==="fracture"){delete A.fracture;delete A.pain;A.cast={t:now,u:now+AIL.cast.nat};await upd({ail:A,tan:me.tan-cost});return toast("골절 — 깁스를 했습니다 · 30분 뒤 회복 (그동안 이동 · 공격 속도 하락) (-"+won(cost)+" 환)")}
+ slowCure(A,k);await upd({ail:A,tan:me.tan-cost});toast(AIL[k].n+(A[k]?" 치료 · 괴혈병 때문에 30분 뒤에 낫습니다":" 진료 완료")+" (-"+won(cost)+" 환)")}
+/* 괴혈병이면 열상 · 감염은 치료해도 30분 뒤에 나음 */function slowCure(A,k){if((k==="bleed"||k==="infect")&&ailOn(me,"scurvy")&&A[k]){A[k]=Object.assign({},A[k],{u:Date.now()+18e5,hl:1})}else delete A[k]}
 const redRate=c=>Math.min(.85,.2+(rawS(c,1)+rawS(c,0))*.012);
-/* 2026-12-04 도수정복: 한 번 누르면 바로 시도 · 실패하면 350초 동안 다시 못 함 */const RED_CD=35e4,redLeft=()=>{const f=(me.ail||{}).fracture;return f&&f.rdT?Math.max(0,f.rdT-Date.now()):0};
+/* 2026-12-06 자가치료 (구 도수정복): 실패하면 치료실패 후유증 350초 */const RED_CD=35e4,redLeft=()=>{const f=(me.ail||{}).rdf;return f&&f.u?Math.max(0,f.u-Date.now()):0};
 function redBtn(){const sub=h("small",{style:"display:block;font-weight:400;opacity:.8"}),lab=h("span",{}),b=h("button",{c:"full",type:"button",onclick:()=>wrap(async()=>{if(redLeft())return;closePop();await reduceFx()})},lab,sub);
- const up=()=>{const w=redLeft();lab.textContent="도수정복";sub.textContent=w?"재시도 "+Math.ceil(w/1000)+"초":"성공률 "+Math.round(redRate(me)*100)+"%";b.disabled=!!w;b.classList.toggle("pri",!w);return w};
+ const up=()=>{const w=redLeft();lab.textContent="자가치료";sub.textContent=w?"재시도 "+Math.ceil(w/1000)+"초":"성공률 "+Math.round(redRate(me)*100)+"%";b.disabled=!!w;b.classList.toggle("pri",!w);return w};
  if(up()){const iv=setInterval(()=>{if(!b.isConnected||!up())clearInterval(iv)},1000)}return b}
 async function reduceFx(){if(inB())return toast("전투 중에는 할 수 없습니다");if(!ailOn(me,"fracture"))return toast("골절이 없습니다");
  const A=clone(me.ail||{}),now=Date.now(),c=cur(me),mh=maxHp(me),ok=rf()<redRate(me),hp=Math.max(1,Math.round(c.hp-mh*.3));
- if(ok)delete A.fracture;else{A.pain={t:now,u:now+36e5};A.fracture=Object.assign({},A.fracture,{rdT:now+RED_CD})}
- await upd({ail:A,hp});toast(ok?"도수정복 성공! 어긋난 뼈를 맞췄다 · HP -30%":"도수정복 실패… 극심한 통증 (1시간 · 행운 하락) · HP -30% · 350초 뒤 재시도할 수 있다")}
+ if(ok){delete A.fracture;delete A.rdf}else{A.pain={t:now,u:now+18e5};A.rdf={t:now,u:now+RED_CD}}
+ await upd({ail:A,hp});toast(ok?"자가치료 성공! 어긋난 뼈를 맞췄다 · HP -30%":"자가치료 실패… 골절이 그대로 남았다 · 극심한 통증 (30분) · 치료실패 후유증 (350초) · HP -30%")}
 async function useMed(k){if(rmpBlock()||hospBlock())return;if(inB())return toast("전투 중에는 사용할 수 없습니다");const i=IT[k],inv={...me.inv};if(!inv[k])return;const A=clone(me.ail||{}),now=Date.now(),on=x=>ailOn(me,x),p={};
- if(i.med==="pk"){if(!on("pain")&&!on("fracture")&&!on("sprain"))return toast("가라앉힐 통증이 없습니다");delete A.pain;p.pk=now+18e5}
+ if(i.med==="pk"){if(!on("pain")&&!on("fracture")&&!on("sprain")&&!(on("infect")&&!A.infect.hl))return toast("가라앉힐 통증이 없습니다");delete A.pain;if(on("infect")&&!A.infect.hl)slowCure(A,"infect");p.pk=now+18e5}
  else if(i.med==="splint"){if(!on("fracture"))return toast("골절이 없습니다");if(A.fracture.sp)return toast("이미 부목으로 고정했습니다");A.fracture.sp=1;A.fracture.u=now+18e5}
- else{const hit=i.med.filter(on);if(!hit.length)return toast("치료할 증상이 없습니다");hit.forEach(x=>delete A[x])}
+ else{const hit=i.med.filter(x=>on(x)&&!A[x].hl&&!(x==="rabies"&&now-A[x].t>=RAB_MS));if(!hit.length)return toast("치료할 증상이 없습니다");hit.forEach(x=>slowCure(A,x))}
  inv[k]--;p.inv=inv;p.ail=A;await upd(p);toast(i.n+" 사용")}
 function odEpisode(x){const now=Date.now(),o=clone((x&&x.od)||me.od||{}),log=(o.log||[]).filter(t=>now-t<864e5);if(log.length>=10)return{};
  const pick=OD.slice().sort(()=>rf()-.5).slice(0,2),tmp=Object.assign({},o.tmp||{});Object.keys(tmp).forEach(k=>{if(tmp[k]<=now)delete tmp[k]});pick.forEach(k=>tmp[k]=now+72e5);
@@ -2744,7 +2765,7 @@ async function bm(fn){
 /* 무속성 짝꿍: 파티에 무속성 헌터가 있고 살아 있는 사람이 2명 이상이면 전원 MP 회복 1.5배 */
 const NONE_MP=1.5,nbOn=(m,M)=>{if(!M){for(const X of [typeof battle!=="undefined"&&battle&&battle.mem,typeof rdoc!=="undefined"&&rdoc&&rdoc.mem,typeof rdS!=="undefined"&&rdS&&rdS.mem])if(X&&Object.values(X).includes(m)){M=X;break}}if(!M)return false;const A=Object.values(M).filter(x=>x&&x.hp>0);return A.length>=2&&A.some(x=>x.attr==="무속성")};
 const memMp=(m,M)=>Math.min(m.mpMax,m.mp+Math.max(0,Date.now()-(m.mpT||Date.now()))/1000*(m.mpr||1)*(nbOn(m,M)?NONE_MP:1));
-const mkMem=c=>({n:me.name,con:Math.round(c.con||0),role:me.role,hp:Math.max(1,Math.round(c.hp)),max:maxHp(me),mp:Math.round(c.mp),mpMax:maxMp(me),mpT:Date.now(),mpr:Math.round((1+es(me,3)*.08)*100)/100,pw:pw(me),hl:hl(me),def:df(me),luck:es(me,3),agi:es(me,2),attr:me.attr,gr:me.grade,guard:0,...(()=>{const e=eff(me),r=x=>Math.round(x*100)/100;return{miss:r(e.miss),cdm:r(e.cdm),vul:r(e.vul),cf:r(e.cf),sh:r(e.sh),stn:r(e.stn)}})()});
+const mkMem=c=>({n:me.name,con:Math.round(c.con||0),role:me.role,hp:Math.max(1,Math.round(c.hp)),max:maxHp(me),mp:Math.round(c.mp),mpMax:maxMp(me),mpT:Date.now(),mpr:Math.round((1+es(me,3)*.08)*100)/100,pw:pw(me),hl:hl(me),def:df(me),luck:es(me,3),agi:es(me,2),attr:me.attr,gr:me.grade,guard:0,...(()=>{const e=eff(me),r=x=>Math.round(x*100)/100;return{miss:r(e.miss),cdm:r(e.cdm),vul:r(e.vul),cf:r(e.cf),sh:r(e.sh),stn:r(e.stn),eva:r(e.eva),tk:r(e.tk),tkN:e.tkN||""}})()});
 function monTick(b){
  const now=Date.now();if(b.st!=="on")return false;if(b.tut)return false;const dd=dotTick(b,now);if(b.st!=="on")return true;if(b.mon.nextAt>now)return dd;
  const al=Object.values(b.mem).filter(m=>m.hp>0);if(!al.length){b.st="lost";return true}
@@ -2752,10 +2773,11 @@ function monTick(b){
  const mI=()=>now+Math.round(((b.mon.slow||0)>now?7000:5400)*((b.mon.fast||0)>now?WAVE_FAST:1));
  if(b.mon.conf){b.mon.conf=0;const cN=b.mon.confN||"혼란";if(rf()<CONF_P){const d=Math.max(1,Math.round(b.mon.atk*(.85+rf()*.3)*.6*(b.mon.confX||1))),real=Math.min(d,b.mon.hp);b.mon.hp=Math.max(0,b.mon.hp-d);lg(b,b.mon.n+" — "+(cN==="광명"?"빛에 눈이 멀어":"혼란에 빠져")+" 자신을 공격한다. "+d+" 피해");b.mon.nextAt=mI();if(b.mon.hp<=0){b.st="won";lg(b,b.mon.n+" 격파!")}return true}lg(b,b.mon.n+" — "+cN+"을(를) 떨쳐냈다")}
  const tk=al.filter(m=>m.role==="tank"),pool=tk.length?tk:al,m=pool[ri(pool.length)];
- if(rf()<m.agi*.015+((b.mon.acc||0)>now?ACC_DN:0))lg(b,b.mon.n+"의 공격을 "+m.n+"이(가) 회피!");
+ if(rf()<m.agi*.015*(1-(m.eva||0))+((b.mon.acc||0)>now?ACC_DN:0))lg(b,b.mon.n+"의 공격을 "+m.n+"이(가) 회피!");
  else{if(!b.mon.rage&&b.gate&&b.gate.boss&&b.mon.hp<=b.mon.max*.3){b.mon.rage=1;lg(b,BT.rage(b.mon.n))}let d=Math.max(1,Math.round((b.mon.atk*(.85+rf()*.3)-m.def)*(1+(m.vul||0))));const gd=m.guard>now;if(gd)d=Math.ceil(d*.4);m.hp=Math.max(0,m.hp-d);lg(b,BT.matk(b.mon.n,m.n)+" "+d+" 피해");if(m.role==="tank"&&m.hp>0){if(gd)lg(b,m.n+" — "+BT.block);else if(d>=m.max*.2)lg(b,m.n+" — "+BT.broke)}
   const pc=d/m.max,ma=b.mon.attr,hz=[];if(pc>=.1&&rf()<.04)hz.push("bleed");if(rf()<.025)hz.push("sprain");if(pc>=.22&&rf()<.05)hz.push("fracture");
   if(ma==="불"&&rf()<.07)hz.push("burn");if((ma==="풀"||ma==="어둠")&&rf()<.06)hz.push("poison");if(pc>=.22&&rf()<.03)hz.push("conc");
+  /* 2026-12-06 녹슨 상처 · 얼음 속성 · 물림 */if(pc>=.08&&rf()<.012)hz.push("tetanus");if(ma==="얼음"&&rf()<.06)hz.push("hypo");if(/들개|박쥐|너구리/.test(b.mon.n||"")&&rf()<.03)hz.push("rabies");
   hz.forEach(k=>{m.hurt=m.hurt||[];if(!m.hurt.includes(k)){m.hurt.push(k);lg(b,m.n+" — "+AIL[k].n+"!")}})}
  if(rf()<.14){const a2=Object.values(b.mem).filter(x=>x.hp>0&&x.role==="healer");if(a2.length){const t=flavLine(b,a2[ri(a2.length)]);if(t)lg(b,t)}}
  b.mon.nextAt=mI();if(!Object.values(b.mem).some(x=>x.hp>0)){b.st="lost";lg(b,"전원 쓰러졌다…")}return true}
@@ -2868,6 +2890,7 @@ function useSk(sk){
    const hitX=(tg,why)=>{const dd=Math.max(1,Math.round(m.pw*sk.m*.4));tg.hp=Math.max(0,tg.hp-dd);lg(b,jo(m.n)+" "+why+" "+(tg===m?"자신을":(w=>{const c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3?w+((c-0xAC00)%28?"을":"를"):w+"을(를)"})(tg.n))+" 공격! "+dd+" 피해");if(!Object.values(b.mem).some(x=>x.hp>0)){b.st="lost";lg(b,"전원 쓰러졌다…")}};
    if((m.stunT||0)>Date.now())return false;
    if(m.stn&&rf()<m.stn){m.stunT=Date.now()+2000;lg(b,m.n+"의 귀를 찢는 이명에 순간적으로 휘청인다.");return}
+   if(m.tk&&rf()<m.tk){m.stunT=Date.now()+2000;lg(b,m.n+" — "+(m.tkN||"몸이 말을 듣지 않는다."));return}
    if(m.sh&&rf()<m.sh)return hitX(m,"감각이 폭주해");
    if(m.cf&&rf()<m.cf){const al=Object.values(b.mem).filter(x=>x.hp>0);return hitX(al[ri(al.length)],"환각에 사로잡혀")}
    dotTick(b,Date.now());if(b.st!=="on")return;
@@ -2908,6 +2931,7 @@ async function settle(b){
     const n=gMatN();for(let i=0;i<n;i++){const k=pickW(pool);add(k==="res"?(R.res?pickW(medW(R.res)):"scrap"):k,1)}
     {const id=mmDrop(b.gate,boss,lf);if(id)add(id,1+(rf()<Math.min(.5,.12*lf)?1:0))}
     {const g0=gateById(b.gate.id);if(g0&&g0.hard&&HMAT[g0.reg]&&rf()<(boss?.06:.02)*lf)add("hm_"+g0.reg,1)}}
+   /* 2026-12-06 치료제 파밍: 붕괴된 연구소 → 파상풍 혈청 · 종합 백신(게이트) / 서경 백화점 → 항생제 / 지하 도시 게이트 → 항생제 */if(!b.bb&&!b.fish&&!b.hunt){const gt=!!b.gate;if(R===REG.lab){if(rf()<Math.min(.3,(gt?.1:.06)*lf))add("med_serum",1);if(gt&&rf()<Math.min(.2,.05*lf))add("med_vac",1)}if(R===REG.mall&&!gt&&rf()<Math.min(.25,.06*lf))add("med_abx",1);if(BLK_REG.some(x=>R===REG[x])&&!gt&&rf()<Math.min(.3,.08*lf))add("blanket",1);if(R===REG.undercity&&gt&&rf()<Math.min(.25,.08*lf))add("med_abx",1)}
    if(b.gate&&["w","s","gm"].includes(b.gate.kind)&&rf()<.07*lf*(b.gate.boss?2:1)){/* 장비 제작법: 의태종 레벨 구간 · 2026-11-29 제작법 드랍 1.5배 (바벨 제외) */let bd=Math.max(10,Math.min(100,Math.floor((b.mon.lv||10)/10)*10));{const g0=b.gate.kind!=="s"?gateById(b.gate.id):null;if(g0&&!g0.hard){if(g0.grade==="D"&&b.gate.boss)bd=30;else if(g0.grade==="C"&&!b.gate.boss)bd=40}}const L=(NGEAR.craft[bd]||[]).concat(JFIN_L);if(L.length)add("rp_"+L[ri(L.length)],1)}
    if(b.fish){const mn=b.mon.n||"",rb=1+.15*((b.rod||1)-1);add("fish_meat",1+ri(2)+((b.rod||1)>=4&&rf()<.5?1:0));if(rf()<Math.min(.95,.45*lf*rb))add("fish_scale",1);if(mn.startsWith("고래")&&rf()<Math.min(.97,.6*lf*rb))add("whale_oil",1+(rf()<.3*rb?1:0));if(mn.startsWith("상어")&&rf()<Math.min(.97,.6*lf*rb))add("shark_tooth",1+(rf()<.3*rb?1:0));if(b.fish==="lake"&&rf()<Math.min(.95,.45*lf*rb))add("fish_fin",1)}
    if(b.bb==="bbf"){add("bb_scale",1+(rf()<Math.min(.3,.08*lf)?1:0));if(rf()<Math.min(.9,.6*lf))add("bb_shark",1)}else if(b.bb){add("bb_anaconda",1+(rf()<Math.min(.3,.08*lf)?1:0))}    if(b.bb&&rf()<Math.min(.2,.06*lf)){const L=["fd_bb_sgrill","fd_bb_snake","fd_bb_feast"].filter(k=>!knowsR(k)&&!(me.inv||{})["rc_"+k]);if(L.length)add("rc_"+L[ri(L.length)],1)}
@@ -2932,7 +2956,7 @@ async function settle(b){
   if(b.gate&&(b.gate.kind==="w"||b.gate.kind==="s"||b.gate.kind==="gm")&&m.hp<=0){const g=gateById(b.gate.id);cntAdd(p,"mis");newsEv("mis",{lab:g?gLabel(g):"게이트"});p.mis={t:Date.now(),reg:g?(g.reg||nearReg(g.x,g.y)):b.region,grade:(g&&g.grade)||b.gate.grade||"D",lab:g?gLabel(g):"게이트",gid:b.gate.id};
    p.loc=me.loc;p.spot=me.spot||"out";p.sg=null;p.trip=null;p.hp=1;msg="게이트 안에서 쓰러졌다… 실종 상태 · 10분 안에 다른 헌터가 구조하러 올 수 있어요";if(krDrop(p)){msg+=" · 기기에 달아 둔 키링을 잃어버렸다";p.krlog=(me.krlog||[]).concat([{t:Date.now(),why:"게이트에서 쓰러져 떨어뜨림 · "+((p.mis&&p.mis.lab)||"게이트"),rm:(p.mis.kr||[]).map(k=>"떨어뜨림:"+k.id)}]).slice(-8)}}
   if(b.st==="won"&&m.hp>0&&b.gate&&b.gate.boss&&(b.gate.kind==="w"||b.gate.kind==="s")&&isS(me)&&(b.gate.kind==="s"||SD_G.includes(b.gate.grade))){const dd=kday(Date.now()),n0=(me.sd&&me.sd.d===dd)?me.sd.n:0;p.sd={d:dd,n:n0+1};if(n0+1===SD_N)msg+=" · 오늘 S급 의무 완료"}
-  const hurt=m.hurt||[];if(hurt.length){const A=clone(me.ail||{}),now=Date.now();hurt.forEach(k=>{A[k]={t:now};if(AIL[k].nat)A[k].u=now+AIL[k].nat});p.ail=A;msg+=" · 부상: "+hurt.map(k=>AIL[k].n).join(", ")}
+  const hurt=m.hurt||[];if(hurt.length){const A=clone(me.ail||{}),now=Date.now();hurt.filter(k=>AIL[k]).forEach(k=>ailGive(A,k));p.ail=A;msg+=" · 부상: "+hurt.filter(k=>AIL[k]).map(k=>AIL[k].n).join(", ")}
  ttlScan(p);await db.doc("chars/"+uid).update(p);toast(msg);setTimeout(()=>{if(tab==="battle"&&!inB()){tab="map";render(true)}},900);gcd=Math.max(gcd||0,Date.now()+1500);if(b.gate)gxLast=Date.now();if(b.gate&&b.gate.kind==="r")rescueAfter(b).catch(()=>{});else if(b.gate&&b.gate.kind!=="p"&&b.gate.kind!=="gm")pushContrib(b.gate,m.dmg||0,m.hp<=0,b.st==="won"&&!!b.gate.boss).catch(e=>toast("게이트 기록 실패: "+errT(e)))}
  finally{settling=false}
 }
@@ -3328,11 +3352,11 @@ function itemPop(k){if(dropArm&&!dropArm.startsWith(k+":"))dropArm=null;if(k==="
  {const dr=h("div",{c:"row",style:"gap:6px"}),db_=(q,t)=>btn(dropArm===k+":"+q?(q==="all"?"전부 ":"")+"버리기(되돌릴 수 없습니다.)":t,()=>{if(dropArm!==k+":"+q){dropArm=k+":"+q;return itemPop(k)}dropArm=null;wrap(async()=>{const left=await dropItem(k,q==="all"?1e9:q);if(left>0)setTimeout(()=>itemPop(k),350);else closePop()})},(dropArm===k+":"+q?"pri ":"")+"grow sm");
   dr.append(db_(1,"1개 버리기"));if(n>1)dr.append(db_("all","전부 버리기 ("+n+"개)"));acts2.append(dr)}
  const src=itemSrc(k);
- openPop(i.ico?h("div",{c:"pico"},svgI(SYR)):null,h("div",{c:"h0",t:i.n}),h("div",{c:"sm mt",t:"보유 "+n+"개"}),st?h("p",{c:"sm",t:st}):null,src?h("div",{c:"isrc"},h("span",{c:"k",t:"얻는 곳"}),src):null,
+ openPop(i.ico?h("div",{c:"pico"},svgI(SYR)):null,h("div",{c:"h0",t:i.n}),h("div",{c:"sm mt",t:"보유 "+n+"개"}),st?h("p",{c:"sm",t:st}):null,fdLine(k),src?h("div",{c:"isrc"},h("span",{c:"k",t:"얻는 곳"}),src):null,
   i.dose?h("p",{c:"xs "+(doseArm?"bad":"mt"),t:"누적 투약 "+(me.dose||0)+"회 · 현재 "+gradeL(me)+"등급 · "+doseNext(me)+(doseArm?" · 불법 약물입니다. 정말 맞으시겠습니까?":"")}):null,acts2.childNodes.length?acts2:null,acts)}
 /* 상점 판매가: 일반 최대 100 · 고급 최대 300 · 희귀 최대 500 · 전설 최대 600 (얻기 어려울수록 최대선에 가깝게) */
 const SELL_G=["일반","고급","희귀","전설"],SELL={};
-[[0,"scrap:3 wire:4 cloth:3 water:2 herb:3 mush:4 glass:4 salt:2 rice:6 can:10 batt:20 hide:12 core:35 kit:50 bandage:8 ration:10 purified:10 riceball:5 lunch:5 bread:5 stew:20 detox:80 hpot:3 mpot:5 amp1:20 amp_mp:70 amp_pure:100 helm1:60 shirt1:60 pants1:60 boots1:50 arm1:50 ring1:90 neck1:90 pipe:70 shield1:60 dagger:60 sword:60 vest:80 rifle:100 gmask:100 med_pk:80 med_fever:80 med_gauze:80 med_wrap:90 med_burn:100 med_anti:100 med_abx:100 med_splint:100 mm_fluid:30 mm_fang:30 mm_scale:30 f_meat:15 u_plank:4 u_nail:3 fd_skewer:60 fish_meat:15 fish_fin:20 fish_scale:25 seaweed:4 shell:5 drift:5 net:8 reed:4 fclam:6 pebble:3 moss:4 rod1:20 rod2:40 deco_p:100 deco_s:100 rc_fd_skewer:50 rc_fu_chair:50 fu_chair:90"],
+[[0,"scrap:3 wire:4 cloth:3 water:2 herb:3 mush:4 glass:4 salt:2 rice:6 can:10 batt:20 hide:12 core:35 kit:50 bandage:8 ration:10 purified:10 riceball:5 lunch:5 bread:5 stew:20 detox:80 hpot:3 mpot:5 amp1:20 amp_mp:70 amp_pure:100 helm1:60 shirt1:60 pants1:60 boots1:50 arm1:50 ring1:90 neck1:90 pipe:70 shield1:60 dagger:60 sword:60 vest:80 rifle:100 gmask:100 med_pk:80 med_fever:80 med_gauze:80 med_wrap:90 med_burn:100 med_anti:100 med_abx:100 med_splint:100 med_serum:150 med_vac:200 med_iv:60 blanket:50 mm_fluid:30 mm_fang:30 mm_scale:30 f_meat:15 u_plank:4 u_nail:3 fd_skewer:60 fish_meat:15 fish_fin:20 fish_scale:25 seaweed:4 shell:5 drift:5 net:8 reed:4 fclam:6 pebble:3 moss:4 rod1:20 rod2:40 deco_p:100 deco_s:100 rc_fd_skewer:50 rc_fu_chair:50 fu_chair:90"],
  [1,"plate:200 mm_nerve:120 mm_shell:120 mm_voice:120 f_egg:40 f_honey:45 u_resin:50 whale_oil:80 shark_tooth:90 rod3:120 fd_mstew:110 fd_honeyball:100 fd_eggsteam:130 fu_bed:150 fu_sofa:160 amp2:120 rc_fd_mstew:120 rc_fd_honeyball:120 rc_fd_eggsteam:140 rc_fu_bed:140 rc_fu_sofa:150 rm_mg_spear:200 rm_mg_dagger:180 rm_mg_scalemail:220 rm_mg_shellhelm:200 rm_mg_shellboots:180 rm_mg_nervering:230 rm_mg_voiceneck:230 rm_gmask:220"],
  [2,"rcore:500 mm_heart:300 mm_lens:300 f_truffle:150 u_ivory:200 alloy:250 crystal:300 cell:400 rod4:350 rod5:500 fd_risotto:350 fu_closet:300 fu_cabinet:450 amp3:280 rc_fd_risotto:350 rc_fu_closet:300 rc_fu_cabinet:400 rm_mg_heartblade:450 rm_mg_lensplate:450 rm_mg_heartring:450 rp_xblade:450 rp_xhelm:400 rp_xvest:450 rp_xboots:400"],
  [3,"mm_gene:550 mm_crown:600 rp_lsword:600 rp_lring:600 rp_larmor:600"]].forEach(([g,t])=>t.split(" ").forEach(x=>{const[k,p]=x.split(":");SELL[k]={g,p:Math.min([100,300,500,600][g],+p)}}));
@@ -3367,11 +3391,11 @@ async function autoHeal(){if(!me)return;if(rmpBlock()||hospBlock())return;if(inB
   ln("HP",P.b.hp,P.hp,""),ln("오염도",P.b.con,P.con,"%"),ln("에너지",P.b.en,P.en,""),
   h("p",{c:"sm",style:"margin:10px 0 0",t:"회복하시겠습니까?"}),
   h("div",{c:"row",style:"gap:6px;margin-top:8px"},btn("회복",()=>wrap(async()=>{if(rmpBlock()||hospBlock())return closePop();if(inB()){closePop();return toast("전투 중에는 사용할 수 없습니다")}const Q=ahPlan(),q=Object.keys(Q.used);closePop();if(!q.length)return;await upd({inv:Q.inv,hp:Math.round(Q.hp),en:Math.round(Q.en),con:Math.round(Q.con*10)/10});toast("자동회복 · "+q.map(k=>IT[k].n+" ×"+Q.used[k]).join(", "))}),"pri grow"),btn("취소",closePop,"grow")))}
-async function useItem(id){if(rmpBlock()||hospBlock())return;if(inB())return toast("전투 중에는 사용할 수 없습니다");const inv={...me.inv};if(!inv[id])return;inv[id]--;const c=cur(me),u=IT[id].use;
+async function useItem(id){if(rmpBlock()||hospBlock())return;if(inB())return toast("전투 중에는 사용할 수 없습니다");const inv={...me.inv};if(!inv[id])return;inv[id]--;const c=cur(me),FX=fdEat(id),u=fdU(IT[id].use,FX.m),fxT=()=>{if(FX.msg.length)setTimeout(()=>toast(FX.msg.join(" · ")),900)};
  if(u.gas){const v=me.veh;if(!v)return toast("이동수단이 없습니다");const need=vMaxF(v)-(v.fuel||0);if(need<=0)return toast("휘발유가 가득합니다");const q=Math.min(need,(me.inv[id]||0));inv[id]=(me.inv[id]||0)-q;if(!inv[id])delete inv[id];await upd({inv,veh:Object.assign({},v,{fuel:(v.fuel||0)+q})});return toast("휘발유 "+q+" 넣음 · "+((v.fuel||0)+q)+" / "+vMaxF(v))}
  if(u.pack){if(addInv(inv,u.pack,u.q)<u.q)return toast("가방이 가득 찼습니다");await upd({inv});return toast(IT[id].n+"을(를) 풀었습니다 · "+IT[u.pack].n+" ×"+u.q)}
- if(u.buf){const bp={inv,fbuf:{k:u.buf,u:Date.now()+(u.bufMin?u.bufMin*6e4:FBUF_MS)}};if(u.en)bp.en=Math.round(Math.min(MAXEN,c.en+u.en));await upd(cntAdd(bp,"food"));return toast(IT[id].n+" · "+(u.bufMin||30)+"분 동안 "+FBUF[u.buf]+(me.fbuf&&me.fbuf.u>Date.now()&&me.fbuf.k!==u.buf?" (먼저 먹은 효과는 사라짐)":""))}
- await upd(cntAdd({inv,hp:Math.round(Math.min(maxHp(me),c.hp+uHP(u,maxHp(me)))),en:Math.round(Math.min(MAXEN,c.en+(u.en||0))),mp:Math.round(Math.min(maxMp(me),c.mp+(u.mp||0)+(u.mpPct?maxMp(me)*u.mpPct:0))),con:Math.max(0,Math.round((c.con+(u.con||0))*10)/10)},invCat(id)==="food"?"food":null));toast(IT[id].n+" 사용")}
+ if(u.buf){const bp=Object.assign({inv,fbuf:{k:u.buf,u:Date.now()+(u.bufMin?u.bufMin*6e4:FBUF_MS)}},FX.p);fxT();if(u.en)bp.en=Math.round(Math.min(MAXEN,c.en+u.en));await upd(cntAdd(bp,"food"));return toast(IT[id].n+" · "+(u.bufMin||30)+"분 동안 "+FBUF[u.buf]+(me.fbuf&&me.fbuf.u>Date.now()&&me.fbuf.k!==u.buf?" (먼저 먹은 효과는 사라짐)":""))}
+ fxT();await upd(cntAdd({...FX.p,inv,hp:Math.round(Math.min(maxHp(me),c.hp+uHP(u,maxHp(me)))),en:Math.round(Math.min(MAXEN,c.en+(u.en||0))),mp:Math.round(Math.min(maxMp(me),c.mp+(u.mp||0)+(u.mpPct?maxMp(me)*u.mpPct:0))),con:Math.max(0,Math.round((c.con+(u.con||0))*10)/10)},invCat(id)==="food"?"food":null));toast(IT[id].n+" 사용")}
 async function equipItem(id,slot){const t=IT[id].slot;if(!t)return;{const w=eqWhy(id);if(w)return toast(w)}const eq=clone(me.eq||{}),G=(me.gear||[]).slice();
  if(!slot)slot=t==="acc"?(!eq.acc1?"acc1":!eq.acc2?"acc2":"acc1"):t;
  const inv={...me.inv};if(!inv[id])return;inv[id]--;const old=eq[slot];if(old&&old.id){if(old.gid)G.push(old);else inv[old.id]=(inv[old.id]||0)+1}
@@ -3727,7 +3751,7 @@ const mxT=a=>{let m=0;for(const x of a||[])if(x&&x.t>m)m=x.t;return m};
 function chatList(r){return r==="rp"?rp:r==="wc"||r==="pwc"?wchat:r==="oc"||r==="poc"?ochat:r==="g"||r==="owner"?gchat:r==="pt"?pchats:r==="grp"||r==="hgrp"?gmsgs:r==="dm"||r==="hdm"?dms:[]}
 let fbForce=0;
 async function postTo(k,t){if(/^hdm/.test(splitK(k)[0])&&!isFr(splitK(k)[1]))return toast("1:1 채팅은 친구와 할 수 있습니다 · 문자는 번호로 보낼 수 있습니다");const [r,id]=splitK(k),b={t:Math.max(Date.now(),mxT(chatList(r))+1),uid,name:me.name,kind:"rp",text:t};fbForce=Date.now();
- if(r==="rp")return db.collection("rp").add({...b,reg:me.loc});
+ if(r==="rp"){try{pzHook()}catch(e){}return db.collection("rp").add({...b,reg:me.loc})}
  if(r==="dorm")return db.collection("rp").add({...b,reg:"dorm:"+dormNo});
  if(r==="wc")return db.collection("wchat").add({...b,reg:me.loc});
  if(r==="pwc")return db.collection("wchat").add({...b,reg:me.loc,ph:1});
@@ -4186,7 +4210,7 @@ function msgEdHook(el,m,k){if(!el||!m||!m.id||(m.uid||m.from)!==uid||m.kind==="p
 function msgDel(m,col){openPop(h("div",{c:"h0",t:"메시지 삭제"}),h("p",{c:"sm mt",style:"margin:4px 0 0",t:(m.text||"").slice(0,80)}),h("div",{c:"row",style:"gap:6px;margin-top:12px"},btn("취소",closePop,"grow"),btn("삭제",()=>wrap(async()=>{await db.doc(col+"/"+m.id).update({text:"",ed:-Date.now()});closePop();toast("메시지를 삭제했습니다")}),"pri grow")))}
 function msgEdit(m,col){const ta=h("textarea",{autocomplete:"off",rows:3,maxlength:400});ta.value=m.text||"";openPop(h("div",{c:"h0",t:"메시지 수정"}),ta,h("div",{c:"row",style:"gap:6px;margin-top:10px"},btn("취소",closePop,"grow"),btn("저장",()=>wrap(async()=>{const t=ta.value.trim();if(!t)return toast("내용을 적어 주십시오");await db.doc(col+"/"+m.id).update({text:t.slice(0,400),ed:Date.now()});closePop();toast("메시지를 수정했습니다")}),"pri grow")));setTimeout(()=>{try{ta.focus()}catch(e){}},50)}
 /* 내 캐릭터 오른쪽 위 한 줄 상태 · 이름을 누르면 치료 방법 */
-function ailMeds(k){const a=(me.ail||{})[k]||{};return Object.keys(IT).filter(x=>(me.inv[x]||0)>0&&IT[x].med&&(IT[x].med==="pk"?["pain","fracture","sprain"].includes(k):IT[x].med==="splint"?k==="fracture"&&!a.sp:IT[x].med.includes(k)))}
+function ailMeds(k){const a=(me.ail||{})[k]||{};return Object.keys(IT).filter(x=>(me.inv[x]||0)>0&&IT[x].med&&(IT[x].med==="pk"?["pain","fracture","sprain","infect"].includes(k):IT[x].med==="splint"?k==="fracture"&&!a.sp:IT[x].med.includes(k)))}
 function statusLine(){const L=ailList(me),O=odState(me),d=me.dose||0,R=rmpD();if(!L.length&&!O.length&&!R&&!d)return null;const w=h("div",{c:"stl"}),it=(n,v,f)=>w.append(h("button",{type:"button",onclick:f},h("b",{t:n}),v?": "+v:""));
  L.forEach(k=>{const a=me.ail[k],left=a.u?Math.max(0,a.u-Date.now()):0;it(AIL[k].n+(k==="fracture"&&a.sp?"(부목)":""),left?hmT(left)+" 남음":"치료 필요",()=>ailPop(k))});
  if(R)it("폭주 후유증",hmT(rmpLeft())+" 남음",()=>ailPop("_rmp"));
@@ -4196,9 +4220,9 @@ function ailPop(k){const cl=btn("닫기",closePop,"full",{style:"margin-top:10px
  if(k==="_rmp"){if(!rmpD())return closePop();return openPop(h("div",{c:"h0",style:"color:var(--ac)",t:"폭주 후유증"}),h("p",{c:"sm",t:"S급 폭주의 후유증 · 이명 · 감각과민 · 골절 · 두통"}),h("p",{c:"xs mt",t:"남은 시간 "+hmT(rmpLeft())+" · 자동 채집 · 자동 전투 불가 (수동 게이트 제압 · 탐색 · 수동 전투는 가능)"}),h("p",{c:"sm",t:"치료: 격리실에 입원하면 30분마다 30분씩 줄어듭니다 (최대 2번 · 1시간). 줄일 수 있는 시간이 남아 있으면 오염도와 상관없이 입원할 수 있습니다."}),cl)}
  if(k==="_od"){const O=odState(me),d=me.dose||0;return openPop(h("div",{c:"h0",t:O.length?"약물과다":"EB-0K14 투약"}),...O.map(o=>h("p",{c:"sm",style:o.p?"color:var(--ac)":"",t:o.k+(o.p?" (영구)":" (일시)")+" — "+ODE[o.k]})),O.length?h("p",{c:"xs mt",t:"약물과다는 의료실에서 치료가 불가능합니다."}):null,(()=>{const tm=(me.od&&me.od.tmp)||{},now=Date.now(),L=O.filter(o=>!o.p&&(tm[o.k]||0)>now);return L.length?h("p",{c:"xs mt",t:"일시적 증상: "+L.map(o=>o.k+" "+hmT(tm[o.k]-now)+" 남음").join(" · ")}):null})(),!O.length&&d?h("p",{c:"xs mt",t:"EB-0K14 누적 투약 "+d+"회 · "+doseNext(me)}):null,cl)}
  const a=(me.ail||{})[k];if(!a||!AIL[k])return closePop();const left=a.u?Math.max(0,a.u-Date.now()):0,meds=ailMeds(k);
- openPop(h("div",{c:"h0",t:AIL[k].n+(k==="fracture"&&a.sp?" (부목 고정)":"")}),h("p",{c:"sm mt",t:AIL[k].d}),h("p",{c:"sm",t:"치료: "+AIL[k].cure}),left?h("p",{c:"xs mt",t:"남은 시간 "+hmT(left)}):null,
+ openPop(h("div",{c:"h0",t:AIL[k].n+(k==="fracture"&&a.sp?" (부목 고정)":"")}),h("p",{c:"sm",t:"효과: "+AIL[k].d}),h("p",{c:"sm",t:"치료: "+AIL[k].cure}),left?h("p",{c:"xs mt",t:"남은 시간 "+hmT(left)}):null,dzProg(k,a),
   meds.length?h("div",{c:"row",style:"gap:6px;flex-wrap:wrap;margin-top:6px"},...meds.map(x=>btn(IT[x].n+" 사용",()=>wrap(async()=>{await useMed(x);ailList(me).includes(k)?ailPop(k):closePop()}),"pri sm"))):h("p",{c:"xs mt",t:"가방에 이 증상에 쓸 수 있는 치료제가 없습니다."}),
-  k==="fracture"?h("div",{style:"margin-top:8px"},redBtn(),h("p",{c:"xs mt",style:"margin:4px 0 0",t:"행운·힘이 높을수록 성공 · 성공해도 HP -30% · 실패하면 HP -30% · 극심한 통증(1시간) · 실패하면 350초 뒤 재시도"})):null,cl)}
+  k==="fracture"?h("div",{style:"margin-top:8px"},redBtn(),h("p",{c:"xs mt",style:"margin:4px 0 0",t:"행운·힘이 높을수록 성공 · 성공해도 HP -30% · 실패하면 HP -30% · 골절 유지 · 극심한 통증(30분) · 치료실패 후유증(350초 동안 자가치료 불가)"})):null,cl)}
 function resetCard(){return h("div",{c:"card",style:"border-color:var(--bad)"},h("h3",{t:"캐릭터 초기화"}),h("p",{c:"sm mt",t:"능력(속성) · 등급 · 전화번호는 초기화되지 않습니다."}),
  btn(resetArm?"정말로 초기화하시겠습니까? (되돌릴 수 없음)":"초기화",async()=>{if(!resetArm){resetArm=true;render(true);return}await doReset()},resetArm?"pri full":"full"))}
 async function doReset(){if(inB())return toast("전투 중에는 초기화할 수 없습니다");if(me.trip)return toast("이동 중에는 초기화할 수 없습니다");
@@ -5639,7 +5663,7 @@ function garnish(p){const L=me&&me.loan;if(!L||!L.pen||!L.p||p.loan!==undefined)
  let g=Math.ceil(inc*.1);if(p.tan!=null&&p.tan>me.tan)p.tan-=Math.min(g,p.tan-me.tan);else if(p.bank!=null)p.bank-=Math.min(g,p.bank-(me.bank||0));else return p;
  const R=loanRoll(L),toI=Math.min(R.ui||0,g);R.ui-=toI;R.p-=g-toI;if(toI)R.ip=Date.now();p.loan=R.p<=0?null:R;setTimeout(()=>toast("대출 자동 상환 -"+won(g)+"환"),400);return p}
 /* 격리실: 오염도 0%면 자동 퇴원 */
-let quarOut=0;function quarTick(){if(!me||!me.quar||quarOut)return;if(rmpD()&&(me.rmpd.hr||0)<RMP_HMAX)return;if(cur(me).con<=0){quarOut=1;upd({quar:false}).then(()=>toast("오염도 0% · 격리실에서 자동 퇴원했습니다")).finally(()=>quarOut=0)}}
+let quarOut=0;function quarTick(){if(!me||!me.quar||quarOut)return;if(rmpD()&&(me.rmpd.hr||0)<RMP_HMAX)return;if(quarNeed())return;if(cur(me).con<=0){quarOut=1;upd({quar:false}).then(()=>toast("오염도 0% · 격리실에서 자동 퇴원했습니다")).finally(()=>quarOut=0)}}
 /* ===== 꾸미기재료묶음 (가방) → 키링 만들기 ===== */
 Object.entries(BSET).forEach(([k,S])=>{IT[k]={n:S.n,deco:1,d:"네모·동그라미·다이아몬드·물방울·하트·십자가 비즈가 "+S.c.map(i=>BCL[i][0]).join("·")+" 색깔별로 "+BSET_Q+"개씩 들어 있습니다. 사용하면 비즈 상자에 담기고, 한 줄로 끼워 키링을 만들 수 있습니다."}});
 IT.deco={n:"꾸미기재료묶음",deco:1,d:"동그란·십자가·사각형·다이아몬드·육각형·별·하트·물방울·원통 비즈가 섞인 묶음. 사용하면 비즈 "+DECO_N+"개가 나오고, 한 줄로 끼워 키링을 만들 수 있습니다."};
@@ -6183,6 +6207,8 @@ function paperMake(d,ev,base){const A=[],seen=new Set(),uniq=(k,x)=>{const key=k
  SG.forEach((e,i)=>A.push({p:50,h:npPick(["S급 게이트 제압 — 종말의 시작을 막아내다","파장이 불안정하던 S급 게이트, 끝내 닫혀","「대륙을 위해 힘써줘서 고마워…….」 S급 게이트 제압 성공 소식에 대륙 관리자 '극찬'"],sd(1+i)),b:"어젯밤 열린 S급 게이트가 "+tw(e)+"의 활약으로 제압되었다. 중앙헌터관리협회와 대륙 관리자는 참여한 모든 헌터에게 감사를 전했다."}));
  OV.forEach((e,i)=>A.push({p:45,h:npPick(["폭주 저지! "+e.g,e.g+", 끝내 멈춘 폭주","가까스로 막아낸 폭주 — "+e.g],sd(10+i)),b:"폭주한 "+npJ(e.g,"을","를")+" "+npJ(tw(e),"이","가")+" 막아냈다. 협회는 \"협회와 헌터는 시민들의 안전을 위해 모든 지원을 아끼지 않을 것\"이라고 희망의 메세지를 전했다."}));
  if(GC.length){const L=GC.slice(0,4).map(e=>e.g);A.push({p:40,h:ydl+" 게이트 "+GC.length+"곳 클리어",b:L.join(", ")+(GC.length>4?" 외 "+(GC.length-4)+"곳이":npJ(L[L.length-1],"이","가").slice(L[L.length-1].length))+" 헌터들에게 제압되었다. -출처: 중앙헌터관리협회 통계부-"})}
+ {const C=by("ctg").sort((a,b)=>a.t-b.t)[0];if(C&&AIL[C.dz]){const dn=AIL[C.dz].n,WHY={ruin:"폐허를 탐색하던 중",food:"상한 음식을 먹은 뒤",water:"오염된 물을 마신 뒤",snow:"눈보라 속을 걷다가",rain:"비를 맞고 다니다가"},w=WHY[C.why]||(C.dz==="tb"?WHY.ruin:C.dz==="dys"?WHY.food:WHY.rain);
+  A.push({p:75,h:"중앙 거점에 드리운 「"+dn+"」의 공포…",b:"최근 중앙 거점 일대에 "+npJ(dn,"이","가")+" 번지고 있는 것으로 확인됐다. 협회 치료소에 따르면 최초 감염자는 "+(C.on||"한")+" 헌터로, "+w+" 병을 얻은 것으로 밝혀졌다. 이후 같은 숙소 층과 광장을 오가던 헌터들 사이에서 환자가 잇따르고 있다. 치료소 담당자는 \"손과 발을 깨끗이 씻고, 음식은 반드시 끓여 먹으며, 상한 음식은 절대 먹지 말 것\"을 당부했다."})}}
  A.sort((a,b)=>b.p-a.p);
  if(!A.length)A.push({p:0,h:npPick(["조용한 하루","헌터의 휴일?","폭풍 전의 고요"],sd(90)),b:"어제는 큰 사건 없이 지나갔다."});
  const reg=Object.keys(REG).filter(k=>REG[k].res&&!REG[k].hard),lk=reg.length?reg[Math.floor(hsh(sd(70))*reg.length)%reg.length]:"base";
@@ -8384,10 +8410,69 @@ function drawCracks(){const S=$("#crsvg");if(!S)return;const r=S.getBoundingClie
  impact(W*.8,H*.76,16,.5,.27);impact(W*.17,H*.2,9,.22,.19)}
 (()=>{try{const c=document.createElement("canvas");c.width=c.height=160;const x=c.getContext("2d"),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.random()<.5?255:0}x.putImageData(d,0,0);$("#noise").style.backgroundImage="url("+c.toDataURL()+")"}catch(e){}
  applySet();drawCracks();let rz,lw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-lw)<40)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(drawCracks,250)})})();
+/* ===== 2026-12-06 질병 업데이트: 질병 부여 · 격리실/중앙 거점 누적 치료 · 광견병 → 광란 · 전염 · 음식 부패 ===== */
+const AIL_X={hypo:"heat",heat:"hypo"},BLK_REG=["mall","ruins","reactor","undercity"],FLOOD_REG=["harbor","marsh"],TB_REG=["desert","metro","mall","hwy","canyon","undercity"];
+function ailGive(A,k,why,o){if(!AIL[k])return A;const now=Date.now();if(AIL_X[k])delete A[AIL_X[k]];const x={t:now};if(AIL[k].nat)x.u=now+AIL[k].nat;if(why)x.why=why;if(o||why)x.o=o||{nm:(me&&me.name)||"",why};A[k]=x;return A}
+function ailTry(p,k,why,msg){if(ailOn(me,k)||(p.ail&&p.ail[k]))return false;const A=p.ail||clone(me.ail||{});ailGive(A,k,why);p.ail=A;if(msg)setTimeout(()=>toast(msg),1100);return true}
+const RAB_MS=18e5,DZ_Q={tb:9e6,frenzy:54e5,hypo:6e5,heat:6e5},DZ_B={hypo:18e5,heat:18e5},DZ_CH=3e5,CTG=["tb","dys","cold"];
+const dzNeedQ=(k,a)=>Math.max(0,DZ_Q[k]-(k==="frenzy"?((a&&a.ch)||0)*DZ_CH:0)),dzNeedB=(k,a)=>Math.max(0,DZ_B[k]-((a&&a.ch)||0)*DZ_CH);
+const quarNeed=()=>!!me&&["tb","frenzy","hypo","heat"].some(k=>ailOn(me,k));
+let dzL=0,dzF=0,dzA={},dzBusy=0;
+function dzTick(){if(!me||!me.s||dzBusy)return;const now=Date.now(),dt=dzL?Math.min(now-dzL,15e3):0;dzL=now;const atB=me.loc==="base"&&!me.trip&&!me.sg;
+ ["tb","frenzy","hypo","heat"].forEach(k=>{if(!ailOn(me,k))return;if(me.quar)dzA[k+"|q"]=(dzA[k+"|q"]||0)+dt;if(atB&&DZ_B[k])dzA[k+"|b"]=(dzA[k+"|b"]||0)+dt});
+ const rab=ailOn(me,"rabies")&&now-me.ail.rabies.t>=RAB_MS;if(!rab&&(now-dzF<6e4||!Object.keys(dzA).length))return;dzF=now;
+ const A=clone(me.ail||{}),msg=[];let ch=false;
+ Object.entries(dzA).forEach(([kk,v])=>{const [k,w]=kk.split("|");if(!A[k]||!ailOn(me,k)||!v)return;A[k][w]=Math.round((A[k][w]||0)+v);ch=true});dzA={};
+ ["tb","frenzy","hypo","heat"].forEach(k=>{const a=A[k];if(!a||!ailOn(me,k))return;if((DZ_Q[k]&&(a.q||0)>=dzNeedQ(k,a))||(DZ_B[k]&&(a.b||0)>=dzNeedB(k,a))){delete A[k];ch=true;msg.push(AIL[k].n+"이 나았습니다")}});
+ if(rab){delete A.rabies;ailGive(A,"frenzy");ch=true;msg.push("광견병이 악화되었다 — 광란 (격리실 입원으로 치료)")}
+ if(!ch)return;dzBusy=1;upd({ail:A}).then(()=>msg.forEach((t,i)=>setTimeout(()=>toast(t),i*900))).catch(()=>{}).finally(()=>dzBusy=0)}
+function dzProg(k,a){if(!a)return null;const now=Date.now(),L=[];if(k==="rabies")L.push("광란으로 악화까지 "+hmT(Math.max(0,a.t+RAB_MS-now)));
+ if(DZ_Q[k])L.push("격리실 누적 "+Math.floor((a.q||0)/6e4)+"분 / "+Math.ceil(dzNeedQ(k,a)/6e4)+"분");
+ if(DZ_B[k])L.push("중앙 거점 체류 "+Math.floor((a.b||0)/6e4)+"분 / "+Math.ceil(dzNeedB(k,a)/6e4)+"분");
+ if(k==="hypo"||k==="heat"||k==="frenzy")L.push("광장 채팅 단축 "+(a.ch||0)+"/2");
+ if(a.hl)L.push("치료 중 · 괴혈병 때문에 더디게 아무는 중");
+ return L.length?h("p",{c:"xs mt",t:L.join(" · ")}):null}
+/* 광장 채팅: 저체온증 · 열사병 · 광란 회복 시간 한 줄마다 5분 단축 (최대 2번) · 같은 시간 광장 전염 판정용 */
+function pzHook(){if(!me||me.loc!=="base")return;const now=Date.now(),p={},A=clone(me.ail||{});let ch=false;["hypo","heat","frenzy"].forEach(k=>{if(ailOn(me,k)&&(A[k].ch||0)<2){A[k].ch=(A[k].ch||0)+1;ch=true}});if(ch)p.ail=A;if(now-(me.pzT||0)>6e4)p.pzT=now;
+ if(Object.keys(p).length)upd(p).then(()=>{if(ch)toast("광장에서 사람들과 이야기를 나누니 한결 낫다 · 회복까지 5분 단축")}).catch(()=>{})}
+/* 전염 (결핵 · 이질 · 감기): 30분마다 · 파티 · 동거 10% / 같은 숙소 층 · 같은 거주구역 · 같은 시간 광장 채팅 3% */
+function ctgTick(){if(!me||!me.s||!uid)return;const now=Date.now(),K="af_ctg_"+uid;let last=0;try{last=+localStorage.getItem(K)||0}catch(e){}if(now-last<18e5)return;try{localStorage.setItem(K,String(now))}catch(e){}if(!last)return;
+ const myH=myHomeId(),H=myH&&homes[myH],res=H?hmRes(H):[],myNo=me.house?me.house.no:me.rno,myFl=myNo&&!myH?Math.floor(myNo/100):null,isl=H&&H.isl,pz=(me.pzT||0)>now-18e5,A=clone(me.ail||{});let hit=null;
+ CTG.forEach(k=>{if(hit||ailOn(me,k))return;let best=0,src=null;
+  Object.entries(chars).forEach(([id,c])=>{if(id===uid||!c||!c.ail||!ailOn(c,k))return;let r=0;if(me.party&&c.party===me.party)r=.1;if(res.includes(id))r=.1;
+   const no=c.house?c.house.no:c.rno;if(myFl&&no&&!hmOf(id)&&Math.floor(no/100)===myFl)r=Math.max(r,.03);
+   if(isl){const h2=hmOf(id);if(h2&&homes[h2]&&homes[h2].isl===isl)r=Math.max(r,.03)}if(pz&&(c.pzT||0)>now-18e5)r=Math.max(r,.03);if(r>best){best=r;src=[id,c]}});
+  if(src&&rf()<best){const [id,c]=src,a=c.ail[k]||{},o=a.o&&a.o.nm?a.o:{nm:c.name||"",why:a.why||""};A[k]={t:now,src:id,o};if(AIL[k].nat)A[k].u=now+AIL[k].nat;hit=[k,c.name||"누군가",o]}});
+ if(!hit)return;upd({ail:A}).then(()=>{toast(hit[1]+" 헌터에게서 "+npJ(AIL[hit[0]].n,"이","가")+" 옮았습니다");ctgNews(hit[0],hit[2])}).catch(()=>{})}
+async function ctgNews(k,o){try{const d=kday(Date.now()),x=await db.doc("news_ev/ctg_"+d).get();if(x.exists)return;newsEv("ctg",{dz:k,on:(o&&o.nm)||"",why:(o&&o.why)||""},"ctg_"+d)}catch(e){}}
+/* 음식 부패: 만든(얻은) 지 24시간 · 통조림 · 영양바는 썩지 않음 · 가방+보관함을 묶어서 먼저 들어온 것부터 */
+const FD_MS=864e5,FD_NOSP=new Set(["ration","fd_chma"]),fdK=k=>!!IT[k]&&invCat(k)==="food"&&!FD_NOSP.has(k);
+const FD_PRES=new Set(["ration","fd_chma","stew"]),FD_VEG=new Set(["fd_berry","fd_berrybread","fd_potsoup","fd_tomsoup","fd_kimchi","fd_ccake","fd_bibim","fd_ebar","fd_miyeok","fd_cornsilk"]),
+ FD_WARM=new Set(["stew","fd_mstew","fd_barley","fd_gtea","fd_potsoup","fd_tomsoup","fd_miyeok","fd_clamsoup","fd_snailsoup","fd_crucian","fd_carpsoup","fd_catstew","fd_crabsoup","fd_bonebroth","fd_goatsoup","fd_bisonstew","fd_coffee","fd_msoup","fd_eggsteam","fd_risotto"]);
+function fdCalc(inv,store,prev){const now=Date.now(),o={},ks=new Set(Object.keys(inv||{}).concat(Object.keys(store||{})));
+ ks.forEach(k=>{if(!fdK(k))return;const tot=((inv||{})[k]||0)+((store||{})[k]||0);if(tot<=0)return;const L=(((prev||{})[k])||[]).filter(x=>x&&x.n>0).map(x=>({t:x.t,n:x.n}));let sum=L.reduce((a,x)=>a+x.n,0);
+  while(sum>tot&&L.length){const d=Math.min(L[0].n,sum-tot);L[0].n-=d;sum-=d;if(!L[0].n)L.shift()}
+  if(sum<tot){const z=L[L.length-1];if(z&&Math.abs(now-z.t)<18e5)z.n+=tot-sum;else L.push({t:now,n:tot-sum})}
+  while(L.length>6){const a=L.shift();L[0].n+=a.n}o[k]=L});return o}
+function fdHook(p){if(!me||(p.inv===undefined&&p.store===undefined)||p.fdT!==undefined)return p;const base=fdCalc(me.inv,me.store,me.fdT),nx=fdCalc(p.inv!==undefined?p.inv:me.inv,p.store!==undefined?p.store:me.store,base);if(JSON.stringify(nx)!==JSON.stringify(me.fdT||{}))p.fdT=nx;return p}
+let fdBusy=0;function fdTick(){if(!me||!me.s||fdBusy||inB())return;const x=fdCalc(me.inv,me.store,me.fdT);if(JSON.stringify(x)===JSON.stringify(me.fdT||{}))return;fdBusy=1;upd({fdT:x}).catch(()=>{}).finally(()=>fdBusy=0)}
+function fdState(k){const now=Date.now(),L=(fdCalc(me.inv,me.store,me.fdT)[k])||[];let bad=0,nx=null;L.forEach(x=>{if(x.t+FD_MS<=now)bad+=x.n;else if(nx==null)nx=x.t+FD_MS-now});return{bad,nx}}
+const fdT=ms=>ms>=36e5?Math.floor(ms/36e5)+"시간":Math.max(1,Math.ceil(ms/6e4))+"분";
+function fdLine(k){if(!IT[k]||invCat(k)!=="food")return null;if(!fdK(k))return h("p",{c:"xs mt",t:"부패하지 않는 음식"});const S=fdState(k),L=[];if(S.nx!=null)L.push("부패까지 "+fdT(S.nx));if(S.bad)L.push("상한 음식 ×"+S.bad+" (효과 10% · 30% 확률로 이질)");return L.length?h("p",{c:"xs "+(S.bad?"bad":"mt"),t:L.join(" · ")}):null}
+const fdU=(u,m)=>{if(!u||m===1)return u;const o=Object.assign({},u);["hp","en","mp","con"].forEach(k=>{if(typeof o[k]==="number")o[k]=Math.round(o[k]*m)});["hpPct","mpPct"].forEach(k=>{if(typeof o[k]==="number")o[k]=o[k]*m});return o};
+function fdEat(id){const r={p:{},m:1,msg:[]};if(invCat(id)!=="food")return r;const now=Date.now(),A=clone(me.ail||{});let ch=false;
+ if(fdK(id)){const all=fdCalc(me.inv,me.store,me.fdT),L=(all[id]||[]).map(x=>({t:x.t,n:x.n}));let i=L.findIndex(x=>x.t+FD_MS>now);if(i<0)i=0;const bad=!!L[i]&&L[i].t+FD_MS<=now;if(L[i]){L[i].n--;if(!L[i].n)L.splice(i,1)}if(L.length)all[id]=L;else delete all[id];r.p.fdT=all;
+  if(bad){r.m=.1;r.msg.push("상한 음식이다… 효과 10%");if(!ailOn(me,"dys")&&rf()<.3){ailGive(A,"dys","food");ch=true;r.msg.push("배가 뒤틀린다 — 이질")}}}
+ if(ailOn(me,"dys")||A.dys)r.m*=.5;
+ const pres=FD_PRES.has(id),n=pres?(me.pmeal||0)+1:0;if(n!==(me.pmeal||0))r.p.pmeal=n;if(pres&&n>=2&&!ailOn(me,"scurvy")){ailGive(A,"scurvy");ch=true;r.msg.push("통조림과 영양바만 먹었더니 잇몸에서 피가 난다 — 괴혈병")}
+ if(FD_VEG.has(id)&&ailOn(me,"scurvy")){delete A.scurvy;ch=true;r.msg.push("괴혈병이 나았다")}
+ if(FD_WARM.has(id)&&ailOn(me,"hypo")){delete A.hypo;ch=true;r.msg.push("몸이 따뜻해졌다 — 저체온증 회복")}
+ if(id==="purified"&&ailOn(me,"heat")){delete A.heat;ch=true;r.msg.push("열이 내렸다 — 열사병 회복")}
+ if(ch)r.p.ail=A;return r}
 /* 5분마다: 오래 둔 열상 → 감염 · 약물과다 불시 발작 (24시간 10회 이내) */
 setInterval(()=>{if(!me||!db||!me.s)return;const p={},now=Date.now();
  /* 2026-11-28 바벨의 파편 → 미로의 조각 2개 */if((me.inv||{}).babel_frag>0){const inv={...me.inv},n=inv.babel_frag;delete inv.babel_frag;inv.maze_frag=(inv.maze_frag||0)+n*2;p.inv=inv;setTimeout(()=>toast("바벨의 파편 "+n+"개가 미로의 조각 "+(n*2)+"개로 변환되었습니다"),300)}
- if(ailOn(me,"bleed")&&!ailOn(me,"infect")&&now-me.ail.bleed.t>12e5&&rf()<.25){const A=clone(me.ail);A.infect={t:now};p.ail=A;setTimeout(()=>toast("상처가 감염되었습니다 — 고열 (항생제 필요)"),300)}
+ if(ailOn(me,"bleed")&&!me.ail.bleed.hl&&!ailOn(me,"infect")&&now-me.ail.bleed.t>12e5&&rf()<.25){const A=clone(me.ail);A.infect={t:now};p.ail=A;setTimeout(()=>toast("상처가 감염되었습니다 — 고열 (항생제 필요)"),300)}
  if((me.dose||0)>=50&&now-(me.odChk||0)>=18e5){p.odChk=now;if(!Object.values((me.od&&me.od.tmp)||{}).some(t=>t>now)&&rf()<.12)Object.assign(p,odEpisode())}/* 30분마다 12% */
  if(Object.keys(p).length)upd(p).catch(()=>{})},300000);
 
@@ -8528,7 +8613,7 @@ applyBound();
   const td=$("#tdot");if(td&&me.trip){const T=tripNow(me.trip,now),a=mapP(T.from),b=mapP(T.to),f=T.f;td.setAttribute("cx",a.x+(b.x-a.x)*f);td.setAttribute("cy",a.y+(b.y-a.y)*f)}
   try{bossTick()}catch(e){}try{rdWatch()}catch(e){}try{gearMig()}catch(e){}
   if(battle&&battle.st==="on"&&battle.mem&&battle.mem[uid]&&(battle.mon.nextAt<=now||dotDue(battle,now))&&!mt){mt=1;bmut(monTick).finally(()=>mt=0)}
-  if(now-tk5>5000){tk5=now;lazyTick();agTick();autoTick();try{rideTick()}catch(e){}dexSync();quarTick();try{rmpTick()}catch(e){}loanTick();if(calcOnline())phRefresh();updDot();if(phoneOn&&ph.scr==="chat"&&(ph.room==="hq"||ph.room==="tav"))updPhone();
+  if(now-tk5>5000){tk5=now;lazyTick();agTick();autoTick();try{rideTick()}catch(e){}dexSync();quarTick();try{dzTick();ctgTick();fdTick()}catch(e){}try{rmpTick()}catch(e){}loanTick();if(calcOnline())phRefresh();updDot();if(phoneOn&&ph.scr==="chat"&&(ph.room==="hq"||ph.room==="tav"))updPhone();
    const sd=kday(now);for(const d of[sd-1,sd]){const sg=sGate(d);if(gState(sg,now)==="open"){let sw={};try{sw=JSON.parse(localStorage.getItem("af_sw")||"{}")}catch(e){}if(!sw[sg.id]){sw[sg.id]=1;try{localStorage.setItem("af_sw",JSON.stringify(sw))}catch(e){}showSWarn(sg)}}}
    try{partyGateFollow()}catch(e){}
    if(me.sg&&!inB()&&!sgx&&!visitAlive(me.sg)){sgx=1;const was=me.sg;upd({sg:null,gx:null}).then(()=>{if(was==="sv")return toast("생존자가 떠나 원래 자리로 돌아왔습니다");const g=gateById(was),st=g?gState(g):"gone",why=st==="clear"?"제압도 100%로 게이트가 닫혔습니다":st==="stop"?"폭주가 제압되어 게이트가 닫혔습니다":g&&g.ov?"폭주가 잦아들어 게이트가 닫혔습니다 (폭주하고 "+OVF_LIFE/6e4+"분 뒤)":"제한 시간이 지나 게이트가 닫혔습니다";try{localStorage.setItem("af_sgout",JSON.stringify({t:Date.now(),id:was,st}))}catch(e){}openPop(h("div",{c:"h0",t:g?gLabel(g):"게이트"}),h("p",{c:"sm",t:why}),h("p",{c:"xs mt",t:"원래 자리로 돌아왔습니다 · "+kfmt(Date.now())}),btn("확인",closePop,"pri full",{style:"margin-top:8px"}))}).finally(()=>sgx=0)}
