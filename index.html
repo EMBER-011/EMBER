@@ -811,14 +811,15 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="6.5";
-const BUILD="20261206022424";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="6.6";
+const BUILD="20261206022837";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
- let shown=false,busy=false;
+ let shown=false,busy=false,dismissed=null,dismT=0;
  async function check(){if(shown||busy||location.protocol==="file:")return;busy=true;
-  try{const r=await fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/const BUILD="([^"]+)"/);
-   if(m&&m[1]!==BUILD&&m[1]!=="__BUILD__"){if(Date.now()<AUTO_RL_UNTIL)auto(m[1]);else show(m[1])}}catch(e){}finally{busy=false}}
+  const ac=typeof AbortController!=="undefined"?new AbortController():null,tmo=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}busy=false},12000);/* 2026-12-06 응답 없는 확인 요청 때문에 busy가 계속 남아 새 버전 확인이 영영 멈추던 문제 */
+   try{const r=await fetch(location.pathname+"?_="+Date.now(),{cache:"no-store",signal:ac?ac.signal:undefined});if(!r.ok)return;const t=await r.text(),m=t.match(/const BUILD="([^"]+)"/);
+   if(m&&m[1]!==BUILD&&m[1]!=="__BUILD__"&&m[1]>BUILD){if(m[1]===dismissed&&Date.now()<dismT)return;if(Date.now()<AUTO_RL_UNTIL)auto(m[1]);else show(m[1])}}catch(e){}finally{clearTimeout(tmo);busy=false}}
  /* 2026-11-30 새 버전이 올라오면 저절로 새로고침 · 전투 · 통화 중이거나 글을 쓰는 중이면 끝날 때까지 기다림 (새로고침 버튼도 같이 띄움) */
  const AUTO_RL_UNTIL=Date.UTC(2026,10,30,21,0);/* 이번 한 번만: 12/1 오전 6시(한국)까지만 자동 · 그 뒤로는 예전처럼 버튼만 */
  let autoT=null;function busyNow(){try{if(typeof inB==="function"&&inB())return true}catch(e){}try{if(typeof call!=="undefined"&&call&&call.st==="on")return true}catch(e){}const a=document.activeElement;return !!(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.value&&a.value.trim())}
@@ -827,7 +828,7 @@ const BUILD="20261206022424";
  function show(nb){shown=true;const b=document.createElement("div");b.id="newver";
   b.innerHTML='<span>'+(Date.now()<AUTO_RL_UNTIL?'새 버전이 있어요 · 곧 저절로 새로고침됩니다':'새 버전이 있어요')+'</span><button class="pri" type="button">새로고침</button><button class="x" type="button" aria-label="닫기">✕</button>';
   b.querySelector(".pri").onclick=()=>go(nb);
-  b.querySelector(".x").onclick=()=>{b.remove();shown=false;setTimeout(check,600000)};document.body.append(b)}
+  b.querySelector(".x").onclick=()=>{b.remove();shown=false;dismissed=nb;dismT=Date.now()+6e5};document.body.append(b)}
  setTimeout(check,4000);setInterval(check,30000);/* 2026-12-02 30초마다 확인 · 새 버전이 올라오면 창을 껐다 켜지 않아도 바로 [새로고침] 안내가 뜸 */
  window.addEventListener("focus",check);window.addEventListener("online",check);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
