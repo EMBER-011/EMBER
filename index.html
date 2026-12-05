@@ -811,8 +811,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.5";
-const BUILD="20261205174500";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="4.6";
+const BUILD="20261205223000";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false;
@@ -5213,14 +5213,14 @@ function resOf(mid,mt){const d=gates[resId(mid,mt)];return d||null}
 const resBusy=d=>d&&(d.st==="run"||d.st==="found")&&Date.now()-(d.u||d.t)<12*6e4;
 function misRows(box){const L=misList();if(!L.length)return;box.append(h("div",{c:"missh",t:"실종된 헌터 "+L.length}));
  L.forEach(({id,c,m})=>{const d=resOf(id,m.t),mine=id===uid,left=m.t+MIS_MS;
-  box.append(h("div",{c:"lrow misr"},h("div",{c:"grow"},h("b",{c:"sm",t:c.name+(mine?" (나)":"")}),h("div",{c:"xs mt",t:m.lab+"에서 실종"}),Date.now()<left?h("div",{c:"xs bad"},"협회 구조 신호까지 ",h("b",{"data-u":left,t:fmt(Math.ceil((left-Date.now())/1000))})):h("div",{c:"xs bad",t:"실종 10분 넘음 · 협회 구조 대기 중"})),
-   mine?h("span",{c:"xs mt",t:resBusy(d)?"구조대가 오는 중":"구조 대기"}):resBusy(d)?(d.by===uid?btn("이어서 구조하기",()=>wrap(()=>resumeRescue(id)),"pri sm"):h("span",{c:"xs gold",t:(chars[d.by]?chars[d.by].name:"누군가")+" 팀 구조 중"})):Date.now()>=left?h("span",{c:"xs mt",t:"협회 구조 대기"}):btn("게이트 열기",()=>askRescue(id),"pri sm")))})}
+  box.append(h("div",{c:"lrow misr"},h("div",{c:"grow"},h("b",{c:"sm",t:c.name+(mine?" (나)":"")}),h("div",{c:"xs mt",t:m.lab+"에서 실종"}),Date.now()<left?h("div",{c:"xs bad"},"협회 구조 신호까지 ",h("b",{"data-u":left,t:fmt(Math.ceil((left-Date.now())/1000))})):h("div",{c:"xs bad",t:c.hqOut||c.sosOff?"실종 10분 넘음 · 협회 미가입 · 헌터 구조를 기다리는 중":"실종 10분 넘음 · 구조 대기 중"})),
+   mine?h("span",{c:"xs mt",t:resBusy(d)?"구조대가 오는 중":"구조 대기"}):resBusy(d)?(d.by===uid?btn("이어서 구조하기",()=>wrap(()=>resumeRescue(id)),"pri sm"):h("span",{c:"xs gold",t:(chars[d.by]?chars[d.by].name:"누군가")+" 팀 구조 중"})):btn("게이트 열기",()=>askRescue(id),"pri sm")))})}
 function askRescue(mid){const c=chars[mid];if(!c||!c.mis)return;const pt=me.party&&parties[me.party],n=pt?pt.members.filter(id=>id===uid||chars[id]&&online.has(id)&&!chars[id].auto&&!chars[id].trip&&!lockMsg(chars[id])).length:1;
  openPop(h("div",{c:"h0",t:"닫힌 게이트 열기"}),h("p",{c:"sm",t:c.name+" 헌터가 "+c.mis.lab+" 안에 갇혀 있습니다. 게이트 주변의 의태종과 세 번 싸워 이기면 닫힌 게이트를 억지로 열 수 있습니다."}),
   h("p",{c:"xs mt",t:"혼자서도, 파티(최대 4명)로도 갈 수 있습니다. 접속 중인 파티원이 함께 들어갑니다 · 지금 "+n+"명"}),
   h("div",{c:"row",style:"margin-top:12px"},btn("들어가기",async()=>{closePop();await startRescue(mid)},"pri grow"),btn("닫기",closePop,"grow")))}
 async function startRescue(mid){if(hospBlock())return;const lk=lockMsg();if(lk)return toast(lk);if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중입니다 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(inB())return toast("전투 중입니다");if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");
- const c=chars[mid],m=c&&c.mis;if(!m||Date.now()>=m.t+MIS_MS)return toast("이미 협회가 회수했습니다");const id=resId(mid,m.t),ref=db.doc("gates/"+id),s=await ref.get();
+ const c=chars[mid],m=c&&c.mis;if(!m||Date.now()>=m.t+MIS_MAX)return toast("이미 게이트를 빠져나왔습니다");const id=resId(mid,m.t),ref=db.doc("gates/"+id),s=await ref.get();
  if(s.exists&&resBusy(s.data())&&s.data().by!==uid)return toast("다른 팀이 구조 중입니다");if(s.exists&&(s.data().st==="esc"||s.data().st==="clear"))return toast("이미 구조됐습니다");
  await ref.set({t:Date.now(),u:Date.now(),kind:"res",mid,mt:m.t,by:uid,byn:me.name,st:"run",stage:0});
  return startGateBattle({id,kind:"r",grade:m.grade||"D",mid,stage:1})}
@@ -5256,9 +5256,9 @@ function misTick(){if(!me||misBusy)return;const now=Date.now();
   if(now>=m.t+MIS_MAX){misBusy=1;upd({mis:null,loc:"base",spot:"clinic",sg:null,trip:null,hp:Math.round(maxHp(me)*.3)}).then(()=>toast("간신히 게이트를 빠져나와 중앙 거점 치료소 문 앞에서 쓰러졌다")).finally(()=>misBusy=0);return}
   if(now>=m.t+MIS_MS&&!sosAsked.has(m.t)&&sosAvail()){sosAsked.add(m.t);try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}if($("#pop").style.display!=="flex")sosUse()}}}
 function rLock(v){if(me.rmp)return rRmpSelf(v);const now=Date.now(),m=me.mis;
- if(m&&now<m.t+MIS_MS){const d=resOf(uid,m.t);v.append(h("div",{c:"card lockc"},h("div",{c:"h0",t:"실종"}),h("p",{c:"sm",t:m.lab+" 안에서 쓰러져 정신을 잃었다. 어둠 속에서 누군가의 발소리가 들리기를 기다린다…"}),
-  now<m.t+MIS_MS?h("div",{c:"sm"},"협회 구조 신호 연결까지 ",h("b",{"data-u":m.t+MIS_MS,t:fmt(Math.ceil((m.t+MIS_MS-now)/1000))})):h("div",{c:"sm bad",t:"10분이 지났다 · 비상구조요청송신기로 협회에 구조를 요청할 수 있습니다"}),
-  h("p",{c:"xs "+(resBusy(d)?"gold":"mt"),style:"margin-top:8px",t:resBusy(d)?(d.byn||"누군가")+" 팀이 닫힌 게이트를 열고 있습니다 · 수색 "+(d.stage||0)+"/"+RES_ST:"다른 헌터가 '게이트 열기'로 구조하러 올 수 있습니다. 10분이 지나도 구조가 없으면 송신기로 협회 구조(1,000환)를 부를 수 있습니다."}),
+ /* 2026-12-05 실종 10분이 지나도 실종 화면 그대로 (예전엔 「격리실 입원 · 퇴원까지 0:00」으로 잘못 넘어감) */if(m){const d=resOf(uid,m.t);v.append(h("div",{c:"card lockc"},h("div",{c:"h0",t:"실종"}),h("p",{c:"sm",t:m.lab+" 안에서 쓰러져 정신을 잃었다. 어둠 속에서 누군가의 발소리가 들리기를 기다린다…"}),
+  now<m.t+MIS_MS?h("div",{c:"sm"},"협회 구조 신호 연결까지 ",h("b",{"data-u":m.t+MIS_MS,t:fmt(Math.ceil((m.t+MIS_MS-now)/1000))})):h("div",{c:"sm bad"},sosAvail()?"10분이 지났다 · 비상구조요청송신기로 협회에 구조를 요청할 수 있습니다":"10분이 지났다 · 협회 구조를 받을 수 없어 다른 헌터의 구조를 기다린다",h("div",{c:"xs mt",style:"margin-top:4px"},"스스로 빠져나오기까지 ",h("b",{t:hmT(Math.max(0,m.t+MIS_MAX-now))}))),
+  h("p",{c:"xs "+(resBusy(d)?"gold":"mt"),style:"margin-top:8px",t:resBusy(d)?(d.byn||"누군가")+" 팀이 닫힌 게이트를 열고 있습니다 · 수색 "+(d.stage||0)+"/"+RES_ST:(sosAvail()?"다른 헌터가 '게이트 열기'로 구조하러 올 수 있습니다. 10분이 지나도 구조가 없으면 송신기로 협회 구조(1,000환)를 부를 수 있습니다.":"다른 헌터가 '게이트 열기'로 구조하러 올 수 있습니다.")+" 6시간 동안 아무도 오지 않으면 스스로 빠져나와 중앙 거점 치료소로 갑니다."}),
   sosAvail()?btn("비상구조요청송신기로 협회 구조 요청 ("+won(SOS_FEE)+"환)",sosUse,"pri full",{style:"margin-top:6px"}):h("p",{c:"xs bad",t:me.hqOut?"협회를 탈퇴해 협회 구조를 받을 수 없습니다. 다른 헌터의 구조를 기다려야 합니다.":"비상구조요청송신기가 없어 협회 구조를 부를 수 없습니다."}),
   h("p",{c:"xs mt",t:"게이트 안이라 휴대폰은 안 터집니다. 길드 무전기는 쓸 수 있습니다."})));return}
  v.append(h("div",{c:"card lockc"},h("div",{c:"h0",t:"격리실 입원"}),h("p",{c:"sm",t:"협회가 닫힌 게이트에서 꺼내 중앙 거점 격리실로 옮겼다. 몸이 회복될 때까지 움직일 수 없다."}),
