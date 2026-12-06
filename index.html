@@ -811,8 +811,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="6.9";
-const BUILD="20261206025909";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="8.0";
+const BUILD="20261206175929";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1277,10 +1277,10 @@ const IT={scrap:{n:"고철"},wire:{n:"전선"},cloth:{n:"천 조각"},water:{n:"
  ring1:{n:"녹슨 반지",slot:"acc",atk:2},neck1:{n:"방진 목걸이",slot:"acc",def:2},
  pipe:{n:"쇠파이프",slot:"main",atk:4},sword:{n:"고철 검",slot:"main",atk:6},rifle:{n:"전지 소총",slot:"main",atk:12},
  shield1:{n:"판자 방패",slot:"sub",def:3},pickaxe:{n:"곡괭이",slot:"sub",atk:1,tool:"mine",d:"보조 장비에 착용하면 채광할 수 있습니다"},axe:{n:"도끼",slot:"sub",atk:1,tool:"wood",d:"보조 장비에 착용하면 벌목할 수 있습니다"},dagger:{n:"보조 단검",slot:"sub",atk:2},
- eb0k14:{n:"EB-0K14",dose:1,bound:1,d:"출처 불명의 주사 앰플. 맞을수록 각성 등급이 오른다는 불법 약물 · 거래 불가(귀속) · 50회부터 약물과다 (증상 하나 2시간)"},
+ eb0k14:{n:"EB-0K14",dose:1,bound:1,d:"출처 불명의 불법 약물. 투여 시 등급이 오른다.\n거래 불가(귀속)\n투여 50회부터 발작한다. 투여 100회부터 발작 시 영구증상 발생.\n(B 이하 1개 | A 2개 | A¹~A² 3개 | A³~A⁴ 4개 | A⁵ 5개)"},
  med_pk:{n:"소염진통제",med:"pk",d:"극심한 통증 · 감염 치료 · 30분 동안 골절·염좌 증상을 절반으로 줄임"},med_fever:{n:"감기약",med:["cold"],d:"감기 치료"},
  med_gauze:{n:"지혈 붕대",med:["bleed"],d:"열상(출혈) 치료"},med_wrap:{n:"압박 붕대",med:["sprain"],d:"염좌 치료"},med_burn:{n:"화상 연고",med:["burn"],d:"화상 치료"},
- med_anti:{n:"해독제",med:["poison"],d:"중독 치료"},med_abx:{n:"항생제",med:["dys","tb"],d:"이질 · 결핵 치료 · 약국이 있었을 법한 곳에서 가끔"},med_serum:{n:"파상풍 혈청",med:["tetanus"],d:"파상풍 치료 · 연구 시설이 있던 곳에서 가끔"},med_vac:{n:"종합 백신",med:["rabies"],d:"광견병 치료 (물린 뒤 30분 안에) · 연구 시설이 있던 곳에서 가끔"},med_iv:{n:"수액",med:["dys"],d:"이질 치료 · 약사 조제 (정화수 2 · 소금 1 · 설탕 1)"},od_sup:{n:"발작 억제제",med:"sup",bound:1,d:"6시간 동안 약물과다 발작이 오지 않음 · 여러 개를 써도 최대 6시간 · 거래 불가(귀속) · 종말의 섬 폐허에서 가끔"},blanket:{n:"담요",med:["hypo"],d:"저체온증 치료 · 사람이 살던 곳에서 가끔"},med_splint:{n:"부목",med:"splint",d:"골절 부위 고정 · 골절 증상 절반 · 30분 뒤 회복"},
+ med_anti:{n:"해독제",med:["poison"],d:"중독 치료"},med_abx:{n:"항생제",med:["dys","tb"],d:"이질 · 결핵 치료 · 약국이 있었을 법한 곳에서 가끔"},med_serum:{n:"파상풍 혈청",med:["tetanus"],d:"파상풍 치료 · 연구 시설이 있던 곳에서 가끔"},med_vac:{n:"종합 백신",med:["rabies"],d:"광견병 치료 (물린 뒤 30분 안에) · 연구 시설이 있던 곳에서 가끔"},med_iv:{n:"수액",med:["dys"],d:"이질 치료 · 약사 조제 (정화수 2 · 소금 1 · 설탕 1)"},od_sup:{n:"발작 억제제",med:"sup",bound:1,d:"약물과다 발작 방지, 약물 쇼크 확률 감소. 영구 증상 효과 억제(최대 6시간) · 거래 불가(귀속) · 종말의 섬 폐허에서 확률 드랍"},blanket:{n:"담요",med:["hypo"],d:"저체온증 치료 · 사람이 살던 곳에서 가끔"},med_splint:{n:"부목",med:"splint",d:"골절 부위 고정 · 골절 증상 절반 · 30분 뒤 회복"},
  alloy:{n:"흑철 합금",d:"희귀 장비 제작 재료 · 종말의 섬에서 드물게 발견"},crystal:{n:"공허 결정",d:"희귀·전설 장비 제작 재료 · 종말의 섬에서 드물게 발견"},cell:{n:"원초 세포",d:"전설 장비 제작 재료 · 종말의 섬에서 아주 드물게 발견"},
  xblade:{n:"흑철 대검",slot:"main",atk:13,cr:1},xhelm:{n:"흑철 투구",slot:"head",def:6,cr:1},xvest:{n:"공허 흉갑",slot:"body",def:11,cr:1},xboots:{n:"공허 장화",slot:"feet",def:4,cr:1},
  lsword:{n:"원초의 검",slot:"main",atk:16,cr:1},lring:{n:"원초의 반지",slot:"acc",atk:6,cr:1},larmor:{n:"원초의 갑주",slot:"body",def:15,cr:1}};
@@ -1582,7 +1582,8 @@ function eff(c){const now=Date.now(),on=k=>ailOn(c,k),pk=(c&&c.pk||0)>now,hf=x=>
  /* 2026-12-06 새 질병 */if(on("tetanus")){st[2]-=.3;tk+=.06;tkN="근육이 굳어 몸이 말을 듣지 않는다."}if(on("dys"))ereg*=.5;if(on("hypo")){cdm*=1.25;miss+=.1;hp-=.1}if(on("heat")){enx=1.5;miss+=.1}if(on("tb")){mp-=.15;tk+=.06;tkN=tkN||"기침이 터져 나와 공격하지 못했다."}if(on("frenzy")){miss+=.1;mpx=2;atk*=.85}if(on("shockx")){mv*=1.3;cdm*=1.3;miss+=.12}
  /* 약물과다: 환통=약화 · 환시/환청=강화+높은 확률 아군·자신 공격 · 감각과민=약화+자해 · 이명=감각과민+5초 공격 불가 */
  if(c&&c.rmpd&&c.rmpd.u>now)miss+=.12;
- [...new Set(odState(c).map(o=>o.k).concat(rmpSym(c)))].forEach(k=>{/* 2026-12-04 조정: 환시 · 환청은 아군 공격 대신 받는 피해 +12% · 자해 하나 1.5% · 둘 3% · 이명 10% 2초 */if(k==="환시"||k==="환청"){miss-=.08;st[2]+=.2;atk*=1.25;vul+=.12}else{miss+=.08;st[2]-=.2;atk*=.85;if(k!=="환통")sh+=.015;if(k==="이명")stn=.1}});
+ {/* 2026-12-06 발작 억제제 효과 중: 영구 약물과다 증상 효과 60%로 */const sup=((c&&c.odSup)||0)>now,PS=new Set(odState(c).filter(o=>o.p).map(o=>o.k)),RS=rmpSym(c);
+ [...new Set(odState(c).map(o=>o.k).concat(RS))].forEach(k=>{const f=sup&&PS.has(k)&&!RS.includes(k)?.6:1;/* 2026-12-04 조정: 환시 · 환청은 아군 공격 대신 받는 피해 +12% · 자해 하나 1.5% · 둘 3% · 이명 10% 2초 */if(k==="환시"||k==="환청"){miss-=.08*f;st[2]+=.2*f;atk*=1+.25*f;vul+=.12*f}else{miss+=.08*f;st[2]-=.2*f;atk*=1-.15*f;if(k!=="환통")sh+=.015*f;if(k==="이명")stn=Math.max(stn,.1*f)}})}
  return{hp:Math.max(.4,hp),mp:Math.max(.4,mp),st:st.map(x=>Math.max(.3,x)),miss:Math.max(-.15,miss),cdm,vul,hreg,ereg,atk,cf:Math.min(.6,cf),sh:Math.min(.03,sh),stn:Math.min(.1,stn),mv,eva:Math.min(.6,eva),tk:Math.min(.12,tk),tkN,mpx,enx}}
 const enX=()=>me&&me.ail?eff(me).enx:1,mvX=()=>me&&me.ail?eff(me).mv:1;
 const es=(c,i)=>{const r=rawS(c,i);if(!(c.ail||c.od||c.pk||c.rmpd))return r;const m=eff(c).st[i];return m==null?r:Math.round(r*m)};
@@ -1805,6 +1806,7 @@ function migrate(){if(!me||migr)return;const p={};
  if((p.sv||me.sv||0)<4){p.s=ROLE[me.role].base.slice();p.sp=Math.max(0,15+me.lv-1-ROLE[me.role].base.reduce((a,b)=>a+b,0));p.sv=4;setTimeout(()=>toast("스탯이 힘·방어·민첩·지능·행운·손재주로 변경되었습니다. 포인트가 모두 초기화되었으니 장비 탭에서 다시 분배해 주십시오."),1200)}
  if((p.sv||me.sv||0)<5){p.s=ROLE[me.role].base.slice();p.sp=Math.max(0,15+me.lv-1-ROLE[me.role].base.reduce((a,b)=>a+b,0));p.sv=5;setTimeout(()=>toast("직업 기본 스탯이 바뀌어 모든 스탯을 초기화되었습니다. 남은 포인트 "+p.sp+"개를 장비 탭에서 다시 분배해 주십시오."),1300)}
  if((p.sv||me.sv||0)<6){if(me.sp2==null)p.sp2=Math.max(0,jobLv("g")-1)+Math.max(0,jobLv("c")-1);p.sv=6}
+ /* 2026-12-06 영구 약물과다 증상이 등급 상한보다 많으면 줄임 */{const pm=(me.od&&me.od.perm)||[],cap=permCap(me);if(p.od!==null&&pm.length>cap){p.od=Object.assign({},me.od,{perm:pm.slice(0,cap)});setTimeout(()=>toast("영구 약물과다 증상을 등급 상한("+cap+"개)에 맞춰 줄였습니다"),1800)}}
  /* 약물과다는 EB-0K14 누적 50회부터만 · 그 아래인데 증상(폭주 후유증이 섞여 들어간 것 포함)이 남아 있으면 지움 · 폭주 후유증은 rmpd로 따로 (2026-11-27) */
  if((me.dose||0)<50&&me.od&&((me.od.perm||[]).length||Object.keys(me.od.tmp||{}).length)){p.od=null;setTimeout(()=>toast("잘못 붙어 있던 약물과다 증상을 지웠습니다"),1500)}
  /* 폭주 후유증 48시간 → 6시간 (2026-11-27): 남은 시간이 6시간보다 길면 6시간으로 */{const cap=Date.now()+RMP_DEB;if(me.rmpd&&me.rmpd.u>cap)p.rmpd=Object.assign({},me.rmpd,{u:cap});if((me.dose||0)>=50&&me.rmpd&&me.od&&me.od.tmp){const t=Object.assign({},me.od.tmp);let ch=0;RMP_SYM.forEach(k=>{if(t[k]&&Math.abs(t[k]-me.rmpd.u)<5000){delete t[k];ch=1}});if(ch)p.od=Object.assign({},p.od||me.od,{tmp:t})}}
@@ -2149,14 +2151,13 @@ async function useMed(k){if(rmpBlock()||hospBlock())return;if(inB())return toast
  else if(i.med==="sup"){if((me.odSup||0)-now>=SUP_MS-6e4)return toast("이미 6시간 가득 효과가 남아 있습니다");p.odSup=now+SUP_MS}
  else if(i.med==="splint"){if(!on("fracture"))return toast("골절이 없습니다");if(A.fracture.sp)return toast("이미 부목으로 고정했습니다");A.fracture.sp=1;A.fracture.u=now+18e5}
  else{const hit=i.med.filter(x=>on(x)&&!A[x].hl&&!(x==="rabies"&&now-A[x].t>=RAB_MS));if(!hit.length)return toast("치료할 증상이 없습니다");hit.forEach(x=>slowCure(A,x))}
- inv[k]--;p.inv=inv;p.ail=A;await upd(p);toast(i.n+" 사용"+(i.med==="sup"?" · 6시간 동안 발작이 오지 않습니다":""))}
+ inv[k]--;p.inv=inv;p.ail=A;await upd(p);toast(i.n+" 사용"+(i.med==="sup"?" · 6시간 동안 발작 방지 · 영구 증상 효과 억제":""))}
 const SUP_MS=216e5,supLeft=()=>Math.max(0,((me&&me.odSup)||0)-Date.now());
+/* 등급별 영구 증상 상한: 100회 미만 0 · B 이하 1 · A 2 · A¹ 3 · A² 3 · A³ 4 · A⁴ 4 · A⁵ 5 */const PERM_A=[2,3,3,4,4,5],permCap=c=>{if(!c||(c.dose||0)<100)return 0;if(c.grade==="S")return 5;if(c.grade==="A")return PERM_A[Math.min(5,c.asub||0)];return 1},permAdd=(pm,pref)=>{const a=(pref||[]).filter(k=>!pm.includes(k)),b=OD.filter(k=>!pm.includes(k)),pool=a.length?a:b;if(pool.length)pm.push(pool[ri(pool.length)]);return pm};
 function odEpisode(x){const now=Date.now(),o=clone((x&&x.od)||me.od||{}),log=(o.log||[]).filter(t=>now-t<864e5);if(log.length>=10||supLeft()>0)return{};
  const pick=OD.slice().sort(()=>rf()-.5).slice(0,2),tmp=Object.assign({},o.tmp||{});Object.keys(tmp).forEach(k=>{if(tmp[k]<=now)delete tmp[k]});pick.forEach(k=>tmp[k]=now+72e5);
  let perm=(o.perm||[]).slice();const dose=x&&x.dose!=null?x.dose:(me.dose||0),asub=x&&x.asub!=null?x.asub:(me.asub||0),gr=(x&&x.grade)||me.grade;
- if(dose>=110){const nw=pick.filter(k=>!perm.includes(k)),rest=OD.filter(k=>!perm.includes(k)),pool=nw.length?nw:rest;if(pool.length)perm.push(pool[ri(pool.length)])}
- else if(dose>=100&&!perm.length)perm.push(pick[ri(2)]);
- if(gr==="A"&&asub>=1)perm=OD.slice();
+ /* 2026-12-06 영구 증상은 등급 상한까지만 · 발작 한 번에 1개씩 */if(perm.length<permCap({dose,grade:gr,asub}))permAdd(perm,pick);
  log.push(now);const np=perm.length>(o.perm||[]).length,lose=np?50:20;o.tmp=tmp;o.perm=perm;o.log=log;
  setTimeout(()=>toast("약물과다! "+pick.join(", ")+(np?" · 영구 증상 발생":" (2시간)")+" · 명성 -"+lose),1200);return{od:o,rep:Math.max(0,repOf(me)-lose)}}
 async function useDose(k){if(rmpBlock()||hospBlock())return;if(inB())return toast("전투 중에는 사용할 수 없습니다");const inv={...me.inv};if(!inv[k])return;const dN=doseToday();if(dN>=DOSE_DAY)return toast("오늘은 더 맞을 수 없습니다 ("+DOSE_DAY+"/"+DOSE_DAY+" · 자정에 초기화)");inv[k]--;
@@ -2166,9 +2167,9 @@ async function useDose(k){if(rmpBlock()||hospBlock())return;if(inB())return toas
  const p={inv,dose,doseStep:step,grade,asub,doseD:{d:kday(Date.now()),n:dN+1,sh:doseShT()}};
  if(dose===50){/* 50회째: 약물과다 증상 하나 (일시 · 2시간) */const o=clone(me.od||{}),t=Object.assign({},o.tmp||{}),k=OD[ri(OD.length)];t[k]=Math.max(t[k]||0,Date.now()+72e5);o.tmp=t;p.od=o;setTimeout(()=>toast("약물과다 — 「"+k+"」 (2시간)"),1500)}
  if(dose>=50&&rf()<.3){const e=odEpisode({dose,asub,grade,od:p.od});if(e.od){p.od=e.od;p.rep=e.rep}}
- if(grade==="A"&&asub>=1){const o=p.od||clone(me.od||{}),had=((me.od&&me.od.perm)||[]).length;o.perm=OD.slice();p.od=o;if(had<OD.length){p.rep=Math.max(0,repOf(me)-50);setTimeout(()=>toast("영구 약물과다 · 명성 -50"),2400)}}
+ /* 2026-12-06 영구 증상은 등급 상한까지 · 등급이 올라도 바로 붙지 않고 발작 때 1개씩 */
  msg+=" · 오늘 "+(dN+1)+"/"+DOSE_DAY+"회";
- if(!doseShT()&&rf()<shockP(dN+1)){p.doseD.sh=1;const now=Date.now(),A=clone(me.ail||{});A.shock={t:now,u:now+SHOCK_MS};A.shockx={t:now,s:now+SHOCK_MS,u:now+SHOCK_MS+AIL.shockx.nat};Object.assign(p,{ail:A,hosp:now+SHOCK_MS,hospW:"shock",loc:"base",spot:"quar",trip:null,sg:null,quar:false});closePop();hidePhone&&hidePhone();setTimeout(()=>toast("약물 쇼크! 쓰러져 격리실로 실려 갔다 · 5분 입원 · 퇴원 뒤 쇼크 후유증 3시간"),1600)}
+ if(!doseShT()&&rf()<shockP(dN+1)*(supLeft()>0?.5:1)){p.doseD.sh=1;const now=Date.now(),A=clone(me.ail||{});A.shock={t:now,u:now+SHOCK_MS};A.shockx={t:now,s:now+SHOCK_MS,u:now+SHOCK_MS+AIL.shockx.nat};Object.assign(p,{ail:A,hosp:now+SHOCK_MS,hospW:"shock",loc:"base",spot:"quar",trip:null,sg:null,quar:false});closePop();hidePhone&&hidePhone();setTimeout(()=>toast("약물 쇼크! 쓰러져 격리실로 실려 갔다 · 5분 입원 · 퇴원 뒤 쇼크 후유증 3시간"),1600)}
  await upd(p);toast(msg)}
 /* 2026-12-06 하루 투약 20회 (한국 자정 초기화) · 그날 10~15회째 주사에서만 약물 쇼크 (한 번에 10% · 하루 최대 1번 · 안 걸리고 넘어갈 수도 있음) */const DOSE_DAY=20,SHOCK_MS=3e5,doseToday=()=>{const d=me&&me.doseD;return d&&d.d===kday(Date.now())?d.n||0:0},doseShT=()=>{const d=me&&me.doseD;return d&&d.d===kday(Date.now())&&d.sh?1:0},shockP=n=>n>=10&&n<=15?.1:0;
 function doseNext(c){const st=c.doseStep||0;if(DOSE_NEED[c.grade])return c.grade+"→"+GR[GR.indexOf(c.grade)-1]+"까지 "+(DOSE_NEED[c.grade]-st)+"회";if(c.grade==="A"&&(c.asub||0)<5)return "A"+SUP[(c.asub||0)+1]+"까지 "+(100-st)+"회";return "더 오를 수 없음"}
@@ -3365,7 +3366,7 @@ function itemPop(k){if(dropArm&&!dropArm.startsWith(k+":"))dropArm=null;if(k==="
  {const dr=h("div",{c:"row",style:"gap:6px"}),db_=(q,t)=>btn(dropArm===k+":"+q?(q==="all"?"전부 ":"")+"버리기(되돌릴 수 없습니다.)":t,()=>{if(dropArm!==k+":"+q){dropArm=k+":"+q;return itemPop(k)}dropArm=null;wrap(async()=>{const left=await dropItem(k,q==="all"?1e9:q);if(left>0)setTimeout(()=>itemPop(k),350);else closePop()})},(dropArm===k+":"+q?"pri ":"")+"grow sm");
   dr.append(db_(1,"1개 버리기"));if(n>1)dr.append(db_("all","전부 버리기 ("+n+"개)"));acts2.append(dr)}
  const src=itemSrc(k);
- openPop(i.ico?h("div",{c:"pico"},svgI(SYR)):null,h("div",{c:"h0",t:i.n}),h("div",{c:"sm mt",t:"보유 "+n+"개"}),st?h("p",{c:"sm",t:st}):null,fdLine(k),src?h("div",{c:"isrc"},h("span",{c:"k",t:"얻는 곳"}),src):null,
+ openPop(i.ico?h("div",{c:"pico"},svgI(SYR)):null,h("div",{c:"h0",t:i.n}),h("div",{c:"sm mt",t:"보유 "+n+"개"}),st?h("p",{c:"sm",style:"white-space:pre-line",t:st}):null,fdLine(k),src?h("div",{c:"isrc"},h("span",{c:"k",t:"얻는 곳"}),src):null,
   i.dose?h("p",{c:"xs "+(doseArm?"bad":"mt"),t:"오늘 "+doseToday()+"/"+DOSE_DAY+"회 · 누적 투약 "+(me.dose||0)+"회 · 현재 "+gradeL(me)+"등급 · "+doseNext(me)+(doseArm?" · 불법 약물입니다. 정말 맞으시겠습니까?":"")}):null,acts2.childNodes.length?acts2:null,acts)}
 /* 상점 판매가: 일반 최대 100 · 고급 최대 300 · 희귀 최대 500 · 전설 최대 600 (얻기 어려울수록 최대선에 가깝게) */
 const SELL_G=["일반","고급","희귀","전설"],SELL={};
@@ -3502,17 +3503,32 @@ function rGuild(v){needWar();
     btn("승인",()=>gReqOk(id),"sm pri"),btn("거절",()=>gReqNo(id),"sm")))});v.append(rc_)}}
  /* 납품: 납품처를 한 번 정하면 선택지는 사라지고, 이번 주 납품 지원 명단을 봅니다 */
  const dv=h("div",{c:"card"},h("h3",{t:"납품"}));
- if(!g.dlv){dv.append(h("p",{c:"sm mt",t:"길드 명성 "+repOf(g)+" / 100 · 길드원은 모두 길드 납품처를 따르고, 납품처는 길드당 한 곳입니다. 한 번 정하면 바꿀 수 없습니다."}));
-  if(off){const sg2=h("div",{c:"seg dlv2"});Object.entries(DLV).forEach(([k,x])=>sg2.append(h("button",{t:k==="arms"?"장비":x.n,onclick:()=>{if(gArm!=="d"+k){gArm="d"+k;setTimeout(()=>{gArm=null},3000);return toast("납품처는 한 번 정하면 바꿀 수 없습니다 · 한 번 더 누르면 「"+x.n+"」로 정합니다")}wrap(()=>gmut(gid,q=>{if(q.dlv)return false;q.dlv=k}).then(()=>toast("길드 납품처: "+x.n)))}})));dv.append(sg2)}else dv.append(h("p",{c:"xs mt",t:"납품처는 길드장·임원이 정합니다."}))}
+ if(!g.dlv){dv.append(h("p",{c:"sm mt",t:"길드 명성 "+repOf(g)+" / 100 · 길드원은 모두 길드 납품처를 따르고, 납품처는 길드당 한 곳입니다. 정한 뒤에는 길드장만 30일에 한 번 바꿀 수 있습니다 (길드 명성 -20 · 30,000환 · 다음 주부터 적용)."}));
+  if(off){const sg2=h("div",{c:"seg dlv2"});Object.entries(DLV).forEach(([k,x])=>sg2.append(h("button",{t:k==="arms"?"장비":x.n,onclick:()=>{if(gArm!=="d"+k){gArm="d"+k;setTimeout(()=>{gArm=null},3000);return toast("납품처는 쉽게 바꿀 수 없습니다 · 한 번 더 누르면 「"+x.n+"」로 정합니다")}wrap(()=>gmut(gid,q=>{if(q.dlv)return false;q.dlv=k}).then(()=>toast("길드 납품처: "+x.n)))}})));dv.append(sg2)}else dv.append(h("p",{c:"xs mt",t:"납품처는 길드장·임원이 정합니다."}))}
  else{const W=kweek(Date.now()),D=g.dlw&&g.dlw.w===W?g.dlw.m||{}:{},done=g.members.filter(id=>D[id]),yet=g.members.filter(id=>!D[id]);
   dv.append(h("p",{c:"sm mt",t:"납품처 "+DLV[g.dlv].n+" → "+DLV[g.dlv].atn+" · 길드 명성 "+repOf(g)+" / 100"}),h("div",{c:"sm",style:"margin:8px 0 4px;font-weight:700",t:"이번 주 납품 지원 명단 · "+done.length+"/"+g.members.length+"명"}));
   const lst=h("div",{c:"dlwl"});done.sort((a,b)=>(D[b].n||0)-(D[a].n||0)).forEach(id=>{const c=id===uid?me:chars[id];lst.append(h("div",{c:"row sb sm",style:"padding:2px 0"},h("span",{t:(c?c.name:"?")+(id===uid?" (나)":"")}),h("span",{c:"gold",t:"납품 "+(D[id].n||0)+"회 · 명성 +"+(D[id].r||0)})))});
   if(!done.length)lst.append(h("p",{c:"xs mt",t:"이번 주에 아직 납품한 길드원이 없습니다."}));dv.append(lst);
-  dv.append(h("p",{c:"xs mt",style:"margin:6px 0 0",t:"매주 월요일 0시에 새로 셉니다 · 명성은 납품으로만 회복됩니다"}))}
+  dv.append(h("p",{c:"xs mt",style:"margin:6px 0 0",t:"매주 월요일 0시에 새로 셉니다 · 명성은 납품으로만 회복됩니다"}));gDlvChBox(dv,g)}
  {const p=h("div",{c:"pair2 gdn"});p.append(dv,trainBox(g));v.append(p)}
  v.append(gMemCard(g));
  v.append(h("p",{c:"xs mt",style:"margin:10px 2px 0",t:"임원 · 추방 · 길드장 넘기기는 길드 무전기의 [길드원] 키에서 합니다."}));
 }
+/* 2026-12-06 길드 납품처 변경: 길드장만 · 30일에 한 번 · 길드 명성 -20 · 길드장 지갑 30,000환 · 다음 주 월요일부터 적용 */
+const GDC_DAYS=30,GDC_REP=20,GDC_TAN=30000;
+function gDlvChBox(dv,g){const now=Date.now(),lead=g.leader===uid;
+ if(g.dlvN&&DLV[g.dlvN])dv.append(h("p",{c:"sm gold",style:"margin:8px 0 0",t:"납품처 변경 예정 · 다음 주 월요일 0시부터 「"+DLV[g.dlvN].n+"」 ("+DLV[g.dlvN].atn+")"}));
+ if(!lead)return;const left=(g.dlvC||0)+GDC_DAYS*DAY_MS-now;
+ const box=h("div",{style:"margin-top:10px;border-top:1px solid var(--ln);padding-top:8px"},h("div",{c:"sm",style:"font-weight:700",t:"납품처 변경 (길드장)"}),h("p",{c:"xs mt",style:"margin:2px 0 6px",t:"30일에 한 번 · 길드 명성 -"+GDC_REP+" · 길드장 지갑 "+won(GDC_TAN)+"환 · 다음 주 월요일부터 적용 · 신청하면 취소할 수 없습니다"}));
+ if(left>0)box.append(h("p",{c:"xs mt",t:"다음 변경까지 "+Math.ceil(left/DAY_MS)+"일"}));
+ else if(g.dlvN)box.append(h("p",{c:"xs mt",t:"이미 변경을 신청했습니다"}));
+ else{const sg=h("div",{c:"seg dlv2"});Object.entries(DLV).filter(([k])=>k!==g.dlv).forEach(([k,x])=>sg.append(h("button",{t:k==="arms"?"장비":x.n,onclick:()=>{if(gArm!=="c"+k){gArm="c"+k;setTimeout(()=>{gArm=null},3000);return toast("한 번 더 누르면 「"+x.n+"」로 변경을 신청합니다 (명성 -"+GDC_REP+" · "+won(GDC_TAN)+"환)")}wrap(()=>gDlvChange(me.guild,k))}})));box.append(sg)}
+ dv.append(box)}
+async function gDlvChange(gid,k){if(me.tan<GDC_TAN)return toast("지갑에 "+won(GDC_TAN)+"환이 있어야 합니다");let why="";
+ const ok=await gmut(gid,q=>{if(q.leader!==uid){why="길드장만 바꿀 수 있습니다";return false}if(q.dlvN){why="이미 변경을 신청했습니다";return false}if((q.dlvC||0)+GDC_DAYS*DAY_MS>Date.now()){why="30일에 한 번만 바꿀 수 있습니다";return false}if(repOf(q)<GDC_REP){why="길드 명성이 "+GDC_REP+" 이상이어야 합니다";return false}if(q.dlv===k){why="지금과 같은 납품처입니다";return false}
+  q.rep=repOf(q)-GDC_REP;q.dlvN=k;q.dlvW=kweek(Date.now())+1;q.dlvC=Date.now()});
+ if(!ok)return toast(why||"변경하지 못했습니다");await upd({tan:me.tan-GDC_TAN});toast("납품처 변경 신청 · 다음 주 월요일부터 「"+DLV[k].n+"」 · 길드 명성 -"+GDC_REP+" · -"+won(GDC_TAN)+"환")}
+/* 예약된 납품처 변경: 다음 주가 되면 길드원 누구든 접속해서 적용 */let gdcB=0;function gDlvTick(){const gid=me&&me.guild;if(!gid||gdcB)return;const g=guilds[gid];if(!g||!g.dlvN||kweek(Date.now())<(g.dlvW||0))return;gdcB=1;gmut(gid,q=>{if(!q.dlvN||kweek(Date.now())<(q.dlvW||0))return false;q.dlv=q.dlvN;delete q.dlvN;delete q.dlvW}).catch(()=>{}).finally(()=>gdcB=0)}
 /* 내 길드의 길드원 목록 (길드원 누구나) */
 function gMemCard(g){const ids=g.members.slice().sort((a,b)=>(b===g.leader)-(a===g.leader)||((g.officers||[]).includes(b)-(g.officers||[]).includes(a))||(online.has(b)-online.has(a))),c=h("div",{c:"card wide gmem"},h("div",{c:"row sb"},h("h3",{t:"길드원"}),h("span",{c:"xs mt",t:g.members.length+" / "+gCap(g)+" · 접속 "+ids.filter(x=>online.has(x)||x===uid).length+"명"})));const L=h("div",{c:"gmgrid"});
  ids.forEach(id=>{const x=id===uid?me:chars[id];if(!x)return;const pos=id===g.leader?"길드장":(g.officers||[]).includes(id)?"임원":"",on=online.has(id)||id===uid;L.append(h("button",{c:"gmt"+(on?"":" off"),type:"button",title:"Lv"+x.lv+" · "+ROLE[x.role].n+(extOf(id)?" · 내선 "+extOf(id):""),onclick:()=>{if(id!==uid)profPop(id)}},avatar(x,"s"),h("b",{t:x.name}),h("span",{c:"gon"},h("i",{c:"dot"+(on?" on":"")}),on?"접속":"오프라인"),pos?h("span",{c:"gpos",t:pos}):null))});c.append(L);
@@ -4232,7 +4248,7 @@ function statusLine(){const L=ailList(me),O=odState(me),d=me.dose||0,R=rmpD();if
 const cmT=t=>String(t||"").replace(/ · /g,", ");
 function ailPop(k){const cl=btn("닫기",closePop,"full",{style:"margin-top:10px"});
  if(k==="_rmp"){if(!rmpD())return closePop();return openPop(h("div",{c:"h0",style:"color:var(--ac)",t:"폭주 후유증"}),h("p",{c:"sm",t:"S급 폭주의 후유증 · 이명 · 감각과민 · 골절 · 두통"}),h("p",{c:"xs mt",t:"남은 시간 "+hmT(rmpLeft())+" · 자동 채집 · 자동 전투 불가 (수동 게이트 제압 · 탐색 · 수동 전투는 가능)"}),h("p",{c:"sm",t:"치료: 격리실에 입원하면 30분마다 30분씩 줄어듭니다 (최대 2번 · 1시간). 줄일 수 있는 시간이 남아 있으면 오염도와 상관없이 입원할 수 있습니다."}),cl)}
- if(k==="_od"){const O=odState(me),d=me.dose||0;return openPop(h("div",{c:"h0",t:O.length?"약물과다":"EB-0K14 투약"}),...O.map(o=>h("p",{c:"sm",style:o.p?"color:var(--ac)":"",t:o.k+(o.p?" (영구)":" (일시)")+" — "+ODE[o.k]})),O.length?h("p",{c:"xs mt",t:"약물과다는 의료실에서 치료가 불가능합니다."}):null,(()=>{const tm=(me.od&&me.od.tmp)||{},now=Date.now(),L=O.filter(o=>!o.p&&(tm[o.k]||0)>now);return L.length?h("p",{c:"xs mt",t:"일시적 증상: "+L.map(o=>o.k+" "+hmT(tm[o.k]-now)+" 남음").join(" · ")}):null})(),!O.length&&d?h("p",{c:"xs mt",t:"EB-0K14 누적 투약 "+d+"회 · "+doseNext(me)}):null,supLeft()?h("p",{c:"xs mt",t:"발작 억제제 효과 "+hmT(supLeft())+" 남음 · 그동안 발작이 오지 않습니다"}):null,(me.inv.od_sup||0)>0?btn("발작 억제제 사용 ("+me.inv.od_sup+"개)",()=>wrap(async()=>{await useMed("od_sup");ailPop("_od")}),"pri sm",{style:"margin-top:6px"}):null,cl)}
+ if(k==="_od"){const O=odState(me),d=me.dose||0;return openPop(h("div",{c:"h0",t:O.length?"약물과다":"EB-0K14 투약"}),...O.map(o=>h("p",{c:"sm",style:o.p?"color:var(--ac)":"",t:o.k+(o.p?" (영구)":" (일시)")+" — "+ODE[o.k]})),O.length?h("p",{c:"xs mt",t:"약물과다는 의료실에서 치료가 불가능합니다."}):null,(()=>{const tm=(me.od&&me.od.tmp)||{},now=Date.now(),L=O.filter(o=>!o.p&&(tm[o.k]||0)>now);return L.length?h("p",{c:"xs mt",t:"일시적 증상: "+L.map(o=>o.k+" "+hmT(tm[o.k]-now)+" 남음").join(" · ")}):null})(),!O.length&&d?h("p",{c:"xs mt",t:"EB-0K14 누적 투약 "+d+"회 · "+doseNext(me)}):null,d>=100?h("p",{c:"xs mt",t:"영구 증상 "+((me.od&&me.od.perm)||[]).length+"/"+permCap(me)+"개 · 등급 상승 시 영구증상 상한 증가. 발작 시 증상 발생"}):null,supLeft()?h("p",{c:"xs mt",t:"발작 억제제 잔여 효과: "+hmT(supLeft())}):null,(me.inv.od_sup||0)>0?btn("발작 억제제 사용 ("+me.inv.od_sup+"개)",()=>wrap(async()=>{await useMed("od_sup");ailPop("_od")}),"pri sm",{style:"margin-top:6px"}):null,cl)}
  const a=(me.ail||{})[k];if(!a||!AIL[k])return closePop();const left=a.u?Math.max(0,a.u-Date.now()):0,meds=ailMeds(k);
  openPop(h("div",{c:"h0",t:AIL[k].n+(k==="fracture"&&a.sp?" (부목 고정)":"")}),h("p",{c:"sm",t:"효과: "+cmT(AIL[k].d)}),h("p",{c:"sm",t:"치료: "+cmT(AIL[k].cure)}),left?h("p",{c:"xs mt",t:"남은 시간 "+hmT(left)}):null,
   meds.length?h("div",{c:"row",style:"gap:6px;flex-wrap:wrap;margin-top:6px"},...meds.map(x=>btn(IT[x].n+" 사용",()=>wrap(async()=>{await useMed(x);ailList(me).includes(k)?ailPop(k):closePop()}),"pri sm"))):h("p",{c:"xs mt",t:"가방에 이 증상에 쓸 수 있는 치료제가 없습니다."}),
@@ -5192,13 +5208,19 @@ function rMailTab(v){const nM=mails().length,tb=h("div",{c:"seg mailtabs",style:
  if(!atBase()){v.append(h("div",{c:"card",id:"mailbox"},h("h3",{t:"우편함"}),h("p",{c:"sm mt",t:"우편은 중앙 거점에서만 받고 보낼 수 있습니다."}),h("p",{c:"xs mt",t:nM?"도착한 우편 "+nM+"통이 기다리고 있습니다.":"도착한 우편이 없습니다."}),h("p",{c:"xs mt",t:"가방을 비우고 싶다면 [배달]로 숙소 · 주택 보관함에 물건을 보낼 수 있습니다."})));return}
  rMail(v)}
 const dlvOk=k=>IT[k]&&!IT[k].slot&&(me.inv[k]||0)>0;
-function rDeliver(v){const c=h("div",{c:"card"},h("h3",{t:"배달"}),h("p",{c:"xs mt",style:"margin:-4px 0 8px",t:"어디에 있든 가방의 물건을 "+(myHomeId()?"주택 · 숙소":"숙소")+" 보관함으로 보냅니다 · 보관함 "+Object.values(me.store||{}).reduce((a,b)=>a+b,0)+" / "+stoCap()}));
+/* 2026-12-06 배달료: 아이템 1개당 종류 · 등급별 · 한 번에 최대 2,000환 · 중앙 거점에 있으면 무료 · 지갑 먼저, 모자라면 은행 */
+const DLV_MAX=2000,dlvFree=()=>me.loc==="base"&&!me.trip,dlvRar=k=>{const d=(IT[k]&&IT[k].d)||"";return /전설/.test(d)?3:/희귀/.test(d)?2:/고급/.test(d)?1:0};
+function dlvFee(k){const i=IT[k];if(!i)return 0;if(i.bound||(typeof BOUND_K!=="undefined"&&BOUND_K.includes(k)))return 100;if(k.startsWith("fu_"))return 200;
+ if(/^(rp_|rm_|rc_)/.test(k)||/^(제작법|제작서|요리법|가구 도면|가죽 도안|예전 가구 도면|예전 제작법)/.test(i.n))return [100,200,300,500][dlvRar(k)];
+ const c=invCat(k);if(c==="mm")return [20,50,150,400][dlvRar(k)];if(c==="food"||c==="med")return 20;if(c==="mat")return 10;return 50}
+const dlvCost=(k,q)=>dlvFree()?0:Math.min(DLV_MAX,dlvFee(k)*q);
+function rDeliver(v){const c=h("div",{c:"card"},h("h3",{t:"배달"}),h("p",{c:"xs mt",style:"margin:-4px 0 8px",t:"어디에 있든 가방의 물건을 "+(myHomeId()?"주택 · 숙소":"숙소")+" 보관함으로 보냅니다 · 보관함 "+Object.values(me.store||{}).reduce((a,b)=>a+b,0)+" / "+stoCap()+" · "+(dlvFree()?"중앙 거점에서는 배달료 무료":"배달료는 1개당 종류 · 등급에 따라 · 한 번에 최대 "+won(DLV_MAX)+"환 (지갑 먼저, 모자라면 은행)")}));
  if(inB())c.append(h("p",{c:"sm bad",t:"전투 중에는 배달을 맡길 수 없습니다."}));
  const L=Object.keys(me.inv||{}).filter(dlvOk).sort((a,b)=>IT[a].n.localeCompare(IT[b].n,"ko"));
  if(!L.length)c.append(h("p",{c:"sm mt",t:"보낼 물건이 없습니다."}));
- L.forEach(k=>{const n=me.inv[k];c.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:IT[k].n}),h("div",{c:"xs mt",t:"가방 "+n+"개"+((me.store||{})[k]?" · 보관함 "+me.store[k]+"개":"")})),btn("1개",()=>dlvSend(k,1),"sm",{disabled:inB()}),n>1?btn("모두",()=>dlvSend(k,n),"sm pri",{disabled:inB()}):null))});
+ L.forEach(k=>{const n=me.inv[k];c.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:IT[k].n}),h("div",{c:"xs mt",t:"가방 "+n+"개"+((me.store||{})[k]?" · 보관함 "+me.store[k]+"개":"")+(dlvFree()?"":" · 개당 "+won(dlvFee(k))+"환")})),btn("1개"+(dlvFree()?"":" · "+won(dlvCost(k,1))+"환"),()=>dlvSend(k,1),"sm",{disabled:inB()}),n>1?btn("모두"+(dlvFree()?"":" · "+won(dlvCost(k,n))+"환"),()=>dlvSend(k,n),"sm pri",{disabled:inB()}):null))});
  v.append(c)}
-async function dlvSend(k,n){if(inB())return toast("전투 중에는 배달을 맡길 수 없습니다");const inv={...me.inv},st={...(me.store||{})};n=Math.min(n,inv[k]||0);if(n<=0)return;const q=addTo(st,k,n,stoCap(),1e9);if(q<=0)return toast("보관함이 가득 찼습니다");inv[k]-=q;if(!inv[k])delete inv[k];await upd({inv,store:st});toast(IT[k].n+" ×"+q+" 보관함으로 보냈습니다");render(true)}
+async function dlvSend(k,n){if(inB())return toast("전투 중에는 배달을 맡길 수 없습니다");const inv={...me.inv},st={...(me.store||{})};n=Math.min(n,inv[k]||0);if(n<=0)return;const q=addTo(st,k,n,stoCap(),1e9);if(q<=0)return toast("보관함이 가득 찼습니다");const fee=dlvCost(k,q),w=me.tan||0,bk=me.bank||0;if(fee>w+bk)return toast("배달료가 부족합니다 ("+won(fee)+"환 필요)");inv[k]-=q;if(!inv[k])delete inv[k];const p={inv,store:st};if(fee){const a=Math.min(w,fee);p.tan=w-a;if(fee>a)p.bank=bk-(fee-a)}await upd(p);toast(IT[k].n+" ×"+q+" 보관함으로 보냈습니다"+(fee?" · 배달료 "+won(fee)+"환":""));render(true)}
 const FURN=[["fu_closet","옻칠 장롱"],["fu_cabinet","상아 장식장"],["fu_bed","철제 침대"],["fu_sofa","가죽 소파"],["fu_chair","판자 의자"]];
 function roomSvg(R){const v=svE("svg",{viewBox:"0 0 320 190",class:"roomv"});
  svE("rect",{x:0,y:0,width:320,height:122,class:"rm-wall"},v);svE("polygon",{points:"0,122 320,122 320,190 0,190",class:"rm-floor"},v);
@@ -5821,8 +5843,8 @@ function ntList(v,title,L,have,lab,empty){/* 기본은 주운 순서 · [정렬]
 function rNotes(v){ntList(v,"쪽지 보관함",NOTE_L,me.notes||[],i=>"쪽지"+(i+1),"아직 주운 쪽지가 없습니다.")}
 function rJnl(v){ntList(v,"일지 보관함",JNL_L,me.jnl||[],i=>JNL_L[i][0],"아직 발견한 일지가 없습니다.")}
 /* ===== 유언장 · 유품 ===== */
-IT.will={n:"이름 모를 헌터의 유언장",d:"게이트 안에서 발견한 접힌 종이. 읽어 볼 수 있고, 협회에 납품하면 명성 +10 · 보상금 1,500환을 받습니다. (숙소 → 우편함 → 보내기)"};
-IT.relic={n:"이름 모를 헌터의 유품",slot:"acc",atk:2,def:2,d:"게이트 안에서 쓰러진 헌터가 지니고 있던 물건. 장신구로 장착할 수 있고, 협회에 납품하면 명성 +10 · 보상금 1,500환을 받습니다. (숙소 → 우편함 → 보내기)"};
+IT.will={n:"이름 모를 헌터의 유언장",d:"게이트 안에서 발견한 접힌 종이. 읽어 볼 수 있고, 협회에 납품하면 명성 +10 · 보상금 1,500환을 받습니다. (우편 → 우편함 → 보내기)"};
+IT.relic={n:"이름 모를 헌터의 유품",slot:"acc",atk:2,def:2,d:"게이트 안에서 쓰러진 헌터가 지니고 있던 물건. 장신구로 장착할 수 있고, 협회에 납품하면 명성 +10 · 보상금 1,500환을 받습니다. (우편 → 우편함 → 보내기)"};
 const WILLS=[
  ["싫다. 죽기 싫어. 이런 데서 끝나는 게 말이 돼? 집에 간다고 했잖아. 꼭 돌아간다고 약속했는데. 손이 떨려서 글씨가 자꾸 미끄러진다. 피가 멈추질 않아. 누구든 이걸 읽으면 제발, 제발 나를 여기 두고 가지 마. 살려줘. 아직 못 한 게 너무 많아. 무서워. 살고 싶어. 살고 싶다. 살고 싶어. 살려줘. 추워. 살려줘. 죽고 싶지 않아. 살고"],
  ["이걸 누가 읽게 될지는 모르겠지만, 너무 좌절하지 마세요. 난 망가진 세상에서 생각보다 오래 버텼고, 좋은 사람들도 많이 만났습니다. 거점에서 다 같이 모여 앉아 먹던 저녁들이 자꾸 떠오르네요. 후회는 없습니다. 행복하게 잘 살았다 자신할 수 있습니다. 당신도 부디 포기하지 말고 오래 오래 살아서, 맛있는 것도 많이 먹고 많이 웃으세요."],
@@ -6086,13 +6108,22 @@ const jMode=()=>{const J=(me&&me.job)||{};return J.ng&&J.nc?"x":J.ng?"c":J.nc?"g
 async function setJMode(m){if(inB())return toast("전투 중에는 바꿀 수 없습니다");{const J0=me.job||{};if(J0.g||J0.c||J0.ng||J0.nc)return toast("직업 구성은 한 번 정하면 바꿀 수 없습니다")}const J=Object.assign({},me.job||{}),ng=m==="c"||m==="x",nc=m==="g"||m==="x";
  if(ng){delete J.g;delete J.gl;delete J.gx;J.ng=1}else delete J.ng;if(nc){delete J.c;delete J.cl;delete J.cx;J.nc=1}else delete J.nc;
  await upd({job:J});jobEd={m:0};const X=JMODE.find(x=>x[0]===m);toast(m==="gc"?"채집 · 제작 직업을 모두 고를 수 있습니다":X[1]+" · "+X[2])}
-function jobCard(){const J=me.job||{},c=h("div",{c:"card jobc"},h("h3",{t:"직업"}),h("p",{c:"xs mt",style:"margin:-4px 0 4px",t:"채집 직업 1개와 제작 직업 1개 · 최고 Lv"+JMAX+" · 한 번 정하면 바꿀 수 없습니다"+(me.jrUsed?"":" (직업 초기화권으로 한 번 다시 고를 수 있어요)")}));
+function jobCard(){const J=me.job||{},c=h("div",{c:"card jobc"},h("h3",{t:"직업"}),h("p",{c:"xs mt",style:"margin:-4px 0 4px",t:"채집 직업 1개와 제작 직업 1개 · 최고 Lv"+JMAX+" · 한 번 정하면 바꿀 수 없습니다"+(me.jrUsed?"":" (직업 초기화권으로 한 번 다시 고를 수 있어요)")+" · Lv"+JMAX+"을 찍을 때마다 같은 종류의 직업을 하나 더 배울 수 있어요 · 다른 직업의 채집 · 제작은 직업 변경를 해야 할 수 있어요"}));
  [["g","채집 직업",GJOB,"채집 직업 선택하지 않음"],["c","제작 직업",CJOB,"제작 직업 선택하지 않음"]].forEach(([t,lab,T,noLab])=>{const cur=jobOf(t),lv=jobLv(t),xp=J[t+"x"]||0,no=!!J["n"+t];
   if(no){c.append(h("div",{c:"jsum"},h("div",{c:"grow"},h("div",{c:"sm"},lab+" · ",h("b",{c:"mt",t:"선택하지 않음"})))));return}
-  if(cur){c.append(h("div",{c:"jsum"},h("div",{c:"grow"},h("div",{c:"sm"},lab+" · ",h("b",{c:"gold",t:T[cur].n+" Lv"+lv}),h("span",{c:"xs mt",t:lv<JMAX?" ("+xp+" / "+jNeed(lv)+")":" (최고)"})),h("div",{c:"xs mt",t:T[cur].d}),lv<JMAX?h("div",{c:"thin"},h("i",{style:"width:"+Math.round(xp/jNeed(lv)*100)+"%;background:var(--gold)"})):null)));return}
+  if(cur){c.append(h("div",{c:"jsum"},h("div",{c:"grow"},h("div",{c:"sm"},lab+" · ",h("b",{c:"gold",t:T[cur].n+" Lv"+lv}),h("span",{c:"xs mt",t:lv<JMAX?" ("+xp+" / "+jNeed(lv)+")":" (최고)"})),h("div",{c:"xs mt",t:T[cur].d}),lv<JMAX?h("div",{c:"thin"},h("i",{style:"width:"+Math.round(xp/jNeed(lv)*100)+"%;background:var(--gold)"})):null)));
+   /* 2026-12-06 배운 다른 직업 · 만렙이면 새 직업 배우기 */const S=J[t+"s"]||{};Object.keys(S).filter(k=>T[k]).forEach(k=>c.append(h("div",{c:"jsum"},h("div",{c:"grow"},h("div",{c:"sm"},"내 직업 · ",h("b",{t:T[k].n+" Lv"+(S[k].l||1)}),h("span",{c:"xs mt",t:(S[k].l||1)>=JMAX?" (최고)":""}))),btn("직업 변경",()=>wrap(()=>jobSwitch(t,k)),"sm"))));
+   if(lv>=JMAX){const left=Object.entries(T).filter(([k,X])=>k!==cur&&!S[k]&&!(X.role&&me.role!==X.role));if(left.length){c.append(h("div",{c:"xs mt",style:"margin:6px 0 4px",t:"직업 더 배우기 · 「"+T[cur].n+"」 Lv"+JMAX+" 달성 · 지금 직업은 그대로 남고, 직업 변경로 언제든 다시 쓸 수 있어요"}));const row=h("div",{c:"jobrow jsel"});left.forEach(([k,X])=>row.append(h("button",{c:"jobb",title:X.d,onclick:()=>{if(!arm["L"+t+k]){arm["L"+t+k]=1;setTimeout(()=>{arm["L"+t+k]=0},3000);return toast("한 번 더 누르면 "+X.n+"을(를) 새로 배웁니다 (Lv1부터)")}wrap(()=>jobLearn(t,k))}},h("b",{t:X.n}),h("small",{t:X.d}))));c.append(row)}}
+   return}
   c.append(h("div",{c:"sm",style:"margin:8px 0 4px;font-weight:700"},lab+" · ",h("span",{c:"mt",t:"고르기"})));
   const row=h("div",{c:"jobrow jsel"});Object.entries(T).forEach(([k,X])=>{const dis=X.role&&me.role!==X.role;row.append(h("button",{c:"jobb",disabled:dis,title:X.d,onclick:()=>{if(!arm[t+k]){arm[t+k]=1;setTimeout(()=>{arm[t+k]=0},3000);return toast("직업은 한 번 정하면 바꿀 수 없습니다 · 한 번 더 누르면 "+X.n+"(으)로 정합니다")}wrap(()=>setJob(t,k))}},h("b",{t:X.n}),h("small",{t:X.d})))});
   row.append(h("button",{c:"jobb jno",onclick:()=>{if(!arm["n"+t]){arm["n"+t]=1;setTimeout(()=>{arm["n"+t]=0},3000);return toast("한 번 정하면 바꿀 수 없습니다 · 한 번 더 누르면 「"+noLab+"」으로 정합니다")}wrap(()=>setJobNone(t))}},h("b",{t:"선택하지 않음"}),h("small",{t:noLab.replace(" 선택하지 않음","")+" 없이 지냅니다"})));c.append(row)});return c}
+/* 2026-12-06 만렙을 찍으면 다른 직업 하나 더 · 배운 직업끼리 바꾸기 (J.gs / J.cs = {직업:{l,x}}) */
+async function jobLearn(t,key){if(inB())return toast("전투 중에는 할 수 없습니다");if(t==="g"&&me.ag)return toast("자동 채집 중에는 할 수 없습니다");const T=t==="g"?GJOB:CJOB,X=T[key],J=Object.assign({},me.job||{}),S=Object.assign({},J[t+"s"]||{});if(!X||!J[t])return;
+ if(X.role&&me.role!==X.role)return toast(X.n+"는 "+ROLE[X.role].n+"만 될 수 있습니다");if((J[t+"l"]||1)<JMAX)return toast("지금 직업이 Lv"+JMAX+"이어야 배울 수 있습니다");if(J[t]===key||S[key])return toast("이미 배운 직업입니다");
+ S[J[t]]={l:J[t+"l"]||1,x:J[t+"x"]||0};J[t+"s"]=S;J[t]=key;J[t+"l"]=1;J[t+"x"]=0;await upd({job:J});toast(X.n+" 직업을 새로 배웠습니다 · 지금 직업이 "+X.n+"(으)로 바뀌었습니다")}
+async function jobSwitch(t,key){if(inB())return toast("전투 중에는 바꿀 수 없습니다");if(t==="g"&&me.ag)return toast("자동 채집 중에는 바꿀 수 없습니다");const T=t==="g"?GJOB:CJOB,J=Object.assign({},me.job||{}),S=Object.assign({},J[t+"s"]||{});if(!S[key]||!J[t])return;
+ const nx=S[key];delete S[key];S[J[t]]={l:J[t+"l"]||1,x:J[t+"x"]||0};J[t+"s"]=S;J[t]=key;J[t+"l"]=nx.l||1;J[t+"x"]=nx.x||0;await upd({job:J});toast("직업 변경: "+T[key].n+" Lv"+(nx.l||1))}
 async function setJobNone(t){if(inB())return toast("전투 중에는 바꿀 수 없습니다");const J=Object.assign({},me.job||{});if(J[t]||J["n"+t])return toast("이미 정했습니다");J["n"+t]=1;delete J[t+"l"];delete J[t+"x"];await upd({job:J});toast((t==="g"?"채집":"제작")+" 직업을 선택하지 않았습니다")}
 /* 직업 초기화권 (계정당 1번 구매 · 10,000환) · 쓰면 채집 · 제작 직업과 직업 레벨이 모두 지워져 처음부터 다시 고름 */
 const JR_P=10000;
@@ -8489,7 +8520,7 @@ function fdEat(id){const r={p:{},m:1,msg:[]};if(invCat(id)!=="food")return r;con
 /* 5분마다: 오래 둔 열상 → 감염 · 약물과다 불시 발작 (24시간 10회 이내) */
 setInterval(()=>{if(!me||!db||!me.s)return;const p={},now=Date.now();
  /* 2026-11-28 바벨의 파편 → 미로의 조각 2개 */if((me.inv||{}).babel_frag>0){const inv={...me.inv},n=inv.babel_frag;delete inv.babel_frag;inv.maze_frag=(inv.maze_frag||0)+n*2;p.inv=inv;setTimeout(()=>toast("바벨의 파편 "+n+"개가 미로의 조각 "+(n*2)+"개로 변환되었습니다"),300)}
- if(ailOn(me,"bleed")&&!me.ail.bleed.hl&&!ailOn(me,"infect")&&now-me.ail.bleed.t>12e5&&rf()<.25){const A=clone(me.ail);A.infect={t:now};p.ail=A;setTimeout(()=>toast("상처가 감염되었습니다 — 고열 (항생제 필요)"),300)}
+ if(ailOn(me,"bleed")&&!me.ail.bleed.hl&&!ailOn(me,"infect")&&now-me.ail.bleed.t>12e5&&rf()<.25){const A=clone(me.ail);A.infect={t:now};p.ail=A;setTimeout(()=>toast("상처가 감염되었습니다 — 고열 (소염진통제 · 치료소)"),300)}
  if((me.dose||0)>=50&&now-(me.odChk||0)>=18e5){p.odChk=now;if(!Object.values((me.od&&me.od.tmp)||{}).some(t=>t>now)&&rf()<.12)Object.assign(p,odEpisode())}/* 30분마다 12% */
  if(Object.keys(p).length)upd(p).catch(()=>{})},300000);
 
@@ -8630,7 +8661,7 @@ applyBound();
   const td=$("#tdot");if(td&&me.trip){const T=tripNow(me.trip,now),a=mapP(T.from),b=mapP(T.to),f=T.f;td.setAttribute("cx",a.x+(b.x-a.x)*f);td.setAttribute("cy",a.y+(b.y-a.y)*f)}
   try{bossTick()}catch(e){}try{rdWatch()}catch(e){}try{gearMig()}catch(e){}
   if(battle&&battle.st==="on"&&battle.mem&&battle.mem[uid]&&(battle.mon.nextAt<=now||dotDue(battle,now))&&!mt){mt=1;bmut(monTick).finally(()=>mt=0)}
-  if(now-tk5>5000){tk5=now;lazyTick();agTick();autoTick();try{rideTick()}catch(e){}dexSync();quarTick();try{dzTick();ctgTick();fdTick();hqWelTick()}catch(e){}try{rmpTick()}catch(e){}loanTick();if(calcOnline())phRefresh();updDot();if(phoneOn&&ph.scr==="chat"&&(ph.room==="hq"||ph.room==="tav"))updPhone();
+  if(now-tk5>5000){tk5=now;lazyTick();agTick();autoTick();try{rideTick()}catch(e){}dexSync();quarTick();try{dzTick();ctgTick();fdTick();hqWelTick();gDlvTick()}catch(e){}try{rmpTick()}catch(e){}loanTick();if(calcOnline())phRefresh();updDot();if(phoneOn&&ph.scr==="chat"&&(ph.room==="hq"||ph.room==="tav"))updPhone();
    const sd=kday(now);for(const d of[sd-1,sd]){const sg=sGate(d);if(gState(sg,now)==="open"){let sw={};try{sw=JSON.parse(localStorage.getItem("af_sw")||"{}")}catch(e){}if(!sw[sg.id]){sw[sg.id]=1;try{localStorage.setItem("af_sw",JSON.stringify(sw))}catch(e){}showSWarn(sg)}}}
    try{partyGateFollow()}catch(e){}
    if(me.sg&&!inB()&&!sgx&&!visitAlive(me.sg)){sgx=1;const was=me.sg;upd({sg:null,gx:null}).then(()=>{if(was==="sv")return toast("생존자가 떠나 원래 자리로 돌아왔습니다");const g=gateById(was),st=g?gState(g):"gone",why=st==="clear"?"제압도 100%로 게이트가 닫혔습니다":st==="stop"?"폭주가 제압되어 게이트가 닫혔습니다":g&&g.ov?"폭주가 잦아들어 게이트가 닫혔습니다 (폭주하고 "+OVF_LIFE/6e4+"분 뒤)":"제한 시간이 지나 게이트가 닫혔습니다";try{localStorage.setItem("af_sgout",JSON.stringify({t:Date.now(),id:was,st}))}catch(e){}openPop(h("div",{c:"h0",t:g?gLabel(g):"게이트"}),h("p",{c:"sm",t:why}),h("p",{c:"xs mt",t:"원래 자리로 돌아왔습니다 · "+kfmt(Date.now())}),btn("확인",closePop,"pri full",{style:"margin-top:8px"}))}).finally(()=>sgx=0)}
