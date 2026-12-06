@@ -343,7 +343,7 @@ textarea#pmsg{flex:1;resize:none;font-size:calc(12px*var(--fz,1))}
 #pfeed .pl.me{display:flex;justify-content:flex-end}#pfeed .pl .pc{white-space:pre-line;max-width:84%;padding:3px 7px;border:1px solid var(--ln);border-radius:2px 9px 9px 9px;background:var(--sf)}#pfeed .pl.me .pc{border-radius:9px 2px 9px 9px;background:rgba(var(--acr),.14);text-align:left}#pfeed .pl.me .pn{text-align:right}#pfeed .pl.o .pc{flex:0 1 auto}#pfeed .pw,#rfeed .pw{display:flex;flex-direction:column;align-items:flex-start;max-width:84%;min-width:0;flex:0 1 auto}#pfeed .pl.me .pw,#rfeed .pl.me .pw{align-items:flex-end}#pfeed .pw .pc,#rfeed .pw .pc{max-width:100%}#pfeed .pw .pn{margin:0 3px 1px}#rfeed .pw .pn{margin:0 2px 1px}#pfeed .pl.me{align-items:flex-end}
 .gtag{font-weight:400;color:var(--mt);margin-left:3px;font-size:.92em}.m .nm .ttl,.pn .ttl{margin-right:3px}
 .psys{text-align:center;font-size:calc(10px*var(--fz,1));color:var(--mt);margin:2px 0 5px}
-.pit.rrdot{position:relative}.rrdot::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--bg)}
+.pit.ntdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-left:6px;vertical-align:middle;box-shadow:0 0 6px var(--ac)}.rrdot{position:relative}.rrdot::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--bg)}
 .unr{position:relative;padding-right:26px}.pit.unr b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin:0 5px 1px 0;vertical-align:middle}.pit .pcnt{position:absolute;right:3px;top:50%;transform:translateY(-50%);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--ac);color:var(--onac);font-style:normal;font-size:calc(9.5px*var(--fz,1));line-height:16px;font-weight:700;text-align:center}
 #nav button.unr{position:relative}#nav button.unr::after{content:"";position:absolute;top:9px;right:calc(50% - 22px);width:6px;height:6px;border-radius:50%;background:var(--ac)}
 .pcm{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 6px;border-bottom:1px solid var(--ln);margin-bottom:4px;flex:none}.pcmem{display:flex;flex-direction:column;align-items:center;gap:1px;width:42px}.pcmem small{font-size:calc(9px*var(--fz,1));color:var(--mt);max-width:42px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="9.4";
-const BUILD="20261207001235";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="9.5";
+const BUILD="20261207005602";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1652,7 +1652,8 @@ TABS.forEach(([k,n])=>{const sub=NSUB[k];nav.append(h("button",{"data-k":k,c:"nv
 nav.append(h("div",{c:"nvver",t:"v"+VER}));
 function navGMark(){const op={guild:navG||tab==="guild",comm:navC||tab==="comm",me:navS||tab==="me",eq:navE||tab==="eq"||tab==="notes"||tab==="jnl"};nav.querySelectorAll(".nvsub").forEach(d=>d.classList.toggle("open",!!op[d.dataset.sub]));nav.querySelectorAll('.nvb.nvg').forEach(b=>b.classList.toggle("gopen",!!op[b.dataset.k]));
  nav.querySelectorAll(".nvs").forEach(b=>b.classList.toggle("on",b.dataset.sub==="guild"?tab==="guild"&&gview===b.dataset.gv:b.dataset.sub==="eq"?(b.dataset.gv==="info"?tab==="eq":tab===b.dataset.gv):b.dataset.sub==="me"?tab==="me"&&(boardV==="ops"?"ops":"set")===b.dataset.gv:tab==="comm"&&hubTab===b.dataset.gv));
- try{const U={dm:dmPartners(true).reduce((a,id)=>a+unreadOf("hdm:"+id),0),grp:myGroups(false,true).reduce((a,id)=>a+unreadOf("hgrp:"+id),0),wc:unreadOf("wc"),rp:unreadOf("rp"),rproom:rrNew()};nav.querySelectorAll('.nvs[data-sub="comm"]').forEach(b=>{let e=b.querySelector("em");const n=U[b.dataset.gv]||0;if(n&&!(tab==="comm"&&hubTab===b.dataset.gv)){if(!e){e=h("em");b.append(e)}e.textContent=n>99?"99+":n}else if(e)e.remove()});const cb=nav.querySelector('.nvb[data-k="comm"]');if(cb)cb.classList.toggle("unr",Object.entries(U).some(([k,n])=>n&&!(tab==="comm"&&hubTab===k)))}catch(e){}}
+ try{const U={dm:dmPartners(true).reduce((a,id)=>a+unreadOf("hdm:"+id),0),grp:myGroups(false,true).reduce((a,id)=>a+unreadOf("hgrp:"+id),0),wc:unreadOf("wc"),rp:unreadOf("rp"),rproom:rrNew()};nav.querySelectorAll('.nvs[data-sub="comm"]').forEach(b=>{let e=b.querySelector("em");const n=U[b.dataset.gv]||0;if(n&&!(tab==="comm"&&hubTab===b.dataset.gv)){if(!e){e=h("em");b.append(e)}e.textContent=n>99?"99+":n}else if(e)e.remove()});const cb=nav.querySelector('.nvb[data-k="comm"]');if(cb)cb.classList.toggle("unr",Object.entries(U).some(([k,n])=>n&&!(tab==="comm"&&hubTab===k)))}catch(e){}
+ try{const n=ntUnread(),on=tab==="me"&&boardV==="ops",b=nav.querySelector('.nvs[data-sub="me"][data-gv="ops"]');if(b){let e=b.querySelector("em");if(n&&!on){if(!e){e=h("em");b.append(e)}e.textContent=n>99?"99+":n}else if(e)e.remove()}const mb=nav.querySelector('.nvb[data-k="me"]');if(mb)mb.classList.toggle("unr",!!n&&!on)}catch(e){}}
 /* 메뉴: PC는 왼쪽에 늘 펼침 · 휴대폰 화면은 ☰ 버튼으로 여닫는 서랍 */
 function navOpen(on){if(on){try{/* 2026-12-01 상태창 여닫는 ^ 버튼이 메뉴에 가려 잘리지 않게 버튼 아래부터 */const tg=$("#tgl"),rb=tg&&tg.getBoundingClientRect(),b=Math.max($("#top").getBoundingClientRect().bottom,rb&&rb.height?rb.bottom+2:0);document.documentElement.style.setProperty("--navtop",Math.max(0,Math.round(b))+"px")}catch(e){}}document.body.classList.toggle("navo",!!on)}
 {const mb=h("button",{id:"tmenu",type:"button","aria-label":"메뉴",onclick:()=>navOpen(!document.body.classList.contains("navo"))},svgI("M4 7h16M4 12h16M4 17h16"));$("#top").prepend(mb);document.body.append(h("div",{id:"navbg",onclick:()=>navOpen(false)}))}
@@ -1744,16 +1745,16 @@ function mainHolo(){if(!MAINH){const cv=h("canvas",{c:"holo mholo"});MAINH=Holo.
 function rMain(v){if(!mainReg)mainPick();mainOpsLoad();const R=REG[mainReg],H=mainHolo(),w=wxOfR(dayIdx(Date.now()),mainReg),bu=(()=>{try{return blkUntil(mainReg)}catch(e){return 0}})(),d=kst();
  const ov=h("div",{c:"mhov"},h("div",{c:"mhreg"},h("b",{t:R.n}),h("small",{t:R.safe?"안전 지역":(regRng(mainReg)?"의태종 Lv"+regRng(mainReg)[0]+"~"+regRng(mainReg)[1]:"")})),h("div",{c:"mhwx"},wxIco(w),h("span",{t:WX[w].n}),bu?h("em",{c:"mhblk",t:"봉쇄 · "+kfmt(bu)+"까지"}):null),h("div",{c:"mhclk"},h("b",{id:"mclk",t:clock()}),h("small",{t:(d.getUTCMonth()+1)+"/"+d.getUTCDate()+" ("+"일월화수목금토"[d.getUTCDay()]+") · "+slotName()})));
  const hc=h("div",{c:"card mainh"},h("div",{c:"row sb",style:"align-items:center;margin-bottom:6px"},h("h3",{style:"margin:0",t:"오늘의 지역"}),h("span",{c:"row",style:"gap:6px"},btn("다른 지역",()=>{mainPick();render(true)},"sm"),btn("지도에서 보기",()=>{selReg=mainReg;tab="map";render(true)},"sm"))),h("div",{c:"mhw"},H.cv,ov),h("p",{c:"xs mt",style:"margin:6px 2px 0",t:WX[w].d+" · 끌어서 돌려 볼 수 있습니다 (확대는 지도 탭에서)"}));
- if(deskOn()){/* PC: 전체 목록을 오늘의 지역 상자 높이에 맞춰 안에서 스크롤 */const ops=h("div",{c:"card mainops"},h("h3",{style:"margin:0 0 6px",t:"운영자 게시판"})),inn=h("div",{c:"mopsi"});ops.append(h("div",{c:"mopsl"},inn));
+ if(deskOn()){/* PC: 전체 목록을 오늘의 지역 상자 높이에 맞춰 안에서 스크롤 */const ops=h("div",{c:"card mainops"},h("h3",{style:"margin:0 0 6px"},"운영자 게시판",ntUnread()?h("i",{c:"ntdot",style:"display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin:0 0 2px 7px;vertical-align:middle;box-shadow:0 0 6px var(--ac)"}):null)),inn=h("div",{c:"mopsi"});ops.append(h("div",{c:"mopsl"},inn));
   ntCatBoxes(inn,mainOps.list,()=>render(true),true);
   if(!inn.children.length)inn.append(h("p",{c:"sm mt",t:mainOps.list===null?"불러오는 중…":"아직 올라온 글이 없습니다."}));
   inn.addEventListener("scroll",()=>{MOPS_Y=inn.scrollTop});setTimeout(()=>{inn.scrollTop=MOPS_Y},0);
   v.append(h("div",{c:"maing wide"},h("div",{c:"mcol"},ops,npCard()),hc));return}
- const ops=h("div",{c:"card mainops"},h("div",{c:"row sb",style:"align-items:center"},h("h3",{style:"margin:0",t:"운영자 게시판"}),btn("전체 보기",()=>openBoard("ops"),"sm")));
+ const ops=h("div",{c:"card mainops"},h("div",{c:"row sb",style:"align-items:center"},h("h3",{style:"margin:0"},"운영자 게시판",ntUnread()?h("i",{c:"ntdot",style:"display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin:0 0 2px 7px;vertical-align:middle;box-shadow:0 0 6px var(--ac)"}):null),btn("전체 보기",()=>openBoard("ops"),"sm")));
  /* 공지는 가장 최근 것 하나만 · 목록은 [전체 보기] */
  const NT=allNT().filter(n=>!n.top||Date.now()>=n.top).sort((a,b)=>b.t-a.t),n=NT[0],F=(mainOps.list||[])[0];
- if(n){const on=!!ntOpen[n.id];ops.append(h("div",{c:"bdp ntc mops"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen[n.id]=!on;render(true)}},h("span",{c:"xs"},h("b",{c:"ntk",t:"공지"}),h("span",{c:"mt",t:" "+bdT(n.t)})),h("b",{c:"ntt",t:n.title}),h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?nbBody(n):null))}
- else if(F){const k="f"+F.id,on=!!ntOpen[k];ops.append(h("div",{c:"bdp mops"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen[k]=!on;render(true)}},h("span",{c:"xs"},h("b",{c:"fbkk "+F.kind,t:F.kind==="bug"?"버그 제보":"건의 · 문의"}),h("span",{c:"mt",t:" "+bdT(F.rt||F.t)})),h("b",{c:"ntt",t:String(F.text||"").slice(0,60)}),h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?h("div",{},h("div",{c:"fbkt",t:F.text}),h("div",{c:"fbkr"},h("small",{t:"운영자 답변"}),h("div",{t:F.reply||""}))):null))}
+ if(n){const on=!!ntOpen[n.id];ops.append(h("div",{c:"bdp ntc mops"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen[n.id]=!on;ntMarkSeen();render(true)}},h("span",{c:"xs"},h("b",{c:"ntk",t:"공지"}),h("span",{c:"mt",t:" "+bdT(n.t)})),h("b",{c:"ntt",t:n.title}),h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?nbBody(n):null))}
+ else if(F){const k="f"+F.id,on=!!ntOpen[k];ops.append(h("div",{c:"bdp mops"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen[k]=!on;ntMarkSeen();render(true)}},h("span",{c:"xs"},h("b",{c:"fbkk "+F.kind,t:F.kind==="bug"?"버그 제보":"건의 · 문의"}),h("span",{c:"mt",t:" "+bdT(F.rt||F.t)})),h("b",{c:"ntt",t:String(F.text||"").slice(0,60)}),h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?h("div",{},h("div",{c:"fbkt",t:F.text}),h("div",{c:"fbkr"},h("small",{t:"운영자 답변"}),h("div",{t:F.reply||""}))):null))}
  else ops.append(h("p",{c:"sm mt",t:mainOps.list===null?"불러오는 중…":"아직 올라온 글이 없습니다."}));
  const g=h("div",{c:"maing wide"},ops,npCard(),hc);v.append(g)}
 /* ===== 캐릭터 생성 ===== */
@@ -4119,6 +4120,11 @@ const NOTICES=[{id:"attr1",title:"<속성 안내>",t:Date.UTC(2026,11,2,14,12),t
 let ntOpen={};
 /* 2026-12-03 운영자가 쓰는 공지 (notice 컬렉션) · 기본 공지 삭제는 {hid:"공지 id"} 문서로 숨김 */
 let NTDB=[],ntSub=null,ntArm=null;
+/* 2026-12-07 새 공지 알림: 마지막으로 운영게시판 · 공지를 본 시각보다 새 공지가 있으면 메뉴에 불 (처음 접속한 기기는 지금부터) */
+const ntSeenK=()=>"af_ntseen_"+uid;
+function ntSeen(){try{const v=localStorage.getItem(ntSeenK());if(v==null){const t=Date.now();localStorage.setItem(ntSeenK(),String(t));return t}return +v||0}catch(e){return Date.now()}}
+function ntUnread(){if(!me||!uid)return 0;try{ntWatch()}catch(e){}const s=ntSeen(),now=Date.now();return NTDB.filter(x=>!x.hid&&x.title&&x.by!==uid&&(x.t||0)>s&&(!x.top||now>=x.top)).length}
+function ntMarkSeen(){if(!ntUnread())return;try{localStorage.setItem(ntSeenK(),String(Date.now()))}catch(e){}try{navGMark()}catch(e){}}
 function ntWatch(){if(ntSub||!db||!uid)return;ntSub=db.collection("notice").onSnapshot(q=>{NTDB=q.docs.map(d=>Object.assign({id:d.id},d.data()));try{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;if(bd&&bd.ph)return;render(true)}catch(e){}},()=>{ntSub=null})}
 /* 2026-12-06 공지 카테고리: 업데이트 · 세계관 · 버그 및 건의 제보 (기본 공지는 notice/cat_<id> 문서로 바꿈) */
 const NT_CAT=[["upd","업데이트"],["lore","세계관"],["fb","버그 및 건의 제보"]],NT_DEF={attr1:"lore",bg1:"lore",bg2:"lore",cr1:"upd"};
@@ -4128,8 +4134,8 @@ async function ntSetCat(n,c){if(n.db)await db.doc("notice/"+n.id).update({cat:c}
 /* 게시판 카테고리 상자: 누르면 펼쳐서 목록 · 버그 및 건의 제보에는 운영자가 답한 건의 · 버그 글도 함께 */
 function ntCatBoxes(box,FL,re,full){const NL=allNT().filter(n=>!n.top||Date.now()>=n.top).sort((a,b)=>b.t-a.t);
  NT_CAT.forEach(([ck,cn])=>{const L=NL.filter(n=>n.cat===ck),F=ck==="fb"?FL:null,cnt=L.length+(F&&F.length?F.length:0),o=!!ntOpen["c_"+ck];
-  const sec=h("div",{c:(full?"bdp mops":"card bdp")+" fbsec ntcat"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen["c_"+ck]=!o;re()}},h("b",{c:"ntt",t:cn+(cnt?" ("+cnt+")":"")}),h("span",{c:"xs mt",t:o?"접기 ▲":"펼치기 ▼"})));box.append(sec);if(!o)return;
-  L.forEach(n=>{const on=full||!!ntOpen[n.id];sec.append(h("div",{c:"bdp fbit ntc"},h(full?"div":"button",{type:"button",c:"ntb",onclick:full?null:()=>{ntOpen[n.id]=!on;re()}},h("span",{c:"xs"},h("b",{c:"ntk",t:"공지"}),h("span",{c:"mt",t:" "+bdT(n.t)})),h("b",{c:"ntt",t:n.title}),full?null:h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?nbBody(n):null))});
+  const sec=h("div",{c:(full?"bdp mops":"card bdp")+" fbsec ntcat"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen["c_"+ck]=!o;ntMarkSeen();re()}},h("b",{c:"ntt",t:cn+(cnt?" ("+cnt+")":"")}),h("span",{c:"xs mt",t:o?"접기 ▲":"펼치기 ▼"})));box.append(sec);if(!o)return;
+  L.forEach(n=>{const on=full||!!ntOpen[n.id];sec.append(h("div",{c:"bdp fbit ntc"},h(full?"div":"button",{type:"button",c:"ntb",onclick:full?null:()=>{ntOpen[n.id]=!on;ntMarkSeen();re()}},h("span",{c:"xs"},h("b",{c:"ntk",t:"공지"}),h("span",{c:"mt",t:" "+bdT(n.t)})),h("b",{c:"ntt",t:n.title}),full?null:h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?nbBody(n):null))});
   if(ck==="fb"){if(F===null)sec.append(h("p",{c:"sm mt",t:"불러오는 중…"}));else(F||[]).forEach(x=>sec.append(h("div",{c:"bdp fbit"},h("div",{c:"row sb"},h("span",{c:"xs"},h("b",{c:"fbkk "+x.kind,t:x.kind==="bug"?"버그 제보":"건의 · 문의"}),h("span",{c:"mt",t:" "+bdT(x.rt||x.t)})),h("span",{c:"xs "+(x.st==="done"?"ok":"mt"),t:x.st==="done"?"처리 완료":"답변 완료"})),h("div",{c:"fbkt",t:x.text}),h("div",{c:"fbkr"},h("small",{t:"운영자 답변"}),h("div",{t:x.reply||""})))))}
   if(!cnt&&!(ck==="fb"&&F===null))sec.append(h("p",{c:"sm mt",t:"아직 올라온 글이 없습니다."}))})}
 /* 공지 본문: 블로그처럼 글 · 사진을 차례로 (bl: [{t:"글"} | {i:"사진 id"}]) · 사진은 ntimg 컬렉션 */
@@ -4177,7 +4183,7 @@ function readImgBig(f){const draw=(src,W,H)=>{let M=1080,u="";for(let t=0;t<4;t+
  return new Promise((res,rej)=>{const viaBitmap=()=>{if(!window.createImageBitmap)return rej(new Error("decode"));createImageBitmap(f).then(b=>{try{res(draw(b,b.width,b.height))}catch(e){rej(e)}}).catch(rej)};
   const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{try{res(draw(im,im.naturalWidth||im.width,im.naturalHeight||im.height))}catch(e){rej(e)}};im.onerror=viaBitmap;im.src=fr.result};fr.onerror=viaBitmap;fr.readAsDataURL(f)})}
 const mineOr=x=>!!(x&&x.by===uid);
-function rBoard(v){if(!bd.ph)v.className="";const ops=!bd.ph&&boardV==="ops";
+function rBoard(v){if(!bd.ph)v.className="";const ops=!bd.ph&&boardV==="ops";if(ops)setTimeout(ntMarkSeen,0);
  if(bd.ph&&bd.form){v.append(...bd.form);return}
  v.append(h("div",{c:"row",style:"margin-bottom:8px;gap:8px;align-items:center"},btn(bd.post?"목록":"닫기",()=>{if(bd.post){bd.post=null;bd.cm=null;bdRe();return}if(bd.ph)return phBack();boardV=null;bdRe()},"sm"),bd.ph?null:h("b",{t:ops?"운영게시판":"헌터 온라인"}),h("span",{c:"grow"}),
   !ops&&!bd.post?btn("글쓰기",()=>hoForm(null),"pri sm"):null,btn("새로고침",()=>{bd.post?bdOpen(bd.post):bdLoad()},"sm")));
