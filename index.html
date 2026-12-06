@@ -811,8 +811,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="8.7";
-const BUILD="20261206220542";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="8.9";
+const BUILD="20261206222440";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -2109,18 +2109,9 @@ function facility(sp){
   if(t==="shop")Object.entries(ROD_SHOP).forEach(([id,p])=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:IT[id].d})),h("span",{c:"sm gold",t:p}),btn("구매",()=>buy(id,p),"sm"))));
   if(t==="shop")Object.entries(MARKET).forEach(([id,p])=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:IT[id].d||"제작 재료"})),h("span",{c:"sm gold",t:p}),qtyBuy(id,p))));
   if(t==="shop")box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT.job_reset.n}),h("div",{c:"xs mt",t:IT.job_reset.d+(me.jrBuy?" · 이미 샀습니다":"")})),h("span",{c:"sm gold",t:won(JR_P)}),btn(me.jrBuy?"구매 완료":"구매",()=>wrap(buyJobReset),"sm",{disabled:!!me.jrBuy})));
-  else if(t==="ex"){const L=market.slice();box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"거래 수수료 5%는 판매자에게서 차감됩니다 · 내가 올린 매물도 여기 함께 보입니다 · 판매 등록은 아래에서"}));if(!L.length)box.append(h("p",{c:"sm mt",t:"등록된 매물이 없습니다."}));
-   L.forEach(m=>{if(m.seller===uid){box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:(m.kr?krName(m.kr):m.gear?"["+RAR[m.gear.r].n+"] "+gName(m.gear):(IT[m.item]?IT[m.item].n:m.item))+" · 남은 "+m.qty+"개"}),h("div",{c:"xs gold",t:"내 매물 · 개당 "+won(unitOf(m))+" 환 · 다 팔리면 수령 "+won(Math.floor(unitOf(m)*m.qty*.95))+" 환"})),btn("회수",()=>cancelListing(m),"sm")));return}if(m.kr){box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:krName(m.kr)}),h("div",{c:"xs mt",t:"비즈 "+m.kr.b.length+"개 키링 · 판매자 "+(chars[m.seller]?chars[m.seller].name:"?")})),h("span",{c:"sm gold",t:won(unitOf(m))}),btn("구매",()=>buyListing(m,1),"sm")));return}if(m.gear){box.append(row(h("div",{c:"grow"},h("b",{c:"sm",style:"color:"+RAR[m.gear.r].c,t:rTag(m.gear)+"["+RAR[m.gear.r].n+"] "+gName(m.gear)+" · Lv"+m.gear.lv}),h("div",{c:"xs mt",t:(gDesc(m.gear)||"옵션 없음")+" · 판매자 "+(chars[m.seller]?chars[m.seller].name:"?")})),h("span",{c:"sm gold",t:won(unitOf(m))}),btn("구매",()=>buyListing(m,1),"sm")));return}const u=unitOf(m),n=h("input",{type:"number",min:1,max:m.qty,value:1,inputmode:"numeric",style:"width:56px;padding:5px 6px",oninput:()=>{tot.textContent="총 "+won(u*Math.max(1,Math.min(m.qty,Math.floor(+n.value)||1)))+" 환"}}),tot=h("div",{c:"xs gold",t:"총 "+won(u)+" 환"});
-    box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:(IT[m.item]?IT[m.item].n:m.item)+" · 남은 "+m.qty+"개"}),h("div",{c:"xs mt",t:"개당 "+won(u)+" 환 · 판매자 "+(chars[m.seller]?chars[m.seller].name:"?")}),tot),n,btn("구매",()=>buyListing(m,+n.value),"sm")))})}
+  else if(t==="ex")mktEx(box,row);
   else if(t==="dlv")marketDlv(box,row);
-  if(t==="ex"){box.append(h("div",{c:"sm",style:"margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--ln);color:var(--ac2);font-weight:700",t:"판매 등록"}));const own=Object.entries(me.inv).filter(([k,n])=>n>0&&IT[k]&&!IT[k].bound&&!IT[k].noex);
-   if(own.length){const sel=h("select",{},own.map(([k,n])=>h("option",{value:k,t:IT[k].n+" (보유 "+n+")"}))),q=h("input",{type:"number",min:1,value:1,placeholder:"수량"}),pr=h("input",{type:"number",min:1,placeholder:"1개당 가격 (환)"}),pv=h("div",{c:"xs mt",style:"margin:-2px 0 6px",t:"1개당 가격을 정하면, 사는 사람이 원하는 개수만큼 사 갑니다."});
-    const upv=()=>{const a=Math.floor(+q.value)||0,b=Math.floor(+pr.value)||0;pv.textContent=a>0&&b>0?"전부 팔리면 총 "+won(a*b)+" 환 · 수수료 5% 빼고 "+won(Math.floor(a*b*.95))+" 환 수령":"1개당 가격을 정하면, 사는 사람이 원하는 개수만큼 사 가요."};q.oninput=upv;pr.oninput=upv;
-    box.append(h("div",{c:"xs mt",style:"margin-bottom:4px",t:"소지품"}),sel,h("div",{c:"row",style:"margin:6px 0"},q,pr),pv,btn("등록",()=>listItem(sel.value,+q.value,+pr.value),"pri full"))}
-   else box.append(h("p",{c:"sm mt",t:"판매할 소지품이 없습니다."}));
-   const GL=(me.gear||[]).filter(q=>!(IT[q.id]&&IT[q.id].ring));if(GL.length){const gs=h("select",{},GL.map(q=>h("option",{value:q.gid,t:"["+RAR[q.r].n+"] "+gName(q)+" Lv"+q.lv}))),gp=h("input",{type:"number",min:1,placeholder:"가격 (환)"});
-    box.append(h("div",{c:"sm",style:"margin:12px 0 4px",t:"장비 판매 등록 (만든 장비도 팔 수 있습니다)"}),gs,h("div",{c:"row",style:"margin:6px 0"},gp,btn("등록",()=>listGear(gs.value,+gp.value),"pri")))}
-}}
+}
  else if(sp==="tavern")tavernFac(box,subs,row,wal);
  else if(sp==="quar"){const c=cur(me);box.append(pbar(c.con,100,"con","오염도 "+c.con.toFixed(1)+"%"),
   h("p",{c:"sm mt",t:(me.quar?"치료 중 · 완치까지 약 "+fmt(Math.ceil(c.con/(100/1800)))+" (100% 기준 30분)":"입원하면 오염도가 빠르게 내려갑니다. 100%에서 완치까지 30분, 언제든 퇴원할 수 있습니다.")+(quarNeed()?" · 결핵 · 광란 · 저체온증 · 열사병은 오염도와 상관없이 입원해 치료할 수 있습니다 (상단 상태창에서 누적 시간 확인).":"")}),
@@ -2192,16 +2183,79 @@ async function listItem(id,q,price){if(rmpBlock()||hospBlock())return;if(IT[id]&
  const inv={...me.inv};inv[id]-=q;await upd({inv});await db.collection("market").add({t:Date.now(),seller:uid,item:id,qty:q,unit:price});toast("거래소에 등록했습니다 · 개당 "+won(price)+" 환")}
 async function buyListing(m,n){if(rmpBlock()||hospBlock())return;n=Math.floor(n)||0;if(n<1)return toast("구매 개수를 입력하세요");
  const ref=db.doc("market/"+m.id),s=await ref.get();if(!s.exists)return toast("이미 판매된 매물입니다");const d=s.data();
- if(n>d.qty)return toast("남은 수량: "+d.qty+"개");const u=unitOf(d),cost=u*n;
+ if(d.seller!==uid&&mktLeft(d)<=0)return toast("판매 기간이 끝난 매물입니다");if(n>d.qty)return toast("남은 수량: "+d.qty+"개");const u=unitOf(d),cost=u*n;
  if(me.tan<cost)return toast("환이 부족합니다 ("+won(cost)+" 환 필요)");
  if(d.seller===uid)return toast("내가 올린 매물");
  if(d.kr){const po={t:Date.now(),to:d.seller,from:uid,amt:Math.floor(cost*.95),k:"sale",memo:krName(d.kr)+" 판매 (수수료 5%)"};if(d.kr.own===uid)po.rep5=true;await mkBuy(ref,m.id,d,1,po);const rr=krRecvP(d.kr);await upd({...rr.p,tan:me.tan-cost});return toast(rr.msg+" (-"+won(cost)+" 환)")}
  const inv={...me.inv};if(d.gear){n=1;if((me.gear||[]).length>=MAXGEAR)return toast("장비 칸이 가득 찼습니다")}else if(addInv(inv,d.item,n)<n)return toast("가방 공간이 부족합니다");
  await mkBuy(ref,m.id,d,n,{t:Date.now(),to:d.seller,from:uid,amt:Math.floor(cost*.95),k:"sale",memo:IT[d.item].n+" ×"+n+" 판매 (개당 "+won(u)+" · 수수료 5%)"});
- await upd(d.gear?{gear:(me.gear||[]).concat([d.gear]),tan:me.tan-cost}:{inv,tan:me.tan-cost});toast(IT[d.item].n+" ×"+n+" 구매 완료 (-"+won(cost)+" 환)")}
+ await upd(Object.assign(d.gear?{gear:(me.gear||[]).concat([d.gear]),tan:me.tan-cost}:{inv,tan:me.tan-cost},{mbuy:mktLogP(mktKey(d),u,n)}));toast(IT[d.item].n+" ×"+n+" 구매 완료 (-"+won(cost)+" 환)")}
 /* 매물 수량 줄이기(또는 지우기) + 판매자 대금 우편: 한 묶음으로 저장 · 우편 이름은 「ms_매물_남은수량」 */
 async function mkBuy(ref,mid,d,n,po){const left=Math.max(0,d.qty-n),b=db.batch();if(left<=0)b.delete(ref);else b.update(ref,{qty:left,unit:unitOf(d)});b.set(db.doc("payouts/ms_"+mid+"_"+left),po);await b.commit()}
 async function cancelListing(m){const ref=db.doc("market/"+m.id),s=await ref.get();if(!s.exists)return toast("이미 판매되었습니다");const d=s.data();if(d.kr){await ref.delete();await upd({fkr:(me.fkr||[]).concat([d.kr])});return toast("키링을 회수했습니다.")}if(d.gear){if((me.gear||[]).length>=MAXGEAR)return toast("장비 칸이 가득 찼습니다");await ref.delete();await upd({gear:(me.gear||[]).concat([d.gear])});return toast("장비를 회수했습니다")}const inv={...me.inv};if(addInv(inv,d.item,d.qty)<d.qty)return toast("가방 공간이 부족합니다");await ref.delete();await upd({inv});toast("판매를 취소했습니다")}
+/* 2026-12-06 거래소 정리: 사기 · 팔기 · 내 매물 · 등급별 이름 색 · 최근 시세 · 48시간 지나면 우편으로 돌아옴 */
+const MKT_LIFE=48*36e5,MKT_PW=7*864e5,MKT_LOG=30;
+const mktKey=m=>m.kr?null:m.gear?"g:"+m.gear.id+":"+(m.gear.r||0):m.item;
+const mktLeft=m=>MKT_LIFE-(Date.now()-(m.t||0));
+const mktLive=()=>market.filter(m=>mktLeft(m)>0);
+const mktName=m=>m.kr?krName(m.kr):m.gear?"["+RAR[m.gear.r||0].n+"] "+gName(m.gear)+" · Lv"+m.gear.lv:(IT[m.item]?IT[m.item].n:m.item);
+const mktCol=m=>{const r=m.kr?0:m.gear?(m.gear.r||0):rarOf(m.item);return r>0&&RAR[r]?RAR[r].c:null};
+const mktCat=m=>m.kr?"etc":m.gear?"gear":invCat(m.item);
+const mktLeftT=m=>{const ms=Math.max(0,mktLeft(m)),hh=Math.floor(ms/36e5);return hh>=1?hh+"시간 남음":Math.max(1,Math.ceil(ms/6e4))+"분 남음"};
+/* 시세: 헌터들이 거래소에서 산 기록(최근 7일 · 사는 사람 기록에 남김) */
+function mktLogP(key,u,n){if(!key)return null;const now=Date.now(),L=(me.mbuy||[]).filter(x=>x&&now-x.t<14*864e5);L.push({i:key,u,n,t:now});return L.slice(-MKT_LOG)}
+function mktPrice(key){if(!key)return null;const now=Date.now(),seen=new Set(),E=[];
+ Object.keys(chars).forEach(id=>{const c=id===uid?me:chars[id];if(!c||seen.has(id))return;seen.add(id);(c.mbuy||[]).forEach(x=>{if(x&&x.i===key&&now-x.t<MKT_PW&&x.u>0)E.push(x)})});
+ let lo=null;mktLive().forEach(m=>{if(m.seller!==uid&&mktKey(m)===key){const u=unitOf(m);if(lo==null||u<lo)lo=u}});
+ if(!E.length)return{n:0,lo};let q=0,sum=0,mn=Infinity,mx=0;E.forEach(x=>{const k=x.n||1;q+=k;sum+=x.u*k;mn=Math.min(mn,x.u);mx=Math.max(mx,x.u)});
+ return{n:E.length,avg:Math.round(sum/q),mn,mx,last:E.sort((a,b)=>b.t-a.t)[0].u,lo}}
+const mktPriceT=(key,short)=>{const P=mktPrice(key);if(!P)return"";const a=P.n?(short?"시세 "+won(P.avg)+"환":"최근 7일 평균 "+won(P.avg)+"환 · 최저 "+won(P.mn)+" ~ 최고 "+won(P.mx)+" · 거래 "+P.n+"건 · 마지막 "+won(P.last)+"환"):(short?"":"최근 7일 거래 기록 없음");
+ const b=P.lo!=null&&!short?" · 지금 올라온 최저가 "+won(P.lo)+"환":"";return a+b}
+/* 48시간 지난 내 매물: 우편함으로 돌려받기 (매물 지우기 + 나에게 우편을 한 묶음으로) */
+let mktExpT=Date.now()-5.5e5,mktExpBusy=false;
+async function mktExpTick(){if(!me||mktExpBusy||Date.now()-mktExpT<6e5)return;mktExpT=Date.now();mktExpBusy=true;
+ try{let L=[];try{const q=await db.collection("market").where("seller","==",uid).get();L=q.docs.map(d=>Object.assign({id:d.id},d.data())).filter(m=>mktLeft(m)<=0)}catch(e){L=market.filter(m=>m.seller===uid&&mktLeft(m)<=0)}
+  for(const m of L){const ref=db.doc("market/"+m.id),s=await ref.get();if(!s.exists)continue;const d=s.data();if(d.seller!==uid||mktLeft(d)>0)continue;
+   const po=d.kr?{k:"kr",kr:d.kr}:d.gear?{k:"gear",gear:d.gear}:{k:"item",item:d.item,qty:d.qty};
+   const b=db.batch();b.delete(ref);b.set(db.collection("payouts").doc(),Object.assign({t:Date.now(),to:uid,from:uid,amt:0,memo:"거래소 · 48시간 동안 팔리지 않아 돌아옴"},po));await b.commit();
+   toast("거래소 매물 「"+mktName(d)+(d.qty>1?" ×"+d.qty:"")+"」이(가) 팔리지 않아 우편함으로 돌아왔습니다")}}
+ catch(e){}finally{mktExpBusy=false}}
+let mktV="buy",mktQ="",mktC="all";
+function mktEx(box,row){const live=mktLive(),mine=market.filter(m=>m.seller===uid);
+ box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"수수료 5%는 판매자에게서 차감됩니다 · 올린 지 48시간 안에 팔리지 않으면 우편함으로 돌아옵니다"}));
+ const sg=h("div",{c:"seg",style:"margin:0 0 8px"});[["buy","사기 "+live.filter(m=>m.seller!==uid).length],["sell","팔기"+(mine.length?" · 올린 매물 "+mine.length:"")]].forEach(([k,n])=>sg.append(h("button",{c:mktV===k?"on":"",t:n,onclick:()=>{mktV=k;render(true)}})));box.append(sg);
+ const nameB=(m,extra)=>{const c=mktCol(m);return h("b",{c:"sm",style:c?"color:"+c:"",t:(m.gear?rTag(m.gear):"")+mktName(m)+(extra||"")})};
+ if(mktV==="mine")mktV="sell";
+ const mineL=()=>{box.append(h("div",{c:"sm",style:"margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--ln);color:var(--ac2);font-weight:700",t:"올린 매물 ("+mine.length+")"}));if(!mine.length)box.append(h("p",{c:"sm mt",t:"올린 매물이 없습니다."}));
+  mine.slice().sort((a,b)=>a.t-b.t).forEach(m=>{const u=unitOf(m),ex=mktLeft(m)<=0;box.append(row(h("div",{c:"grow"},nameB(m,m.qty>1?" · 남은 "+m.qty+"개":""),h("div",{c:"xs mt",t:"개당 "+won(u)+"환 · 다 팔리면 "+won(Math.floor(u*m.qty*.95))+"환 수령 · "+(ex?"기간 끝 · 곧 우편함으로 돌아옵니다":mktLeftT(m))}),mktKey(m)?h("div",{c:"xs mt",t:mktPriceT(mktKey(m),true)}):null),btn("회수",()=>cancelListing(m),"sm")))})};
+ if(mktV==="buy"){const L=live.filter(m=>m.seller!==uid);
+  const q=h("input",{type:"search",placeholder:"아이템 이름 검색",value:mktQ,style:"width:100%;margin:0 0 6px"}),cs=h("div",{c:"seg",style:"margin:0 0 8px;flex-wrap:wrap"}),list=h("div",{});
+  [["all","전체"],["gear","장비"],["mat","재료"],["mm","의태종"],["med","소모품"],["food","음식"],["etc","기타"]].forEach(([k,n])=>cs.append(h("button",{c:mktC===k?"on":"",t:n,onclick:()=>{mktC=k;render(true)}})));
+  box.append(q,cs,list);
+  const S=L.filter(m=>mktC==="all"||mktCat(m)===mktC).sort((a,b)=>mktName(a).localeCompare(mktName(b),"ko")||unitOf(a)-unitOf(b));
+  if(!S.length)list.append(h("p",{c:"sm mt",t:L.length?"이 분류에 올라온 매물이 없습니다.":"등록된 매물이 없습니다."}));
+  const rows=[];S.forEach(m=>{const u=unitOf(m),sn=chars[m.seller]?chars[m.seller].name:"?",pt=mktKey(m)?mktPriceT(mktKey(m),true):"",info=h("div",{c:"xs mt",t:(m.gear?(gDesc(m.gear)||"옵션 없음")+" · ":m.kr?"비즈 "+m.kr.b.length+"개 키링 · ":"")+"판매자 "+sn+" · "+mktLeftT(m)}),pr=h("div",{c:"xs gold",t:"개당 "+won(u)+"환"+(pt?" · "+pt:"")});
+   let r;if(m.gear||m.kr||m.qty<=1)r=row(h("div",{c:"grow"},nameB(m),info,pr),btn("구매",()=>buyListing(m,1),"sm"));
+   else{const tot=h("div",{c:"xs gold",t:"총 "+won(u)+"환"}),n=h("input",{type:"number",min:1,max:m.qty,value:1,inputmode:"numeric",style:"width:56px;padding:5px 6px",oninput:()=>{tot.textContent="총 "+won(u*Math.max(1,Math.min(m.qty,Math.floor(+n.value)||1)))+"환"}});
+    r=row(h("div",{c:"grow"},nameB(m," · 남은 "+m.qty+"개"),info,pr,tot),n,btn("구매",()=>buyListing(m,+n.value),"sm"))}
+   r.dataset.k=mktName(m).toLowerCase();rows.push(r);list.append(r)});
+  const flt=()=>{mktQ=q.value;const v=mktQ.trim().toLowerCase();rows.forEach(r=>r.style.display=!v||r.dataset.k.includes(v)?"":"none")};q.oninput=flt;if(mktQ)flt();return}
+ /* 팔기 */
+ const own=Object.entries(me.inv).filter(([k,n])=>n>0&&IT[k]&&!IT[k].bound&&!IT[k].noex).sort((a,b)=>rarOf(b[0])-rarOf(a[0])||IT[a[0]].n.localeCompare(IT[b[0]].n,"ko"));
+ box.append(h("div",{c:"sm",style:"margin:2px 0 6px;color:var(--ac2);font-weight:700",t:"소지품 판매 등록"}));
+ if(own.length){const sel=h("select",{},own.map(([k,n])=>{const r=rarOf(k);return h("option",{value:k,style:r>0?"color:"+RAR[r].c:"",t:(r>0?"["+RAR[r].n+"] ":"")+IT[k].n+" (보유 "+n+")"})})),q=h("input",{type:"number",min:1,value:1,placeholder:"수량"}),pr=h("input",{type:"number",min:1,placeholder:"1개당 가격 (환)"}),
+   ref=h("div",{c:"xs",style:"margin:6px 0;padding:7px 9px;border:1px solid var(--ln);border-radius:8px"}),pv=h("div",{c:"xs mt",style:"margin:-2px 0 6px"});
+  const upv=()=>{const a=Math.floor(+q.value)||0,b=Math.floor(+pr.value)||0;pv.textContent=a>0&&b>0?"전부 팔리면 총 "+won(a*b)+"환 · 수수료 5% 빼고 "+won(Math.floor(a*b*.95))+"환 수령":"1개당 가격을 정하면, 사는 사람이 원하는 개수만큼 사 갑니다."};
+  const uref=()=>{const k=sel.value,P=mktPrice(k);ref.textContent="";ref.append(h("div",{c:"gold",style:"font-weight:700;margin-bottom:2px",t:"시세 참고"}),h("div",{c:"mt",t:mktPriceT(k)}));
+   const v=P&&P.n?P.avg:P&&P.lo!=null?P.lo:null;if(v)ref.append(btn("이 가격으로 ("+won(v)+"환)",()=>{pr.value=v;upv()},"sm",{style:"margin-top:6px"}));q.max=me.inv[k]||1};
+  q.oninput=upv;pr.oninput=upv;sel.onchange=uref;uref();upv();
+  box.append(sel,ref,h("div",{c:"row",style:"margin:6px 0"},q,pr),pv,btn("등록",()=>listItem(sel.value,+q.value,+pr.value),"pri full"))}
+ else box.append(h("p",{c:"sm mt",t:"판매할 소지품이 없습니다."}));
+ const GL=(me.gear||[]).filter(q=>!(IT[q.id]&&(IT[q.id].ring||IT[q.id].bound))).sort((a,b)=>(b.r||0)-(a.r||0));
+ if(GL.length){const gs=h("select",{},GL.map(q=>h("option",{value:q.gid,style:(q.r||0)>0?"color:"+RAR[q.r].c:"",t:"["+RAR[q.r||0].n+"] "+gName(q)+" Lv"+q.lv}))),gp=h("input",{type:"number",min:1,placeholder:"가격 (환)"}),gref=h("div",{c:"xs",style:"margin:6px 0;padding:7px 9px;border:1px solid var(--ln);border-radius:8px"});
+  const gu=()=>{const g=GL.find(x=>x.gid===gs.value);if(!g)return;const k="g:"+g.id+":"+(g.r||0),P=mktPrice(k);gref.textContent="";gref.append(h("div",{c:"gold",style:"font-weight:700;margin-bottom:2px",t:"시세 참고 (같은 장비 · 같은 등급)"}),h("div",{c:"mt",t:mktPriceT(k)}));const v=P&&P.n?P.avg:P&&P.lo!=null?P.lo:null;if(v)gref.append(btn("이 가격으로 ("+won(v)+"환)",()=>{gp.value=v},"sm",{style:"margin-top:6px"}))};
+  gs.onchange=gu;gu();box.append(h("div",{c:"sm",style:"margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--ln);color:var(--ac2);font-weight:700",t:"장비 판매 등록 (만든 장비도 팔 수 있습니다)"}),gs,gref,h("div",{c:"row",style:"margin:6px 0"},gp,btn("등록",()=>listGear(gs.value,+gp.value),"pri")))}
+ mineL()}
 
 
 /* ===== 게이트 · 협회 공지 · 주점 · 납품 · 자동전투 ===== */
@@ -3557,7 +3611,7 @@ function gStoCard(v,g){const S=g.sto||{},used=kinds(S),here=atBase();
  const c=h("div",{c:"card"},h("div",{c:"row sb",style:"align-items:center"},h("h3",{t:"길드 창고"}),h("span",{c:"sm "+(used>=GSTO?"bad":"mt"),t:used+" / "+GSTO+" 칸"})));
  c.append(h("div",{c:"gvault"},h("span",{c:"sm",t:"길드 금고 · 기부한 환"}),h("b",{t:won(g.tan||0)+"환"})));
  if(!gstoOpen){c.append(btn("길드 창고 열기",()=>{gstoOpen=true;render(true)},"full",{style:"margin-top:2px"}));v.append(c);return}
- const grid=(o,put)=>{const ks=Object.keys(o).filter(k=>o[k]>0&&IT[k]).sort((a,b)=>IT[a].n.localeCompare(IT[b].n));return slotGrid(ks.map(k=>({t:IT[k].n,n:o[k],col:IT[k].rar>0?RAR[IT[k].rar].c:null,on:()=>here?(put?wrap(()=>gStoMove(k,o[k],true)):gStoPop(k)):toast("길드 창고는 중앙 거점에서만 사용 가능")})),put?cap()-invN(me.inv):ks.length?0:10)};
+ const grid=(o,put)=>{const ks=Object.keys(o).filter(k=>o[k]>0&&IT[k]).sort((a,b)=>IT[a].n.localeCompare(IT[b].n));return slotGrid(ks.map(k=>({t:IT[k].n,n:o[k],col:IT[k].rar>0?RAR[IT[k].rar].c:null,on:()=>here?(put?itemPop(k):gStoPop(k)):toast("길드 창고는 중앙 거점에서만 사용 가능")})),put?cap()-invN(me.inv):ks.length?0:10)};
  c.append(h("p",{c:"xs "+(here?"mt":"bad"),style:"margin:2px 0 6px",t:here?"길드원 누구나 넣고 꺼낼 수 있습니다 · 창고 물건을 누르면 꺼냅니다":"중앙 거점에서만 넣고 꺼낼 수 있습니다. 지금은 볼 수만 있습니다."}),grid(S,false),
   h("div",{c:"row sb",style:"margin:10px 0 4px"},h("b",{c:"sm",t:"내 가방 · 누르면 전부 넣기"}),btn("닫기",()=>{gstoOpen=false;render(true)},"sm")),grid(me.inv,true));
  {const GG=g.gear||[];c.append(h("div",{c:"row sb",style:"margin:14px 0 4px"},h("b",{c:"sm",t:"장비"}),h("span",{c:"sm "+(GG.length>=GSTO_GEAR?"bad":"mt"),t:GG.length+" / "+GSTO_GEAR+" 개"})),h("p",{c:"xs mt",style:"margin:0 0 6px",t:"누르면 가방으로 꺼냅니다 · 넣을 때는 가방의 장비를 누르고 [길드 창고에 넣기] · 귀속 장비는 넣을 수 없습니다"}));
@@ -6162,7 +6216,7 @@ function rStore(v){const S=me.store||{},here=atSto();if(stoOpen&&deskOn()&&tab==
  if(!stoOpen){v.append(h("div",{c:"card"},h("div",{c:"row sb",style:"align-items:center"},h("h3",{t:"보관함"}),h("span",{c:"sm mt",t:kinds(S)+" / "+stoCap()+" 칸"})),btn("물건 넣기",()=>{stoOpen=true;render(true)},"pri full",{style:"margin-top:8px"})));return}
  const cats=[["all","전체"]].concat(INVCAT.map(([k,n])=>[k,INVTAB_N[k]||n]));if(!cats.some(x=>x[0]===stoTab))stoTab="all";if(!cats.some(x=>x[0]===stoTabB))stoTabB="all";
  const tabs=(o,b)=>{const T=b?stoTabB:stoTab,t=h("div",{c:"gtabs inv"});cats.forEach(([ck,cn])=>{const n=Object.keys(o).filter(k=>IT[k]&&(o[k]||0)>0&&(ck==="all"||invCat(k)===ck)).length;t.append(h("button",{c:"gtab"+(T===ck?" on":""),onclick:()=>{if(b)stoTabB=ck;else stoTab=ck;render(true)}},cn,n?h("small",{t:String(n)}):null))});return t};
- const grid=(o,put)=>{const T=put?stoTabB:stoTab,ks=ordKeys(put?"inv":"sto",Object.keys(o).filter(k=>o[k]>0&&IT[k])).filter(k=>T==="all"||invCat(k)===T);return slotGrid(ks.map(k=>({t:IT[k].n,n:o[k],col:IT[k].rar>0?RAR[IT[k].rar].c:null,on:()=>put?(here?wrap(()=>stoMove(k,o[k],true)):toast("보관함은 "+stoWhere()+"에서만 쓸 수 있습니다")):stoPop(k,false)})),T!=="all"?0:put?cap()-invN(me.inv):stoCap()-kinds(S))};
+ const grid=(o,put)=>{const T=put?stoTabB:stoTab,ks=ordKeys(put?"inv":"sto",Object.keys(o).filter(k=>o[k]>0&&IT[k])).filter(k=>T==="all"||invCat(k)===T);return slotGrid(ks.map(k=>({t:IT[k].n,n:o[k],col:IT[k].rar>0?RAR[IT[k].rar].c:null,on:()=>put?itemPop(k):stoPop(k,false)})),T!=="all"?0:put?cap()-invN(me.inv):stoCap()-kinds(S))};
  if(!here)v.append(h("div",{c:"card"},h("p",{c:"sm bad",style:"margin:0",t:"보관함은 "+stoWhere()+"에서만 넣고 꺼낼 수 있습니다. 지금은 볼 수만 있습니다."})));
  const dup=Object.keys(me.inv).filter(k=>(me.inv[k]||0)>0&&(S[k]||0)>0&&IT[k]);
  v.append(h("div",{c:"card stoc wide"},h("div",{c:"row sb",style:"align-items:center"},h("h3",{t:"보관함"}),h("span",{c:"row",style:"gap:8px;align-items:center"},h("span",{c:"sm "+(kinds(S)>=stoCap()?"bad":"mt"),t:kinds(S)+" / "+stoCap()+" 칸"}),btn("정리하기",()=>ordSort("sto",S),"sm"),btn("닫기",()=>{stoOpen=false;render(true)},"sm"))),tabs(S,0),grid(S,false),h("p",{c:"xs mt",style:"margin:8px 0 0",t:(me.stx||0)>=STO_X.length?"보관함은 최대 크기입니다.":"보관함 확장은 목공소에 전화해서 맡깁니다 · ☎ 133"})));
@@ -8868,7 +8922,7 @@ applyBound();
   const td=$("#tdot");if(td&&me.trip){const T=tripNow(me.trip,now),a=mapP(T.from),b=mapP(T.to),f=T.f;td.setAttribute("cx",a.x+(b.x-a.x)*f);td.setAttribute("cy",a.y+(b.y-a.y)*f)}
   try{bossTick()}catch(e){}try{rdWatch()}catch(e){}try{gearMig()}catch(e){}
   if(battle&&battle.st==="on"&&battle.mem&&battle.mem[uid]&&(battle.mon.nextAt<=now||dotDue(battle,now))&&!mt){mt=1;bmut(monTick).finally(()=>mt=0)}
-  if(now-tk5>5000){tk5=now;lazyTick();agTick();autoTick();try{rideTick()}catch(e){}dexSync();quarTick();try{dzTick();ctgTick();fdTick();hqWelTick();gDlvTick()}catch(e){}try{rmpTick()}catch(e){}loanTick();if(calcOnline())phRefresh();updDot();if(phoneOn&&ph.scr==="chat"&&(ph.room==="hq"||ph.room==="tav"))updPhone();
+  if(now-tk5>5000){tk5=now;lazyTick();agTick();autoTick();try{rideTick()}catch(e){}dexSync();quarTick();try{dzTick();ctgTick();fdTick();hqWelTick();gDlvTick();mktExpTick()}catch(e){}try{rmpTick()}catch(e){}loanTick();if(calcOnline())phRefresh();updDot();if(phoneOn&&ph.scr==="chat"&&(ph.room==="hq"||ph.room==="tav"))updPhone();
    const sd=kday(now);for(const d of[sd-1,sd]){const sg=sGate(d);if(gState(sg,now)==="open"){let sw={};try{sw=JSON.parse(localStorage.getItem("af_sw")||"{}")}catch(e){}if(!sw[sg.id]){sw[sg.id]=1;try{localStorage.setItem("af_sw",JSON.stringify(sw))}catch(e){}showSWarn(sg)}}}
    try{partyGateFollow()}catch(e){}
    if(me.sg&&!inB()&&!sgx&&!visitAlive(me.sg)){sgx=1;const was=me.sg;upd({sg:null,gx:null}).then(()=>{if(was==="sv")return toast("생존자가 떠나 원래 자리로 돌아왔습니다");const g=gateById(was),st=g?gState(g):"gone",why=st==="clear"?"제압도 100%로 게이트가 닫혔습니다":st==="stop"?"폭주가 제압되어 게이트가 닫혔습니다":g&&g.ov?"폭주가 잦아들어 게이트가 닫혔습니다 (폭주하고 "+OVF_LIFE/6e4+"분 뒤)":"제한 시간이 지나 게이트가 닫혔습니다";try{localStorage.setItem("af_sgout",JSON.stringify({t:Date.now(),id:was,st}))}catch(e){}openPop(h("div",{c:"h0",t:g?gLabel(g):"게이트"}),h("p",{c:"sm",t:why}),h("p",{c:"xs mt",t:"원래 자리로 돌아왔습니다 · "+kfmt(Date.now())}),btn("확인",closePop,"pri full",{style:"margin-top:8px"}))}).finally(()=>sgx=0)}
