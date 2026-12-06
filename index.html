@@ -811,8 +811,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="8.9";
-const BUILD="20261206222440";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="9.0";
+const BUILD="20261206222749";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -5261,11 +5261,10 @@ function rMail(v){const L=mails(),c=h("div",{c:"card",id:"mailbox"},h("div",{c:"
  if(!L.length)c.append(h("p",{c:"sm mt",t:"도착한 우편이 없습니다. 게이트를 제압하면 보상이 우편으로 옵니다."}));
  L.forEach(p=>c.append(h("div",{c:"mail"},svgI("M3 6h18v12H3zM3 7l9 6 9-6","mico"),h("div",{c:"grow"},h("b",{c:"sm",t:p.memo||"협회 우편"}),p.body?h("p",{c:"xs",style:"margin:4px 0 2px;line-height:1.55",t:p.body}):null,h("div",{c:"xs mt",t:(p.k==="kr"||p.k==="phfw"||(p.k==="phret"&&p.memo==="맡아 둔 핸드폰")?((chars[p.from]||{}).name||"헌터")+" 헌터":"협회")+" · "+kfmt(p.t)}),h("div",{c:"xs gold",t:p.k==="kr"?"키링 1개":p.k==="phret"?"내 핸드폰":p.k==="phnew"?"새 핸드폰 (재발급 · 번호 그대로)":p.k==="phfw"?"주운 핸드폰 (주인: "+phOwnN(p.own)+")":p.k==="item"?(IT[p.item]?IT[p.item].n:p.item)+" ×"+(p.qty||1):p.k==="gear"&&p.gear?"장비 「"+gName(p.gear)+"」":won(p.amt)+" 환 (은행으로 입금)"})),btn("받기",()=>claimOne(p),"sm"))));
  v.append(c)}
-/* ===== 2026-12-05 메뉴 [우편]: 우편함(중앙 거점에서만) · 배달(어디서나 가방 → 숙소 · 주택 보관함) ===== */
+/* ===== 2026-12-05 메뉴 [우편]: 우편함(어디서나 받기 · 헌터에게 보내기는 중앙 거점에서만 · 협회는 어디서나) · 배달(어디서나 가방 → 숙소 · 주택 보관함) ===== */
 let mailSub="box";
 function rMailTab(v){const nM=mails().length,tb=h("div",{c:"seg mailtabs",style:"margin:0 0 10px"});[["box","우편함"+(nM?" · "+nM:"")],["dlv","배달"]].forEach(([k,n])=>tb.append(h("button",{c:mailSub===k?"on":"","data-ms":k,type:"button",t:n,onclick:()=>{mailSub=k;render(true)}})));v.append(tb);
  if(mailSub==="dlv")return rDeliver(v);
- if(!atBase()){v.append(h("div",{c:"card",id:"mailbox"},h("h3",{t:"우편함"}),h("p",{c:"sm mt",t:"우편은 중앙 거점에서만 받고 보낼 수 있습니다."}),h("p",{c:"xs mt",t:nM?"도착한 우편 "+nM+"통이 기다리고 있습니다.":"도착한 우편이 없습니다."}),h("p",{c:"xs mt",t:"가방을 비우고 싶다면 [배달]로 숙소 · 주택 보관함에 물건을 보낼 수 있습니다."})));return}
  rMail(v)}
 const dlvOk=k=>IT[k]&&!IT[k].slot&&(me.inv[k]||0)>0;
 /* 2026-12-06 배달료: 아이템 1개당 종류 · 등급별 · 한 번에 최대 2,000환 · 중앙 거점에 있으면 무료 · 지갑 먼저, 모자라면 은행 */
@@ -5935,7 +5934,7 @@ async function saveWill(){const i=$("#pmsg");if(!i)return;if(willToday())return 
 /* ===== 우편 보내기 (협회 납품 · 빚 상환) ===== */
 let mailSend={on:false,to:"hq",what:"",item:"",amt:""};
 const MS_W=[["will","유언장"],["relic","유품"],["debt","빚 상환"]];
-function rMailSend(v){const c=h("div",{c:"card"},h("div",{c:"row sb"},h("h3",{t:"우편 보내기"}),btn("닫기",()=>{mailSend.on=false;render(true)},"sm")));
+function rMailSend(v){const c=h("div",{c:"card"},h("div",{c:"row sb"},h("h3",{t:"우편 보내기"}),btn("닫기",()=>{mailSend.on=false;render(true)},"sm")));if(!atBase())c.append(h("p",{c:"xs mt",style:"margin:-2px 0 6px",t:"지금 있는 곳에서는 협회에만 우편을 보낼 수 있습니다 · 헌터에게 보내는 우편은 중앙 거점에서"}));
  const sel=mailSel();if(mailSend.to!=="hq")return rMailP(v,c,sel);
  c.append(h("div",{c:"xs mt",style:"margin:4px 0 2px",t:"받는 이"}),sel,h("div",{c:"sub3",style:"margin-top:12px",t:"무엇을 보내시겠습니까?"}));
  const L=h("div",{c:"mslist"});MS_W.forEach(([k,n],i)=>L.append(h("button",{c:"msopt"+(mailSend.what===k?" on":""),onclick:()=>{mailSend.what=k;mailSend.item="";render(true)}},h("b",{t:(i+1)+"."}),h("span",{t:n}))));c.append(L);
@@ -6561,8 +6560,8 @@ function fkrPop(id){const k=(me.fkr||[]).find(x=>x.id===id);if(!k)return closePo
 async function listKr(id,price){price=Math.floor(price)||0;if(price<1)return toast("가격을 확인하십시오");const k=(me.fkr||[]).find(x=>x.id===id);if(!k)return;
  await upd({fkr:(me.fkr||[]).filter(x=>x.id!==id)});await db.collection("market").add({t:Date.now(),seller:uid,item:"fkr",qty:1,unit:price,kr:k});toast(krName(k)+"을(를) 거래소에 올렸습니다")}
 /* 우편: 헌터에게 키링 */
-function mailSel(){const sel=h("select",{onchange:e=>{mailSend.to=e.target.value;mailSend.item="";render(true)}},h("option",{value:"hq",t:"중앙헌터관리협회"}),h("option",{value:"",t:"헌터 선택…"}));
- Object.entries(chars).filter(([id])=>id!==uid).sort((a,b)=>(a[1].name||"").localeCompare(b[1].name||"")).forEach(([id,c])=>sel.append(h("option",{value:"u:"+id,t:c.name+" 헌터"})));sel.value=mailSend.to;return sel}
+function mailSel(){if(!atBase())mailSend.to="hq";const sel=h("select",{onchange:e=>{mailSend.to=e.target.value;mailSend.item="";render(true)}},h("option",{value:"hq",t:"중앙헌터관리협회"}),h("option",{value:"",t:atBase()?"헌터 선택…":"헌터에게는 중앙 거점에서만 보낼 수 있습니다",disabled:!atBase()}));
+ if(atBase())Object.entries(chars).filter(([id])=>id!==uid).sort((a,b)=>(a[1].name||"").localeCompare(b[1].name||"")).forEach(([id,c])=>sel.append(h("option",{value:"u:"+id,t:c.name+" 헌터"})));sel.value=mailSend.to;return sel}
 const mailOkI=k=>IT[k]&&!IT[k].bound&&!IT[k].noex,mailOkG=g=>g&&IT[g.id]&&!IT[g.id].bound&&!IT[g.id].ring&&!g.lock;
 function rMailP(v,c,sel){const W=["item","gear","kr"].includes(mailSend.what)?mailSend.what:"item",tb=(k,n,t)=>h("button",{c:"msopt"+(W===k?" on":""),onclick:()=>{mailSend.what=k;mailSend.item="";mailSend.amt="";render(true)}},h("b",{t:n}),h("span",{t}));
  c.append(h("div",{c:"xs mt",style:"margin:4px 0 2px",t:"받는 이"}),sel,h("div",{c:"sub3",style:"margin-top:12px",t:"무엇을 보내시겠습니까?"}),h("div",{c:"mslist"},tb("item","1.","소지품 (재료·소모품)"),tb("gear","2.","장비"),tb("kr","3.","주운 키링")),
@@ -6577,11 +6576,11 @@ function rMailP(v,c,sel){const W=["item","gear","kr"].includes(mailSend.what)?ma
  else{const L=(me.gear||[]).filter(mailOkG);if(!L.length)c.append(h("p",{c:"sm mt",t:"보낼 수 있는 장비가 없습니다."}));
   L.forEach(g=>c.append(h("button",{c:"msitem"+(mailSend.item===g.gid?" on":""),onclick:()=>{mailSend.item=g.gid;render(true)}},h("b",{t:gName(g)}),h("span",{c:"xs mt",t:"Lv."+(g.lv||1)+" · 내구 "+Math.round(g.dur||0)}))));ok=L.some(g=>g.gid===mailSend.item)}
  c.append(btn("발송",()=>wrap(W==="kr"?sendKr:W==="item"?sendMailItem:sendMailGear),"pri full",{style:"margin-top:10px",disabled:!mailSend.to.startsWith("u:")||!ok}));v.append(c)}
-async function sendMailItem(){const to=mailSend.to.slice(2),k=mailSend.item,have=(me.inv||{})[k]||0,n=Math.floor(+mailSend.amt||1);if(!chars[to]||!mailOkI(k))return toast("받는 이와 물건을 고르십시오");if(n<1||n>have)return toast("개수를 확인하십시오 (보유 "+have+"개)");
+async function sendMailItem(){if(!atBase())return toast("헌터에게 보내는 우편은 중앙 거점에서만 보낼 수 있습니다");const to=mailSend.to.slice(2),k=mailSend.item,have=(me.inv||{})[k]||0,n=Math.floor(+mailSend.amt||1);if(!chars[to]||!mailOkI(k))return toast("받는 이와 물건을 고르십시오");if(n<1||n>have)return toast("개수를 확인하십시오 (보유 "+have+"개)");
  const inv={...me.inv};inv[k]-=n;if(inv[k]<=0)delete inv[k];await upd({inv});await db.collection("payouts").add({t:Date.now(),to,from:uid,k:"item",item:k,qty:n,amt:0,memo:me.name+" 헌터의 우편"});mailSend.item="";mailSend.amt="";toast(chars[to].name+" 헌터에게 "+IT[k].n+" ×"+n+"을(를) 보냈습니다")}
-async function sendMailGear(){const to=mailSend.to.slice(2),g=(me.gear||[]).find(x=>x.gid===mailSend.item);if(!chars[to]||!mailOkG(g))return toast("받는 이와 장비를 고르십시오");
+async function sendMailGear(){if(!atBase())return toast("헌터에게 보내는 우편은 중앙 거점에서만 보낼 수 있습니다");const to=mailSend.to.slice(2),g=(me.gear||[]).find(x=>x.gid===mailSend.item);if(!chars[to]||!mailOkG(g))return toast("받는 이와 장비를 고르십시오");
  await upd({gear:(me.gear||[]).filter(x=>x.gid!==g.gid)});await db.collection("payouts").add({t:Date.now(),to,from:uid,k:"gear",gear:g,amt:0,memo:me.name+" 헌터의 우편"});mailSend.item="";toast(chars[to].name+" 헌터에게 「"+gName(g)+"」을(를) 보냈습니다")}
-async function sendKr(){const to=mailSend.to.slice(2),k=(me.fkr||[]).find(x=>x.id===mailSend.item);if(!chars[to]||!k)return toast("받는 이와 키링을 고르십시오");
+async function sendKr(){if(!atBase())return toast("헌터에게 보내는 우편은 중앙 거점에서만 보낼 수 있습니다");const to=mailSend.to.slice(2),k=(me.fkr||[]).find(x=>x.id===mailSend.item);if(!chars[to]||!k)return toast("받는 이와 키링을 고르십시오");
  const back=k.own===to,p={fkr:(me.fkr||[]).filter(x=>x.id!==k.id)};if(back)p.rep=Math.min(100,repOf(me)+5);await upd(p);
  await db.collection("payouts").add({t:Date.now(),to,from:uid,k:"kr",kr:k,amt:0,memo:krName(k)});mailSend.item="";toast(back?"주인에게 키링을 돌려보냈습니다 · 명성 +5":chars[to].name+" 헌터에게 "+krName(k)+"을(를) 보냈습니다")}
 
