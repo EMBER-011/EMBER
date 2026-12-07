@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="11.4";
-const BUILD="20261207231214";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="11.5";
+const BUILD="20261207231626";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -2860,7 +2860,7 @@ async function tgTick(fast){if(!me||!db||TG.busy)return;const E=tgEsc();if(TG.su
 function tgLine(bd,n,i,need){const ch=bd[i],x=i%n,y=Math.floor(i/n);for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){let c=1;for(const s of [1,-1]){let k=1;while(true){const xx=x+dx*k*s,yy=y+dy*k*s;if(xx<0||yy<0||xx>=n||yy>=n||bd[yy*n+xx]!==ch)break;c++;k++}}if(c>=need)return true}return false}
 /* ── 주점 직원 AI ── */
 function aiTtt(bd){const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],win=(b,c)=>L.some(l=>l.every(i=>b[i]===c)),E=[...Array(9).keys()].filter(i=>bd[i]==="0");
- if(rf()<.35)return E[ri(E.length)];/* 2026-12-07 가끔 아무 데나 둠 */
+ if(rf()<.15)return E[ri(E.length)];/* 2026-12-07 가끔 실수 */
  const mm=(b,t)=>{if(win(b,"2"))return 10;if(win(b,"1"))return -10;const e=[...Array(9).keys()].filter(i=>b[i]==="0");if(!e.length)return 0;const v=e.map(i=>mm(b.slice(0,i)+t+b.slice(i+1),t==="2"?"1":"2"));return t==="2"?Math.max(...v):Math.min(...v)};
  let best=-99,bi=E[0];E.forEach(i=>{const v=mm(bd.slice(0,i)+"2"+bd.slice(i+1),"1")+rf()*.5;if(v>best){best=v;bi=i}});return bi}
 function aiOmok(bd){const n=15,at=(x,y)=>x<0||y<0||x>=n||y>=n?"#":bd[y*n+x];
@@ -2868,8 +2868,8 @@ function aiOmok(bd){const n=15,at=(x,y)=>x<0||y<0||x>=n||y>=n?"#":bd[y*n+x];
   t+=k>=5?1e6:k===4?(o===2?1e5:o===1?1e4:0):k===3?(o===2?5e3:o===1?400:0):k===2?(o===2?150:o===1?30:0):(o===2?8:1)}return t};
  let any=false;const C=[];for(let i=0;i<n*n;i++){if(bd[i]!=="0")continue;const x=i%n,y=Math.floor(i/n);let near=false;for(let dy=-2;dy<=2&&!near;dy++)for(let dx=-2;dx<=2;dx++){const v=at(x+dx,y+dy);if(v==="1"||v==="2"){near=true;break}}if(!near)continue;any=true;
   /* 2026-12-07 실력 낮춤: 막기는 덜 신경 쓰고(4개는 70%만 막음 · 열린 3은 자주 놓침) · 점수에 큰 흔들림 · 4번에 1번은 상위 후보 중 아무거나 */
-  const a=sc(x,y,"2"),d0=sc(x,y,"1"),d=d0>=1e6?(rf()<.97?d0:d0*.01):d0>=1e5?(rf()<.85?d0:d0*.02):d0>=1e4?(rf()<.7?d0:d0*.02):d0>=5e3?(rf()<.48?d0:d0*.05):d0*.65;C.push([(a>=1e6?a:a>=1e5?a*.9:a*.78)+d*.6+rf()*(200+a*.35),i])}
- if(!any)return 7*n+7;C.sort((p,q)=>q[0]-p[0]);if(C[0][0]>=1e6&&sc(C[0][1]%n,Math.floor(C[0][1]/n),"2")>=1e6)return C[0][1];return rf()<.22?C[ri(Math.min(4,C.length))][1]:C[0][1]}
+  const a=sc(x,y,"2"),d0=sc(x,y,"1"),d=d0>=1e5?(rf()<.95?d0:d0*.05):d0>=1e4?(rf()<.8?d0:d0*.05):d0>=5e3?(rf()<.6?d0:d0*.1):d0*.75;C.push([a+d*.8+rf()*(80+a*.15),i])}
+ if(!any)return 7*n+7;C.sort((p,q)=>q[0]-p[0]);if(C[0][0]>=1e6&&sc(C[0][1]%n,Math.floor(C[0][1]/n),"2")>=1e6)return C[0][1];return rf()<.1&&C.length>1&&C[1][0]<1e4?C[1][1]:C[0][1]}
 /* ── 주점 직원과 한 판 ── */
 const tgP=()=>me.tgP&&me.tgP.k?me.tgP:null;
 async function npcStart(k,pick){if(me.quar)return toast("입원 중에는 할 수 없습니다");if(tgP())return;if(tgDay()>=TG_DAY)return toast("오늘은 주점 직원이 더 상대해 주지 않습니다 ("+TG_DAY+"판 · 자정에 초기화)");
