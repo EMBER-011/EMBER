@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="9.8";
-const BUILD="20261207171628";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="9.9";
+const BUILD="20261207172718";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -863,7 +863,7 @@ const BUILD="20261207171628";
    E("button",{c:"pri full",disabled:st.busy,t:st.busy?"처리 중…":st.mode==="login"?"로그인":st.mode==="join"?"입장하기":st.mode==="setup"?"운영자 계정 만들기":"가입하고 시작",onclick:()=>go()}));
   if(st.mode==="join")card.append(E("button",{c:"full",style:"margin-top:8px",t:"다른 아이디로 로그인",onclick:()=>FB.auth.signOut()}));
   if(st.mode==="login")card.append(E("p",{c:"xs mt",style:"margin-top:12px",t:"비밀번호를 잊었다면 운영자에게 문의하세요."}));
-  if(window.FB&&window.FB.slot){card.append(E("p",{c:"xs mt",style:"margin-top:12px",t:"부계정 칸입니다. 처음 한 번만 부계정 아이디로 로그인(또는 초대코드로 가입)하면, 그다음부터는 버튼 하나로 오갈 수 있습니다."}));card.append(E("button",{c:"full",style:"margin-top:8px",t:"본 계정으로 돌아가기",onclick:()=>window.FB.goSlot("")}))}
+  if(window.FB&&window.FB.slot){card.append(E("p",{c:"xs mt",style:"margin-top:12px",t:"부계정 칸입니다. 처음 한 번만 부계정 아이디로 로그인(또는 초대코드로 가입)하면, 그다음부터는 버튼 하나로 오갈 수 있습니다."}));card.append(E("button",{c:"full",style:"margin-top:8px",t:"본 계정으로 돌아가기",onclick:()=>window.FB.goSlot("")}));card.append(E("button",{c:"full",style:"margin-top:8px",t:"부계정 새로 만들기 (지운 부계정 대신)",onclick:()=>{try{localStorage.setItem("af_altreq","1")}catch(e){}window.FB.goSlot("")}}))}
   const first=[...card.querySelectorAll("input")].find(i=>!i.value);if(first)setTimeout(()=>first.focus(),0)}
 
  if(!cfgOk){st.mode="msg";st.err=window.firebase?"Firebase 설정 값이 아직 없습니다.\nindex.html 맨 위쪽 FB_CONFIG에 설정 값을 붙여 넣으세요.":"Firebase를 불러오지 못했습니다.\n인터넷 연결을 확인하세요.";
@@ -898,12 +898,14 @@ const BUILD="20261207171628";
   try{const us=await fs.doc("users/"+u.uid).get();if(!us.exists){st.mode="join";st.busy=false;paint();return}
    /* 1회 정리: 이 계정의 예전 캐릭터(속성 무작위 버전 이전에 만든 것)만 지움 */
    if(FB.loginId==="xodud1234111"){try{const cr=fs.doc("chars/"+u.uid),cs=await cr.get();if(cs.exists&&cs.data().rv!==2)await cr.delete()}catch(e){}}
-   const ow=await ownerExists();FB.ownerUid=ow?ow.uid:null;FB.admin=!!(ow&&ow.uid===u.uid);GM.view=FB.admin;GM.chosen=false;enter()}
+   const ow=await ownerExists();FB.ownerUid=ow?ow.uid:null;FB.admin=!!(ow&&ow.uid===u.uid);GM.view=FB.admin;GM.chosen=false;
+   if(!FB.slot&&FB.admin){let rq=null;try{rq=localStorage.getItem("af_altreq")}catch(e){}if(rq){try{localStorage.removeItem("af_altreq")}catch(e){}st.mode="msg";st.err="부계정을 새로 만드는 중…";paint();try{await altReset();return}catch(e){}}}
+   enter()}
   catch(e){if(e&&e.code==="permission-denied"){st.mode="join";st.err="";st.busy=false;paint();return}st.mode="msg";st.err="접속 확인 중 오류: "+em(e);paint()}}
  function enter(){if(entered)return;entered=true;const A=q("#auth");if(A)A.style.display="none";
   if(inv0)history.replaceState(null,"",location.pathname);ready()}
 
- auth.onAuthStateChanged(u=>{if(st.busy)return;if(entered){if(!u||u.uid!==FB.uid)location.reload();return}
+ auth.onAuthStateChanged(u=>{if(FB.slot&&u){let rs=null;try{rs=localStorage.getItem("af_altreset")}catch(e){}if(rs){try{localStorage.removeItem("af_altreset")}catch(e){}auth.signOut();return}}if(st.busy)return;if(entered){if(!u||u.uid!==FB.uid)location.reload();return}
   if(!u){FB.uid=null;home();return}afterLogin(u)});
 
  const ID_RE=/^[a-z0-9_]{4,16}$/;
@@ -1026,7 +1028,9 @@ const BUILD="20261207171628";
    await fs.doc("invites/"+code).set({t:Date.now(),exp:Date.now()+7*864e5,max:1,n:0,by:FB.uid,lastAt:null,lastId:null});
    A={id,pw,code,mk:1};try{localStorage.setItem("af_altc",JSON.stringify(A))}catch(e){}}
   FB.goSlot("2")}
- FB.altGo=altGo;FB.altGet=altGet;
+ /* 부계정을 지웠을 때: 저장해 둔 부계정 정보를 버리고 새 아이디로 다시 만듦 (부계정 칸의 옛 로그인도 풀어 둠) */
+ async function altReset(){try{localStorage.removeItem("af_altc");localStorage.setItem("af_altreset","1")}catch(e){}await altGo()}
+ FB.altGo=altGo;FB.altGet=altGet;FB.altReset=altReset;
  async function adMake(){let code=genCode();for(let i=0;i<3;i++){const s=await fs.doc("invites/"+code).get();if(!s.exists)break;code=genCode()}
   await fs.doc("invites/"+code).set({t:Date.now(),exp:AD.exp?Date.now()+AD.exp*864e5:null,max:AD.max||null,n:0,by:FB.uid,lastAt:null,lastId:null});
   copyText(linkOf(code),"게임 링크를");await adLoad()}
@@ -1045,6 +1049,7 @@ const BUILD="20261207171628";
   out.push(h("div",{c:"card"},h("h3",{t:"계정"}),h("div",{c:"sm mt",t:"로그인 아이디 "+FB.loginId+(FB.admin?" · 운영자":"")+(FB.slot?" · 부계정":"")}),h("div",{style:"height:8px"}),
    FB.slot?btn("본 계정으로 전환",()=>FB.goSlot(""),"pri full",{style:"margin-bottom:8px"}):FB.admin?btn("부계정으로 전환",()=>FB.altGo(),"pri full",{style:"margin-bottom:8px"}):null,
    (FB.admin||FB.slot)&&FB.altGet&&FB.altGet()?(()=>{const A=FB.altGet(),d=h("div",{c:"xs mt",style:"margin:-2px 2px 10px"});const sh=()=>{d.textContent="";d.append("부계정 아이디 "+A.id+" · 비밀번호 ",h("b",{t:d.dataset.on?A.pw:"••••••"})," ",h("button",{type:"button",c:"plink",t:d.dataset.on?"숨기기":"보기",onclick:()=>{d.dataset.on=d.dataset.on?"":"1";sh()}}),h("br"),"다른 기기에서는 부계정 칸 로그인 화면에 이 아이디 · 비밀번호를 한 번만 넣으면 됩니다.")};sh();return d})():null,
+   FB.admin&&!FB.slot&&FB.altGet&&FB.altGet()?btn(GM.altArm?"정말 새로 만들까요? (한 번 더 누르기)":"부계정 새로 만들기",()=>{if(!GM.altArm){GM.altArm=1;render(true);setTimeout(()=>{GM.altArm=0},6000);return}GM.altArm=0;return FB.altReset()},"sm full",{style:"margin:-4px 0 10px"}):null,
    btn("로그아웃",async()=>{if(FB.dropPresence)await FB.dropPresence();await auth.signOut();location.href=location.pathname},"full")));
   if(!FB.admin)return out;
   if(!GM.view){out.push(h("div",{c:"card"},h("h3",{t:"운영자"}),h("div",{c:"xs mt",style:"margin-bottom:8px",t:"초대코드와 회원 관리는 운영 화면에 있어요. 내 캐릭터는 다른 사람의 접속 목록과 광장 주민 목록에 보이지 않아요."}),btn("운영 화면으로",()=>{GM.view=true;GM.chosen=true;render(true)},"full")));return out}
