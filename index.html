@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="11.3";
-const BUILD="20261207230731";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="11.4";
+const BUILD="20261207231214";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1489,7 +1489,7 @@ function findRoute(a,b,ign){const d={},pv={},q=new Set(Object.keys(REG));Object.
  if(d[b]===Infinity)return null;const r=[b];while(r[0]!==a)r.unshift(pv[r[0]]);return{path:r,sec:d[b]}}
 /* 임시 거점 A (종말의 섬 · 검은 첨탑과 뼈의 산 사이): 광장 · 정비소 · 치료소 · 격리실 · 주점(음식만) */
 const TMPSP=[["plaza","광장","종말의 섬에서 숨을 돌리는 곳"],["shop","정비소","장비 구매 · 수리 · 강화 · 제작 · 이동수단"],["clinic","치료소","HP 치료 · 부상·질병 진료 · 약품"],["quar","격리실","오염도 치료 (100% → 30분)"],["tavern","주점","음식"]];
-const BASESP=[["plaza","광장","사람들이 모이는 만남의 장소"],["shop","정비소","장비 구매 · 수리 · 강화 · 제작 · 이동수단 · 가구점"],["clinic","치료소","HP 치료 · 부상·질병 진료 · 약품"],["market","시장","식재료·재료 구입, 유저 거래소"],["quar","격리실","오염도 치료 (100% → 30분)"],["tavern","주점","의뢰 게시판 · 음식"]];
+const BASESP=[["plaza","광장","사람들이 모이는 만남의 장소"],["shop","정비소","장비 구매 · 수리 · 강화 · 제작 · 이동수단 · 가구점"],["clinic","치료소","HP 치료 · 부상·질병 진료 · 약품"],["market","시장","식재료·재료 구입, 유저 거래소"],["quar","격리실","오염도 치료 (100% → 30분)"],["tavern","주점","의뢰 게시판 · 음식 · 보드게임"]];
 const HSP={out:{n:"외곽",lv:0,blv:0,enc:.15,con:.8,loot:0,d:"비교적 안전한 가장자리"},mid:{n:"중심부",lv:2,blv:2,enc:.25,con:1,loot:0,d:"의태종을 마주치기 쉽다."},deep:{n:"심부",lv:5,blv:3,enc:.35,con:1.4,loot:1,d:"위험하지만 전리품이 많다"},
  rlab:{n:"무너진 연구소",lv:6,blv:4,enc:.3,con:1.4,loot:1,bld:1,d:"바닷가 절벽 아래 반쯤 무너진 연구소. 깨진 냉장 보관함 사이로 의태종이 드나든다"}};
 /* 무너진 연구소: 월산 항구 심부를 탐색할 때 40% 확률로 발견 · 30분 동안 (그 지역을 떠나면 사라짐) · 의태종 출몰 구역 · 조사하면 행운에 따라 드물게 EB-0K14 */
@@ -4137,7 +4137,7 @@ function tutSteps(){const role=me.role||"dealer",S=[];const ok=(t,el)=>S.push({t
  S.push({t:"메인 화면 — 운영자 게시판의 공지와, 오늘의 지역(날씨 · 봉쇄 · 시각)을 볼 수 있습니다. 메뉴는 "+(deskOn()?"왼쪽":"왼쪽 위 ☰ 버튼")+"에 있습니다.",el:()=>tq("#view .maing"),m:"ok",init:()=>{tab="main";render(true)}});
  navSteps("map","지도","먼저 지도로 가 봅시다. ");
  S.push({t:"지도 — 중앙 거점의 시설과 지역을 오가는 곳입니다.",m:"ok",init:()=>{tab="map";selReg=me.loc;render(true);if(MAPH){const R=REG[me.loc]||REG.base;Object.assign(MAPH.V,{x:R.x,y:R.y+4,dist:58,yaw:0,pitch:.92})}}});
- [["plaza","광장 — 만남의 장소입니다. 광장 채팅으로 다른 헌터와 이야기할 수 있습니다."],["shop","정비소 — 장비를 사고, 수리 · 강화 · 제작을 할 수 있습니다. 이동수단도 여기서 함께 관리하고 있습니다. (구매는 협회에서)"],["clinic","치료소 — 부상과 질병을 치료하고 약품을 살 수 있습니다."],["market","시장 — 식재료와 재료를 살 수 있습니다. 다른 헌터와 물건을 사고 팔 수 있는 곳도 있으니 한번 둘러보십시오."],["quar","격리실 — 오염을 치료하는 곳입니다. 오염도가 높아지면 반드시 입원해 치료받아야 합니다."],["tavern","주점 — 의뢰 게시판에서 의뢰를 받거나 음식을 먹을 수도 있습니다."]].forEach(([k,t])=>ok(t,()=>tFac(k)));
+ [["plaza","광장 — 만남의 장소입니다. 광장 채팅으로 다른 헌터와 이야기할 수 있습니다."],["shop","정비소 — 장비를 사고, 수리 · 강화 · 제작을 할 수 있습니다. 이동수단도 여기서 함께 관리하고 있습니다. (구매는 협회에서)"],["clinic","치료소 — 부상과 질병을 치료하고 약품을 살 수 있습니다."],["market","시장 — 식재료와 재료를 살 수 있습니다. 다른 헌터와 물건을 사고 팔 수 있는 곳도 있으니 한번 둘러보십시오."],["quar","격리실 — 오염을 치료하는 곳입니다. 오염도가 높아지면 반드시 입원해 치료받아야 합니다."],["tavern","주점 — 의뢰 게시판에서 의뢰를 받거나 음식을 먹고, 보드게임(오목 · 틱택토)을 할 수도 있습니다."]].forEach(([k,t])=>ok(t,()=>tFac(k)));
  S.push({t:"아레나 — 다른 헌터와 겨루는 모의전투장입니다. 개인 모의전투와 길드끼리의 단체 모의전투가 열립니다.",el:()=>tReg("arena"),m:"ok",init:()=>tFocus("arena")});
  S.push({t:"불규칙하게 열리는 게이트입니다. 열리는 위치는 협회에서 안내드리고 있으며, 시간 내에 제압하지 않으면 폭주합니다. 등급에 따라 난이도가 다르니 어느정도 숙련된 이후부터 공략하시는 걸 추천드립니다.",el:()=>tq("#ogbox"),m:"ok",init:()=>{if(tab!=="map"){tab="map";render(true)}setTimeout(()=>{const e=$("#ogbox");if(e)e.scrollIntoView({block:"center"})},80)}});
  S.push({t:"이제 실전으로 들어가 봅시다. 지도에서 「거점 외곽」을 눌러 주십시오.",el:()=>tReg("ruins"),m:"press",init:()=>tFocus("ruins"),go:()=>{selReg="ruins";render(true);askTravel("ruins",tsec(me.loc,"ruins"))},done:()=>{const a=$("#ask");return a&&a.style.display==="block"&&!!a.querySelector("button.yes")}});
