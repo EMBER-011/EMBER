@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="9.5";
-const BUILD="20261207005602";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="9.7";
+const BUILD="20261207170623";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -863,16 +863,20 @@ const BUILD="20261207005602";
    E("button",{c:"pri full",disabled:st.busy,t:st.busy?"처리 중…":st.mode==="login"?"로그인":st.mode==="join"?"입장하기":st.mode==="setup"?"운영자 계정 만들기":"가입하고 시작",onclick:()=>go()}));
   if(st.mode==="join")card.append(E("button",{c:"full",style:"margin-top:8px",t:"다른 아이디로 로그인",onclick:()=>FB.auth.signOut()}));
   if(st.mode==="login")card.append(E("p",{c:"xs mt",style:"margin-top:12px",t:"비밀번호를 잊었다면 운영자에게 문의하세요."}));
+  if(window.FB&&window.FB.slot){card.append(E("p",{c:"xs mt",style:"margin-top:12px",t:"부계정 칸입니다. 처음 한 번만 부계정 아이디로 로그인(또는 초대코드로 가입)하면, 그다음부터는 버튼 하나로 오갈 수 있습니다."}));card.append(E("button",{c:"full",style:"margin-top:8px",t:"본 계정으로 돌아가기",onclick:()=>window.FB.goSlot("")}))}
   const first=[...card.querySelectorAll("input")].find(i=>!i.value);if(first)setTimeout(()=>first.focus(),0)}
 
  if(!cfgOk){st.mode="msg";st.err=window.firebase?"Firebase 설정 값이 아직 없습니다.\nindex.html 맨 위쪽 FB_CONFIG에 설정 값을 붙여 넣으세요.":"Firebase를 불러오지 못했습니다.\n인터넷 연결을 확인하세요.";
   window.addEventListener("DOMContentLoaded",paint);return}
 
- firebase.initializeApp(FB_CONFIG);
- if(APPCHECK_KEY&&firebase.appCheck){try{firebase.appCheck().activate(new (firebase.appCheck.ReCaptchaEnterpriseProvider||firebase.appCheck.ReCaptchaV3Provider)(APPCHECK_KEY),true)}catch(e){console.warn("App Check",e)}}
- const auth=firebase.auth(),fs=firebase.firestore();
+ /* 2026-12-07 운영자 부계정: 칸(slot)마다 Firebase 앱을 따로 띄워 로그인 상태를 각각 기억 · 전환은 버튼 한 번(새로고침) */
+ const SLOT=(()=>{try{return localStorage.getItem("af_slot")||""}catch(e){return""}})();
+ const APP=SLOT?firebase.initializeApp(FB_CONFIG,"slot_"+SLOT):firebase.initializeApp(FB_CONFIG);
+ if(APPCHECK_KEY&&firebase.appCheck){try{(APP?firebase.appCheck(APP):firebase.appCheck()).activate(new (firebase.appCheck.ReCaptchaEnterpriseProvider||firebase.appCheck.ReCaptchaV3Provider)(APPCHECK_KEY),true)}catch(e){console.warn("App Check",e)}}
+ const auth=APP&&APP.auth?APP.auth():firebase.auth(),fs=APP&&APP.firestore?APP.firestore():firebase.firestore();
  try{fs.settings({ignoreUndefinedProperties:true})}catch(e){}
- const FB={auth,fs,uid:null,loginId:"",admin:false,ownerUid:null};window.FB=FB;
+ const FB={auth,fs,uid:null,loginId:"",admin:false,ownerUid:null,slot:SLOT};window.FB=FB;
+ FB.goSlot=async k=>{try{if(FB.dropPresence)await FB.dropPresence()}catch(e){}try{if(k)localStorage.setItem("af_slot",k);else localStorage.removeItem("af_slot")}catch(e){}location.href=location.pathname};
 
  const ERR={"auth/email-already-in-use":"이미 사용 중인 아이디입니다.","auth/invalid-email":"아이디 형식이 올바르지 않습니다.","auth/weak-password":"비밀번호는 6자 이상이어야 합니다.",
   "auth/wrong-password":"아이디 또는 비밀번호가 맞지 않습니다.","auth/user-not-found":"아이디 또는 비밀번호가 맞지 않습니다.","auth/invalid-credential":"아이디 또는 비밀번호가 맞지 않습니다.","auth/invalid-login-credentials":"아이디 또는 비밀번호가 맞지 않습니다.",
@@ -884,7 +888,11 @@ const BUILD="20261207005602";
 
  function invCheck(d){if(typeof d.n!=="number")fail("예전 방식의 초대코드입니다. 운영자에게 새 코드를 받으세요.");if(d.exp!=null&&Date.now()>d.exp)fail("기간이 지난 초대코드입니다.");if(d.max!=null&&d.n>=d.max)fail("사용 횟수를 모두 쓴 초대코드입니다.")}
  async function ownerExists(){const s=await fs.doc("meta/owner").get();return s.exists?s.data():null}
- async function home(){try{const ow=await ownerExists();st.mode=ow?(inv0?"signup":"login"):"setup"}catch(e){st.mode="msg";st.err="서버에 접근하지 못했습니다: "+em(e)}st.busy=false;paint()}
+ async function home(){if(FB.slot&&!st.altTried){const A=(()=>{try{return JSON.parse(localStorage.getItem("af_altc")||"null")}catch(e){return null}})();if(A&&A.id&&A.pw){st.altTried=true;st.mode="msg";st.err="부계정으로 들어가는 중…";paint();
+   try{const r=await auth.signInWithEmailAndPassword(A.id+ID_DOMAIN,A.pw);await afterLogin(r.user);return}catch(e){}
+   if(A.code){try{const ow=await ownerExists();st.mode="signup";await doSignup("signup",A.id,A.pw,A.pw,A.code);if(auth.currentUser){try{delete A.code;delete A.mk;localStorage.setItem("af_altc",JSON.stringify(A))}catch(e){}return}}catch(e){}}
+   st.err="";}}
+  try{const ow=await ownerExists();st.mode=ow?(inv0?"signup":"login"):"setup"}catch(e){st.mode="msg";st.err="서버에 접근하지 못했습니다: "+em(e)}st.busy=false;paint()}
 
  async function afterLogin(u){FB.uid=u.uid;FB.loginId=(u.email||"").replace(ID_DOMAIN,"");
   try{const us=await fs.doc("users/"+u.uid).get();if(!us.exists){st.mode="join";st.busy=false;paint();return}
@@ -1009,6 +1017,16 @@ const BUILD="20261207005602";
    AD.inv=a.docs.map(d=>Object.assign({code:d.id},d.data()));AD.users=b.docs.map(d=>Object.assign({uid:d.id},d.data()));AD.last=Date.now()}
   catch(e){toast("운영 정보를 불러오지 못했습니다: "+em(e));AD.inv=AD.inv||[];AD.users=AD.users||[]}
   finally{AD.loading=false;render(true)}}
+ /* 2026-12-07 운영자 부계정 자동 만들기: 처음 누를 때 초대코드(1회용) · 아이디 · 비밀번호를 만들어 이 기기에 적어 두고 부계정 칸으로 넘어감 */
+ const altGet=()=>{try{return JSON.parse(localStorage.getItem("af_altc")||"null")}catch(e){return null}};
+ async function altGo(){if(!FB.admin&&!FB.slot)return;let A=altGet();
+  if(!A||!A.id||!A.pw){const rnd=n=>{const C="abcdefghjkmnpqrstuvwxyz23456789",r=new Uint32Array(n);crypto.getRandomValues(r);let o="";for(let i=0;i<n;i++)o+=C[r[i]%C.length];return o};
+   const base=(FB.loginId||"gm").replace(/[^a-z0-9_]/g,"").slice(0,9)||"gm",id=base+"_alt"+rnd(2),pw=rnd(14);
+   let code=genCode();for(let i=0;i<3;i++){const x=await fs.doc("invites/"+code).get();if(!x.exists)break;code=genCode()}
+   await fs.doc("invites/"+code).set({t:Date.now(),exp:Date.now()+7*864e5,max:1,n:0,by:FB.uid,lastAt:null,lastId:null});
+   A={id,pw,code,mk:1};try{localStorage.setItem("af_altc",JSON.stringify(A))}catch(e){}}
+  FB.goSlot("2")}
+ FB.altGo=altGo;FB.altGet=altGet;
  async function adMake(){let code=genCode();for(let i=0;i<3;i++){const s=await fs.doc("invites/"+code).get();if(!s.exists)break;code=genCode()}
   await fs.doc("invites/"+code).set({t:Date.now(),exp:AD.exp?Date.now()+AD.exp*864e5:null,max:AD.max||null,n:0,by:FB.uid,lastAt:null,lastId:null});
   copyText(linkOf(code),"게임 링크를");await adLoad()}
@@ -1024,7 +1042,9 @@ const BUILD="20261207005602";
   toast(u.id+" 계정을 삭제했습니다");await adLoad()}
  async function adBlock(u){if(AD.arm!==u.uid){AD.arm=u.uid;render(true);return}AD.arm=null;await fs.doc("users/"+u.uid).delete();toast(u.id+" 차단 — 새 초대코드를 받아야 다시 들어올 수 있습니다.");await adLoad()}
  window.__fbCards=function(){const out=[];
-  out.push(h("div",{c:"card"},h("h3",{t:"계정"}),h("div",{c:"sm mt",t:"로그인 아이디 "+FB.loginId+(FB.admin?" · 운영자":"")}),h("div",{style:"height:8px"}),
+  out.push(h("div",{c:"card"},h("h3",{t:"계정"}),h("div",{c:"sm mt",t:"로그인 아이디 "+FB.loginId+(FB.admin?" · 운영자":"")+(FB.slot?" · 부계정":"")}),h("div",{style:"height:8px"}),
+   FB.slot?btn("본 계정으로 전환",()=>FB.goSlot(""),"pri full",{style:"margin-bottom:8px"}):FB.admin?btn("부계정으로 전환",()=>FB.altGo(),"pri full",{style:"margin-bottom:8px"}):null,
+   (FB.admin||FB.slot)&&FB.altGet&&FB.altGet()?(()=>{const A=FB.altGet(),d=h("div",{c:"xs mt",style:"margin:-2px 2px 10px"});const sh=()=>{d.textContent="";d.append("부계정 아이디 "+A.id+" · 비밀번호 ",h("b",{t:d.dataset.on?A.pw:"••••••"})," ",h("button",{type:"button",c:"plink",t:d.dataset.on?"숨기기":"보기",onclick:()=>{d.dataset.on=d.dataset.on?"":"1";sh()}}),h("br"),"다른 기기에서는 부계정 칸 로그인 화면에 이 아이디 · 비밀번호를 한 번만 넣으면 됩니다.")};sh();return d})():null,
    btn("로그아웃",async()=>{if(FB.dropPresence)await FB.dropPresence();await auth.signOut();location.href=location.pathname},"full")));
   if(!FB.admin)return out;
   if(!GM.view){out.push(h("div",{c:"card"},h("h3",{t:"운영자"}),h("div",{c:"xs mt",style:"margin-bottom:8px",t:"초대코드와 회원 관리는 운영 화면에 있어요. 내 캐릭터는 다른 사람의 접속 목록과 광장 주민 목록에 보이지 않아요."}),btn("운영 화면으로",()=>{GM.view=true;GM.chosen=true;render(true)},"full")));return out}
@@ -1649,8 +1669,8 @@ let navG=false,navC=false,navS=false,navE=false,gview="mine";
 const navGo=(k,gv)=>{if(k==="eq"&&gv){k=gv==="info"?"eq":gv;gv=null}if(k==="me"&&gv==="ops"){tab="me";navOpen(false);closeAsk();openBoard("ops");navGMark();return}tab=k;if(gv){if(k==="guild")gview=gv;if(k==="comm"){hubTab=gv;hubDm=null;hubGrp=null;hubNew=false}}boardV=null;chatHub=false;ocOn=false;plazaChat=false;navOpen(false);closeAsk();render(true)};
 TABS.forEach(([k,n])=>{const sub=NSUB[k];nav.append(h("button",{"data-k":k,c:"nvb"+(sub?" nvg":""),onclick:()=>{if(k==="guild"){navG=!navG;navGMark();return}if(k==="comm"){navC=!navC;navGMark();return}if(k==="me"){navS=!navS;navGMark();return}if(k==="eq"){navE=!navE;navGMark();return}navGo(k)}},svgI(TAB_IC[k]||TAB_IC.main),h("span",{t:n}),sub?h("i",{c:"nvar",t:"▾"}):null));
  if(sub)nav.append(h("div",{c:"nvsub","data-sub":k},...sub.map(([gv,lab])=>h("button",{c:"nvs","data-gv":gv,"data-sub":k,type:"button",onclick:()=>navGo(k,gv)},h("span",{t:lab}))),k==="comm"?h("small",{c:"nvsu",id:"commU"}):null))});
-nav.append(h("div",{c:"nvver",t:"v"+VER}));
-function navGMark(){const op={guild:navG||tab==="guild",comm:navC||tab==="comm",me:navS||tab==="me",eq:navE||tab==="eq"||tab==="notes"||tab==="jnl"};nav.querySelectorAll(".nvsub").forEach(d=>d.classList.toggle("open",!!op[d.dataset.sub]));nav.querySelectorAll('.nvb.nvg').forEach(b=>b.classList.toggle("gopen",!!op[b.dataset.k]));
+nav.append(h("button",{type:"button",c:"nvb nvslot",style:"margin-top:6px;opacity:.85;display:none",onclick:()=>wrap(()=>FB.slot?FB.goSlot(""):FB.altGo())},svgI("M7 7h11l-3-3M17 17H6l3 3"),h("span",{t:window.FB&&FB.slot?"본 계정으로":"부계정으로"})));nav.append(h("div",{c:"nvver",t:"v"+VER}));
+function navGMark(){try{const sb=nav.querySelector(".nvslot");if(sb)sb.style.display=window.FB&&(FB.admin||FB.slot)?"":"none"}catch(e){}const op={guild:navG||tab==="guild",comm:navC||tab==="comm",me:navS||tab==="me",eq:navE||tab==="eq"||tab==="notes"||tab==="jnl"};nav.querySelectorAll(".nvsub").forEach(d=>d.classList.toggle("open",!!op[d.dataset.sub]));nav.querySelectorAll('.nvb.nvg').forEach(b=>b.classList.toggle("gopen",!!op[b.dataset.k]));
  nav.querySelectorAll(".nvs").forEach(b=>b.classList.toggle("on",b.dataset.sub==="guild"?tab==="guild"&&gview===b.dataset.gv:b.dataset.sub==="eq"?(b.dataset.gv==="info"?tab==="eq":tab===b.dataset.gv):b.dataset.sub==="me"?tab==="me"&&(boardV==="ops"?"ops":"set")===b.dataset.gv:tab==="comm"&&hubTab===b.dataset.gv));
  try{const U={dm:dmPartners(true).reduce((a,id)=>a+unreadOf("hdm:"+id),0),grp:myGroups(false,true).reduce((a,id)=>a+unreadOf("hgrp:"+id),0),wc:unreadOf("wc"),rp:unreadOf("rp"),rproom:rrNew()};nav.querySelectorAll('.nvs[data-sub="comm"]').forEach(b=>{let e=b.querySelector("em");const n=U[b.dataset.gv]||0;if(n&&!(tab==="comm"&&hubTab===b.dataset.gv)){if(!e){e=h("em");b.append(e)}e.textContent=n>99?"99+":n}else if(e)e.remove()});const cb=nav.querySelector('.nvb[data-k="comm"]');if(cb)cb.classList.toggle("unr",Object.entries(U).some(([k,n])=>n&&!(tab==="comm"&&hubTab===k)))}catch(e){}
  try{const n=ntUnread(),on=tab==="me"&&boardV==="ops",b=nav.querySelector('.nvs[data-sub="me"][data-gv="ops"]');if(b){let e=b.querySelector("em");if(n&&!on){if(!e){e=h("em");b.append(e)}e.textContent=n>99?"99+":n}else if(e)e.remove()}const mb=nav.querySelector('.nvb[data-k="me"]');if(mb)mb.classList.toggle("unr",!!n&&!on)}catch(e){}}
