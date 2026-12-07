@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="9.9";
-const BUILD="20261207172718";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="10.0";
+const BUILD="20261207184845";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -8772,13 +8772,15 @@ function ailTry(p,k,why,msg){if(ailOn(me,k)||(p.ail&&p.ail[k]))return false;cons
 const RAB_MS=18e5,DZ_Q={tb:9e6,frenzy:54e5,hypo:6e5,heat:6e5},DZ_B={hypo:18e5,heat:18e5},DZ_CH=3e5,CTG=["tb","dys","cold"];
 const dzNeedQ=(k,a)=>Math.max(0,DZ_Q[k]-(k==="frenzy"?((a&&a.ch)||0)*DZ_CH:0)),dzNeedB=(k,a)=>Math.max(0,DZ_B[k]-((a&&a.ch)||0)*DZ_CH);
 const quarNeed=()=>!!me&&["tb","frenzy","hypo","heat"].some(k=>ailOn(me,k));
-let dzL=0,dzF=0,dzA={},dzBusy=0;
-function dzTick(){if(!me||!me.s||dzBusy)return;const now=Date.now(),dt=dzL?Math.min(now-dzL,15e3):0;dzL=now;const atB=me.loc==="base"&&!me.trip&&!me.sg;
- ["tb","frenzy","hypo","heat"].forEach(k=>{if(!ailOn(me,k))return;if(me.quar)dzA[k+"|q"]=(dzA[k+"|q"]||0)+dt;if(atB&&DZ_B[k])dzA[k+"|b"]=(dzA[k+"|b"]||0)+dt});
- const rab=ailOn(me,"rabies")&&now-me.ail.rabies.t>=RAB_MS;if(!rab&&(now-dzF<6e4||!Object.keys(dzA).length))return;dzF=now;
+let dzF=0,dzBusy=0;
+function dzTick(){if(!me||!me.s||dzBusy)return;const now=Date.now(),atB=me.loc==="base"&&!me.trip&&!me.sg;
+ /* 2026-12-07 입원 · 거점 체류 시간을 '마지막으로 센 시각'(qL · bL)으로 저장 → 앱을 꺼 두거나 화면이 꺼져 있어도 입원해 있던 시간이 그대로 쌓임 (1분마다 저장) */
+ const rab=ailOn(me,"rabies")&&now-me.ail.rabies.t>=RAB_MS,act=["tb","frenzy","hypo","heat"].filter(k=>ailOn(me,k));if(!rab&&(now-dzF<6e4||!act.length))return;dzF=now;
  const A=clone(me.ail||{}),msg=[];let ch=false;
- Object.entries(dzA).forEach(([kk,v])=>{const [k,w]=kk.split("|");if(!A[k]||!ailOn(me,k)||!v)return;A[k][w]=Math.round((A[k][w]||0)+v);ch=true});dzA={};
- ["tb","frenzy","hypo","heat"].forEach(k=>{const a=A[k];if(!a||!ailOn(me,k))return;if((DZ_Q[k]&&(a.q||0)>=dzNeedQ(k,a))||(DZ_B[k]&&(a.b||0)>=dzNeedB(k,a))){delete A[k];ch=true;msg.push(AIL[k].n+"이 나았습니다")}});
+ act.forEach(k=>{const a=A[k];if(!a)return;
+  if(me.quar&&DZ_Q[k]){if(a.qL)a.q=Math.round((a.q||0)+Math.max(0,Math.min(now-a.qL,864e5)));a.qL=now;ch=true}else if(a.qL){delete a.qL;ch=true}
+  if(atB&&DZ_B[k]){if(a.bL)a.b=Math.round((a.b||0)+Math.max(0,Math.min(now-a.bL,864e5)));a.bL=now;ch=true}else if(a.bL){delete a.bL;ch=true}
+  if((DZ_Q[k]&&(a.q||0)>=dzNeedQ(k,a))||(DZ_B[k]&&(a.b||0)>=dzNeedB(k,a))){delete A[k];ch=true;msg.push(AIL[k].n+"이 나았습니다")}});
  if(rab){delete A.rabies;ailGive(A,"frenzy");ch=true;msg.push("광견병이 악화되었다 — 광란 (격리실 입원으로 치료)")}
  if(!ch)return;dzBusy=1;upd({ail:A}).then(()=>msg.forEach((t,i)=>setTimeout(()=>toast(t),i*900))).catch(()=>{}).finally(()=>dzBusy=0)}
 function dzProg(k,a){if(!a)return null;const now=Date.now(),L=[];if(k==="rabies")L.push("광란으로 악화까지 "+hmT(Math.max(0,a.t+RAB_MS-now)));
