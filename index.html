@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="11.2";
-const BUILD="20261207225717";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="11.3";
+const BUILD="20261207230731";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -2829,7 +2829,7 @@ let rform={kind:"mat",grade:"D",item:"scrap",qty:5,amt:500,pay:"me"};
  헌터: tgame 문서로 주고받음 · 최대 500환 · 판돈은 각자 지갑에서 미리 걸고(tgEsc) 판이 끝나면 각자 정산 · 승자는 두 판돈의 95%
    이긴 사람은 진 사람에게 판돈 2배로 「배로 재대결」을 걸 수 있음 · 상대가 90초 동안 두지 않으면 시간 초과 승리 */
 const TG_BET=[100,200,300,500],TG_DBL=6,TG_FEE=.05,TG_TO=9e4,TG_WAIT=6e5,TG_DAY=50,TG_K={oe:"홀짝",omok:"오목",ttt:"틱택토"},TG_N={ttt:3,omok:15};
-let TG={L:[],sub:null,subT:0,v:"npc",g:"oe",bet:100,res:null,cur:null,cs:null,cd:null,busy:false,ft:{},pick:"odd"};
+let TG={L:[],sub:null,subT:0,v:"npc",g:"omok",bet:100,res:null,cur:null,cs:null,cd:null,busy:false,ft:{},pick:"odd"};
 const d6=()=>1+ri(6),DIE=["","⚀","⚁","⚂","⚃","⚄","⚅"];
 const tgEsc=()=>(me&&me.tgEsc||[]).filter(e=>e&&e.id);
 const tgDay=()=>{const d=kday(Date.now()),x=me.tgD||{};return x.d===d?x.n||0:0};
@@ -2868,8 +2868,8 @@ function aiOmok(bd){const n=15,at=(x,y)=>x<0||y<0||x>=n||y>=n?"#":bd[y*n+x];
   t+=k>=5?1e6:k===4?(o===2?1e5:o===1?1e4:0):k===3?(o===2?5e3:o===1?400:0):k===2?(o===2?150:o===1?30:0):(o===2?8:1)}return t};
  let any=false;const C=[];for(let i=0;i<n*n;i++){if(bd[i]!=="0")continue;const x=i%n,y=Math.floor(i/n);let near=false;for(let dy=-2;dy<=2&&!near;dy++)for(let dx=-2;dx<=2;dx++){const v=at(x+dx,y+dy);if(v==="1"||v==="2"){near=true;break}}if(!near)continue;any=true;
   /* 2026-12-07 실력 낮춤: 막기는 덜 신경 쓰고(4개는 70%만 막음 · 열린 3은 자주 놓침) · 점수에 큰 흔들림 · 4번에 1번은 상위 후보 중 아무거나 */
-  const a=sc(x,y,"2"),d0=sc(x,y,"1"),d=d0>=1e6?(rf()<.95?d0:d0*.01):d0>=1e5?(rf()<.8?d0:d0*.02):d0>=1e4?(rf()<.65?d0:d0*.02):d0>=5e3?(rf()<.45?d0:d0*.05):d0*.6;C.push([(a>=1e6?a:a>=1e5?a*.85:a*.7)+d*.55+rf()*(250+a*.4),i])}
- if(!any)return 7*n+7;C.sort((p,q)=>q[0]-p[0]);if(C[0][0]>=1e6&&sc(C[0][1]%n,Math.floor(C[0][1]/n),"2")>=1e6)return C[0][1];return rf()<.25?C[ri(Math.min(5,C.length))][1]:C[0][1]}
+  const a=sc(x,y,"2"),d0=sc(x,y,"1"),d=d0>=1e6?(rf()<.97?d0:d0*.01):d0>=1e5?(rf()<.85?d0:d0*.02):d0>=1e4?(rf()<.7?d0:d0*.02):d0>=5e3?(rf()<.48?d0:d0*.05):d0*.65;C.push([(a>=1e6?a:a>=1e5?a*.9:a*.78)+d*.6+rf()*(200+a*.35),i])}
+ if(!any)return 7*n+7;C.sort((p,q)=>q[0]-p[0]);if(C[0][0]>=1e6&&sc(C[0][1]%n,Math.floor(C[0][1]/n),"2")>=1e6)return C[0][1];return rf()<.22?C[ri(Math.min(4,C.length))][1]:C[0][1]}
 /* ── 주점 직원과 한 판 ── */
 const tgP=()=>me.tgP&&me.tgP.k?me.tgP:null;
 async function npcStart(k,pick){if(me.quar)return toast("입원 중에는 할 수 없습니다");if(tgP())return;if(tgDay()>=TG_DAY)return toast("오늘은 주점 직원이 더 상대해 주지 않습니다 ("+TG_DAY+"판 · 자정에 초기화)");
@@ -2944,7 +2944,7 @@ function tgFac(box,row){tgWatch();try{tgTick(true)}catch(e){}
  if(me.tgOE&&me.tgOE.pot>0&&!tgP()){upd({tgP:{k:"oe",b:me.tgOE.b,pot:me.tgOE.pot,n:me.tgOE.n||0,st:"won",bd:"",res:"지난 홀짝에서 이어서"},tgOE:null}).catch(()=>{})}
  const P=tgP(),act=tgEsc().map(e=>tgDoc(e.id)).find(g=>g&&(g.st==="wait"||g.st==="play"));if(act&&TG.cur!==act.id)tgFollow(act.id);
  if(P){TG.g=P.k;TG.v="npc"}else if(act){TG.g=act.kind;TG.v="pvp"}
- const lock=!!(P||act),gs=h("div",{c:"seg",style:"margin:8px 0 6px"});Object.entries(TG_K).forEach(([k,n])=>gs.append(h("button",{c:TG.g===k?"on":"",t:n,disabled:lock&&TG.g!==k,onclick:()=>{TG.g=k;TG.res=null;render(true)}})));
+ const lock=!!(P||act),gs=h("div",{c:"seg",style:"margin:8px 0 6px"});if(TG.g==="oe"&&!lock)TG.g="omok";Object.entries(TG_K).filter(([k])=>k!=="oe"||TG.g==="oe").forEach(([k,n])=>gs.append(h("button",{c:TG.g===k?"on":"",t:n,disabled:lock&&TG.g!==k,onclick:()=>{TG.g=k;TG.res=null;render(true)}})));
  const vs=h("div",{c:"seg",style:"margin:0 0 8px"});[["npc","주점 직원"],["pvp","헌터"]].forEach(([k,n])=>vs.append(h("button",{c:TG.v===k?"on":"",t:n,disabled:lock&&TG.v!==k,onclick:()=>{TG.v=k;TG.res=null;render(true)}})));box.append(gs,vs);
  const bs=h("div",{c:"seg",style:"margin:0 0 8px;flex-wrap:wrap"});TG_BET.forEach(b=>bs.append(h("button",{c:TG.bet===b?"on":"",t:won(b),onclick:()=>{TG.bet=b;render(true)}})));
  const hd=x=>box.append(h("div",{c:"sm",style:"margin:12px 0 4px;color:var(--ac2);font-weight:700",t:x})),k=TG.g;
