@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="10.1";
-const BUILD="20261207185446";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="11.2";
+const BUILD="20261207225717";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1307,7 +1307,7 @@ const IT={scrap:{n:"고철"},wire:{n:"전선"},cloth:{n:"천 조각"},water:{n:"
  eb0k14:{n:"EB-0K14",dose:1,bound:1,d:"출처 불명의 불법 약물. 투여 시 등급이 오른다.\n거래 불가(귀속)\n투여 50회부터 발작한다. 투여 100회부터 발작 시 영구증상 발생.\n(B 이하 1개 | A 2개 | A¹~A² 3개 | A³~A⁴ 4개 | A⁵ 5개)"},
  med_pk:{n:"소염진통제",med:"pk",d:"극심한 통증 · 감염 치료 · 30분 동안 골절·염좌 증상을 절반으로 줄임"},med_fever:{n:"감기약",med:["cold"],d:"감기 치료"},
  med_gauze:{n:"지혈 붕대",med:["bleed"],d:"열상(출혈) 치료"},med_wrap:{n:"압박 붕대",med:["sprain"],d:"염좌 치료"},med_burn:{n:"화상 연고",med:["burn"],d:"화상 치료"},
- med_anti:{n:"해독제",med:["poison"],d:"중독 치료"},med_abx:{n:"항생제",med:["dys","tb"],d:"이질 · 결핵 치료 · 약국이 있었을 법한 곳에서 가끔"},med_serum:{n:"파상풍 혈청",med:["tetanus"],d:"파상풍 치료 · 연구 시설이 있던 곳에서 가끔"},med_vac:{n:"종합 백신",med:["rabies"],d:"광견병 치료 (물린 뒤 30분 안에) · 연구 시설이 있던 곳에서 가끔"},med_iv:{n:"수액",med:["dys"],d:"이질 치료 · 약사 조제 (정화수 2 · 소금 1 · 설탕 1)"},od_sup:{n:"발작 억제제",med:"sup",bound:1,d:"약물과다 발작 방지, 약물 쇼크 확률 감소. 영구 증상 효과 억제(최대 6시간) · 거래 불가(귀속) · 종말의 섬 폐허에서 확률 드랍"},blanket:{n:"담요",med:["hypo"],d:"저체온증 치료 · 사람이 살던 곳에서 가끔"},med_splint:{n:"부목",med:"splint",d:"골절 부위 고정 · 골절 증상 절반 · 30분 뒤 회복"},
+ med_anti:{n:"해독제",med:["poison"],d:"중독 치료"},med_abx:{n:"항생제",med:["dys","tb"],d:"이질 · 결핵 치료 · 약국이 있었을 법한 곳에서 가끔"},med_serum:{n:"파상풍 혈청",med:["tetanus"],d:"파상풍 치료 · 연구 시설이 있던 곳에서 가끔"},med_vac:{n:"종합 백신",med:["rabies"],d:"광견병 치료 (물린 뒤 30분 안에) · 연구 시설이 있던 곳에서 가끔"},med_iv:{n:"수액",med:["dys"],d:"이질 치료 · 약사 조제 (정화수 2 · 소금 1 · 설탕 1)"},od_sup:{n:"발작 억제제",med:"sup",bound:1,d:"약물과다 발작 방지, 약물 쇼크 확률 절반, 영구 증상 효과 -50% (최대 6시간) · 거래 불가(귀속) · 종말의 섬 폐허에서 확률 드랍"},blanket:{n:"담요",med:["hypo"],d:"저체온증 치료 · 사람이 살던 곳에서 가끔"},med_splint:{n:"부목",med:"splint",d:"골절 부위 고정 · 골절 증상 절반 · 30분 뒤 회복"},
  alloy:{n:"흑철 합금",d:"희귀 장비 제작 재료 · 종말의 섬에서 드물게 발견"},crystal:{n:"공허 결정",d:"희귀·전설 장비 제작 재료 · 종말의 섬에서 드물게 발견"},cell:{n:"원초 세포",d:"전설 장비 제작 재료 · 종말의 섬에서 아주 드물게 발견"},
  xblade:{n:"흑철 대검",slot:"main",atk:13,cr:1},xhelm:{n:"흑철 투구",slot:"head",def:6,cr:1},xvest:{n:"공허 흉갑",slot:"body",def:11,cr:1},xboots:{n:"공허 장화",slot:"feet",def:4,cr:1},
  lsword:{n:"원초의 검",slot:"main",atk:16,cr:1},lring:{n:"원초의 반지",slot:"acc",atk:6,cr:1},larmor:{n:"원초의 갑주",slot:"body",def:15,cr:1}};
@@ -1609,8 +1609,8 @@ function eff(c){const now=Date.now(),on=k=>ailOn(c,k),pk=(c&&c.pk||0)>now,hf=x=>
  /* 2026-12-06 새 질병 */if(on("tetanus")){st[2]-=.3;tk+=.06;tkN="근육이 굳어 몸이 말을 듣지 않는다."}if(on("dys"))ereg*=.5;if(on("hypo")){cdm*=1.25;miss+=.1;hp-=.1}if(on("heat")){enx=1.5;miss+=.1}if(on("tb")){mp-=.15;tk+=.06;tkN=tkN||"기침이 터져 나와 공격하지 못했다."}if(on("frenzy")){miss+=.1;mpx=2;atk*=.85}if(on("shockx")){mv*=1.3;cdm*=1.3;miss+=.12}
  /* 약물과다: 환통=약화 · 환시/환청=강화+높은 확률 아군·자신 공격 · 감각과민=약화+자해 · 이명=감각과민+5초 공격 불가 */
  if(c&&c.rmpd&&c.rmpd.u>now)miss+=.12;
- {/* 2026-12-06 발작 억제제 효과 중: 영구 약물과다 증상 효과 60%로 */const sup=((c&&c.odSup)||0)>now,PS=new Set(odState(c).filter(o=>o.p).map(o=>o.k)),RS=rmpSym(c);
- [...new Set(odState(c).map(o=>o.k).concat(RS))].forEach(k=>{const f=sup&&PS.has(k)&&!RS.includes(k)?.6:1;/* 2026-12-04 조정: 환시 · 환청은 아군 공격 대신 받는 피해 +12% · 자해 하나 1.5% · 둘 3% · 이명 10% 2초 */if(k==="환시"||k==="환청"){miss-=.08*f;st[2]+=.2*f;atk*=1+.25*f;vul+=.12*f}else{miss+=.08*f;st[2]-=.2*f;atk*=1-.15*f;if(k!=="환통")sh+=.015*f;if(k==="이명")stn=Math.max(stn,.1*f)}})}
+ {/* 2026-12-07 발작 억제제 효과 중: 영구 약물과다 증상 효과 50%로 */const sup=((c&&c.odSup)||0)>now,PS=new Set(odState(c).filter(o=>o.p).map(o=>o.k)),RS=rmpSym(c);
+ [...new Set(odState(c).map(o=>o.k).concat(RS))].forEach(k=>{const f=sup&&PS.has(k)&&!RS.includes(k)?.5:1;/* 2026-12-04 조정: 환시 · 환청은 아군 공격 대신 받는 피해 +12% · 자해 하나 1.5% · 둘 3% · 이명 10% 2초 */if(k==="환시"||k==="환청"){miss-=.08*f;st[2]+=.2*f;atk*=1+.25*f;vul+=.12*f}else{miss+=.08*f;st[2]-=.2*f;atk*=1-.15*f;if(k!=="환통")sh+=.015*f;if(k==="이명")stn=Math.max(stn,.1*f)}})}
  return{hp:Math.max(.4,hp),mp:Math.max(.4,mp),st:st.map(x=>Math.max(.3,x)),miss:Math.max(-.15,miss),cdm,vul,hreg,ereg,atk,cf:Math.min(.6,cf),sh:Math.min(.03,sh),stn:Math.min(.1,stn),mv,eva:Math.min(.6,eva),tk:Math.min(.12,tk),tkN,mpx,enx}}
 const enX=()=>me&&me.ail?eff(me).enx:1,mvX=()=>me&&me.ail?eff(me).mv:1;
 const es=(c,i)=>{const r=rawS(c,i);if(!(c.ail||c.od||c.pk||c.rmpd))return r;const m=eff(c).st[i];return m==null?r:Math.round(r*m)};
@@ -2167,10 +2167,13 @@ async function useMed(k){if(rmpBlock()||hospBlock())return;if(inB())return toast
  else if(i.med==="sup"){if((me.odSup||0)-now>=SUP_MS-6e4)return toast("이미 6시간 가득 효과가 남아 있습니다");p.odSup=now+SUP_MS}
  else if(i.med==="splint"){if(!on("fracture"))return toast("골절이 없습니다");if(A.fracture.sp)return toast("이미 부목으로 고정했습니다");A.fracture.sp=1;A.fracture.u=now+18e5}
  else{const hit=i.med.filter(x=>on(x)&&!A[x].hl&&!(x==="rabies"&&now-A[x].t>=RAB_MS));if(!hit.length)return toast("치료할 증상이 없습니다");hit.forEach(x=>slowCure(A,x))}
- inv[k]--;p.inv=inv;p.ail=A;await upd(p);toast(i.n+" 사용"+(i.med==="sup"?" · 6시간 동안 발작 방지 · 영구 증상 효과 억제":""))}
+ inv[k]--;p.inv=inv;p.ail=A;await upd(p);toast(i.n+" 사용"+(i.med==="sup"?" · 6시간 동안 발작 방지 · 영구 증상 효과 -50% · 약물 쇼크 확률 절반":""))}
 const SUP_MS=216e5,supLeft=()=>Math.max(0,((me&&me.odSup)||0)-Date.now());
 /* 등급별 영구 증상 상한: 100회 미만 0 · B 이하 1 · A 2 · A¹ 3 · A² 3 · A³ 4 · A⁴ 4 · A⁵ 5 */const PERM_A=[2,3,3,4,4,5],permCap=c=>{if(!c||(c.dose||0)<100)return 0;if(c.grade==="S")return 5;if(c.grade==="A")return PERM_A[Math.min(5,c.asub||0)];return 1},permAdd=(pm,pref)=>{const a=(pref||[]).filter(k=>!pm.includes(k)),b=OD.filter(k=>!pm.includes(k)),pool=a.length?a:b;if(pool.length)pm.push(pool[ri(pool.length)]);return pm};
-function odEpisode(x){const now=Date.now(),o=clone((x&&x.od)||me.od||{}),log=(o.log||[]).filter(t=>now-t<864e5);if(log.length>=10||supLeft()>0)return{};
+/* 2026-12-07 억제제가 막은 발작 횟수 (이번 6시간 동안) */
+function supBlk(){const u=me.odSup||0,b=me.supB&&me.supB.u===u?me.supB.n||0:0;upd({supB:{u,n:b+1}}).catch(()=>{});toast("발작 억제 횟수: "+(b+1))}
+const supN=()=>me&&me.supB&&me.supB.u===me.odSup?me.supB.n||0:0;
+function odEpisode(x){const now=Date.now(),o=clone((x&&x.od)||me.od||{}),log=(o.log||[]).filter(t=>now-t<864e5);if(log.length>=10)return{};if(supLeft()>0){supBlk();return{}}
  const pick=OD.slice().sort(()=>rf()-.5).slice(0,2),tmp=Object.assign({},o.tmp||{});Object.keys(tmp).forEach(k=>{if(tmp[k]<=now)delete tmp[k]});pick.forEach(k=>tmp[k]=now+72e5);
  let perm=(o.perm||[]).slice();const dose=x&&x.dose!=null?x.dose:(me.dose||0),asub=x&&x.asub!=null?x.asub:(me.asub||0),gr=(x&&x.grade)||me.grade;
  /* 2026-12-06 영구 증상은 등급 상한까지만 · 발작 한 번에 1개씩 */if(perm.length<permCap({dose,grade:gr,asub}))permAdd(perm,pick);
@@ -2820,8 +2823,156 @@ function shopDlv(box,row){dlvPick(box);if(myDlv()==="furn")return furnDlv(box,ro
 const SURV=[["mm_heart",1,2],["mm_lens",1,2]];
 async function survBuy(id,cost,q){if(rmpBlock()||hospBlock())return;if(!survAt())return toast("생존자가 떠났습니다");if(me.sg!=="sv")return toast("섬으로 먼저 이동하십시오");if((me.inv.rcore||0)<cost)return toast("희귀한 핵이 "+cost+"개 필요합니다.");const inv={...me.inv};inv.rcore-=cost;if(addInv(inv,id,q)<q)return toast("가방 공간이 부족합니다");await upd({inv});toast("교환: "+IT[id].n+" ×"+q)}
 let rform={kind:"mat",grade:"D",item:"scrap",qty:5,amt:500,pay:"me"};
-function tavernFac(box,subs,row,wal){box.append(wal);const sv=survAt(),t=REG[me.loc].tmpb?"food":subs("tavern",[["board","의뢰 게시판"],["food","음식"]]),g=myG(),hd=x=>box.append(h("div",{c:"sm",style:"margin:12px 0 4px;color:var(--ac2)",t:x}));
+/* ===== 2026-12-07 주점 보드게임 (돈 걸기) — 홀짝 · 오목 · 틱택토 / 상대: 주점 직원 · 헌터 =====
+ 주점 직원: 최대 500환 · 이기면 판돈 2배 → [그만두고 받기] 또는 [배로 한 판 더] (최대 6번) · 지면 쌓인 판돈 전부 잃음 · 비기면 판돈 그대로 (하루 50판)
+   진행 상태는 me.tgP {k,b(처음 건 돈),pot(지금 걸린 돈),n(배로 횟수),st:"play"|"won",bd,res}
+ 헌터: tgame 문서로 주고받음 · 최대 500환 · 판돈은 각자 지갑에서 미리 걸고(tgEsc) 판이 끝나면 각자 정산 · 승자는 두 판돈의 95%
+   이긴 사람은 진 사람에게 판돈 2배로 「배로 재대결」을 걸 수 있음 · 상대가 90초 동안 두지 않으면 시간 초과 승리 */
+const TG_BET=[100,200,300,500],TG_DBL=6,TG_FEE=.05,TG_TO=9e4,TG_WAIT=6e5,TG_DAY=50,TG_K={oe:"홀짝",omok:"오목",ttt:"틱택토"},TG_N={ttt:3,omok:15};
+let TG={L:[],sub:null,subT:0,v:"npc",g:"oe",bet:100,res:null,cur:null,cs:null,cd:null,busy:false,ft:{},pick:"odd"};
+const d6=()=>1+ri(6),DIE=["","⚀","⚁","⚂","⚃","⚄","⚅"];
+const tgEsc=()=>(me&&me.tgEsc||[]).filter(e=>e&&e.id);
+const tgDay=()=>{const d=kday(Date.now()),x=me.tgD||{};return x.d===d?x.n||0:0};
+const tgDayP=()=>{const x=me.tgD||{},dd=kday(Date.now());return{d:dd,n:(x.d===dd?x.n||0:0)+1}};
+const tgPot=b=>Math.floor(b*2*(1-TG_FEE));
+const tgBusyPvp=()=>tgEsc().some(e=>{const g=tgDoc(e.id);return !g||g.st==="wait"||g.st==="play"});
+function tgWatch(){TG.subT=Date.now();if(TG.sub)return;try{TG.sub=db.collection("tgame").orderBy("t","desc").limit(40).onSnapshot(q=>{TG.L=q.docs.map(d=>Object.assign({id:d.id},d.data()));
+  const now=Date.now();TG.L.forEach(g=>{if((g.st==="end"||g.st==="cancel")&&now-(g.ut||g.t)>864e5)db.doc("tgame/"+g.id).delete().catch(()=>{})});tgTick(true);tgRe()},()=>{})}catch(e){}}
+function tgFollow(id){if(TG.cur===id&&TG.cs)return;if(TG.cs){try{TG.cs()}catch(e){}TG.cs=null}TG.cur=id;TG.cd=null;if(!id)return;
+ TG.cs=db.doc("tgame/"+id).onSnapshot(d=>{TG.cd=d.exists?Object.assign({id:d.id},d.data()):null;tgTick(true);tgRe()},()=>{})}
+const tgOn=()=>tab==="map"&&me&&me.spot==="tavern"&&fsub.tavern==="game";
+function tgRe(){if(tgOn()){const a=document.activeElement;if(a&&a.tagName==="INPUT")return;render(true)}}
+const tgDoc=id=>TG.cd&&TG.cd.id===id?TG.cd:TG.L.find(g=>g.id===id)||null;
+/* 정산 · 시간 지난 대기판 닫기 · 내 판 따라가기 (5초마다 + 문서가 바뀔 때) */
+async function tgTick(fast){if(!me||!db||TG.busy)return;const E=tgEsc();if(TG.sub&&Date.now()-TG.subT>18e4&&!tgOn()){try{TG.sub()}catch(e){}TG.sub=null}
+ if(!E.length)return;
+ const live=E.find(e=>{const g=tgDoc(e.id);return !g||g.st==="wait"||g.st==="play"});if(live&&TG.cur!==live.id)tgFollow(live.id);
+ TG.busy=true;try{const now=Date.now();let gain=0,keep=[],msg=[];
+  for(const e of E){let g=tgDoc(e.id);if(!g){if(fast||now-(TG.ft[e.id]||0)<2e4){keep.push(e);continue}TG.ft[e.id]=now;const s=await db.doc("tgame/"+e.id).get();g=s.exists?Object.assign({id:s.id},s.data()):null}
+   if(!g){gain+=e.bet;msg.push("판이 사라져 판돈 "+won(e.bet)+"환을 돌려받았습니다");continue}
+   if(g.st==="end"){const w=g.win===uid?tgPot(g.bet):g.win==="draw"?g.bet:0;gain+=w;msg.push(g.win===uid?TG_K[g.kind]+" 승리! +"+won(w)+"환":g.win==="draw"?TG_K[g.kind]+" 무승부 · 판돈을 돌려받았습니다":TG_K[g.kind]+" 패배 · 판돈 "+won(g.bet)+"환을 잃었습니다");continue}
+   if(g.st==="cancel"){gain+=g.bet;msg.push("판이 닫혀 판돈 "+won(g.bet)+"환을 돌려받았습니다");continue}
+   if(g.st==="wait"&&g.host===uid&&now-g.t>TG_WAIT){try{await db.doc("tgame/"+g.id).update({st:"cancel",ut:now})}catch(x){}}
+   keep.push(e)}
+  if(keep.length!==E.length){await upd({tan:me.tan+gain,tgEsc:keep});msg.forEach((t,i)=>setTimeout(()=>toast(t),i*900))}}
+ catch(e){}finally{TG.busy=false}}
+/* 줄 검사 */
+function tgLine(bd,n,i,need){const ch=bd[i],x=i%n,y=Math.floor(i/n);for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){let c=1;for(const s of [1,-1]){let k=1;while(true){const xx=x+dx*k*s,yy=y+dy*k*s;if(xx<0||yy<0||xx>=n||yy>=n||bd[yy*n+xx]!==ch)break;c++;k++}}if(c>=need)return true}return false}
+/* ── 주점 직원 AI ── */
+function aiTtt(bd){const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],win=(b,c)=>L.some(l=>l.every(i=>b[i]===c)),E=[...Array(9).keys()].filter(i=>bd[i]==="0");
+ if(rf()<.35)return E[ri(E.length)];/* 2026-12-07 가끔 아무 데나 둠 */
+ const mm=(b,t)=>{if(win(b,"2"))return 10;if(win(b,"1"))return -10;const e=[...Array(9).keys()].filter(i=>b[i]==="0");if(!e.length)return 0;const v=e.map(i=>mm(b.slice(0,i)+t+b.slice(i+1),t==="2"?"1":"2"));return t==="2"?Math.max(...v):Math.min(...v)};
+ let best=-99,bi=E[0];E.forEach(i=>{const v=mm(bd.slice(0,i)+"2"+bd.slice(i+1),"1")+rf()*.5;if(v>best){best=v;bi=i}});return bi}
+function aiOmok(bd){const n=15,at=(x,y)=>x<0||y<0||x>=n||y>=n?"#":bd[y*n+x];
+ const sc=(x,y,c)=>{let t=0;for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){let k=1,o=0;for(const s of [1,-1]){let j=1;while(at(x+dx*j*s,y+dy*j*s)===c){k++;j++}if(at(x+dx*j*s,y+dy*j*s)==="0")o++}
+  t+=k>=5?1e6:k===4?(o===2?1e5:o===1?1e4:0):k===3?(o===2?5e3:o===1?400:0):k===2?(o===2?150:o===1?30:0):(o===2?8:1)}return t};
+ let any=false;const C=[];for(let i=0;i<n*n;i++){if(bd[i]!=="0")continue;const x=i%n,y=Math.floor(i/n);let near=false;for(let dy=-2;dy<=2&&!near;dy++)for(let dx=-2;dx<=2;dx++){const v=at(x+dx,y+dy);if(v==="1"||v==="2"){near=true;break}}if(!near)continue;any=true;
+  /* 2026-12-07 실력 낮춤: 막기는 덜 신경 쓰고(4개는 70%만 막음 · 열린 3은 자주 놓침) · 점수에 큰 흔들림 · 4번에 1번은 상위 후보 중 아무거나 */
+  const a=sc(x,y,"2"),d0=sc(x,y,"1"),d=d0>=1e6?(rf()<.95?d0:d0*.01):d0>=1e5?(rf()<.8?d0:d0*.02):d0>=1e4?(rf()<.65?d0:d0*.02):d0>=5e3?(rf()<.45?d0:d0*.05):d0*.6;C.push([(a>=1e6?a:a>=1e5?a*.85:a*.7)+d*.55+rf()*(250+a*.4),i])}
+ if(!any)return 7*n+7;C.sort((p,q)=>q[0]-p[0]);if(C[0][0]>=1e6&&sc(C[0][1]%n,Math.floor(C[0][1]/n),"2")>=1e6)return C[0][1];return rf()<.25?C[ri(Math.min(5,C.length))][1]:C[0][1]}
+/* ── 주점 직원과 한 판 ── */
+const tgP=()=>me.tgP&&me.tgP.k?me.tgP:null;
+async function npcStart(k,pick){if(me.quar)return toast("입원 중에는 할 수 없습니다");if(tgP())return;if(tgDay()>=TG_DAY)return toast("오늘은 주점 직원이 더 상대해 주지 않습니다 ("+TG_DAY+"판 · 자정에 초기화)");
+ const b=Math.min(500,TG.bet);if(me.tan<b)return toast("지갑에 "+won(b)+"환이 없습니다");
+ if(k==="oe")return npcOE(pick,{k,b,pot:b,n:0},{tan:me.tan-b});
+ await upd({tan:me.tan-b,tgD:tgDayP(),tgP:{k,b,pot:b,n:0,st:"play",bd:"0".repeat(TG_N[k]*TG_N[k]),res:""}});TG.res=null}
+async function npcOE(pick,P,extra){const r=d6(),odd=r%2===1,ok=(pick==="odd")===odd,p=Object.assign({tgD:tgDayP()},extra||{});
+ p.tgP=ok?{k:"oe",b:P.b,pot:P.pot*2,n:P.n,st:"won",bd:"",res:"주사위 "+DIE[r]+" "+r+" ("+(odd?"홀":"짝")+") — 맞췄다!"}:null;
+ await upd(p);TG.res=ok?null:{t:"주사위 "+DIE[r]+" "+r+" ("+(odd?"홀":"짝")+") — 틀렸다 · "+won(P.pot)+"환을 잃었습니다",d:-1}}
+async function npcMove(i){const P=tgP();if(!P||P.st!=="play"||P.wt||TG.think||P.bd[i]!=="0")return;const n=TG_N[P.k],need=P.k==="ttt"?3:5;const bd=P.bd.slice(0,i)+"1"+P.bd.slice(i+1);
+ if(tgLine(bd,n,i,need))return npcFin(P,bd,i,"내가 이겼다!",1);if(!bd.includes("0"))return npcFin(P,bd,i,"무승부 · 판돈 그대로",0);
+ /* 2026-12-07 내가 두고 2초 뒤에 주점 직원이 둠 (그동안 판은 잠김 · 앱을 꺼도 다시 들어오면 이어서) */
+ await upd({tgP:Object.assign({},P,{bd,lm:i,wt:1})});npcThink()}
+async function npcFin(P,bd,lm,res,win){if(win===1)await upd({tgP:Object.assign({},P,{bd,st:"won",pot:P.pot*2,res,lm,wt:0})});else if(win===0)await upd({tgP:Object.assign({},P,{bd,st:"won",res,lm,wt:0})});else{await upd({tgP:null});TG.res={t:res+" · "+won(P.pot)+"환을 잃었습니다",d:-1,bd,k:P.k}}}
+function npcThink(){if(TG.think)return;TG.think=1;render(true);setTimeout(async()=>{try{const P=tgP();if(!P||P.st!=="play"||!P.wt)return;const n=TG_N[P.k],need=P.k==="ttt"?3:5;let bd=P.bd;
+  const j=P.k==="ttt"?aiTtt(bd):aiOmok(bd);bd=bd.slice(0,j)+"2"+bd.slice(j+1);
+  if(tgLine(bd,n,j,need))return await npcFin(P,bd,j,"주점 직원이 이겼다",-1);if(!bd.includes("0"))return await npcFin(P,bd,j,"무승부 · 판돈 그대로",0);
+  await upd({tgP:Object.assign({},P,{bd,lm:j,wt:0})})}catch(e){}finally{TG.think=0;render(true)}},2000)}
+async function npcTake(){const P=tgP();if(!P||P.st!=="won")return;await upd({tan:me.tan+P.pot,tgP:null});TG.res={t:"판돈 "+won(P.pot)+"환을 챙겼습니다 (처음 건 돈 "+won(P.b)+"환)",d:1};toast("+"+won(P.pot)+"환")}
+async function npcAgain(pick){const P=tgP();if(!P||P.st!=="won"||(P.n||0)>=TG_DBL)return;if(tgDay()>=TG_DAY)return toast("오늘은 주점 직원이 더 상대해 주지 않습니다");
+ if(P.k==="oe")return npcOE(pick,{b:P.b,pot:P.pot,n:(P.n||0)+1});
+ await upd({tgD:tgDayP(),tgP:{k:P.k,b:P.b,pot:P.pot,n:(P.n||0)+1,st:"play",bd:"0".repeat(TG_N[P.k]*TG_N[P.k]),res:""}})}
+async function npcQuit(){const P=tgP();if(!P||P.st!=="play")return;await upd({tgP:null});TG.res={t:"기권 · "+won(P.pot)+"환을 잃었습니다",d:-1}}
+/* ── 헌터와 대결 ── */
+async function tgOpen(inv,bet0,from,k0,hs0){const b=bet0||Math.min(500,TG.bet),k=k0||TG.g;if(me.quar)return toast("입원 중에는 할 수 없습니다");if(tgBusyPvp())return toast("이미 진행 중인 판이 있습니다");if(me.tan<b)return toast("지갑에 "+won(b)+"환이 없습니다");
+ const ref=db.collection("tgame").doc(),now=Date.now();await ref.set({t:now,ut:now,kind:k,bet:b,host:uid,hn:me.name,guest:null,gn:"",st:"wait",turn:null,bd:TG_N[k]?"0".repeat(TG_N[k]*TG_N[k]):"",hs:k==="oe"?(hs0||TG.pick):null,r:null,win:null,why:"",lm:-1,inv:inv||null,from:from||null});
+ if(from){try{await db.doc("tgame/"+from).update({rm:ref.id,ut:Date.now()})}catch(e){}}
+ await upd({tan:me.tan-b,tgEsc:tgEsc().concat([{id:ref.id,bet:b}])});tgFollow(ref.id);toast(inv?"배로 재대결을 걸었습니다 · 판돈 "+won(b)+"환 · 상대의 대답을 기다립니다":TG_K[k]+" 판을 열었습니다 · 상대를 기다립니다 (10분)")}
+async function tgJoin(g){if(me.quar)return toast("입원 중에는 할 수 없습니다");if(me.tan<g.bet)return toast("지갑에 "+won(g.bet)+"환이 없습니다");if(tgBusyPvp())return toast("이미 진행 중인 판이 있습니다");
+ const ref=db.doc("tgame/"+g.id);let ok=false;await db.runTransaction(async tr=>{const s=await tr.get(ref);if(!s.exists)return;const d=s.data();if(d.st!=="wait"||d.host===uid||(d.inv&&d.inv!==uid))return;const now=Date.now(),u={st:"play",guest:uid,gn:me.name,ut:now,turn:rf()<.5?d.host:uid};
+  if(d.kind==="oe"){const r=d6(),odd=r%2===1,hw=(d.hs==="odd")===odd;Object.assign(u,{st:"end",r,win:hw?d.host:uid,turn:null})}tr.update(ref,u);ok=true});
+ if(!ok)return toast("이미 시작했거나 닫힌 판입니다");await upd({tan:me.tan-g.bet,tgEsc:tgEsc().concat([{id:g.id,bet:g.bet}])});tgFollow(g.id);if(g.kind!=="oe")toast(TG_K[g.kind]+" 대결 시작!")}
+async function tgMove(i){const id=TG.cur;if(!id)return;const ref=db.doc("tgame/"+id);let why="";await db.runTransaction(async tr=>{const s=await tr.get(ref);if(!s.exists)return;const d=s.data();if(d.st!=="play"||d.turn!==uid){why="상대 차례입니다";return}const n=TG_N[d.kind];if(d.bd[i]!=="0"){why="이미 놓인 자리입니다";return}
+  const me1=d.host===uid?"1":"2",bd=d.bd.slice(0,i)+me1+d.bd.slice(i+1),op=d.host===uid?d.guest:d.host,now=Date.now(),u={bd,ut:now,lm:i,turn:op};
+  if(tgLine(bd,n,i,d.kind==="ttt"?3:5)){u.st="end";u.win=uid;u.why=""}else if(!bd.includes("0")){u.st="end";u.win="draw";u.why=""}tr.update(ref,u)});if(why)toast(why)}
+async function tgEnd(kind,gid){const id=gid||TG.cur;if(!id)return;const ref=db.doc("tgame/"+id);let why="";await db.runTransaction(async tr=>{const s=await tr.get(ref);if(!s.exists)return;const d=s.data(),now=Date.now(),op=d.host===uid?d.guest:d.host;
+  if(kind==="cancel"){if(d.st!=="wait"||(d.host!==uid&&d.inv!==uid)){why="이미 상대가 들어왔습니다";return}tr.update(ref,{st:"cancel",ut:now,why:d.host===uid?"":"거절"});return}
+  if(d.st!=="play")return;if(kind==="resign"){tr.update(ref,{st:"end",win:op,why:"기권",ut:now});return}
+  if(kind==="timeout"){if(!tgCanTO(d)){why="아직 상대의 시간이 남아 있습니다";return}tr.update(ref,{st:"end",win:uid,why:"시간 초과",ut:now})}});if(why)toast(why)}
+const tgCanTO=d=>!!d&&d.st==="play"&&Date.now()-(d.ut||0)>=TG_TO&&d.turn===(d.host===uid?d.guest:d.host);
+/* 판 그리기 (오목 · 틱택토 공용) · on(i): 누를 때 */
+function tgBoard(bd,k,can,lm,on,my){const n=TG_N[k],W=Math.min(340,(window.innerWidth||360)-56),cs=Math.floor(W/n),om=n>3,T=cs*n;
+ /* 오목: 가로세로 선이 만나는 점 위에 둠 (칸 가운데 = 교차점) · 틱택토: 헌터 등록증 C·H·M·A처럼 굵고 새겨진 글씨 */
+ const bx=h("div",{c:"tgbd",style:"position:relative;display:grid;grid-template-columns:repeat("+n+","+cs+"px);gap:"+(om?0:6)+"px;justify-content:center;margin:8px auto;width:max-content;"+(om?"padding:4px;border-radius:6px;background:rgba(var(--acr),.05);border:1px solid var(--ln);":"")});
+ if(om){const o=4+cs/2,e=4+T-cs/2;let L="";for(let i=0;i<n;i++){const p=4+cs/2+i*cs;L+='<line x1="'+o+'" y1="'+p+'" x2="'+e+'" y2="'+p+'"/><line x1="'+p+'" y1="'+o+'" x2="'+p+'" y2="'+e+'"/>'}
+  [[3,3],[11,3],[7,7],[3,11],[11,11]].forEach(([x,y])=>{L+='<circle cx="'+(4+cs/2+x*cs)+'" cy="'+(4+cs/2+y*cs)+'" r="'+Math.max(1.6,cs*.1)+'" fill="currentColor" stroke="none"/>'});
+  const sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("width",T+8);sv.setAttribute("height",T+8);sv.setAttribute("style","position:absolute;left:0;top:0;pointer-events:none;color:rgba(var(--acr),.45);stroke:rgba(var(--acr),.45);stroke-width:1");sv.innerHTML=L;bx.append(sv)}
+ for(let i=0;i<n*n;i++){const v=bd[i],last=lm===i,mine=v===my,b=h("button",{type:"button",disabled:!can||v!=="0","aria-label":String(i),style:"position:relative;width:"+cs+"px;height:"+cs+"px;padding:0;border:"+(om?"0":"1px solid var(--ln)")+";border-radius:"+(om?"50%":"10px")+";background:"+(!om&&last?"rgba(var(--acr),.14)":"transparent")+";cursor:"+(can&&v==="0"?"pointer":"default")+";opacity:1;display:flex;align-items:center;justify-content:center",onclick:()=>wrap(()=>on(i))});
+  if(om&&v!=="0"){const d=Math.round(cs*.84);b.append(h("span",{style:"display:block;box-sizing:border-box;width:"+d+"px;height:"+d+"px;border-radius:50%;"+(v==="1"?"background:var(--ac);box-shadow:0 0 6px var(--ac)":"background:rgba(0,0,0,.35);border:2px solid "+(mine?"var(--ac)":"var(--tx)")+";box-shadow:0 0 5px "+(mine?"var(--ac)":"rgba(255,255,255,.35)"))+(v==="1"&&!mine?";background:var(--tx);box-shadow:0 0 5px rgba(255,255,255,.35)":"")+(last?";outline:1.5px dashed var(--ac2);outline-offset:2px":"")}))}
+  else if(!om&&v!=="0")b.append(h("span",{style:"font-family:system-ui,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;font-weight:900;font-size:"+Math.round(cs*.62)+"px;line-height:1;letter-spacing:0;color:"+(mine?"rgba(var(--acr),.55)":"rgba(255,255,255,.28)")+";text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 1px rgba(0,0,0,.9),0 0 10px "+(mine?"rgba(var(--acr),.35)":"rgba(255,255,255,.08)"),t:v==="1"?"O":"X"}));
+  bx.append(b)}
+ return bx}
+/* 배로 재대결: 이긴 사람이 판돈 2배로 걸고(먼저 지갑에서) · 진 사람이 받으면 시작 · 거절하거나 10분 지나면 돌려받음 */
+function tgRm(g){if(g.win==="draw"||!g.win||!g.guest)return null;const w=g.win===uid,nb=g.bet*2,R=g.rm?TG.L.find(x=>x.id===g.rm)||(TG.cd&&TG.cd.id===g.rm?TG.cd:null):null;
+ if(R&&R.st==="wait"){if(w)return h("p",{c:"xs mt",t:"배로 재대결 (판돈 "+won(R.bet)+"환)을 걸었습니다 · 상대의 대답을 기다리는 중…"});
+  return h("div",{style:"margin-top:6px"},h("p",{c:"sm",style:"margin:0 0 6px;font-weight:700",t:(g.host===uid?g.gn:g.hn)+" 님이 배로 재대결을 걸었습니다 · 판돈 "+won(R.bet)+"환"+(R.kind==="oe"?" · 나는 "+(R.hs==="odd"?"짝":"홀"):"")}),h("div",{c:"row",style:"gap:6px"},btn("받기 (-"+won(R.bet)+"환)",()=>wrap(()=>tgJoin(R)),"pri"),btn("거절",()=>wrap(()=>tgEnd("cancel",R.id)),"")))}
+ if(R)return h("p",{c:"xs mt",t:R.st==="cancel"?"배로 재대결이 성사되지 않았습니다":"배로 재대결이 시작되었습니다"});
+ if(!w)return h("p",{c:"xs mt",t:"상대가 배로 재대결을 걸 수 있습니다 (판돈 "+won(nb)+"환)"});
+ const op=g.host===uid?g.guest:g.host,mySide=g.kind==="oe"?(g.host===uid?g.hs:(g.hs==="odd"?"even":"odd")):null;
+ return btn("배로 재대결 걸기 (판돈 "+won(nb)+"환"+(mySide?" · 나는 "+(mySide==="odd"?"홀":"짝"):"")+")",()=>wrap(()=>tgOpen(op,nb,g.id,g.kind,mySide)),"pri full",{style:"margin-top:6px"})}
+function tgGame(box,g){const host=g.host===uid,op=host?(g.gn||(g.inv&&chars[g.inv]?chars[g.inv].name:"상대")):g.hn,c=h("div",{c:"card",style:"margin-top:8px"}),side=g.kind==="oe"?(host?g.hs:(g.hs==="odd"?"even":"odd")):null;box.append(c);
+ c.append(h("div",{c:"row sb",style:"align-items:center"},h("h3",{style:"margin:0",t:TG_K[g.kind]+" · 헌터와 대결"}),h("span",{c:"xs gold",t:"판돈 "+won(g.bet)+" × 2 · 승자 "+won(tgPot(g.bet))+"환"})));
+ if(g.st==="wait"){c.append(h("p",{c:"sm mt",t:(side?"나는 "+(side==="odd"?"홀":"짝")+" · ":"")+(g.inv?"배로 재대결 · 상대의 대답을 기다리는 중… (10분이 지나거나 거절하면 판돈을 돌려받습니다)":"상대를 기다리는 중… (10분이 지나면 자동으로 닫히고 판돈을 돌려받습니다)")}),btn(g.inv?"재대결 취소":"판 닫기",()=>wrap(()=>tgEnd("cancel")),"full"));return}
+ const my=host?"1":"2";c.append(h("div",{c:"xs mt",style:"margin:4px 0",t:(host?g.hn:g.gn)+" (나)  vs  "+op+(g.kind==="oe"?" · 나는 "+(side==="odd"?"홀":"짝"):" · 나는 "+(g.kind==="omok"?(host?"●":"○"):(host?"O":"X")))}));
+ if(g.st==="play"){const dl=(g.ut||0)+TG_TO;c.append(h("p",{c:"sm",style:"margin:6px 0;font-weight:700;color:"+(g.turn===uid?"var(--ac)":"var(--mt)")},g.turn===uid?"내 차례 · ":"상대 차례 · ",h("span",{"data-u":String(dl),t:fmt(Math.max(0,Math.ceil((dl-Date.now())/1000)))})," 안에 두지 않으면 시간 초과"));
+  c.append(tgBoard(g.bd,g.kind,g.turn===uid,g.lm,tgMove,my));
+  const r=h("div",{c:"row",style:"gap:6px;margin-top:8px"});if(tgCanTO(g))r.append(btn("시간 초과 승리 받기",()=>wrap(()=>tgEnd("timeout")),"pri"));r.append(btn(TG.rz?"정말 기권할까요?":"기권",()=>{if(!TG.rz){TG.rz=1;render(true);setTimeout(()=>{TG.rz=0},5000);return}TG.rz=0;return wrap(()=>tgEnd("resign"))},"sm"));c.append(r);return}
+ if(g.st==="end"){const w=g.win===uid,dr=g.win==="draw";if(g.kind==="oe"){if(g.r)c.append(h("p",{c:"sm",style:"margin:6px 0",t:"주사위 "+DIE[g.r]+" "+g.r+" ("+(g.r%2?"홀":"짝")+")"}))}else c.append(tgBoard(g.bd,g.kind,false,g.lm,()=>{},my));
+  c.append(h("p",{c:"sm",style:"font-weight:700;margin:8px 0;color:"+(w?"var(--ac)":"var(--tx)"),t:dr?"무승부 · 판돈을 돌려받습니다":w?"승리! +"+won(tgPot(g.bet))+"환"+(g.why?" ("+g.why+")":""):"패배 · -"+won(g.bet)+"환"+(g.why?" ("+g.why+")":"")}),tgRm(g),btn("다른 판 보기",()=>{tgFollow(null);render(true)},"full",{style:"margin-top:6px"}));return}
+ if(g.st==="cancel"){c.append(h("p",{c:"sm mt",t:g.why==="거절"?"상대가 재대결을 거절했습니다 · 판돈은 돌려받습니다":"닫힌 판입니다 · 판돈은 돌려받습니다"}),btn("다른 판 보기",()=>{tgFollow(null);render(true)},"full"))}}
+function tgFac(box,row){tgWatch();try{tgTick(true)}catch(e){}
+ if(me.tgOE&&me.tgOE.pot>0&&!tgP()){upd({tgP:{k:"oe",b:me.tgOE.b,pot:me.tgOE.pot,n:me.tgOE.n||0,st:"won",bd:"",res:"지난 홀짝에서 이어서"},tgOE:null}).catch(()=>{})}
+ const P=tgP(),act=tgEsc().map(e=>tgDoc(e.id)).find(g=>g&&(g.st==="wait"||g.st==="play"));if(act&&TG.cur!==act.id)tgFollow(act.id);
+ if(P){TG.g=P.k;TG.v="npc"}else if(act){TG.g=act.kind;TG.v="pvp"}
+ const lock=!!(P||act),gs=h("div",{c:"seg",style:"margin:8px 0 6px"});Object.entries(TG_K).forEach(([k,n])=>gs.append(h("button",{c:TG.g===k?"on":"",t:n,disabled:lock&&TG.g!==k,onclick:()=>{TG.g=k;TG.res=null;render(true)}})));
+ const vs=h("div",{c:"seg",style:"margin:0 0 8px"});[["npc","주점 직원"],["pvp","헌터"]].forEach(([k,n])=>vs.append(h("button",{c:TG.v===k?"on":"",t:n,disabled:lock&&TG.v!==k,onclick:()=>{TG.v=k;TG.res=null;render(true)}})));box.append(gs,vs);
+ const bs=h("div",{c:"seg",style:"margin:0 0 8px;flex-wrap:wrap"});TG_BET.forEach(b=>bs.append(h("button",{c:TG.bet===b?"on":"",t:won(b),onclick:()=>{TG.bet=b;render(true)}})));
+ const hd=x=>box.append(h("div",{c:"sm",style:"margin:12px 0 4px;color:var(--ac2);font-weight:700",t:x})),k=TG.g;
+ const sidePick=()=>{const s=h("div",{c:"seg",style:"margin:0 0 8px"});[["odd","홀"],["even","짝"]].forEach(([a,n])=>s.append(h("button",{c:TG.pick===a?"on":"",t:"나는 "+n,onclick:()=>{TG.pick=a;render(true)}})));return s};
+ if(TG.v==="npc"){box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"주점 직원이 상대해 줍니다 · 이기면 판돈 2배 · 그대로 배로 한 판 더 걸 수 있고, 지면 쌓인 돈을 모두 잃습니다 · 오늘 "+tgDay()+"/"+TG_DAY+"판"}));
+  if(TG.res)box.append(h("div",{c:"card",style:"margin:6px 0;padding:10px 12px"},h("div",{c:"sm",style:"font-weight:700;color:"+(TG.res.d>0?"var(--ac)":"var(--tx)"),t:TG.res.t}),TG.res.bd?tgBoard(TG.res.bd,TG.res.k,false,-1,()=>{},"1"):null));
+  if(P&&P.st==="play"){if(P.wt&&!TG.think)setTimeout(npcThink,0);const c=h("div",{c:"card",style:"margin:6px 0;padding:12px"});c.append(h("div",{c:"row sb",style:"align-items:center"},h("b",{c:"sm",t:TG_K[P.k]+" · 주점 직원과 대결"}),h("span",{c:"xs gold",t:"걸린 돈 "+won(P.pot)+"환"})),h("p",{c:"xs mt",style:"margin:4px 0",t:"나는 "+(P.k==="omok"?"● (먼저)":"O (먼저)")+" · 주점 직원은 "+(P.k==="omok"?"○":"X")}),
+    h("p",{c:"sm",style:"margin:4px 0;font-weight:700;color:"+(P.wt?"var(--mt)":"var(--ac)"),t:P.wt?"주점 직원이 생각하는 중…":"내 차례"}),tgBoard(P.bd,P.k,!P.wt,P.lm,npcMove,"1"),btn(TG.rz?"정말 기권할까요? (걸린 돈을 잃습니다)":"기권",()=>{if(!TG.rz){TG.rz=1;render(true);setTimeout(()=>{TG.rz=0},5000);return}TG.rz=0;return wrap(npcQuit)},"sm",{style:"margin-top:6px"}));box.append(c);return}
+  if(P&&P.st==="won"){const more=(P.n||0)<TG_DBL,c=h("div",{c:"card",style:"margin:6px 0;padding:12px"});c.append(h("div",{c:"sm",style:"font-weight:700",t:P.res||"이겼다!"}));if(P.bd&&P.k!=="oe")c.append(tgBoard(P.bd,P.k,false,P.lm,()=>{},"1"));
+   c.append(h("div",{c:"sm",style:"margin-top:6px",t:"지금 판돈"}),h("b",{style:"font-size:22px;color:var(--ac)",t:won(P.pot)+"환"}),h("div",{c:"xs mt",style:"margin:4px 0 8px",t:more?"배로 한 판 더 해서 이기면 "+won(P.pot*2)+"환 · 지면 전부 잃습니다 (배로 "+(TG_DBL-(P.n||0))+"번 남음)":"배로 걸기는 여기까지입니다"}));
+   if(more)c.append(P.k==="oe"?h("div",{c:"row",style:"gap:6px;margin-bottom:6px"},btn("배로 · 홀",()=>wrap(()=>npcAgain("odd")),"grow"),btn("배로 · 짝",()=>wrap(()=>npcAgain("even")),"grow")):btn("배로 한 판 더",()=>wrap(()=>npcAgain()),"full",{style:"margin-bottom:6px"}));
+   c.append(btn("그만두고 "+won(P.pot)+"환 받기",()=>wrap(npcTake),"pri full"));box.append(c);return}
+  box.append(h("div",{c:"xs mt",style:"margin:0 0 4px",t:"걸 돈 (최대 500환)"}),bs);
+  if(k==="oe")box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"주점 직원이 주사위 하나를 굴립니다 · 홀인지 짝인지 맞추세요"}),h("div",{c:"row",style:"gap:6px"},btn("홀",()=>wrap(()=>npcStart("oe","odd")),"pri grow"),btn("짝",()=>wrap(()=>npcStart("oe","even")),"pri grow")));
+  else box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:k==="omok"?"15×15 판 · 가로 · 세로 · 대각선으로 먼저 5개를 이으면 승리 · 내가 먼저 둡니다":"3×3 판 · 가로 · 세로 · 대각선으로 먼저 3개를 이으면 승리 · 비기면 판돈 그대로 · 내가 먼저 둡니다"}),btn(TG_K[k]+" 시작 ("+won(Math.min(500,TG.bet))+"환)",()=>wrap(()=>npcStart(k)),"pri full"));
+  return}
+ /* 헌터와 대결 */
+ const g=TG.cur&&TG.cd&&TG.cd.id===TG.cur?TG.cd:null;if(g){tgGame(box,g);if(g.st==="wait"||g.st==="play")return}
+ else if(TG.cur&&!TG.cd){box.append(h("p",{c:"sm mt",t:"판을 불러오는 중…"}));return}
+ hd(TG_K[k]+" 판 열기");box.append(h("div",{c:"xs mt",style:"margin:0 0 4px",t:"걸 돈 (최대 500환)"}),bs);if(k==="oe")box.append(sidePick());
+ box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:(k==="oe"?"상대가 들어오는 순간 주사위를 굴립니다 · ":"")+"이긴 사람이 두 사람 판돈의 95%를 가져갑니다 (주점 수수료 5%)"+(k!=="oe"?" · 90초 안에 두지 않으면 시간 초과 패배":"")+" · 이긴 사람은 진 사람에게 판돈 2배로 「배로 재대결」을 걸 수 있습니다"}),btn(TG_K[k]+" · "+won(Math.min(500,TG.bet))+"환 판 열기",()=>wrap(()=>tgOpen()),"pri full"));
+ const W=TG.L.filter(x=>x.st==="wait"&&x.host!==uid&&!x.inv&&x.kind===k&&Date.now()-x.t<TG_WAIT);hd("상대를 기다리는 "+TG_K[k]+" 판 "+W.length);
+ if(!W.length)box.append(h("p",{c:"xs mt",t:"지금 열린 판이 없습니다."}));
+ W.forEach(x=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:x.hn+" · "+TG_K[x.kind]+(x.kind==="oe"?" (내가 "+(x.hs==="odd"?"짝":"홀")+")":"")}),h("div",{c:"xs gold",t:"판돈 "+won(x.bet)+"환 · 이기면 "+won(tgPot(x.bet))+"환"})),btn("도전",()=>wrap(()=>tgJoin(x)),"pri sm"))));
+ const PL=TG.L.filter(x=>x.st==="play"&&x.host!==uid&&x.guest!==uid&&x.kind===k);if(PL.length){hd("진행 중인 판");PL.slice(0,6).forEach(x=>box.append(h("div",{c:"xs mt",style:"padding:4px 2px",t:x.hn+" vs "+x.gn+" · "+TG_K[x.kind]+" · 판돈 "+won(x.bet)+"환"})))}}
+function tavernFac(box,subs,row,wal){box.append(wal);const sv=survAt(),t=REG[me.loc].tmpb?"food":subs("tavern",[["board","의뢰 게시판"],["food","음식"],["game","보드게임"]]),g=myG(),hd=x=>box.append(h("div",{c:"sm",style:"margin:12px 0 4px;color:var(--ac2)",t:x}));
  if(t==="cook"){rcpRows(box,row,FRC,craftFU,"요리법");return}
+ if(t==="game"){tgFac(box,row);return}
  if(t==="food"){box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"주점 사장이 만든 음식입니다 · 숙소 부엌 인덕션에서 직접 만들면 더 쌉니다"}));Object.entries(TAV_SHOP).forEach(([id,p])=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:(IT[id].d||"")+((me.inv[id]||0)?" · 보유 "+me.inv[id]:"")})),h("span",{c:"sm gold",t:won(p)}),qtyBuy(id,p))));return}
  const mine=reqs.filter(r=>r.acc===uid&&r.st==="acc");if(mine.length){hd("맡은 의뢰");
   mine.forEach(r=>box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:reqTitle(r)}),h("div",{c:"xs mt",t:r.byn+" · "+won(r.amt)+" 환"})),r.kind==="mat"?btn("재료 전달",()=>handReq(r),"pri sm"):r.kind==="craft"?btn("제작해서 보내기",()=>wrap(()=>doCraftReq(r)),"pri sm"):h("span",{c:"xs mt",t:"진행 중"}))))}
@@ -4347,12 +4498,12 @@ function ailMeds(k){const a=(me.ail||{})[k]||{};return Object.keys(IT).filter(x=
 function statusLine(){const L=ailList(me),O=odState(me),d=me.dose||0,R=rmpD();if(!L.length&&!O.length&&!R&&!d)return null;const w=h("div",{c:"stl"}),it=(n,v,f)=>w.append(h("button",{type:"button",onclick:f},h("b",{t:n}),v?": "+v:""));
  L.forEach(k=>{const a=me.ail[k],left=a.u?Math.max(0,a.u-Date.now()):0;it(AIL[k].n+(k==="fracture"&&a.sp?"(부목)":""),left?hmT(left)+" 남음":"치료 필요",()=>ailPop(k))});
  if(R)it("폭주 후유증",hmT(rmpLeft())+" 남음",()=>ailPop("_rmp"));
- if(O.length)it("약물과다",O.map(o=>o.k).join(", "),()=>ailPop("_od"));else if(d)it("투약",d+"회",()=>ailPop("_od"));if(supLeft())it("발작 억제",hmT(supLeft())+" 남음",()=>ailPop("_od"));
+ if(O.length)it("약물과다",O.map(o=>o.k).join(", "),()=>ailPop("_od"));else if(d)it("투약",d+"회",()=>ailPop("_od"));if(supLeft())it("발작 억제",hmT(supLeft())+" 남음 · 발작 억제 횟수: "+supN(),()=>ailPop("_od"));
  return w}
 const cmT=t=>String(t||"").replace(/ · /g,", ");
 function ailPop(k){const cl=btn("닫기",closePop,"full",{style:"margin-top:10px"});
  if(k==="_rmp"){if(!rmpD())return closePop();return openPop(h("div",{c:"h0",style:"color:var(--ac)",t:"폭주 후유증"}),h("p",{c:"sm",t:"S급 폭주의 후유증 · 이명 · 감각과민 · 골절 · 두통"}),h("p",{c:"xs mt",t:"남은 시간 "+hmT(rmpLeft())+" · 자동 채집 · 자동 전투 불가 (수동 게이트 제압 · 탐색 · 수동 전투는 가능)"}),h("p",{c:"sm",t:"치료: 격리실에 입원하면 30분마다 30분씩 줄어듭니다 (최대 2번 · 1시간). 줄일 수 있는 시간이 남아 있으면 오염도와 상관없이 입원할 수 있습니다."}),cl)}
- if(k==="_od"){const O=odState(me),d=me.dose||0;return openPop(h("div",{c:"h0",t:O.length?"약물과다":"EB-0K14 투약"}),...O.map(o=>h("p",{c:"sm",style:o.p?"color:var(--ac)":"",t:o.k+(o.p?" (영구)":" (일시)")+" — "+ODE[o.k]})),O.length?h("p",{c:"xs mt",t:"약물과다는 의료실에서 치료가 불가능합니다."}):null,(()=>{const tm=(me.od&&me.od.tmp)||{},now=Date.now(),L=O.filter(o=>!o.p&&(tm[o.k]||0)>now);return L.length?h("p",{c:"xs mt",t:"일시적 증상: "+L.map(o=>o.k+" "+hmT(tm[o.k]-now)+" 남음").join(" · ")}):null})(),!O.length&&d?h("p",{c:"xs mt",t:"EB-0K14 누적 투약 "+d+"회 · "+doseNext(me)}):null,d>=100?h("p",{c:"xs mt",t:"영구 증상 "+((me.od&&me.od.perm)||[]).length+"/"+permCap(me)+"개 · 등급 상승 시 영구증상 상한 증가. 발작 시 증상 발생"}):null,supLeft()?h("p",{c:"xs mt",t:"발작 억제제 잔여 효과: "+hmT(supLeft())}):null,(me.inv.od_sup||0)>0?btn("발작 억제제 사용 ("+me.inv.od_sup+"개)",()=>wrap(async()=>{await useMed("od_sup");ailPop("_od")}),"pri sm",{style:"margin-top:6px"}):null,cl)}
+ if(k==="_od"){const O=odState(me),d=me.dose||0;return openPop(h("div",{c:"h0",t:O.length?"약물과다":"EB-0K14 투약"}),...O.map(o=>h("p",{c:"sm",style:o.p?"color:var(--ac)":"",t:o.k+(o.p?" (영구)":" (일시)")+" — "+ODE[o.k]})),O.length?h("p",{c:"xs mt",t:"약물과다는 의료실에서 치료가 불가능합니다."}):null,(()=>{const tm=(me.od&&me.od.tmp)||{},now=Date.now(),L=O.filter(o=>!o.p&&(tm[o.k]||0)>now);return L.length?h("p",{c:"xs mt",t:"일시적 증상: "+L.map(o=>o.k+" "+hmT(tm[o.k]-now)+" 남음").join(" · ")}):null})(),!O.length&&d?h("p",{c:"xs mt",t:"EB-0K14 누적 투약 "+d+"회 · "+doseNext(me)}):null,d>=100?h("p",{c:"xs mt",t:"영구 증상 "+((me.od&&me.od.perm)||[]).length+"/"+permCap(me)+"개 · 등급 상승 시 영구증상 상한 증가. 발작 시 증상 발생"}):null,supLeft()?h("p",{c:"xs mt",t:"발작 억제제 잔여 효과: "+hmT(supLeft())+" · 발작 억제 횟수: "+supN()+" · 영구 증상 효과 -50% · 약물 쇼크 확률 절반"}):null,(me.inv.od_sup||0)>0?btn("발작 억제제 사용 ("+me.inv.od_sup+"개)",()=>wrap(async()=>{await useMed("od_sup");ailPop("_od")}),"pri sm",{style:"margin-top:6px"}):null,cl)}
  const a=(me.ail||{})[k];if(!a||!AIL[k])return closePop();const left=a.u?Math.max(0,a.u-Date.now()):0,meds=ailMeds(k);
  openPop(h("div",{c:"h0",t:AIL[k].n+(k==="fracture"&&a.sp?" (부목 고정)":"")}),h("p",{c:"sm",t:"효과: "+cmT(AIL[k].d)}),h("p",{c:"sm",t:"치료: "+cmT(AIL[k].cure)}),left?h("p",{c:"xs mt",t:"남은 시간 "+hmT(left)}):null,
   meds.length?h("div",{c:"row",style:"gap:6px;flex-wrap:wrap;margin-top:6px"},...meds.map(x=>btn(IT[x].n+" 사용",()=>wrap(async()=>{await useMed(x);ailList(me).includes(k)?ailPop(k):closePop()}),"pri sm"))):h("p",{c:"xs mt",t:"가방에 이 증상에 쓸 수 있는 치료제가 없습니다."}),
@@ -5950,7 +6101,7 @@ function ntList(v,title,L,have,lab,empty){/* 기본은 주운 순서 · [정렬]
 function rNotes(v){ntList(v,"쪽지 보관함",NOTE_L,me.notes||[],i=>"쪽지"+(i+1),"아직 주운 쪽지가 없습니다.")}
 function rJnl(v){ntList(v,"일지 보관함",JNL_L,me.jnl||[],i=>JNL_L[i][0],"아직 발견한 일지가 없습니다.")}
 /* ===== 유언장 · 유품 ===== */
-IT.will={n:"이름 모를 헌터의 유언장",d:"게이트 안에서 발견한 접힌 종이. 읽어 볼 수 있고, 협회에 납품하면 명성 +10 · 보상금 1,500환을 받습니다. (우편 → 우편함 → 보내기)"};
+IT.will={n:"이름 모를 헌터의 유언장",d:"게이트 안에서 발견한 접힌 종이. 1회용: 펼쳐 읽으면 바스러져 사라지고, 읽지 않고 협회에 납품하면 명성 +10 · 보상금 1,500환을 받습니다. (우편 → 우편함 → 보내기)"};
 IT.relic={n:"이름 모를 헌터의 유품",slot:"acc",atk:2,def:2,d:"게이트 안에서 쓰러진 헌터가 지니고 있던 물건. 장신구로 장착할 수 있고, 협회에 납품하면 명성 +10 · 보상금 1,500환을 받습니다. (우편 → 우편함 → 보내기)"};
 const WILLS=[
  ["싫다. 죽기 싫어. 이런 데서 끝나는 게 말이 돼? 집에 간다고 했잖아. 꼭 돌아간다고 약속했는데. 손이 떨려서 글씨가 자꾸 미끄러진다. 피가 멈추질 않아. 누구든 이걸 읽으면 제발, 제발 나를 여기 두고 가지 마. 살려줘. 아직 못 한 게 너무 많아. 무서워. 살고 싶어. 살고 싶다. 살고 싶어. 살려줘. 추워. 살려줘. 죽고 싶지 않아. 살고"],
@@ -5971,10 +6122,15 @@ function willPop(text,from,after){const blank=!text||!text.trim(),w=h("div",{c:"
 function willsOf(c){c=c||me;const n=(c.inv&&c.inv.will)||0;let L=(c.wills||[]).filter(x=>x>=0&&x<WILLS.length);if(L.length>n)L=L.slice(L.length-n);
  let k=0;while(L.length<n){let x=0;const s=uid+":"+((c.wseq||0)+L.length+k*7);for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))>>>0;x%=WILLS.length;if(!L.includes(x)||k>WILLS.length){L.push(x);k=0}else k++}return L}
 function newWill(c){const L=willsOf(c),free=[...Array(WILLS.length).keys()].filter(i=>!L.includes(i));return free.length?free[ri(free.length)]:ri(WILLS.length)}
+/* 2026-12-07 유언장은 1회용: 읽으면 사라짐 (읽거나 · 협회에 납품하거나) */
+async function willUse(pos,ttl){const L=willsOf();if(pos<0||pos>=L.length||!(me.inv.will>0))return;const x=L[pos],inv={...me.inv};inv.will--;if(inv.will<=0)delete inv.will;const W=L.slice();W.splice(pos,1);
+ await upd({inv,wills:W});willPop(WILLS[x][0],ttl||"이름 모를 헌터의 유언장")}
+function willAsk(pos,ttl){openPop(h("div",{c:"h0",t:"유언장을 펼칠까요?"}),h("p",{c:"sm mt",style:"margin:6px 0 10px",t:"한 번 펼친 유언장은 바스러져 사라집니다. 읽으면 협회에 납품할 수 없습니다. (납품 보상: 명성 +10 · 1,500환)"}),
+ btn("펼쳐 읽는다",()=>wrap(()=>willUse(pos,ttl)),"pri full"),btn("그만둔다",closePop,"full",{style:"margin-top:6px"}))}
 function readWill(){const L=willsOf();if(!L.length)return;if(JSON.stringify(L)!==JSON.stringify(me.wills||[]))upd({wills:L}).catch(()=>{});
- if(L.length===1)return willPop(WILLS[L[0]][0],"이름 모를 헌터의 유언장");
+ if(L.length===1)return willAsk(0);
  const list=()=>openPop(h("div",{c:"h0",t:"유언장 "+L.length+"장"}),h("p",{c:"xs mt",style:"margin:4px 0 8px",t:"주운 유언장마다 적힌 내용이 다릅니다. 읽을 것을 고르십시오."}),
-  h("div",{style:"display:flex;flex-direction:column;gap:6px"},...L.map((x,i)=>{const t=(WILLS[x][0]||"").split("\n")[0];return btn((i+1)+"번째 유언장 · "+(t?t.slice(0,18)+(t.length>18?"…":""):"(빈 종이)"),()=>willPop(WILLS[x][0],(i+1)+"번째 · 이름 모를 헌터의 유언장",list),"full")})),btn("닫기",closePop,"full",{style:"margin-top:8px"}));list()}
+  h("div",{style:"display:flex;flex-direction:column;gap:6px"},...L.map((x,i)=>{const t=(WILLS[x][0]||"").split("\n")[0];return btn((i+1)+"번째 유언장",()=>willAsk(i,(i+1)+"번째 · 이름 모를 헌터의 유언장"),"full")})),btn("닫기",closePop,"full",{style:"margin-top:8px"}));list()}
 /* 내 유언장 (협회 앱 · 하루 한 번 수정) */
 const willToday=()=>!!(me.will&&me.will.t&&kday(me.will.t)===kday(Date.now()));
 async function saveWill(){const i=$("#pmsg");if(!i)return;if(willToday())return toast("오늘은 이미 썼습니다 · 내일 다시 고칠 수 있습니다");if(i.value!==hg.pre+hgComp())hgReset();hgCommit();hgShow();const t=i.value.trim();
@@ -8971,7 +9127,7 @@ applyBound();
   const td=$("#tdot");if(td&&me.trip){const T=tripNow(me.trip,now),a=mapP(T.from),b=mapP(T.to),f=T.f;td.setAttribute("cx",a.x+(b.x-a.x)*f);td.setAttribute("cy",a.y+(b.y-a.y)*f)}
   try{bossTick()}catch(e){}try{rdWatch()}catch(e){}try{gearMig()}catch(e){}
   if(battle&&battle.st==="on"&&battle.mem&&battle.mem[uid]&&(battle.mon.nextAt<=now||dotDue(battle,now))&&!mt){mt=1;bmut(monTick).finally(()=>mt=0)}
-  if(now-tk5>5000){tk5=now;lazyTick();agTick();autoTick();try{rideTick()}catch(e){}dexSync();quarTick();try{dzTick();ctgTick();fdTick();hqWelTick();gDlvTick();mktExpTick()}catch(e){}try{rmpTick()}catch(e){}loanTick();if(calcOnline())phRefresh();updDot();if(phoneOn&&ph.scr==="chat"&&(ph.room==="hq"||ph.room==="tav"))updPhone();
+  if(now-tk5>5000){tk5=now;lazyTick();agTick();autoTick();try{rideTick()}catch(e){}dexSync();quarTick();try{dzTick();ctgTick();fdTick();hqWelTick();gDlvTick();mktExpTick()}catch(e){}try{tgTick()}catch(e){}try{rmpTick()}catch(e){}loanTick();if(calcOnline())phRefresh();updDot();if(phoneOn&&ph.scr==="chat"&&(ph.room==="hq"||ph.room==="tav"))updPhone();
    const sd=kday(now);for(const d of[sd-1,sd]){const sg=sGate(d);if(gState(sg,now)==="open"){let sw={};try{sw=JSON.parse(localStorage.getItem("af_sw")||"{}")}catch(e){}if(!sw[sg.id]){sw[sg.id]=1;try{localStorage.setItem("af_sw",JSON.stringify(sw))}catch(e){}showSWarn(sg)}}}
    try{partyGateFollow()}catch(e){}
    if(me.sg&&!inB()&&!sgx&&!visitAlive(me.sg)){sgx=1;const was=me.sg;upd({sg:null,gx:null}).then(()=>{if(was==="sv")return toast("생존자가 떠나 원래 자리로 돌아왔습니다");const g=gateById(was),st=g?gState(g):"gone",why=st==="clear"?"제압도 100%로 게이트가 닫혔습니다":st==="stop"?"폭주가 제압되어 게이트가 닫혔습니다":g&&g.ov?"폭주가 잦아들어 게이트가 닫혔습니다 (폭주하고 "+OVF_LIFE/6e4+"분 뒤)":"제한 시간이 지나 게이트가 닫혔습니다";try{localStorage.setItem("af_sgout",JSON.stringify({t:Date.now(),id:was,st}))}catch(e){}openPop(h("div",{c:"h0",t:g?gLabel(g):"게이트"}),h("p",{c:"sm",t:why}),h("p",{c:"xs mt",t:"원래 자리로 돌아왔습니다 · "+kfmt(Date.now())}),btn("확인",closePop,"pri full",{style:"margin-top:8px"}))}).finally(()=>sgx=0)}
