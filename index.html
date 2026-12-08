@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="15.2";
-const BUILD="20261209005222";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="15.3";
+const BUILD="20261209012018";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -4944,8 +4944,8 @@ function phRender0(){const S=$("#pscr");if(!S||!me)return;S.textContent="";const
  else if(s==="ice"){hd("비상연락망");B.append(h("div",{c:"xs",style:"opacity:.8;margin:2px 0 8px",t:"연락처에서 한 명을 고릅니다 · 핸드폰을 주운 헌터에게 이 번호와 내가 저장한 이름이 보입니다."}));
   const F=(me.friends||[]).filter(id=>chars[id]);if(!F.length)B.append(h("div",{c:"pe",t:"연락처에 등록된 헌터가 없습니다."}));
   F.forEach(id=>it(dName(id)+(me.ice===id?" · 지정됨":""),fnum(chars[id].num),()=>wrap(()=>setIce(id))));if(me.ice)B.append(pb("지정 해제",()=>setIce(null)))}
- else if(s==="assoc"){if(me.hqOut||hqTab==="b"||hqTab==="s")hqTab="i";hd(me.hqOut?"헌터":"협회",me.hqOut?null:h("span",{c:"xs"},...[["i","정보"],["r","등급"],["x","교환"]].flatMap(([k,t])=>[h("button",{c:"plink"+(hqTab===k?" on":""),type:"button",t,onclick:()=>{hqTab=k;phRender()}})," "])));
-  if(!me.hqOut&&hqTab==="x"){frExTab(B,sec,pb);return}if(!me.hqOut&&hqTab!=="i"){hqTabs(B,sec,it,pb);return}const p=me.party&&parties[me.party],mg=myG();
+ else if(s==="assoc"){if(me.hqOut||hqTab==="b"||hqTab==="s"||hqTab==="x")hqTab="i";hd(me.hqOut?"헌터":"협회",me.hqOut?null:h("span",{c:"xs"},...[["i","정보"],["r","등급"]].flatMap(([k,t])=>[h("button",{c:"plink"+(hqTab===k?" on":""),type:"button",t,onclick:()=>{hqTab=k;phRender()}})," "])));
+  if(!me.hqOut&&hqTab!=="i"){hqTabs(B,sec,it,pb);return}const p=me.party&&parties[me.party],mg=myG();
   B.append(h("div",{c:"aprof"},h("div",{c:"aph"},me.photo?h("img",{src:me.photo,alt:""}):null),h("div",{style:"min-width:0"},h("b",{t:me.name}),h("small",{t:"등급 "+gradeL(me)+" · 능력 "+me.attr}),h("small",{c:"rowi"},logoEl(mg,15),"소속 길드: "+(mg?mg.name:"미소속")),h("small",{},ROLE[me.role].n+" · Lv"+me.lv+" · ",h("span",{c:me.hqOut?"bad":"ok",t:me.hqOut?"협회 미가입":"협회 가입"})),me.hqOut?null:h("small",{t:"협회 등급 "+hrN(me)+" · 공헌도 "+won(hcpOf(me))}))));
   sec("비상연락망");{const id=iceOf(me);it(id?dName(id)+" · "+fnum(chars[id].num):"지정 안 함","핸드폰을 잃어버렸을 때 주운 사람이 볼 수 있는 번호입니다 · 눌러서 "+(id?"바꾸기":"지정하기"),()=>phGo("ice"))}
   relPhone(B,sec,it,pb);
@@ -7168,7 +7168,7 @@ IT.fi_scale={n:"오색비늘",d:"정화의 성분을 미미하게 담고 있는 
 IT.fp_air={n:"대기 정화제",rar:1,d:"오염된 공기를 거르는 약제 · 제작 직업이 만듦 (천 2 · 유리 2 · 약초 1) · 오염 구역 정화 작업에 납품 (공기) · 거래 불가"};
 IT.fp_soil={n:"토양 중화제",rar:1,d:"오염된 땅을 중화하는 약제 · 제작 직업이 만듦 (고철 2 · 버섯 2 · 약초 1) · 오염 구역 정화 작업에 납품 (땅) · 거래 불가"};
 IT.fp_water={n:"수질 정화제",rar:1,d:"오염된 물을 맑히는 약제 · 제작 직업이 만듦 (물 3 · 유리 1 · 약초 1) · 오염 구역 정화 작업에 납품 (물) · 거래 불가"};
-IT.fr_crys={n:"정화 결정",rar:2,d:"정화된 땅에서 드물게 맺히는 맑은 결정 · 개척된 지역에서 전투 · 채집하면 가끔 얻음 · 협회 어플 [교환]에서 교환"};
+IT.fr_crys={n:"정화 결정",rar:2,d:"정화된 땅에서 드물게 맺히는 맑은 결정 · 개척된 지역에서 전투 · 채집하면 가끔 얻음"};
 IT.fr_core={n:"잔류 오염핵",rar:3,d:"재오염된 땅의 변이 의태종 몸속에 남은 오염의 핵 · 전설 장비를 만들 때 가방에 있으면 1개가 쓰여 능력치 +20%"};
 try{["fp_air","fp_soil","fp_water"].forEach(k=>{if(!BOUND_K.includes(k))BOUND_K.push(k)})}catch(e){}
 FR_K.forEach(k=>{TTL["fr_"+k]={n:REG[k].n+" 개척자",g:REG[k].lv>=80?"leg":"rare",h:"공동 개척"};TTL_C["fr_"+k]=REG[k].n+" 공동 개척 참여"});
