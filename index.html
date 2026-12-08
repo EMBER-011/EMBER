@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="14.6";
-const BUILD="20261209001607";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="14.7";
+const BUILD="20261209002101";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -3118,7 +3118,7 @@ const BBK=fishK==="bbf"||fishK==="bbh";{const _l=lockMsg()||(BBK?null:ptLock());
  const FS=fishK?FISH[fishK]:null,mo=FS?FS.mon[ri(FS.mon.length)]:pickMon(R),lv=BBK?100+ri(6):mLo(R,H)+ri(mHi(R,H)-mLo(R,H)+1)+(fishK==="sea"?2:0),rf2=RF(),hm=R.hard?1.4:1,max=Math.round(MON_HPX*(50+lv*28)*(1+.5*(Math.max(1,n)-1))*(rf2?1.25:1)*hm);
  const bt={t:Date.now(),region:me.loc,spot:spk||spot(),st:"on",mon:{n:mo[0],attr:mo[1],lv,hp:max,max,atk:Math.round((6+lv*3)*(rf2?1.2:1)*(R.hard?1.25:1)),nextAt:Date.now()+5000},mem:{[uid]:mkMem(c)},log:[BT.meet(mo[0])].concat(rf2?["비와 안개 속에서 의태종이 더욱 날뛰기 시작했다."]:[])};
  if(BBK){bt.bb=fishK;bt.log.unshift(fishK==="bbf"?"탑의 어둠 속 수로가 출렁인다.":"계단 밑에 숨어 있던 거대한 뱀이 똬리를 틀고 머리를 든다.")}else if(fishK==="hunt"){bt.hunt=1;bt.log.unshift("의태종을 향해 수렵도구를 겨눈다.")}else if(fishK){bt.fish=fishK;bt.rod=rodTier();bt.log.unshift("낚싯줄이 팽팽해진다.");if(fishK==="sea"){bt.mon.hp=bt.mon.max=Math.round(bt.mon.max*1.2)}}
- if(bntNext&&!fishK&&!BBK){const q=bntNext,mx=Math.round(MON_HPX*(50+q.lv*28)*(1+.5*(Math.max(1,n)-1))*hm*1.7);bt.mon.n=q.mn+" 「"+q.ep+"」";bt.mon.attr=q.at;bt.mon.lv=q.lv;bt.mon.hp=bt.mon.max=mx;bt.mon.atk=Math.round((6+q.lv*3)*(R.hard?1.25:1)*1.12);bt.bnt={i:q.i,u:uid,d:bntSt().d};bt.log=["협회 현상수배 대상 — "+bt.mon.n+"이(가) 모습을 드러냈다."]}
+ if(bntNext&&!fishK&&!BBK){const q=bntNext,mx=Math.round(MON_HPX*(50+q.lv*28)*(1+.5*(Math.max(1,n)-1))*hm*1.7);bt.mon.n=bntNm(q);bt.mon.attr=q.at;bt.mon.lv=q.lv;bt.mon.hp=bt.mon.max=mx;bt.mon.atk=Math.round((6+q.lv*3)*(R.hard?1.25:1)*1.12);bt.bnt={i:q.i,u:uid,d:bntSt().d};bt.log=["협회 현상수배 대상 — "+bt.mon.n+"이(가) 모습을 드러냈다."]}
  if(ovfOn()){bt.mon.hp=bt.mon.max=Math.round(bt.mon.max*1.35);bt.mon.atk=Math.round(bt.mon.atk*1.3);bt.log.push("게이트 폭주의 영향을 받아 의태종 또한 폭주한다.")}
  if(pals.length&&bk){pals.forEach(id=>{try{bt.mem[id]=mkMemFor(id)}catch(e){}});bt.tmp=1;bt.log.push("근처에 있던 헌터 "+pals.length+"명과 함께 싸운다.")}
  {const sn=HSP[bt.spot]?HSP[bt.spot].n:"",iv=bk&&ptInvOf(R.n+(sn&&!R.n.endsWith(sn)?" "+sn:""));if(iv){bt.inv=iv;bt.mon.b0=bt.mon.max;bt.log.push("파티원에게 합류를 요청했다. (30초)")}}flavStart(bt);
@@ -7069,7 +7069,7 @@ function bntSt(){const d=kday(Date.now());return me.bnt&&me.bnt.d===d?me.bnt:{d,
 function bntList(){const S=bntSt(),lv=S.lv||1;let pool=Object.keys(LVBAND).filter(k=>REG[k]&&REG[k].mon&&!REG[k].safe&&LVBAND[k]<=lv&&LVBAND[k]>=lv-14);if(!pool.length)pool=["ruins"];
  let s=hsh32(uid+"|"+S.d);const rn=n=>{s=(Math.imul(s,1103515245)+12345)>>>0;return (s>>>8)%n};const P=pool.slice(),L=[];
  for(let i=0;i<3;i++){if(!P.length)P.push(...pool);const k=P.splice(rn(P.length),1)[0],R=REG[k],m=R.mon[rn(R.mon.length)],ml=Math.min(lv,LVBAND[k]+4)+1;L.push({i,reg:k,mn:m[0],at:m[1],ep:BNT_EP[rn(BNT_EP.length)],lv:ml,tan:300+ml*25,done:!!(S.done||[])[i]})}return L}
-let bntNext=null;
+let bntNext=null;const bntNm=q=>String(q.mn).replace(/의태형$/,"의태종");
 /* 2026-12-08 추적: 게이트처럼 흔적을 4단계 따라감 · 1~3단계는 흔적 또는 일반 의태종 (55%) · 4단계에서 수배 대상 · 수배 대상에게 지면 처음부터 */
 const BNT_ST=4,BNT_ENC=.55,BNT_TR=["핏자국이 띄엄띄엄 이어진다.","부러진 잔해 사이로 커다란 발자국이 찍혀 있다.","벽에 깊게 할퀸 자국이 남아 있다.","멀리서 낮게 울리는 소리가 들린다.","먹다 남긴 사체가 널브러져 있다. 아직 따뜻하다."];
 const bntTr=q=>{const t=bntSt().tr;return t&&t.i===q.i&&t.reg===q.reg?t.st||0:0};let bntCd=0;
@@ -7082,7 +7082,7 @@ async function bntStep(q){if(me.hqOut)return toast("협회 회원만 현상수�
 async function bntGo(q){if(me.hqOut)return toast("협회 회원만 현상수배를 받을 수 있습니다");if(q.done)return toast("이미 처치한 수배 대상입니다");if(me.loc!==q.reg)return toast("수배 지역으로 먼저 이동하십시오 · "+REG[q.reg].n);
  const S=bntSt();if(!me.bnt||me.bnt.d!==S.d)await upd({bnt:S});
  bntNext=q;let ok=false;try{ok=await startBattle(false)}finally{bntNext=null}
- if(ok){hidePhone();closeAsk();tab="battle";render(true);toast("현상수배 대상 발견 · "+q.mn+" 「"+q.ep+"」")}}
+ if(ok){hidePhone();closeAsk();tab="battle";render(true);toast("현상수배 대상 발견 · "+bntNm(q))}}
 /* --- 지역 탐색도: 그 지역에서 한 일만 그 지역에 쌓임 ---
    구역 답사(외곽·중심부·심부) 각 10% · 그 지역 의태종 2종 처치 각 10% · 전투 승리 20회 25% · 채집 10회 15% · 쪽지 남기기 10% */
 const XPL_B=20,XPL_G=10,XPL_S=["out","mid","deep"];
@@ -7130,7 +7130,7 @@ function hqTabs(B,sec,it,pb){
   sec("협회 등급과 혜택");HRK.forEach((r,j)=>B.append(h("div",{c:"pit"+(j===i?" on":"")},h("b",{t:(j<=i?"✓ ":"")+r[1]+" · 공헌도 "+won(r[0])}),h("small",{t:HRK_D[j]}))));
   sec("공헌도 얻는 법");[["협회 의뢰 보상 받기 (1번)",HCP.claim],["현상수배 처치",HCP.bnt],["다른 헌터 지원 (화염부터)",HCP.sos],["실종 헌터 구조",HCP_K.resc],["폭주 게이트 제압",HCP_K.ovf],["유언장 · 유품 납품",HCP.dlv]].forEach(([t,n])=>B.append(h("div",{c:"xs",style:"padding:3px 2px",t:"· "+t+" — +"+n})));sec("지역 탐색도");B.append(h("div",{c:"xs mt",style:"margin-bottom:4px",t:"그 지역에서 한 일만 그 지역에 쌓입니다 · 자세한 항목은 [수배] 어플에서 지금 있는 지역으로 확인"}));Object.keys(LVBAND).filter(xplOk).forEach(k=>{const pc=xplPct(me,k);B.append(h("div",{c:"xs "+(pc>=100?"ok":pc?"":"mt"),style:"padding:2px",t:REG[k].n+" — "+pc+"%"}))});return}
  if(hqTab==="b"){const L=bntList();sec("오늘의 현상수배 ("+L.filter(q=>q.done).length+"/3)");B.append(h("div",{c:"xs mt",style:"margin-bottom:6px",t:"헌터마다 다른 수배서가 내려옵니다 · 밤 12시에 바뀝니다 · 그 지역에서 흔적을 "+BNT_ST+"단계 따라가면 수배 대상과 싸웁니다 · 가는 길에 의태종을 만날 수 있습니다"}));
-  L.forEach(q=>{const here=me.loc===q.reg;B.append(h("div",{c:"pit"},h("b",{c:q.done?"mt":"",t:(q.done?"✓ ":"")+q.mn+" 「"+q.ep+"」 · Lv"+q.lv}),h("small",{t:"출몰 지역: "+REG[q.reg].n+(here?" (지금 여기)":"")}),h("small",{t:"현상금 "+won(q.tan)+"환 · 경험치 2배 · 공헌도 +"+HCP.bnt}),
+  L.forEach(q=>{const here=me.loc===q.reg;B.append(h("div",{c:"pit"},h("b",{c:q.done?"mt":"",t:(q.done?"✓ ":"")+bntNm(q)+" · Lv"+q.lv}),h("small",{t:"출몰 지역: "+REG[q.reg].n+(here?" (지금 여기)":"")}),h("small",{t:"현상금 "+won(q.tan)+"환 · 경험치 2배 · 공헌도 +"+HCP.bnt}),
    q.done?h("small",{c:"ok",t:"처치 완료"}):here?(()=>{const st=bntTr(q);return h("div",{},st?h("small",{c:"ok",t:"추적 중 · "+st+"/"+BNT_ST+(st>=BNT_ST-1?" · 수배 대상이 가까이 있다":"")}):null,pb(st>=BNT_ST-1?"수배 대상에게 다가가기":st?"흔적 따라가기 ("+st+"/"+BNT_ST+")":"추적 시작",()=>bntStep(q),"pri"))})():h("small",{c:"mt",t:"지도에서 "+REG[q.reg].n+"(으)로 이동한 뒤 추적할 수 있습니다"})))});
   if(xplOk(me.loc)){sec("지금 있는 지역");B.append(xplBox(me.loc))}return}
  if(hqTab==="s"){const mine=sosMine(),O=sosOpen();sec("지원 요청");B.append(h("div",{c:"row sb",style:"align-items:center"},h("div",{c:"xs mt",t:"위험할 때 협회에 지원을 요청하면 화염 등급 이상 헌터에게 20분 동안 보입니다 · 30분에 한 번"}),bellBtn("hqsos")));
