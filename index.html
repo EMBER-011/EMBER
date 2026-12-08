@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="15.3";
-const BUILD="20261209012018";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="15.6";
+const BUILD="20261209013059";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1913,6 +1913,7 @@ function rMap(v){
  v.append(mapBox(selReg));if(ovfOn())v.append(h("div",{c:"ovfb",t:"게이트 폭주 중 — 모든 지역 의태종 출몰 ×1.5 · 의태종 폭주 상태 · 헌터 오염도 상승"}));{const B=blocks(),K=Object.keys(B);if(K.length)v.append(h("div",{c:"ovfb",t:"봉쇄 중 — "+K.map(k=>REG[k].n+" ("+kfmt(B[k])+"까지)").join(" · ")}))}
  if(!me.trip&&me.sg&&sgPanel(v))return;
  if(!me.trip&&!inB())openGates(v);
+ if(!me.trip&&!inB()&&isFrR(me.loc)&&!frOpen(me.loc)){v.append(frPlace(me.loc));return}
  const chatB=!me.trip&&!REG[me.loc].safe?btn("지역 채팅 · "+REG[me.loc].n+(unreadOf("rp")?" · 새 "+unreadOf("rp"):""),()=>openHub("rp"),"lchat"):null;
 
  const R=REG[me.loc],sp=spot(),bar=h("div",{c:"locbar"});
@@ -1927,7 +1928,7 @@ function rMap(v){
   Object.keys(GK).forEach(k=>{const has=R.res&&Object.keys(gkRes(R,k)).length;r3.append(btn(GK[k].n,()=>wrap(()=>gather(k)),hasTool(k)&&has?"pri sm":"sm",{disabled:!has,title:has?(hasTool(k)?"":IT[GK[k].tool].n+" 필요"):"여기엔 없어요"}))});
   r3.append(btn("낚시",()=>wrap(fish),fishKind(me.loc)?"pri sm":"sm",{disabled:!fishKind(me.loc)}));r3.append(btn("수렵",()=>wrap(hunt),huntOk(me.loc)&&huntTool()?"pri sm":"sm",{disabled:!huntOk(me.loc),title:huntTool()?"":"사냥용 활 필요"}));r3.classList.add("g4c");g.append(r3);
   if(R.res)g.append(btn("자동 채집",agPop,"sm"));lrow.append(g)}
- if(lrow.childNodes.length)bar.append(lrow);
+ if(lrow.childNodes.length)bar.append(lrow);if(!inB()&&isFrR(me.loc)&&frOpen(me.loc))bar.append(btn("정화 작업",()=>frPop(me.loc),"full",{style:"margin-top:6px;width:100%"}));
  if(me.ag){const a=me.ag,d=agDone(a);v.append(h("div",{c:"card agc"},h("div",{c:"row sb",style:"align-items:center;gap:8px"},h("div",{c:"grow"},h("b",{c:"sm",t:"자동 "+((GK[a.k]||GK.mine).n)+" 중 · "+d+" / "+a.n+"회"}),h("div",{c:"xs mt"},(REG[a.reg]||{}).n+" · 끝까지 ",h("b",{"data-u":a.t0+a.n*AG_IV,t:""}))),btn(d>=a.n?"결과 받기":"그만두기",()=>wrap(agClaim),"sm")),pbar(d,a.n,"en","")))}
  if(R.safe&&!inB()&&!R.home&&!R.raid){const s=h("div",{c:"fac"});(R.arena?ARSP:R.tmpb?TMPSP:BASESP).forEach(([k,n,d])=>s.append(h("button",{c:"facb"+(k===sp?" on":""),onclick:()=>wrap(()=>moveSpot(k))},svgI(FACI[k]),h("b",{t:n}),h("small",{t:d}))));
   /* 2026-12-05 중앙 거점: 주점 아래 숙소(주택이 있으면 주택) · 아레나 · 이동 시간 없음 */if(me.loc==="base"){const hid=myHomeId(),hh=hid&&homes[hid]&&hmLot(hid);s.append(h("button",{c:"facb","data-k":"dorm",onclick:()=>hh?houseGo():goDorm()},svgI("M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5"),h("b",{t:hh?"주택":"숙소"}),h("small",{t:hh?hmName(hid)+" · 이동 시간 없음":"내 방 · 보관함 · 이동 시간 없음"})),h("button",{c:"facb","data-k":"arena",onclick:arenaAsk},svgI("M5 19L17 7M17 7h-4M17 7v4M19 19L7 7M7 7h4M7 7v4"),h("b",{t:"아레나"}),h("small",{t:"모의 결투장 · 이동 시간 없음"})))}
@@ -2024,7 +2025,7 @@ let gKind="mine";
 async function gather(k){k=k||gKind;if(!GK[k])k="mine";gKind=k;if(rmpBlock()||hospBlock())return;
  if(jobOf("g")!==gNeedJob(k))return toast(GJOB[gNeedJob(k)].n+" 직업이 있어야 "+GK[k].n+"할 수 있습니다 · 내 정보 → 직업");
  if(!hasTool(k))return toast(IT[GK[k].tool].n+"를 보조 장비에 착용해야 "+GK[k].n+"할 수 있습니다 · 정비소에서 구매할 수 있습니다.");
- if(isFrR(me.loc)&&!frOpen(me.loc))return toast("오염이 심해 채집할 수 없습니다. 먼저 공동 개척을 완료해 주십시오. (수배/지원 어플 [개척])");{const R0=REG[me.loc];if(R0&&R0.res&&!Object.keys(gkRes(R0,k)).length)return toast("여기에는 "+GK[k].n+"할 것이 없습니다.")}
+ if(isFrR(me.loc)&&!frOpen(me.loc))return toast("오염이 심해 채집할 수 없습니다. 먼저 공동 개척을 완료해 주십시오. (지도 화면 아래 「공동 개척」)");{const R0=REG[me.loc];if(R0&&R0.res&&!Object.keys(gkRes(R0,k)).length)return toast("여기에는 "+GK[k].n+"할 것이 없습니다.")}
 {const _l=lockMsg();if(_l)return toast(_l)} if(me.trip)return toast("이동 중입니다");if(inB())return toast("전투 중입니다");
  if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(me.sg)return toast("게이트(섬) 안에 있습니다");const R=REG[me.loc];if(!R.res)return toast(R.n+"에서는 채집할 수 없습니다");if(Date.now()<gcd)return;
  if(conBlocked())return toast("오염도 100% — 격리실 치료가 필요합니다");
@@ -3118,7 +3119,7 @@ function ptInvNo(b){toast("거절했습니다.");ptFol=null;bmut(x=>{if(x.t!==b.
 /* 합류하면 의태종 체력이 1명당 50%씩 늘어남 (파티장 혼자 시작한 전투 기준) */
 const ptJoinHp=b=>{if(!b.inv||!b.mon||!b.mon.b0)return;const add=Math.round(b.mon.b0*.5);b.mon.max+=add;b.mon.hp+=add};
 async function startBattle(enc,spk,fishK){if(hospBlock())return;
-const BBK=fishK==="bbf"||fishK==="bbh";{const _l=lockMsg()||(BBK?null:ptLock());if(_l)return toast(_l)} const R=REG[me.loc];if(R.safe&&!BBK)return toast(R.n+"에서는 의태종이 나타나지 않습니다");if(R.fr&&!frNext&&!BBK&&!frOpen(me.loc))return toast("오염이 짙어 "+R.n+"에서는 보스 토벌 · 정화 작업만 할 수 있습니다 (수배/지원 어플 [개척])");if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(me.sg)return toast("게이트(섬) 안에 있습니다");
+const BBK=fishK==="bbf"||fishK==="bbh";{const _l=lockMsg()||(BBK?null:ptLock());if(_l)return toast(_l)} const R=REG[me.loc];if(R.safe&&!BBK)return toast(R.n+"에서는 의태종이 나타나지 않습니다");if(R.fr&&!frNext&&!BBK&&!frOpen(me.loc))return toast("오염이 짙어 "+R.n+"에서는 보스 토벌 · 정화 작업만 할 수 있습니다 (지도 화면 아래 「공동 개척」)");if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중입니다");if(me.sg)return toast("게이트(섬) 안에 있습니다");
  if(battle&&battle.st==="on"&&battle.mem&&Object.keys(battle.mem).length&&!(battle.mem[uid]&&Date.now()-battle.t>900000))return bBusy();
  const c=cur(me),H=HSP[spk||spot()]||HSP.out;
  const pt=me.party&&parties[me.party],tk0=pt&&pt.tmp?tmpKey():null,pals=tk0?pt.members.filter(id=>id!==uid&&tmpHere(id,tk0)&&!(battle&&battle.st==="on"&&battle.mem&&battle.mem[id])):[],n=pt&&pt.tmp?1+pals.length:1;
@@ -7179,11 +7180,11 @@ const frMax=k=>frInst(REG[k].lv)*24;
 const frNeed=k=>Math.round(120+REG[k].lv*1.8);
 const frVal=(k,id)=>{const q=FR_IT[id];if(!q||!FRD[k])return 0;return q[1]*(FRD[k].th.includes(q[0])?1.5:1)};
 let FRS={},frSub=null;const frPrev={},frRwDone=new Set(),frRT={};
-function frStD(k,d){d=d||{};const max=frMax(k),o={ph:d.ph||"boss",hp:d.hp!=null?d.hp:max,max,pu:d.pu||0,need:frNeed(k),cy:d.cy||1,ot:d.ot||0,cs:d.cs||0,dn:d.dn||{},mon:d.mon||[],kn:d.kn||"",con:0,reset:false};
+function frStD(k,d){d=d||{};const max=frMax(k),o={ph:d.ph||"boss",hp:d.hp!=null?d.hp:max,max,pu:d.pu||0,need:frNeed(k),cy:d.cy||1,ot:d.ot||0,cs:d.cs||0,dn:d.dn||{},mon:d.mon||[],kn:d.kn||"",con:0,reset:false,fn:Object.values(d.f||{}).filter(t=>Date.now()-t<3e5).length};
  if(o.ph==="open"){o.con=Math.max(0,Math.min(100,(Date.now()-o.ot-o.cs)/FR_WEEK*100));if(o.con>=100){o.ph="boss";o.hp=max;o.pu=0;o.dn={};o.reset=true}}return o}
 const frSt=k=>frStD(k,FRS[k]);
 const frOpen=k=>!isFrR(k)||frSt(k).ph==="open";
-function frWatch(){if(frSub||!db||!uid||!me)return;try{frSub=db.collection("fr").onSnapshot(q=>{const N={};q.docs.forEach(d=>N[d.id]=d.data());FRS=N;FRS.__ok=1;frChk();if(phoneOn&&ph.scr==="bnt"&&bntTab==="f")phRender()},()=>{frSub=null})}catch(e){frSub=null}}
+function frWatch(){if(frSub||!db||!uid||!me)return;try{frSub=db.collection("fr").onSnapshot(q=>{const N={};q.docs.forEach(d=>N[d.id]=d.data());FRS=N;FRS.__ok=1;frChk();if(phoneOn&&ph.scr==="bnt"&&bntTab==="f")phRender();if(tab==="map"&&me&&isFrR(me.loc)&&!me.trip)try{rq()}catch(e){}},()=>{frSub=null})}catch(e){frSub=null}}
 async function frTx(k,fn){const ref=db.doc("fr/"+k);let out=null;await db.runTransaction(async tr=>{const s=await tr.get(ref),d=s.exists?s.data():{},S=frStD(k,d),p=fn(d,S);if(!p)return;out=p;if(s.exists)tr.update(ref,p);else tr.set(ref,Object.assign({k},p))});return out}
 function frChk(){if(!me||!FRS.__ok)return;FR_K.forEach(k=>{const S=frSt(k),cur=S.ph+"|"+S.cy,pv=frPrev[k];frPrev[k]=cur;const R=REG[k].n;
  if(pv&&pv!==cur){if(S.ph==="pure")toast(R+" — 「"+FRD[k].bs+"」 토벌 완료! 공동 정화 작업이 시작됩니다");else if(S.ph==="open")toast(R+" 정화 완료 — 개척되었습니다!");else if(S.ph==="boss")toast(R+" — 다시 오염되었습니다. 「"+FRD[k].bs+"」이(가) 나타났습니다")}
@@ -7192,9 +7193,9 @@ async function frTick(){frWatch();if(!frSub||!FRS.__ok)return;for(const k of FR_
 /* 보스 토벌 */
 let frNext=null;
 async function frBoss(k){if(me.loc!==k)return toast(REG[k].n+"(으)로 먼저 이동하십시오");const S=frSt(k);if(S.ph!=="boss")return toast("지금은 보스가 없습니다");if(inB())return bBusy();
- frNext={k};let ok=false;try{ok=await startBattle(false)}finally{frNext=null}if(ok){hidePhone();closeAsk();tab="battle";render(true);toast("「"+FRD[k].bs+"」와(과) 마주쳤다")}}
+ frNext={k};let ok=false;try{ok=await startBattle(false)}finally{frNext=null}if(ok){frTx(k,(d,S2)=>{if(S2.ph!=="boss")return null;const f={};Object.entries(d.f||{}).forEach(([u,t])=>{if(Date.now()-t<3e5)f[u]=t});f[uid]=Date.now();return{f}}).catch(()=>{});hidePhone();closeAsk();tab="battle";render(true);toast("「"+FRD[k].bs+"」와(과) 마주쳤다")}}
 async function frHit(k,dmg){if(!dmg)return;const pt=Math.round(dmg/frInst(REG[k].lv)*100)/10;
- return frTx(k,(d,S)=>{if(S.ph!=="boss")return null;const hp=Math.max(0,S.hp-dmg),dn=Object.assign({},S.dn);dn[uid]=Math.round(((dn[uid]||0)+pt)*10)/10;const p={hp,dn,ph:"boss"};if(S.reset){p.cy=S.cy+1;p.pu=0;p.ot=0;p.cs=0}if(hp<=0){p.ph="pure";p.pu=0;p.kn=me.name;p.kt=Date.now()}return p})}
+ return frTx(k,(d,S)=>{if(S.ph!=="boss")return null;const hp=Math.max(0,S.hp-dmg),dn=Object.assign({},S.dn);dn[uid]=Math.round(((dn[uid]||0)+pt)*10)/10;const f=Object.assign({},d.f||{});delete f[uid];const p={hp,dn,ph:"boss",f};if(S.reset){p.cy=S.cy+1;p.pu=0;p.ot=0;p.cs=0}if(hp<=0){p.ph="pure";p.pu=0;p.kn=me.name;p.kt=Date.now()}return p})}
 async function frSlow(k){return frTx(k,(d,S)=>S.ph==="open"?{cs:Math.min(Date.now()-S.ot,S.cs+FR_SLOW_B)}:null)}
 /* 납품 */
 async function frGive(k,id){const n=(me.inv||{})[id]||0;if(!n)return toast("가방에 없습니다");if(me.loc!==k)return toast(REG[k].n+"(으)로 먼저 이동하십시오");const S=frSt(k);if(S.ph==="boss")return toast("먼저 「"+FRD[k].bs+"」을(를) 토벌해야 정화 작업을 할 수 있습니다");const v=Math.round(frVal(k,id)*n*10)/10;
@@ -7202,7 +7203,7 @@ async function frGive(k,id){const n=(me.inv||{})[id]||0;if(!n)return toast("가�
   if(S2.ph==="pure"){const pu=Math.round((S2.pu+v)*10)/10,p={pu,dn};if(pu>=S2.need){p.ph="open";p.ot=Date.now();p.cs=0;p.mon=Object.entries(dn).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([u])=>u===uid?me.name:((chars[u]&&chars[u].name)||"헌터"))}return p}
   return{cs:Math.min(Date.now()-S2.ot,S2.cs+v*FR_SLOW_P),dn}});
  if(!r)return toast("지금은 납품할 수 없습니다");const inv={...me.inv};delete inv[id];const hc=Math.max(1,Math.round(v)),p={inv};hcpAdd(p,hc);cntAdd(p,"frg",Math.max(1,Math.round(v)));ttlScan(p);await upd(p);
- toast(IT[id].n+" ×"+n+" 납품 · "+(S.ph==="pure"?"정화 +"+(Math.round(v/S.need*1000)/10)+"%":"재오염 "+Math.round(v*FR_SLOW_P/6e4)+"분 늦춤")+" · 공헌도 +"+hc)}
+ toast(IT[id].n+" ×"+n+" 납품"+(S.ph==="pure"?" · 정화 +"+(Math.round(v/S.need*1000)/10)+"%":"")+" · 공헌도 +"+hc)}
 /* 정화제 제작 (제작 직업) */
 const frNT=need=>Object.entries(need).map(([k,q])=>IT[k].n+" "+q).join(" · ");
 async function frCraft(id){if(!jobOf("c"))return toast("제작 직업만 정화제를 만들 수 있습니다");const need=FR_RC[id],inv={...me.inv};for(const k in need)if((inv[k]||0)<need[k])return toast("재료가 부족합니다 · "+frNT(need));
@@ -7229,18 +7230,23 @@ const frBar=(pc,col)=>h("div",{style:"height:4px;background:rgba(var(--acr),.15)
 function frCard(k,S,full){const R=REG[k],th=FRD[k].th.split("").map(x=>FR_THN[x]).join("·");let line,pc,sub;
  if(S.ph==="boss"){pc=S.hp/S.max*100;line="보스 「"+FRD[k].bs+"」 · 체력 "+Math.ceil(pc)+"%";sub="모든 헌터가 체력을 함께 깎습니다 · 레벨 보정○"}
  else if(S.ph==="pure"){pc=S.pu/S.need*100;line="공동 정화 중 · "+Math.floor(pc)+"%";sub="정화 재료 · 정화제를 납품해 게이지를 채웁니다 · 많이 필요한 정화: "+th}
- else{pc=100-S.con;line="개척됨 · 재오염 "+Math.floor(S.con)+"%"+(S.con>=FR_MUT?" · 변이 의태종 출몰":"");sub="납품하거나 이 지역에서 전투에 이기면 재오염이 늦춰집니다"+(S.mon.length?" · 기념비: "+S.mon.join(", "):"")}
+ else{pc=100-S.con;line="개척됨 · 재오염 "+Math.floor(S.con)+"%"+(S.con>=FR_MUT?" · 변이 의태종 출몰":"");sub=S.mon.length?"기념비: "+S.mon.join(", "):""}
  return h("div",{c:"pit"},h("b",{t:R.n+" · Lv"+R.lv+(me.loc===k?" (지금 여기)":"")}),h("small",{t:line}),frBar(pc,S.ph==="open"?"var(--ok,#5c9)":null),full?h("small",{c:"mt",t:sub}):(S.ph==="open"&&S.mon.length?h("small",{c:"mt",t:"기념비: "+S.mon.join(", ")}):null))}
-function frTab(B,sec,it,pb){const k=isFrR(me.loc)?me.loc:null;
+/* 휴대폰 [개척] 탭: 상태만 보기 · 토벌 · 납품 · 재료함 · 정화제 제작은 그 지역에 가서 (지도 화면) */
+function frTab(B,sec,it,pb){
  B.append(h("div",{c:"xs mt",style:"margin-bottom:6px",t:"오염으로 봉쇄된 지역을 정화 · 보스 토벌 → 공동 정화 → 개척 · 오염 주기: 일주일"}));
- if(k){const S=frSt(k);sec("지금 있는 곳");B.append(frCard(k,S,true));
-  if(S.ph==="boss")B.append(pb("「"+FRD[k].bs+"」 토벌하기",()=>frBoss(k),"pri"));
-  else{const L=Object.keys(FR_IT).filter(id=>(me.inv||{})[id]);if(!L.length)B.append(h("div",{c:"pe",t:"가방에 납품할 정화 재료 · 정화제가 없습니다"}));L.forEach(id=>B.append(pb(IT[id].n+" ×"+me.inv[id]+" 납품 (개당 "+frVal(k,id)+")",()=>frGive(k,id))))}}
  sec("오염 구역 5곳");B.append(h("div",{c:"xs mt",style:"margin-bottom:4px",t:"보스: 모든 헌터가 체력을 함께 깎습니다. 레벨 보정○ · 정화: 정화 재료 · 정화제 납품 · 개척: 납품하거나 그 지역 전투에 이기면 재오염 시기가 늦춰짐."}));FR_K.forEach(x=>B.append(frCard(x,frSt(x))));
- sec("정화 재료 얻는 법");[["해독초","원예가 · 벌목하다 가끔"],["경계석","광부 · 채광하다 가끔"],["바람뿔","수렵에 이기면 가끔"],["오색비늘","낚시에 이기면 가끔"],["대기 정화제 · 토양 중화제 · 수질 정화제","제작 직업이 기본 재료로 제작 (아래)"]].forEach(([a,b])=>B.append(h("div",{c:"xs",style:"padding:2px",t:"· "+a+" — "+b})));
- sec("공동 재료함");const bx=frBox();B.append(h("div",{c:"xs mt",style:"margin-bottom:4px",t:"누구나 정화제 재료를 넣어 둘 수 있습니다 (5개마다 공헌도 +1) · 제작 직업만 꺼낼 수 있습니다 (한 번에 "+FR_BOX_ONE+"개 · 하루 "+FR_BOX_DAY+"개"+(jobOf("c")?" · 오늘 "+frWd()+"/"+FR_BOX_DAY:"")+")"}));
- FR_BOXK.forEach(id=>{const have=(me.inv||{})[id]||0,inb=bx[id]||0;B.append(h("div",{c:"row",style:"gap:6px;align-items:center;padding:3px 0"},h("span",{c:"sm grow",t:IT[id].n+" · 재료함 "+inb+" · 가방 "+have}),have?h("button",{c:"plink",type:"button",t:"넣기 5",onclick:()=>wrap(()=>frBoxPut(id,5))}):null,have?h("button",{c:"plink",type:"button",t:"전부",onclick:()=>wrap(()=>frBoxPut(id,have))}):null,jobOf("c")&&inb?h("button",{c:"plink",type:"button",t:"꺼내기",onclick:()=>wrap(()=>frBoxTake(id,FR_BOX_ONE))}):null))});
- if(jobOf("c")){sec("정화제 제작 (제작 직업)");Object.keys(FR_RC).forEach(id=>B.append(h("div",{c:"pit"},h("b",{t:IT[id].n+" · 가방 "+((me.inv||{})[id]||0)}),h("small",{t:frNT(FR_RC[id])}),pb("만들기",()=>frCraft(id)))))}}
+ B.append(h("div",{c:"xs mt",style:"margin-top:6px",t:"토벌 · 납품 · 공동 재료함 · 정화제 제작은 그 지역에 가서 할 수 있습니다"}))}
+/* 지도 화면: 오염 구역에 있을 때 */
+/* 개척된 지역: 지역 메뉴는 다른 지역과 같고, 「정화 작업」 버튼으로 이 창을 띄움 */
+function frPop(k){openPop(frPlace(k,true),btn("닫기",closePop,"full",{style:"margin-top:10px"}))}
+function frPlace(k,pop){const S=frSt(k),c=h("div",{c:pop?"":"card wide",style:"display:block"}),A=f=>async()=>{await f();if(pop)setTimeout(()=>{if($("#pop").style.display==="flex")frPop(k)},450)};c.append(h("h3",{t:(pop?"정화 작업 · ":"공동 개척 · ")+REG[k].n}));
+ if(S.ph==="boss"){const pc=Math.ceil(S.hp/S.max*100);c.append(btn(FRD[k].bs+" · 토벌하기",()=>frBoss(k),"pri full",{style:"margin-top:6px"}),frBar(pc),h("p",{c:"sm",style:"margin:2px 0 0",t:"HP "+pc+"% · 현재 "+S.fn+"명 전투 중"}),h("p",{c:"xs mt",style:"margin-top:4px",t:"모든 헌터가 체력을 함께 깎습니다 · 레벨 보정○"}))}
+ else{c.append(frCard(k,S,true));const L=Object.keys(FR_IT).filter(id=>(me.inv||{})[id]);c.append(h("h3",{style:"margin-top:12px",t:"정화 작업 · 납품"}));if(!L.length)c.append(h("p",{c:"xs mt",t:"가방에 납품할 정화 재료 · 정화제가 없습니다"}));L.forEach(id=>c.append(btn(IT[id].n+" ×"+me.inv[id]+" 납품 (개당 "+frVal(k,id)+")",A(()=>frGive(k,id)),"full",{style:"margin-top:6px"})))}
+ const bx=frBox();c.append(h("h3",{style:"margin-top:14px",t:"공동 재료함"}),h("p",{c:"xs mt",t:"누구나 정화제 재료를 넣어 둘 수 있습니다 (5개마다 공헌도 +1) · 제작 직업만 꺼낼 수 있습니다 (한 번에 "+FR_BOX_ONE+"개 · 하루 "+FR_BOX_DAY+"개"+(jobOf("c")?" · 오늘 "+frWd()+"/"+FR_BOX_DAY:"")+")"}));
+ FR_BOXK.forEach(id=>{const have=(me.inv||{})[id]||0,inb=bx[id]||0;c.append(h("div",{c:"row",style:"gap:6px;align-items:center;padding:3px 0"},h("span",{c:"sm grow",t:IT[id].n+" · 재료함 "+inb+" · 가방 "+have}),have?btn("넣기 5",A(()=>frBoxPut(id,5)),"sm"):null,have?btn("전부",A(()=>frBoxPut(id,have)),"sm"):null,jobOf("c")&&inb?btn("꺼내기",A(()=>frBoxTake(id,FR_BOX_ONE)),"sm"):null))});
+ if(jobOf("c")){c.append(h("h3",{style:"margin-top:14px",t:"정화제 제작"}));Object.keys(FR_RC).forEach(id=>c.append(h("div",{c:"row",style:"gap:6px;align-items:center;padding:3px 0"},h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n+" · 가방 "+((me.inv||{})[id]||0)}),h("div",{c:"xs mt",t:frNT(FR_RC[id])})),btn("만들기",A(()=>frCraft(id)),"sm"))))}
+ return c}
 function frExTab(B,sec,pb){const have=(me.inv||{}).fr_crys||0;sec("정화 결정 교환");B.append(h("div",{c:"xs mt",style:"margin-bottom:6px",t:"개척된 지역에서 전투 · 채집하면 가끔 정화 결정을 얻습니다 · 지금 "+have+"개"}));
  FR_EX.forEach(([k,c,t])=>B.append(h("div",{c:"pit"},h("b",{t}),h("small",{t:"정화 결정 "+c+"개"}),pb("교환",()=>frEx(k,c),have>=c?"pri":""))))}
 const HQM_N=10,HQM_TAN=500,HQM_XP=.2,HQM_PURE=1,HQM_CHMA=1;
