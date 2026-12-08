@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="14.5";
-const BUILD="20261209000314";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="14.6";
+const BUILD="20261209001607";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -9270,6 +9270,8 @@ applyBound();
     RPF.un=db.collection("rp").where("reg","in",ks).orderBy("t","desc").limit(60).onSnapshot(s=>{rp=s.docs.map(d=>Object.assign({id:d.id},d.data())).reverse();onMsg()},e=>{console.warn("rp 지역 색인 없음 → 전부 받기",e);RPF.fail=true;rpAll()})};
    window.__rpSub=rpSub;setInterval(rpSub,1500);setTimeout(rpSub,0)}lst("wchat",80,a=>{wchat=a;onMsg()},true);lst("ochat",80,a=>{ochat=a;onMsg()},true);
  /* 내 것만 받기: DM · 단톡방 · 파티 · 길드 채팅 · 우편 · 전화 · 친구 요청 (같은 칸끼리 합쳐서 시간순) */
+ /* 2026-12-09 버그: 여러 단체방 메시지를 합쳐서 「전체 최근 500개」만 남기던 것 → 바쁜 방 하나가 다른 방 메시지를 밀어내 금방 사라진 것처럼 보임 · 방(대화 상대)마다 따로 최근 N개씩 남김 */
+ const keepPer=(a,kf,n)=>{const B={};a.forEach(m=>{const k=kf(m);(B[k]=B[k]||[]).push(m)});return Object.values(B).flatMap(L=>L.slice(-n)).sort((x,y)=>(x.t||0)-(y.t||0))};
  const MYQ={},qer=e=>{};
  const mySub=(key,sig,qs,fn)=>{if(MYQ[key]&&MYQ[key].sig===sig)return;if(MYQ[key])MYQ[key].un.forEach(u=>{try{u()}catch(e){}});const parts={},un=[];MYQ[key]={sig,un};
   const emit=()=>{const m=new Map();Object.values(parts).forEach(a=>a.forEach(x=>m.set(x.id,x)));fn([...m.values()].sort((a,b)=>(a.t||0)-(b.t||0)))};
@@ -9280,14 +9282,14 @@ applyBound();
   if(!canWhere){if(oldSub)return;oldSub=true;/* where 가 없는 저장소: 예전처럼 목록 전체 */
    lst("gchat",150,a=>{gchat=a;onMsg()},true);lst("dm",200,a=>{dms=a;onMsg()},true);lst("gmsg",300,a=>{gmsgs=a;onMsg()},true);lst("pchat",150,a=>{pchats=a;onMsg();ptFeedUpd()},true);
    lst("payouts",100,a=>{payouts=a;claimPayouts();navDots();if(tab==="mail")render(true)},true);lst("freq",200,a=>{freqs=a;procFreq().catch(()=>{});fqInit=true;updDot()},true);lst("calls",100,a=>{calls=a;updDot()});return}
-  mySub("dm",uid,ft("dm"),a=>{dms=a.slice(-400);onMsg()});
+  mySub("dm",uid,ft("dm"),a=>{dms=keepPer(a,m=>(m.from===uid?m.to:m.from)+"|"+(m.ch||""),300);onMsg()});
   mySub("hoc",uid,[db.collection("hoc").where("to","==",uid)],a=>{hoNt=a.filter(x=>x.by!==uid&&x.bd!=="rp");rrNt=a.filter(x=>x.by!==uid&&x.bd==="rp");honNotify()});
   mySub("calls",uid,ft("calls"),a=>{calls=a.slice(-100);if(phoneOn&&(ph.scr==="dial"||ph.scr==="home"))phRender();updDot()});
   mySub("freq",uid,ft("freq"),a=>{freqs=a.slice(-200);procFreq().catch(()=>{});fqInit=true;if(phoneOn&&["contacts","person","home","newgrp"].includes(ph.scr)&&!(document.activeElement&&document.activeElement.id==="pmsg"))phRender();updDot()});
   mySub("payouts",uid,ft("payouts"),a=>{payouts=a;claimPayouts();navDots();if(tab==="mail")render(true)});
   const gid=me&&me.guild&&guilds[me.guild]&&(guilds[me.guild].members||[]).includes(uid)?me.guild:"";mySub("gchat",gid,gid?[db.collection("gchat").where("g","==",gid)]:[],a=>{gchat=a.slice(-300);onMsg()});
   const pid=me&&me.party&&parties[me.party]&&(parties[me.party].members||[]).includes(uid)?me.party:"";mySub("pchat",pid,pid?[db.collection("pchat").where("party","==",pid)]:[],a=>{pchats=a.slice(-200);onMsg();ptFeedUpd()});
-  const gr=Object.keys(groups).filter(id=>(groups[id].members||[]).includes(uid)).sort();mySub("gmsg",gr.join(","),gr.map(id=>db.collection("gmsg").where("room","==",id)),a=>{gmsgs=a.slice(-500);onMsg()})};
+  const gr=Object.keys(groups).filter(id=>(groups[id].members||[]).includes(uid)).sort();mySub("gmsg",gr.join(","),gr.map(id=>db.collection("gmsg").where("room","==",id)),a=>{gmsgs=keepPer(a,m=>m.room,400);onMsg()})};
  mySubs();
  db.collection("groups").onSnapshot(s=>{groups={};s.docs.forEach(d=>groups[d.id]=d.data());mySubs();onMsg()},er);
  /* 거래소 · 길드전 기록: 그 화면을 볼 때만 받고, 1분 동안 안 보면 끊음 */
