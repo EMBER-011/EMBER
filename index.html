@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.1";
-const BUILD="20261210113642";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.3";
+const BUILD="20261210132217";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -965,7 +965,7 @@ const BUILD="20261210113642";
 
  /* ----- 운영자: 시작 방식 선택 · 운영 화면 · 운영자 캐릭터 숨김 ----- */
  const GM={view:false,chosen:false};
- window.__hideGM=()=>false;window.__gmView=()=>!!(FB.admin&&GM.view);
+ window.__hideGM=()=>false;window.__gmView=()=>!!(FB.admin&&GM.view);window.__gmToggle=()=>{if(!FB.admin)return;GM.view=!GM.view;GM.chosen=true;try{window.scrollTo(0,0)}catch(e){}render(true)};setInterval(()=>{try{const gb=document.querySelector(".nvgm");if(gb){const sp=gb.querySelector("span"),t=GM.view&&FB.admin?"게임 화면으로":"운영자 화면";if(sp&&sp.textContent!==t)sp.textContent=t}}catch(e){}},700);
  window.__gmRender=function(v){if(!FB.admin||!GM.view)return false;if(!GM.chosen&&me){GM.view=false;GM.chosen=true;return false}try{if(phoneOn)closePhone()}catch(e){}
   const play=()=>{GM.view=false;GM.chosen=true;render(true)},playT=me?"캐릭터로 플레이 · "+me.name+" Lv"+me.lv:"캐릭터 만들어서 플레이";
   if(!GM.chosen){v.append(h("div",{style:"text-align:center;padding:18px 0 14px"},h("h2",{c:"title",style:"font-size:clamp(21px,7vw,30px);letter-spacing:.05em;white-space:nowrap",t:"殘火(잔화) :: Ember"}),h("p",{c:"mt sm",t:"운영자로 로그인했어요. 어떻게 시작할까요?"})),
@@ -1053,7 +1053,6 @@ const BUILD="20261210113642";
    FB.admin&&!FB.slot&&FB.altGet&&FB.altGet()?btn(GM.altArm?"정말 새로 만들까요? (한 번 더 누르기)":"부계정 새로 만들기",()=>{if(!GM.altArm){GM.altArm=1;render(true);setTimeout(()=>{GM.altArm=0},6000);return}GM.altArm=0;return FB.altReset()},"sm full",{style:"margin:-4px 0 10px"}):null,
    btn("로그아웃",async()=>{if(FB.dropPresence)await FB.dropPresence();await auth.signOut();location.href=location.pathname},"full")));
   if(!FB.admin)return out;
-  try{if(window.frAdmCard)out.push(window.frAdmCard())}catch(e){}
   if(!GM.view){out.push(h("div",{c:"card"},h("h3",{t:"운영자"}),h("div",{c:"xs mt",style:"margin-bottom:8px",t:"초대코드와 회원 관리는 운영 화면에 있어요. 내 캐릭터는 다른 사람의 접속 목록과 광장 주민 목록에 보이지 않아요."}),btn("운영 화면으로",()=>{GM.view=true;GM.chosen=true;render(true)},"full")));return out}
   if(AD.inv===null&&!AD.loading)setTimeout(adLoad,0);
   const c=h("div",{c:"card"},h("div",{c:"row sb"},h("h3",{t:"운영 · 초대코드"}),btn("새로고침",adLoad,"sm")));
@@ -1683,8 +1682,8 @@ let navG=false,navC=false,navS=false,navE=false,gview="mine";
 const navGo=(k,gv)=>{if(k==="eq"&&gv){k=gv==="info"?"eq":gv;gv=null}if(k==="me"&&gv==="ops"){tab="me";navOpen(false);closeAsk();openBoard("ops");navGMark();return}tab=k;if(gv){if(k==="guild")gview=gv;if(k==="comm"){hubTab=gv;hubDm=null;hubGrp=null;hubNew=false}}boardV=null;chatHub=false;ocOn=false;plazaChat=false;navOpen(false);closeAsk();render(true)};
 TABS.forEach(([k,n])=>{const sub=NSUB[k];nav.append(h("button",{"data-k":k,c:"nvb"+(sub?" nvg":""),onclick:()=>{if(k==="guild"){navG=!navG;navGMark();return}if(k==="comm"){navC=!navC;navGMark();return}if(k==="me"){navS=!navS;navGMark();return}if(k==="eq"){navE=!navE;navGMark();return}navGo(k)}},svgI(TAB_IC[k]||TAB_IC.main),h("span",{t:n}),sub?h("i",{c:"nvar",t:"▾"}):null));
  if(sub)nav.append(h("div",{c:"nvsub","data-sub":k},...sub.map(([gv,lab])=>h("button",{c:"nvs","data-gv":gv,"data-sub":k,type:"button",onclick:()=>navGo(k,gv)},h("span",{t:lab}))),k==="comm"?h("small",{c:"nvsu",id:"commU"}):null))});
-nav.append(h("button",{type:"button",c:"nvb nvslot",style:"margin-top:6px;opacity:.85;display:none",onclick:()=>wrap(()=>FB.slot?FB.goSlot(""):FB.altGo())},svgI("M7 7h11l-3-3M17 17H6l3 3"),h("span",{t:window.FB&&FB.slot?"본 계정으로":"부계정으로"})));nav.append(h("div",{c:"nvver",t:"v"+VER}));
-function navGMark(){try{const u=ntUnr(),em=(b,n)=>{if(!b)return;let e=b.querySelector("em");if(n){if(!e){e=h("em");b.append(e)}e.textContent=n}else if(e)e.remove()};em(nav.querySelector('.nvs[data-sub="eq"][data-gv="notes"]'),u.n);em(nav.querySelector('.nvs[data-sub="eq"][data-gv="jnl"]'),u.j);const eb=nav.querySelector('.nvb[data-k="eq"]');if(eb)eb.classList.toggle("unr",!!(u.n||u.j))}catch(e){}try{const sb=nav.querySelector(".nvslot");if(sb)sb.style.display=window.FB&&(FB.admin||FB.slot)?"":"none"}catch(e){}const op={guild:navG||tab==="guild",comm:navC||tab==="comm",me:navS||tab==="me",eq:navE||tab==="eq"||tab==="notes"||tab==="jnl"};nav.querySelectorAll(".nvsub").forEach(d=>d.classList.toggle("open",!!op[d.dataset.sub]));nav.querySelectorAll('.nvb.nvg').forEach(b=>b.classList.toggle("gopen",!!op[b.dataset.k]));
+nav.append(h("button",{type:"button",c:"nvb nvslot",style:"margin-top:6px;opacity:.85;display:none",onclick:()=>wrap(()=>FB.slot?FB.goSlot(""):FB.altGo())},svgI("M7 7h11l-3-3M17 17H6l3 3"),h("span",{t:window.FB&&FB.slot?"본 계정으로":"부계정으로"})));/* 2026-12-10 운영자 본 계정만: 메뉴에서 운영자 화면 ↔ 게임 화면 바로 전환 */nav.append(h("button",{type:"button",c:"nvb nvgm",style:"margin-top:6px;opacity:.85;display:none",onclick:()=>{try{window.__gmToggle&&window.__gmToggle()}catch(e){}try{navGMark()}catch(e){}}},svgI("M12 3l7 3v5.5c0 4.6-3 7.8-7 9.5-4-1.7-7-4.9-7-9.5V6z"),h("span",{t:"운영자 화면"})));nav.append(h("div",{c:"nvver",t:"v"+VER}));
+function navGMark(){try{const u=ntUnr(),em=(b,n)=>{if(!b)return;let e=b.querySelector("em");if(n){if(!e){e=h("em");b.append(e)}e.textContent=n}else if(e)e.remove()};em(nav.querySelector('.nvs[data-sub="eq"][data-gv="notes"]'),u.n);em(nav.querySelector('.nvs[data-sub="eq"][data-gv="jnl"]'),u.j);const eb=nav.querySelector('.nvb[data-k="eq"]');if(eb)eb.classList.toggle("unr",!!(u.n||u.j))}catch(e){}try{const sb=nav.querySelector(".nvslot");if(sb)sb.style.display=window.FB&&(FB.admin||FB.slot)?"":"none";const gb=nav.querySelector(".nvgm");if(gb){const on=!!(window.FB&&FB.admin&&!FB.slot);gb.style.display=on?"":"none";if(on){const sp=gb.querySelector("span"),gv=window.__gmView&&window.__gmView();if(sp)sp.textContent=gv?"게임 화면으로":"운영자 화면";gb.classList.toggle("on",!!gv)}}}catch(e){}const op={guild:navG||tab==="guild",comm:navC||tab==="comm",me:navS||tab==="me",eq:navE||tab==="eq"||tab==="notes"||tab==="jnl"};nav.querySelectorAll(".nvsub").forEach(d=>d.classList.toggle("open",!!op[d.dataset.sub]));nav.querySelectorAll('.nvb.nvg').forEach(b=>b.classList.toggle("gopen",!!op[b.dataset.k]));
  nav.querySelectorAll(".nvs").forEach(b=>b.classList.toggle("on",b.dataset.sub==="guild"?tab==="guild"&&gview===b.dataset.gv:b.dataset.sub==="eq"?(b.dataset.gv==="info"?tab==="eq":tab===b.dataset.gv):b.dataset.sub==="me"?tab==="me"&&(boardV==="ops"?"ops":"set")===b.dataset.gv:tab==="comm"&&hubTab===b.dataset.gv));
  try{const U={dm:dmPartners(true).reduce((a,id)=>a+unreadOf("hdm:"+id),0),grp:myGroups(false,true).reduce((a,id)=>a+unreadOf("hgrp:"+id),0),wc:unreadOf("wc"),rp:unreadOf("rp"),rproom:rrNew()};nav.querySelectorAll('.nvs[data-sub="comm"]').forEach(b=>{let e=b.querySelector("em");const n=U[b.dataset.gv]||0;if(n&&!(tab==="comm"&&hubTab===b.dataset.gv)){if(!e){e=h("em");b.append(e)}e.textContent=n>99?"99+":n}else if(e)e.remove()});const cb=nav.querySelector('.nvb[data-k="comm"]');if(cb)cb.classList.toggle("unr",Object.entries(U).some(([k,n])=>n&&!(tab==="comm"&&hubTab===k)))}catch(e){}
  try{const n=ntUnread(),on=tab==="me"&&boardV==="ops",b=nav.querySelector('.nvs[data-sub="me"][data-gv="ops"]');if(b){let e=b.querySelector("em");if(n&&!on){if(!e){e=h("em");b.append(e)}e.textContent=n>99?"99+":n}else if(e)e.remove()}const mb=nav.querySelector('.nvb[data-k="me"]');if(mb)mb.classList.toggle("unr",!!n&&!on)}catch(e){}}
@@ -6608,6 +6607,7 @@ function paperMake(d,ev,base){const A=[],seen=new Set(),uniq=(k,x)=>{const key=k
  {const W=by("gw");W.slice(0,2).forEach(e=>A.push({p:69,h:"단체 모의전투 — 「"+(e.w?e.ga:e.gb)+"」 승리",b:"길드 「"+e.ga+"」"+npJ(e.ga,"와","과").slice(e.ga.length)+" 「"+e.gb+"」의 단체 모의전투에서 「"+(e.w?e.ga:e.gb)+"」"+npJ(e.w?e.ga:e.gb,"이","가").slice((e.w?e.ga:e.gb).length)+" 승리했다."}))}
  by("max").forEach(e=>{if(!uniq("m",e.nm))return;A.push({p:60,h:e.nm+" 헌터, Lv"+MAXLV+" 달성",b:e.nm+" 헌터가 Lv"+MAXLV+"을 달성했다. 이에 대륙 관리자는 \"대륙을 위해 밤낮없이 노력해준 결과.\" 라며 극찬을 아끼지 않았다."})});
  SG.forEach((e,i)=>A.push({p:50,h:npPick(["S급 게이트 제압 — 종말의 시작을 막아내다","파장이 불안정하던 S급 게이트, 끝내 닫혀","「대륙을 위해 힘써줘서 고마워…….」 S급 게이트 제압 성공 소식에 대륙 관리자 '극찬'"],sd(1+i)),b:"어젯밤 열린 S급 게이트가 "+tw(e)+"의 활약으로 제압되었다. 중앙헌터관리협회와 대륙 관리자는 참여한 모든 헌터에게 감사를 전했다."}));
+ /* 2026-12-10 폭주 제압 기사는 그날 제압된 것 중 등급이 가장 높은 하나만 */{const GR="FEDCBAS",gi=e=>GR.indexOf(String(e.grade||"F").toUpperCase());OV.sort((x,y)=>gi(y)-gi(x)||(tops(y).length-tops(x).length));OV.splice(1)}
  OV.forEach((e,i)=>A.push({p:45,h:npPick(["폭주 저지! "+e.g,e.g+", 끝내 멈춘 폭주","가까스로 막아낸 폭주 — "+e.g],sd(10+i)),b:"폭주한 "+npJ(e.g,"을","를")+" "+npJ(tw(e),"이","가")+" 막아냈다. 협회는 \"협회와 헌터는 시민들의 안전을 위해 모든 지원을 아끼지 않을 것\"이라고 희망의 메세지를 전했다."}));
  if(GC.length){const L=GC.slice(0,4).map(e=>e.g);A.push({p:40,h:ydl+" 게이트 "+GC.length+"곳 클리어",b:L.join(", ")+(GC.length>4?" 외 "+(GC.length-4)+"곳이":npJ(L[L.length-1],"이","가").slice(L[L.length-1].length))+" 헌터들에게 제압되었다. -출처: 중앙헌터관리협회 통계부-"})}
  {const C=by("ctg").sort((a,b)=>a.t-b.t)[0];if(C&&AIL[C.dz]){const dn=AIL[C.dz].n,WHY={ruin:"폐허를 탐색하던 중",food:"상한 음식을 먹은 뒤",water:"오염된 물을 마신 뒤",snow:"눈보라 속을 걷다가",rain:"비를 맞고 다니다가"},w=WHY[C.why]||(C.dz==="tb"?WHY.ruin:C.dz==="dys"?WHY.food:WHY.rain);
@@ -7232,11 +7232,6 @@ async function frEx(k,c){const have=(me.inv||{}).fr_crys||0;if(have<c)return toa
  else if(k==="gm2"||k==="gm3"){if((me.gear||[]).length>=MAXGEAR)return toast("장비 칸이 가득 찼습니다");const g=mkGear(Math.max(1,me.lv),k==="gm3"?3:2,"gmask");addGear(p,g)}
  else if(addInv(inv,k,1)<1)return toast("가방이 가득 찼습니다");
  await upd(p);toast("교환 완료 · 정화 결정 -"+c)}
-/* 2026-12-10 운영자: 공동 개척 지역 전부 처음(보스)으로 되돌리기 · 회차(cy)는 +1 (참여 보상 · 칭호가 다시 나오도록) · 재료함은 그대로 */
-let frAdmArm=0;
-async function frResetAll(){let n=0;for(const k of FR_K){await frTx(k,(d,S)=>({ph:"boss",hp:frMax(k),pu:0,dn:{},bd:{},pd:{},f:{},cy:(d.cy||1)+1,ot:0,cs:0,kt:0,kn:"",bt:Date.now(),mon:d.mon||[]}));n++}return n}
-window.frAdmCard=()=>h("div",{c:"card"},h("h3",{t:"운영 · 공동 개척"}),h("div",{c:"xs mt",style:"margin-bottom:8px",t:"오염 구역 5곳을 모두 보스 단계(체력 100%)로 되돌립니다 · 정화 게이지 · 기여 기록 초기화 · 공동 재료함은 그대로"}),
- btn(frAdmArm>Date.now()?"정말 초기화할까요? (한 번 더 누르기)":"공동 개척 전부 초기화",async()=>{if(!(frAdmArm>Date.now())){frAdmArm=Date.now()+8000;render(true);return}frAdmArm=0;const n=await frResetAll();toast("공동 개척 "+n+"곳 초기화 완료");render(true)},"full"));
 /* 화면 */
 const frBar=(pc,col)=>h("div",{style:"height:4px;background:rgba(var(--acr),.15);border-radius:2px;margin:5px 0;overflow:hidden"},h("div",{style:"height:100%;width:"+Math.max(0,Math.min(100,pc))+"%;background:"+(col||"var(--ac)")}));
 function frCard(k,S,full){const R=REG[k],th=FRD[k].th.split("").map(x=>FR_THN[x]).join("·");let line,pc,sub;
