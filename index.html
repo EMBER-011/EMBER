@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.5";
-const BUILD="20261210144032";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.6";
+const BUILD="20261210164931";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -5141,8 +5141,8 @@ function onCall(msg){const d=msg.data||{};if(d.to!==uid)return;const from=msg.by
  else if(d.ty==="end"){if(call.dir==="out"&&call.st==="on")logCall("done");endCall(call.st==="in"?"부재중 전화":"상대가 전화를 끊었습니다",call.st==="in"?null:"peer")}
  else if(d.ty==="msg"&&call.st==="on"){call.msgs.push({me:false,t:Date.now(),text:String(d.text||"").slice(0,400)});sMsg();updCall()}}
 function acceptCall(){if(call.st!=="in")return;if(call.npc==="nq"){sAnswer();clearTimeout(callTo);stopRing();return nqAnswer()}sAnswer();call.st="on";call.t0=Date.now();clearTimeout(callTo);stopRing();cEmit({ty:"accept",to:call.peer,cid:call.cid});phShow("incall");phRender()}
-function declineCall(){if(call.st!=="in")return;if(call.npc==="nq"){nclLog("nq","declined");return endCall("전화를 거절했습니다","me")}cEmit({ty:"decline",to:call.peer,cid:call.cid});endCall("전화를 거절했습니다","me")}
-function hangup(){if(call.npc==="nq"&&call.st==="in")return declineCall();if(call.npc){npcClear();return endCall(call.st==="on"?"통화 종료 "+fmt(Math.round((Date.now()-call.t0)/1000)):"통화를 취소했습니다","me")}if(call.st==="in")return declineCall();if(call.st==="out"){logCall("missed");cEmit({ty:"end",to:call.peer,cid:call.cid});return endCall("통화를 취소했습니다","me")}
+function declineCall(){if(call.st!=="in")return;if(call.npc==="nq"){nclLog("nq","declined");nqShut();return endCall("전화를 거절했습니다","me")}cEmit({ty:"decline",to:call.peer,cid:call.cid});endCall("전화를 거절했습니다","me")}
+function hangup(){if(call.npc==="nq"&&call.st==="in")return declineCall();if(call.npc==="nq"&&call.st==="on"&&call.step!=="done")nqShut();if(call.npc){npcClear();return endCall(call.st==="on"?"통화 종료 "+fmt(Math.round((Date.now()-call.t0)/1000)):"통화를 취소했습니다","me")}if(call.st==="in")return declineCall();if(call.st==="out"){logCall("missed");cEmit({ty:"end",to:call.peer,cid:call.cid});return endCall("통화를 취소했습니다","me")}
  if(call.st==="on"){const dur=Math.round((Date.now()-call.t0)/1000);if(call.dir==="out")logCall("done");cEmit({ty:"end",to:call.peer,cid:call.cid});endCall("통화 종료 "+fmt(dur),"me")}}
 function logCall(st){db.collection("calls").add({t:Date.now(),from:uid,to:call.peer,st,dur:call.st==="on"?Math.round((Date.now()-call.t0)/1000):0}).catch(()=>{})}
 /* 통화가 끝나면 전화 화면에 "통화 종료"를 잠깐 보여 줌 · 내가 끊으면 띠로롱 · 상대가 끊으면 뚜- 뚜- 뚜- */
@@ -6673,6 +6673,8 @@ function nqMake(d,force){const sd=hsh(d*131+(uid||"").split("").reduce((a,c)=>a+
 /* 2026-12-02 전화 오는 시각은 사람마다 제각각: 그날(한국 시간) 오전 8시 ~ 밤 11시 30분 사이 무작위 · 그 시각에 접속해 있지 않으면 다음에 접속했을 때 (그날 안에) */
 function nqAt(d,sd){const d0=d*864e5-9*3600e3,now=Date.now(),a=Math.max(now+180e3,d0+8*3600e3),b=d0+23.5*3600e3;if(a>=b)return now+180e3;return Math.round(a+hsh(d*29+sd*1e4+7)*(b-a))}
 let nqBusy=0;
+/* 2026-12-10 걸려 온 전화를 거절하거나, 받고 고르기 전에 끊으면 그 연락은 끝 (다시 걸어 납품 X) */
+function nqShut(){const q=me&&me.nq;if(!q||q.st!=="open")return;upd({nq:Object.assign({},q,{st:"no",u:Date.now()})}).catch(()=>{})}
 function nqTick(){if(!me||nqBusy||(me.lv||1)<NQ_LV)return;const d=kday(Date.now());
  if(me.nq&&me.nq.d===d){const q=me.nq;if(q.c==="wait"&&q.st==="open"&&Date.now()>=q.at&&call.st==="idle"&&!inB()&&!inGateNow()&&document.visibilityState!=="hidden")nqRing();return}
  if(me.nqd===d||inB())return;const q=nqMake(d);nqBusy=1;upd(q?{nq:q,nqd:d}:{nqd:d}).catch(()=>{}).finally(()=>nqBusy=0)}
