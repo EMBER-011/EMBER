@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.6";
-const BUILD="20261210164931";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.7";
+const BUILD="20261210172726";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1738,11 +1738,19 @@ function rtBack(){const lp=$("#lpm");if(lp){lp.remove();return true}
  if(boardV&&bd&&bd.post){bd.post=null;render(true);return true}
  while(RT.hist.length){const sn=RT.hist.pop();if(JSON.stringify(sn)===RT.lastJ||sn.tab==="battle")continue;rtRestore(sn);return true}
  return false}
-function rtArm(){if(RT.armed)return;try{history.pushState({em:1},"",me?"#"+tab:(location.hash||"#"));RT.armed=true}catch(e){}}
+/* 2026-12-10 휴대폰 뒤로가기가 게임을 꺼 버리던 문제:
+   크롬은 「사용자 동작 없이」 쌓은 기록은 뒤로가기 때 건너뜀 · 터치에서는 pointerdown이 사용자 동작으로 안 쳐져서 쌓은 칸이 무시됐음
+   → 손을 뗄 때(pointerup · touchend · click · keydown) 쌓고 · 한 번에 5칸까지 미리 쌓아 뒤로가기를 연달아 눌러도 받게 함
+   · 더 갈 곳이 없으면 맨 처음 칸으로 조용히 돌아가 「한 번 더 누르면 나갑니다」 → 다음 뒤로가기에 진짜로 나감 */
+RT.d=0;RT.skip=0;const RT_MAX=5;
+function rtArm(){if(RT.d>=RT_MAX)return;try{const hs=me?"#"+tab:(location.hash||"#");for(let i=RT.d+1;i<=RT_MAX;i++)history.pushState({em:1,d:i},"",hs);RT.d=RT_MAX}catch(e){}}
 try{const st=history.state;if(!st||st.em!==0)history.replaceState({em:0},"",location.href)}catch(e){}
-addEventListener("pointerdown",rtArm,true);addEventListener("keydown",rtArm,true);
-addEventListener("popstate",e=>{const st=e.state||{};if(st.em===1){RT.armed=true;return}RT.armed=false;let did=false;try{did=rtBack()}catch(er){did=true}
- if(did)rtArm();else if(me)toast("한 번 더 누르면 게임을 나갑니다")});
+["pointerup","touchend","click","keydown"].forEach(k=>addEventListener(k,rtArm,true));
+addEventListener("popstate",e=>{const st=e.state||{},nd=st.em===1?(st.d||1):0;
+ if(RT.skip){RT.skip=0;RT.d=nd;return}
+ if(nd>RT.d){RT.d=nd;return}/* 앞으로 가기 */
+ RT.d=nd;let did=false;try{did=rtBack()}catch(er){did=true}
+ if(!did&&me){if(RT.d>0){RT.skip=1;const n=RT.d;RT.d=0;try{history.go(-n)}catch(er){RT.skip=0}}toast("한 번 더 누르면 게임을 나갑니다")}});
 
 /* PC: 넓은 칸은 한 줄 전체 · 나머지 상자는 여러 단으로 (사이사이 넓은 칸이 오면 새 묶음) */
 const DESK_WIDE=".gbox,.mapw,.locbar,.tripbar,.fac,.spotl,.ovfb,.rnob,.seg,.gtabs,.wide,.card.me,.xpl";
