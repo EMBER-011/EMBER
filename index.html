@@ -123,7 +123,7 @@ button.slot:hover{background:rgba(var(--acr),.1)}
 #btab svg{width:24px;height:24px;fill:none;stroke:var(--ac2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#btab.act{background:rgba(var(--acr),.2)}
 @media (min-width:900px){#btab{left:max(0px,calc(50% - 480px))}}
 #pop #popb:has(.hmrm){width:min(620px,100%)!important;max-width:620px!important}
-#popb:has(.bagpop){width:min(640px,100%)!important;max-width:640px!important}.bagpop .card{margin:0 0 10px}.bagpop .card.bagc{box-shadow:none}.gtabs.gsub{margin-top:6px}.gtabs.gsub .gtab{font-size:calc(11px*var(--fz,1))}
+#popb:has(.bagpop){width:min(640px,100%)!important;max-width:640px!important}.bagpop .card{margin:0 0 10px}.bagpop .card.bagc{box-shadow:none;box-sizing:border-box;min-height:421px}.gtabs.gsub{margin-top:6px}.gtabs.gsub .gtab{font-size:calc(11px*var(--fz,1))}
 .stl{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:flex-end;align-items:center;min-width:0;margin-left:auto}.stl button{background:none;border:0;padding:0;font-size:calc(11.5px*var(--fz,1));color:var(--tx);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}.stl button b{color:var(--ac);font-weight:600} #tst .ailk{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 #gtab{position:fixed;left:0;top:calc(33% + 140px);width:40px;height:56px;padding:0;border-left:0;border-radius:0 12px 12px 0;background:var(--sf);z-index:8;display:none;align-items:center;justify-content:center}
 #phone,#radio,#pager{touch-action:none;color:var(--tx)}#phone.dmov,#radio.dmov,#pager.dmov{opacity:.93;cursor:grabbing;transition:none}
@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.4";
-const BUILD="20261210132810";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.5";
+const BUILD="20261210144032";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -3565,8 +3565,8 @@ function invBoxes(rf){rf=rf||(()=>render(true));
   else bag.append(slotGrid(L.map(q=>({t:gName(q),n:"Lv"+q.lv,col:RAR[q.r].c,on:()=>gearPop(q.gid)})),0));
   bag.append(h("div",{c:"legend",style:"border:0;padding:8px 0 0"},RAR.map(r=>h("span",{},h("i",{style:"background:"+r.c}),r.n))));return [bag]}
  if(!items.length&&!(me.fkr||[]).length&&!(me.krs||[]).length)bag.append(h("p",{c:"mt sm",t:"비어 있습니다. 채집하거나 전투로 전리품을 모으십시오."}));
- const shown=items.filter(([k])=>invTab==="all"||invCat(k)===invTab);if(invTab!=="all"&&(items.length||(me.fkr||[]).length)&&!shown.length&&!(invTab==="etc"&&((me.fkr||[]).length||(me.krs||[]).length)))bag.append(h("p",{c:"sm mt",style:"margin:10px 2px",t:(INVCAT.find(x=>x[0]===invTab)||[0,""])[1]+"이(가) 없어요."}));
- const g0=[];shown.forEach(([k,n])=>{const i=IT[k];g0.push({t:i.n,n,col:i.rar!=null&&i.rar>0?RAR[i.rar].c:null,ico:!!i.ico,on:()=>{doseArm=false;itemPop(k)}})});bag.append(slotGrid(g0,invTab==="all"?cap()-invN(me.inv):0));
+ const shown=items.filter(([k])=>invTab==="all"||invCat(k)===invTab);if(invTab!=="all"&&(items.length||(me.fkr||[]).length)&&!shown.length&&!(invTab==="etc"&&((me.fkr||[]).length||(me.krs||[]).length)))bag.append(h("p",{c:"sm mt",style:"margin:0 2px",t:(INVCAT.find(x=>x[0]===invTab)||[0,""])[1]+"이(가) 없어요."}));
+ const g0=[];shown.forEach(([k,n])=>{const i=IT[k];g0.push({t:i.n,n,col:i.rar!=null&&i.rar>0?RAR[i.rar].c:null,ico:!!i.ico,on:()=>{doseArm=false;itemPop(k)}})});/* 2026-12-10 빈 분류: 안내 문구가 칸 자리를 차지하니 빈 칸 격자는 빼서 창 크기를 같게 */if(g0.length||invTab==="all"||!bag.querySelector("p.sm"))bag.append(slotGrid(g0,invTab==="all"?cap()-invN(me.inv):0));
  if(invTab==="etc"||invTab==="all"){const kc=krCard();if(kc)bagEx.push(kc);const fc=fkrCard();if(fc)bagEx.push(fc)}
  return [bag,...bagEx]}
 function rBag(v){v.append(...invBoxes())}
