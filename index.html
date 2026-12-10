@@ -812,8 +812,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.0";
-const BUILD="20261210103902";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.1";
+const BUILD="20261210113642";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1053,6 +1053,7 @@ const BUILD="20261210103902";
    FB.admin&&!FB.slot&&FB.altGet&&FB.altGet()?btn(GM.altArm?"정말 새로 만들까요? (한 번 더 누르기)":"부계정 새로 만들기",()=>{if(!GM.altArm){GM.altArm=1;render(true);setTimeout(()=>{GM.altArm=0},6000);return}GM.altArm=0;return FB.altReset()},"sm full",{style:"margin:-4px 0 10px"}):null,
    btn("로그아웃",async()=>{if(FB.dropPresence)await FB.dropPresence();await auth.signOut();location.href=location.pathname},"full")));
   if(!FB.admin)return out;
+  try{if(window.frAdmCard)out.push(window.frAdmCard())}catch(e){}
   if(!GM.view){out.push(h("div",{c:"card"},h("h3",{t:"운영자"}),h("div",{c:"xs mt",style:"margin-bottom:8px",t:"초대코드와 회원 관리는 운영 화면에 있어요. 내 캐릭터는 다른 사람의 접속 목록과 광장 주민 목록에 보이지 않아요."}),btn("운영 화면으로",()=>{GM.view=true;GM.chosen=true;render(true)},"full")));return out}
   if(AD.inv===null&&!AD.loading)setTimeout(adLoad,0);
   const c=h("div",{c:"card"},h("div",{c:"row sb"},h("h3",{t:"운영 · 초대코드"}),btn("새로고침",adLoad,"sm")));
@@ -7231,6 +7232,11 @@ async function frEx(k,c){const have=(me.inv||{}).fr_crys||0;if(have<c)return toa
  else if(k==="gm2"||k==="gm3"){if((me.gear||[]).length>=MAXGEAR)return toast("장비 칸이 가득 찼습니다");const g=mkGear(Math.max(1,me.lv),k==="gm3"?3:2,"gmask");addGear(p,g)}
  else if(addInv(inv,k,1)<1)return toast("가방이 가득 찼습니다");
  await upd(p);toast("교환 완료 · 정화 결정 -"+c)}
+/* 2026-12-10 운영자: 공동 개척 지역 전부 처음(보스)으로 되돌리기 · 회차(cy)는 +1 (참여 보상 · 칭호가 다시 나오도록) · 재료함은 그대로 */
+let frAdmArm=0;
+async function frResetAll(){let n=0;for(const k of FR_K){await frTx(k,(d,S)=>({ph:"boss",hp:frMax(k),pu:0,dn:{},bd:{},pd:{},f:{},cy:(d.cy||1)+1,ot:0,cs:0,kt:0,kn:"",bt:Date.now(),mon:d.mon||[]}));n++}return n}
+window.frAdmCard=()=>h("div",{c:"card"},h("h3",{t:"운영 · 공동 개척"}),h("div",{c:"xs mt",style:"margin-bottom:8px",t:"오염 구역 5곳을 모두 보스 단계(체력 100%)로 되돌립니다 · 정화 게이지 · 기여 기록 초기화 · 공동 재료함은 그대로"}),
+ btn(frAdmArm>Date.now()?"정말 초기화할까요? (한 번 더 누르기)":"공동 개척 전부 초기화",async()=>{if(!(frAdmArm>Date.now())){frAdmArm=Date.now()+8000;render(true);return}frAdmArm=0;const n=await frResetAll();toast("공동 개척 "+n+"곳 초기화 완료");render(true)},"full"));
 /* 화면 */
 const frBar=(pc,col)=>h("div",{style:"height:4px;background:rgba(var(--acr),.15);border-radius:2px;margin:5px 0;overflow:hidden"},h("div",{style:"height:100%;width:"+Math.max(0,Math.min(100,pc))+"%;background:"+(col||"var(--ac)")}));
 function frCard(k,S,full){const R=REG[k],th=FRD[k].th.split("").map(x=>FR_THN[x]).join("·");let line,pc,sub;
