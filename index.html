@@ -632,7 +632,7 @@ canvas.room3{display:block;width:100%;aspect-ratio:1.3;touch-action:pan-y;cursor
 #radio .rmact{display:flex;flex-wrap:wrap;gap:4px;padding:3px 0 5px 30px}#radio .rmact .rgo{margin:0;padding:2px 6px;font-size:11px}#radio .rleave{margin-top:10px;width:100%}#radio .ri.sel{background:rgba(125,255,154,.08)}
 .trnb .stat{margin:0!important}.trnb .sdesc{display:none}.dlwl{max-height:220px;overflow-y:auto}
 /* ===== 왼쪽 메뉴 (2026-11-25) ===== */
-#nav .nvhd{display:none}#nav .nvver{display:block;font-size:11px;color:var(--mt);margin-top:3px;font-weight:400}#nav .nvb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#nav .nvhd{display:none}#nav .nvver{display:block;font-size:11px;color:var(--mt);margin-top:3px;font-weight:400}#nav .nvb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #tmenu{display:none}
 @media (min-width:1100px){
  body{padding-left:268px}body.hubo{padding-right:452px}
@@ -776,6 +776,8 @@ html.ios{overflow:hidden;overscroll-behavior:none;touch-action:manipulation}html
 .phrh{display:flex;align-items:baseline;gap:6px;width:100%;margin:14px 0 4px;padding:8px 0;border:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:none;color:var(--ac2);text-align:left;font:inherit;cursor:pointer}.phrh.off{cursor:default}.phrh>.grow{flex:1}
 
 #view.desk #ogbox .gcell{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;row-gap:0;padding:5px 7px 6px}#view.desk #ogbox .gcell>b{grid-column:1}#view.desk #ogbox .gcell .gr{grid-column:2;text-align:right}#view.desk #ogbox .gcell>small{grid-column:auto}#view.desk #ogbox .gcell>small+small{text-align:right}#view.desk #ogbox .gcell>button{grid-column:1/-1;margin-top:4px;padding:2px 0}
+.fldg2{max-height:55vh;overflow-y:auto;grid-template-columns:repeat(2,minmax(0,1fr))!important}.fldg2 .gcell{display:flex;flex-direction:column;gap:2px;padding:8px}.fldg2 .gcell>button{margin-top:6px;padding:5px 0}.fldg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.fldc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}.fldsv{width:100%;max-width:84px;height:auto;fill:none;stroke:var(--ac);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.9}.fldsv .f{fill:rgba(var(--acr),.22)}.fldc.off .fldsv{opacity:.55}.fldl{display:flex;align-items:baseline;gap:2px}.fldl b{font-size:calc(15px*var(--fz,1))}.fldc.off{cursor:default;opacity:.75}.fldc.rdy{border-color:var(--ac);background:rgba(var(--acr),.14)}
+.fldp{display:grid;grid-template-columns:1fr;gap:4px;max-height:50vh;overflow-y:auto}.fldr{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid var(--bd);border-radius:6px;min-height:30px}.fldn{flex:none}.fldt{flex:none;white-space:nowrap}
 </style></head>
 <body>
 <div id="auth"><div class="acard"><p class="mt sm" style="text-align:center">연결 중…</p></div></div>
@@ -812,8 +814,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="16.7";
-const BUILD="20261210172726";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="18.0";
+const BUILD="20261211134042";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1358,6 +1360,7 @@ Object.assign(IT,{sd_carrot:{n:"당근 씨앗",d:"주택 마당 밭에 심습니
  c_carrot:{n:"당근",d:"수확물 · 요리 재료"},c_potato:{n:"감자",d:"수확물 · 요리 재료"},c_cabbage:{n:"배추",d:"수확물 · 요리 재료"},c_tomato:{n:"토마토",d:"수확물 · 요리 재료"},c_corn:{n:"옥수수",d:"수확물 · 요리 재료"},c_wheat:{n:"밀",d:"수확물 · 요리 재료"},
  egg:{n:"달걀",d:"요리 재료"},milk:{n:"우유",d:"요리 재료"},sugar:{n:"설탕",d:"요리 재료"},
  fd_cornsilk:{n:"옥수수 수염차",use:{mp:20},d:"구수하고 맑은 차 · MP +20"},fd_potsoup:{n:"감자 스프",use:{hp:30},d:"당근이 들어가 달큰하다 · HP +30"},fd_tomsoup:{n:"토마토 스프",use:{hp:30},d:"새콤하고 따뜻하다 · HP +30"},fd_kimchi:{n:"배추 절임",use:{hp:40},d:"소금에 절여 오래 둬도 된다 · HP +40"},fd_ebar:{n:"에너지바",use:{en:30},d:"감자와 당근을 눌러 굳힌 바 · 에너지 +30"},fd_ccake:{n:"당근 케이크",use:{hp:50},d:"달걀 대신 괴조 알을 써도 된다 · HP +50"}});
+IT.fert={n:"비료",d:"자라는 밭에 주면 남은 시간이 절반으로 줄어듭니다 · 한 번 심을 때 한 번"};const FERT_P=10;
 const SEED_SHOP={sd_carrot:5,sd_cabbage:5,sd_potato:8,sd_tomato:8,sd_corn:12,sd_wheat:12};
 const MARKET={lunch:10,riceball:10,bread:10,en_drink:5,en_pack:22,fd_coffee:5,can:20,rice:12,batt:40,amp1:45},MAT_SHOP={herb:6,water:4,cloth:6,scrap:6,wire:8,glass:8,mush:8,salt:4,egg:6,milk:8,sugar:5,u_plank:8,u_nail:5};
 const MAT=["scrap","wire","cloth","water","herb","mush","glass","batt"];
@@ -2141,7 +2144,7 @@ function facility(sp){
    L.forEach(k=>{const hl=me.ail[k]&&me.ail[k].hl;box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:AIL[k].n}),h("div",{c:"xs mt",t:hl?"치료 중 · 괴혈병 때문에 더디게 아물고 있습니다":AIL[k].cl?cmT(AIL[k].d):cmT(AIL[k].d)+" / 치료: "+cmT(AIL[k].cure)})),AIL[k].cl&&!hl?btn((k==="fracture"?"깁스 ":"진료 ")+won(AIL[k].cl)+"환",()=>clinicCure(k),"sm"):h("span",{c:"xs mt",t:AIL[k].info||hl?"":"치료소 치료 불가"})))});
    box.append(h("p",{c:"xs mt",style:"margin:8px 0 0",t:"결핵 · 광견병 · 괴혈병 · 이질 · 약물과다는 치료소에서 치료할 수 없습니다. 골절은 깁스를 하면 30분 뒤에 낫습니다 (그동안 이동 · 공격 속도 하락)."}))}}
  else if(sp==="market"){needMarket();box.append(wal);const t=subs("market",[["shop","상점"],["sell","판매"],["mat","재료"],["seed","씨앗"],["ex","거래소"],["dlv","납품"]]);
-  if(t==="seed"){box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"주택 마당 밭에 심습니다 · 밭을 눌러서 심고, 다 자라면 거둡니다 · 손재주가 높을수록 씨앗이 잘 돌아옵니다"}));Object.entries(SEED_SHOP).forEach(([id,p])=>{const k=id.slice(3),Q=CROPS[k];box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:(Q.g/36e5)+"시간 · 수확 "+(Q.y[0]===Q.y[1]?Q.y[0]+"개":Q.y[0]+"~"+Q.y[1]+"개")+" · "+IT["c_"+k].n+" 상점 판매가 "+sellP("c_"+k)+"환"})),h("span",{c:"sm gold",t:p}),qtyBuy(id,p)))})}
+  if(t==="seed"){box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"주택 마당 밭에 심습니다 · 밭을 눌러서 심고, 다 자라면 거둡니다 · 손재주가 높을수록 씨앗이 잘 돌아옵니다"}));Object.entries(SEED_SHOP).forEach(([id,p])=>{const k=id.slice(3),Q=CROPS[k];box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT[id].n}),h("div",{c:"xs mt",t:(Q.g/36e5)+"시간 · 수확 "+(Q.y[0]===Q.y[1]?Q.y[0]+"개":Q.y[0]+"~"+Q.y[1]+"개")+" · "+IT["c_"+k].n+" 상점 판매가 "+sellP("c_"+k)+"환"})),h("span",{c:"sm gold",t:p}),qtyBuy(id,p)))});box.append(row(h("div",{c:"grow"},h("b",{c:"sm",t:IT.fert.n}),h("div",{c:"xs mt",t:IT.fert.d})),h("span",{c:"sm gold",t:FERT_P}),qtyBuy("fert",FERT_P)))}
 
   if(t==="sell"){const L=Object.keys(me.inv).filter(k=>(me.inv[k]||0)>0&&sellP(k)).sort((a,b)=>IT[a].n.localeCompare(IT[b].n,"ko"));
    box.append(h("p",{c:"xs mt",style:"margin:0 0 6px",t:"상인에게 물건을 팝니다 · 상인이 사지 않는 물건은 거래소에서 팔 수 있습니다"}));if(!L.length)box.append(h("p",{c:"sm mt",t:"상인에게 팔 수 있는 물건이 없습니다."}));
@@ -4445,7 +4448,7 @@ function bdRe(){if(bd&&bd.ph){if(phoneOn&&ph.scr==="hon")phRender()}else render(
 function honOpen(post){bd={k:"ho",list:null,post:null,cm:null,reply:null,img:{},ph:1};honSeen();bdLoad().then(()=>{if(post)bdOpen(post)})}
 async function bdLoad(){const k=bd.k;try{if(k==="ops"){const q=await db.collection("fbk").where("pub","==",true).get();bd.list=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.rt||b.t)-(a.rt||a.t))}
  else{const q=await db.collection("ho").orderBy("t","desc").limit(120).get();bd.list=q.docs.map(d=>Object.assign({id:d.id},d.data())).filter(x=>x.bd!=="rp").slice(0,80)}}catch(e){bd.list=bd.list||[];toast("게시판을 불러오지 못했습니다")}if(boardV===k||bd.ph)bdRe()}
-async function bdOpen(id){bd.post=id;bd.cm=null;bd.reply=null;bdRe();try{const q=await db.collection("hoc").where("post","==",id).get();bd.cm=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>a.t-b.t)}catch(e){bd.cm=[]}if((boardV==="ho"||bd.ph)&&bd.post===id)bdRe()}
+async function bdOpen(id){bd.post=id;bd.cm=null;bd.reply=null;bdRe();try{const q=await db.collection("hoc").where("post","==",id).get();bd.cm=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>a.t-b.t);ncFix((bd.list||[]).find(p=>p.id===id),bd.cm.length)}catch(e){bd.cm=[]}if((boardV==="ho"||bd.ph)&&bd.post===id)bdRe()}
 function bdImg(id){if(bd.img[id]!==undefined)return bd.img[id];bd.img[id]=null;db.doc("hoimg/"+id).get().then(d=>{bd.img[id]=d.exists?d.data().d:"";const e=document.querySelector('[data-hoimg="'+id+'"]');if(e&&bd.img[id])e.src=bd.img[id]}).catch(()=>{bd.img[id]=""});return null}
 function readImgBig(f){const draw=(src,W,H)=>{let M=1080,u="";for(let t=0;t<4;t++){const k=Math.min(1,M/Math.max(W,H)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);
   let q=.8;u=c.toDataURL("image/jpeg",q);while(u.length>600000&&q>.45){q-=.1;u=c.toDataURL("image/jpeg",q)}if(u.length<=600000)return u;M=Math.round(M*.75)}if(u.length>900000)throw new Error("too big");return u};
@@ -4475,13 +4478,17 @@ function hoPost(v){const x=(bd.list||[]).find(p=>p.id===bd.post);if(!x){v.append
  const one=(q,dep)=>{const rep=dep>0,cc=q.by===uid?me:chars[q.by],pq=rep?bd.cm.find(z=>z.id===q.par):null,el=h("div",{c:"bdc"+(rep?" rep":""),style:rep?"margin-left:"+(Math.min(dep,4)*14)+"px":null},h("div",{c:"xs"},cc?titleEl(cc,1):null,h("b",{style:"cursor:pointer",t:q.name||"헌터",onclick:()=>chars[q.by]&&profPop(q.by)}),h("span",{c:"mt",t:(dep>1&&pq?" ↳ "+(pq.name||"헌터"):"")+" · "+bdT(q.t)+(q.ed?" · 수정됨":"")})));
   if(bd.ed==="c"+q.id){const ta=h("textarea",{autocomplete:"off",rows:2,maxlength:500});ta.value=q.text;el.append(ta,h("div",{c:"row",style:"gap:6px;margin-top:4px;justify-content:flex-end"},btn("취소",()=>{bd.ed=null;bdRe()},"sm"),btn("저장",()=>wrap(async()=>{const t=ta.value.trim();if(!t)return;await db.doc("hoc/"+q.id).update({text:t.slice(0,500),ed:Date.now()});q.text=t;q.ed=Date.now();bd.ed=null;bdRe()}),"pri sm")));return el}
   el.append(h("div",{c:"bdct",t:q.text}),h("div",{c:"row bdca"},h("button",{type:"button",c:"lnk",t:"답글",onclick:()=>{bd.reply=q.id;bdRe();setTimeout(()=>{const i=$("#hocin");if(i)i.focus()},50)}}),q.by===uid?h("button",{type:"button",c:"lnk",t:"수정",onclick:()=>{bd.ed="c"+q.id;bdRe()}}):null,
-   mineOr(q)?h("button",{type:"button",c:"lnk",t:bd.arm==="c"+q.id?"정말 삭제":"삭제",onclick:()=>wrap(async()=>{if(bd.arm!=="c"+q.id){bd.arm="c"+q.id;return bdRe()}const D=desc(q.id);await db.doc("hoc/"+q.id).delete();D.forEach(z=>db.doc("hoc/"+z.id).delete().catch(()=>{}));const del=new Set([q.id,...D.map(z=>z.id)]);bd.cm=bd.cm.filter(z=>!del.has(z.id));await hoNc(x);bdRe()})}):null));return el};
+   mineOr(q)?h("button",{type:"button",c:"lnk",t:bd.arm==="c"+q.id?"정말 삭제":"삭제",onclick:()=>wrap(async()=>{if(bd.arm!=="c"+q.id){bd.arm="c"+q.id;return bdRe()}const D=desc(q.id);await db.doc("hoc/"+q.id).delete();D.forEach(z=>db.doc("hoc/"+z.id).delete().catch(()=>{}));const del=new Set([q.id,...D.map(z=>z.id)]);bd.cm=bd.cm.filter(z=>!del.has(z.id));await hoNc(x,del);bdRe()})}):null));return el};
  if(!top.length)cm.append(h("p",{c:"sm mt",t:"첫 댓글을 남기기…."}));
  const tree=(q,d)=>{cm.append(one(q,d));sub(q.id).forEach(r=>tree(r,d+1))};top.forEach(q=>tree(q,0));
  const rp=bd.reply&&bd.cm.find(q=>q.id===bd.reply),ta=h("textarea",{autocomplete:"off",id:"hocin",rows:2,maxlength:500,placeholder:rp?(rp.name||"헌터")+"에게 답글":"댓글 달기"});
  cm.append(h("div",{style:"margin-top:8px"},rp?h("div",{c:"xs mt",style:"margin-bottom:3px"},"↳ "+(rp.name||"헌터")+"에게 답글 · ",h("button",{type:"button",c:"lnk",t:"취소",onclick:()=>{bd.reply=null;bdRe()}})):null,ta,
   btn("등록",()=>wrap(async()=>{const t=ta.value.trim();if(!t)return toast("내용을 적어 주십시오");const d={t:Date.now(),by:uid,name:me.name,post:x.id,par:rp?rp.id:"",text:t.slice(0,500),to:rp?rp.by:x.by,pt:(x.title||"").slice(0,40)};const r=await db.collection("hoc").add(d);bd.cm.push(Object.assign({id:r.id},d));bd.reply=null;await hoNc(x);bdRe()}),"pri full",{style:"margin-top:6px"})))}
-async function hoNc(x){const n=(bd.cm||[]).length;x.nc=n;try{await db.doc("ho/"+x.id).update({nc:n})}catch(e){}}
+/* 2026-12-11 댓글 수가 실제보다 적게 나오던 문제: 예전엔 「내 화면에 있는 댓글 수」로 덮어써서, 다른 사람이 동시에 단 댓글이 빠졌음
+   → 서버에서 그 글의 댓글을 다시 세서 맞춤 · 글을 열 때도 어긋나 있으면 고침 */
+async function hocCount(id){const q=await db.collection("hoc").where("post","==",id).get();return q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>a.t-b.t)}
+async function ncFix(x,n){if(!x||x.nc===n)return;x.nc=n;try{await db.doc("ho/"+x.id).update({nc:n})}catch(e){}}
+async function hoNc(x,del){try{const L=(await hocCount(x.id)).filter(z=>!(del&&del.has(z.id)));if(bd.post===x.id)bd.cm=L}catch(e){}await ncFix(x,(bd.cm||[]).length)}
 function hoForm(x){const ti=h("input",{autocomplete:"off",maxlength:40,placeholder:"제목",value:x?x.title||"":""}),ta=h("textarea",{autocomplete:"off",rows:7,maxlength:2000,placeholder:"내용"});ta.value=x?x.text||"":"";
  let keep=x?(x.imgs||[]).slice():[],add=[];const pv=h("div",{c:"bdpv"});
  const draw=()=>{pv.textContent="";keep.forEach(id=>{const u=bdImg(id);pv.append(h("div",{c:"bdth"},h("img",{src:u||"data:image/gif;base64,R0lGODlhAQABAAAAACw=",alt:""}),h("button",{type:"button",t:"×",onclick:()=>{keep=keep.filter(z=>z!==id);draw()}})))});
@@ -4500,7 +4507,7 @@ let rr={list:null,post:null,cm:null,reply:null,cat:"all",arm:null,ed:null,form:n
 const rrSeenK=()=>"af_rrseen_"+uid,rrSeen=()=>{try{return +localStorage.getItem(rrSeenK())||0}catch(e){return 0}};
 let rrNt=[];const rrNew=()=>{const s=rrSeen();return rrNt.filter(x=>x.t>s).length};
 async function rrLoad(){try{const q=await db.collection("ho").where("bd","==","rp").limit(150).get();rr.list=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.ut||b.t)-(a.ut||a.t))}catch(e){rr.list=rr.list||[];toast("RP ROOM을 불러오지 못했습니다")}if(tab==="comm"&&hubTab==="rproom")render(true)}
-async function rrOpen(id){rr.post=id;rr.cm=null;rr.reply=null;rr.cimg=null;render(true);try{const q=await db.collection("hoc").where("post","==",id).get();rr.cm=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>a.t-b.t)}catch(e){rr.cm=[]}if(rr.post===id)render(true)}
+async function rrOpen(id){rr.post=id;rr.cm=null;rr.reply=null;rr.cimg=null;render(true);try{rr.cm=await hocCount(id);ncFix((rr.list||[]).find(p=>p.id===id),rr.cm.length)}catch(e){rr.cm=[]}if(rr.post===id)render(true)}
 const rrImgEl=(id,cls)=>{const u=bdImg2(id);return h("img",{c:cls||"bdimg","data-hoimg":id,src:u||"data:image/gif;base64,R0lGODlhAQABAAAAACw=",alt:"",onclick:e=>{const s=e.target.src;if(s.length>200)openPop(h("img",{src:s,style:"width:100%;border-radius:6px"}),btn("닫기",closePop,"full",{style:"margin-top:8px"}))}})};
 const rrImgC={};function bdImg2(id){if(bd&&bd.img&&bd.img[id])return bd.img[id];if(rrImgC[id]!==undefined)return rrImgC[id];rrImgC[id]=null;db.doc("hoimg/"+id).get().then(d=>{rrImgC[id]=d.exists?d.data().d:"";document.querySelectorAll('[data-hoimg="'+id+'"]').forEach(e=>{if(rrImgC[id])e.src=rrImgC[id]})}).catch(()=>{rrImgC[id]=""});return null}
 function rrLogEl(L){if(!L||!L.length)return null;const b=h("div",{c:"rplog"},h("div",{c:"rplh",t:"LOG · "+L.length+"줄"}));L.forEach(m=>b.append(h("div",{c:"rpll"},h("b",{t:m.n||"?"}),h("span",{t:m.x||""}))));return b}
@@ -4546,7 +4553,7 @@ function rrPost(v){const x=(rr.list||[]).find(p=>p.id===rr.post);if(!x){v.append
   const body=h("div",{c:"rrcb"+(rep?" rep":"")});el.append(body);
   if(rr.ed==="c"+q.id){const ta=h("textarea",{autocomplete:"off",rows:2,maxlength:1000});ta.value=q.text||"";body.append(ta,h("div",{c:"row",style:"gap:6px;margin-top:4px;justify-content:flex-end"},btn("취소",()=>{rr.ed=null;render(true)},"sm"),btn("저장",()=>wrap(async()=>{const t=ta.value.trim();if(!t&&!q.img)return;await db.doc("hoc/"+q.id).update({text:t.slice(0,1000),ed:Date.now()});q.text=t;q.ed=Date.now();rr.ed=null;render(true)}),"pri sm")));return el}
   body.append(q.text?h("div",{c:"bdct",t:q.text}):null,q.img?rrImgEl(q.img,"bdimg rpcimg"):null,h("div",{c:"row bdca"},x.lock?null:h("button",{type:"button",c:"lnk",t:"답글",onclick:()=>{rr.reply=q.id;render(true);setTimeout(()=>{const i=$("#rrcin");if(i)i.focus()},50)}}),q.by===uid?h("button",{type:"button",c:"lnk",t:"수정",onclick:()=>{rr.ed="c"+q.id;render(true)}}):null,
-   (q.by===uid||adm)?h("button",{type:"button",c:"lnk",t:rr.arm==="c"+q.id?"정말 삭제":"삭제",onclick:()=>wrap(async()=>{if(rr.arm!=="c"+q.id){rr.arm="c"+q.id;return render(true)}const D=desc(q.id);await db.doc("hoc/"+q.id).delete();if(q.img)db.doc("hoimg/"+q.img).delete().catch(()=>{});D.forEach(z=>{db.doc("hoc/"+z.id).delete().catch(()=>{});if(z.img)db.doc("hoimg/"+z.img).delete().catch(()=>{})});const del=new Set([q.id,...D.map(z=>z.id)]);rr.cm=rr.cm.filter(z=>!del.has(z.id));await rrNc(x);render(true)})}):null));return el};
+   (q.by===uid||adm)?h("button",{type:"button",c:"lnk",t:rr.arm==="c"+q.id?"정말 삭제":"삭제",onclick:()=>wrap(async()=>{if(rr.arm!=="c"+q.id){rr.arm="c"+q.id;return render(true)}const D=desc(q.id);await db.doc("hoc/"+q.id).delete();if(q.img)db.doc("hoimg/"+q.img).delete().catch(()=>{});D.forEach(z=>{db.doc("hoc/"+z.id).delete().catch(()=>{});if(z.img)db.doc("hoimg/"+z.img).delete().catch(()=>{})});const del=new Set([q.id,...D.map(z=>z.id)]);rr.cm=rr.cm.filter(z=>!del.has(z.id));await rrNc(x,del);render(true)})}):null));return el};
  const tops=rr.cm.filter(q=>!q.par);const all=[];const tree=(q,d)=>{all.push([q,d]);sub(q.id).forEach(r=>tree(r,d+1))};tops.forEach(q=>tree(q,0));
  if(!all.length)card.append(h("p",{c:"sm mt",style:"margin:4px 2px",t:x.lock?"댓글이 없습니다.":"첫 댓글을 남겨 보십시오."}));
  all.forEach(([q,d],i)=>{card.append(one(q,d));card.append(h("div",{c:"rrdiv"+(d>0?" in":"")}))});
@@ -4557,7 +4564,7 @@ function rrPost(v){const x=(rr.list||[]).find(p=>p.id===rr.post);if(!x){v.append
  card.append(h("div",{c:"rrform"},rp?h("div",{c:"xs mt",style:"margin-bottom:3px"},"ㄴ "+(rp.name||"헌터")+"에게 답글 · ",h("button",{type:"button",c:"lnk",t:"취소",onclick:()=>{rr.reply=null;render(true)}})):null,ta,pv,fi,
   h("div",{c:"row",style:"gap:6px;margin-top:6px"},btn(rr.cimg?"사진 바꾸기":"사진 1장",()=>fi.click(),"sm"),btn("등록",()=>wrap(async()=>{const t=ta.value.trim();if(!t&&!rr.cimg)return toast("내용이나 사진을 넣어 주십시오");let img="";if(rr.cimg){const r=await db.collection("hoimg").add({t:Date.now(),by:uid,d:rr.cimg});img=r.id;rrImgC[r.id]=rr.cimg}
    const d={t:Date.now(),by:uid,name:me.name,post:x.id,par:rp?rp.id:"",text:t.slice(0,1000),img,to:rp?rp.by:x.by,pt:(x.title||"").slice(0,40),bd:"rp"};const r=await db.collection("hoc").add(d);rr.cm.push(Object.assign({id:r.id},d));rr.reply=null;rr.cimg=null;await rrNc(x);render(true)}),"pri grow"))))}
-async function rrNc(x){const n=(rr.cm||[]).length;x.nc=n;try{await db.doc("ho/"+x.id).update({nc:n})}catch(e){}}
+async function rrNc(x,del){try{const L=(await hocCount(x.id)).filter(z=>!(del&&del.has(z.id)));if(rr.post===x.id)rr.cm=L}catch(e){}await ncFix(x,(rr.cm||[]).length)}
 const rrIsLog=x=>!!x&&(x.cat==="log"||(x.log||[]).length>0);
 /* 글쓰기: 창을 띄우지 않고 RP ROOM 화면 안에서 (예전 헌터 온라인 게시판처럼) */
 function rrForm(x){rr.form={x,title:x?x.title||"":"",text:x?x.text||"":"",log:x?(x.log||[]).slice():[],useLog:x?rrIsLog(x):false,keep:x?(x.imgs||[]).slice():[],add:[],lock:x?!!x.lock:false,pick:null};render(true);setTimeout(()=>{try{window.scrollTo(0,0);const v=$("#view");if(v)v.scrollTop=0}catch(e){}},0)}
@@ -8316,14 +8323,14 @@ function roomRot(){const L=roomL(),it=L.items[RV.sel];if(!it)return;const K=Room
 function roomStore(){const L=roomL(),it=L.items[RV.sel];if(!it)return;if((Room3D.FK[it.k]||{}).fix)return toast("밭 · 주차구역은 보관함에 넣을 수 없습니다 · 옮기기만 됩니다");L.items.splice(RV.sel,1);(L.store=L.store||[]).push({k:it.k});RV.sel=null;roomSave(L);toast(Room3D.FK[it.k].n+"을(를) 가구 보관함에 넣었습니다");render(true)}
 function roomTake(i){const L=roomL(),s=(L.store||[])[i];if(!s)return;const K=Room3D.FK[s.k];if(!K)return;if(RV.mode==="hm"){if(RV.fl===9&&!K.yard&&!K.win)return toast("마당에는 마당 가구만 놓을 수 있습니다");if(RV.fl!==9&&K.yard)return toast("마당 가구는 「마당」에서 꺼낼 수 있음");if(RV.fl===9&&K.win)return toast("마당에는 벽에 거는 가구를 놓을 수 없습니다")}L.store.splice(i,1);const gh=RV.mode==="gh"||RV.mode==="hm",cx=gh?(RV.man?RV.man.x:26):Room3D.BX/2,cy=gh?(RV.man?RV.man.y-K.d-.6:20):Room3D.D/2;
  const it=K.win?{k:s.k,w:0,pos:4.2,r:0}:{k:s.k,x:Math.max(0,Math.min(Room3D.W-K.w,Math.round((cx-K.w/2)*2)/2)),y:Math.max(0,Math.min(Room3D.D-K.d,Math.round((cy-(gh?0:K.d/2))*2)/2)),r:0};L.items.push(it);RV.sel=L.items.length-1;roomSave(L);toast(K.n+"을(를) 꺼냈습니다 · 화살표로 옮겨 보십시오");render(true)}
-function roomReset(){if(Date.now()-RV.arm>4000){RV.arm=Date.now();return toast("한 번 더 누르면 처음 배치로 되돌립니다")}RV.arm=0;RV.sel=null;const L=roomL(),def=RV.mode==="gh"?clone({items:Room3D.GH.f[RV.fl].items,store:[]}):RV.mode==="hm"?(()=>{const P=hmPL(),it=clone(P[0].f[P[1]].items);if(RV.fl===9){const old=L.items.filter(x=>x.k==="field");let n=0;it.forEach(x=>{if(x.k==="field"){const o=old[n++];if(o&&o.crop){x.crop=o.crop;x.t0=o.t0;x.g=o.g}}})}return{items:it,store:[]}})():clone(Room3D.DEF_ROOM);def.store=L.store||[];roomSave(def);render(true)}
+function roomReset(){if(Date.now()-RV.arm>4000){RV.arm=Date.now();return toast("한 번 더 누르면 처음 배치로 되돌립니다")}RV.arm=0;RV.sel=null;const L=roomL(),def=RV.mode==="gh"?clone({items:Room3D.GH.f[RV.fl].items,store:[]}):RV.mode==="hm"?(()=>{const P=hmPL(),it=clone(P[0].f[P[1]].items);if(RV.fl===9){const old=L.items.filter(x=>x.k==="field");let n=0;it.forEach(x=>{if(x.k==="field"){const o=old[n++];if(o&&o.crop){x.crop=o.crop;x.t0=o.t0;x.g=o.g;if(o.fz)x.fz=1}}})}return{items:it,store:[]}})():clone(Room3D.DEF_ROOM);def.store=L.store||[];roomSave(def);render(true)}
 function rMyRoom(v){if(!RV.cv)roomInitCv();if(v&&!RV.gidFor&&!RV.visFor&&!RV.hmFor)roomMode("room");RV.gidFor=0;RV.visFor=0;RV.hmFor=0;const vis=RV.mode==="vis",gh=RV.mode==="gh",hm=RV.mode==="hm",L=roomL(),ib=(p,fn,t)=>h("button",{c:"rvb",type:"button",title:t,"aria-label":t,onclick:()=>wrap(fn)},svgI(p));
  const fb=RV.box.querySelector(".ghfl");if(fb)fb.remove();if(gh){const f=h("div",{c:"ghfl"});["1F","2F"].forEach((n,i)=>f.append(h("button",{type:"button",c:RV.fl===i?"on":"",t:n,onclick:()=>ghFloor(i)})));RV.box.append(f)}
  if(hm){const f=h("div",{c:"ghfl"}),P=hmPL()[0],nf=Room3D.HPL[(homes[RV.gid]||{}).sz||"s"].f.length,T=[];for(let i=0;i<nf;i++)T.push([(i+1)+"F",i]);T.push(["마당",9]);T.forEach(([n,i])=>f.append(h("button",{type:"button",c:RV.fl===i?"on":"",t:n,onclick:()=>ghFloor(i)})));RV.box.append(f)}
  if((gh&&RV.edit&&!ghCan())||vis||(hm&&RV.hvis))RV.edit=false;const canEd=vis||(hm&&RV.hvis)?false:!gh||ghCan(),nO=Object.keys(RV.oth||{}).length;
  const gbX=RV.gbB||null;RV.gbB=null;const c=h("div",{c:"card roomc"},h("div",{c:"row sb",style:"gap:8px;align-items:center"},h("h3",{t:vis?RV.vno+"호 · "+visNames():gh?"길드 건물 · "+(RV.fl+1)+"층":hm?(RV.fl===9?"마당":(RV.fl+1)+"층"):me.house?"우리 집":"내 방"}),h("span",{c:"row",style:"gap:8px;align-items:center;min-width:0;margin-left:auto;justify-content:flex-end"},h("span",{c:"xs mt rhint",t:RV.edit?"가구를 눌러서 고르십시오":deskOn()?"W A S D로 걷기 · Q E로 돌리기 · 바닥·가구를 눌러 보기 · 휠로 확대":"바닥·가구를 눌러 보기 · 끌어서 돌리기 · 두 손가락 확대"}),gh?null:gbX)),RV.box,
   h("div",{c:"rvbar"},deskOn()?null:ib(IC_ROTL,()=>roomTurn(1),"왼쪽으로 돌리기"),deskOn()?null:ib(IC_ROTR,()=>roomTurn(-1),"오른쪽으로 돌리기"),ib(IC_ZIN,()=>roomZoomBtn(1.4),"확대"),ib(IC_ZOUT,()=>roomZoomBtn(1/1.4),"축소"),h("span",{c:"grow"}),hm&&canEd&&RV.fl!==9?btn("구조 리모델링",hmRemodel,"sm"):null,canEd&&RV.mode!=="room"?btn(RV.edit?"배치 끝내기":"가구 배치",()=>{RV.edit=!RV.edit;RV.sel=null;render(true)},"sm"+(RV.edit?" pri":"")):null));
- if(hm)c.append(h("p",{c:"xs mt",style:"margin:6px 2px 0",t:(nO?"여기 "+nO+"명 더 있습니다 · ":"")+"왼쪽 위에서 층 · 마당을 옮깁니다"+(hmPL()[0].f.length>1&&RV.fl!==9?" · 계단을 누르면 오르내립니다":"")+(RV.fl===9?" · 밭을 눌러서 심고 거둡니다":"")+(RV.hvis?" · 방문 중이라 바꾼 건 저장되지 않습니다":"")}));
+ if(hm)c.append(h("p",{c:"xs mt",style:"margin:6px 2px 0",t:(nO?"여기 "+nO+"명 더 있습니다 · ":"")+"왼쪽 위에서 층 · 마당을 옮깁니다"+(hmPL()[0].f.length>1&&RV.fl!==9?" · 계단을 누르면 오르내립니다":"")+(RV.fl===9?" · 밭을 누르면 밭 목록이 뜹니다":"")+(RV.hvis?" · 방문 중이라 바꾼 건 저장되지 않습니다":"")}));
  else if(gh)c.append(h("p",{c:"xs mt",style:"margin:6px 2px 0",t:(nO?"지금 이 층에 길드원 "+nO+"명":"이 층에 다른 길드원은 없습니다")+" · 왼쪽 위 1F · 2F로 층을 옮깁니다 · 계단을 누르면 오르내립니다"+(canEd?"":" · 가구 배치는 길드장 · 간부만")}));
  else if(vis)c.append(h("p",{c:"xs mt",style:"margin:6px 2px 0",t:(nO?"집에 "+nO+"명 있습니다":"집주인은 지금 방 화면에 없습니다")+" · 가구는 써 볼 수 있지만 바꾼 건 저장되지 않습니다"}),btn("방에서 나가기",visitLeave,"full",{style:"margin-top:8px"}));
  else if(me.house&&nO)c.append(h("p",{c:"xs mt",style:"margin:6px 2px 0",t:"같이 사는 헌터가 집에 있습니다"}));
@@ -8489,7 +8496,7 @@ function stairGo(){const P=RV.mode==="gh"?Room3D.GH:RV.mode==="hm"?hmPL()[0]:nul
 const CROPS={carrot:{n:"당근",g:36e5,y:[1,1]},potato:{n:"감자",g:36e5,y:[1,3]},cabbage:{n:"배추",g:36e5,y:[1,1]},tomato:{n:"토마토",g:36e5,y:[1,3]},corn:{n:"옥수수",g:72e5,y:[1,3]},wheat:{n:"밀",g:72e5,y:[1,3]}};
 const seedBack=c=>Math.min(.8,.2+.015*(c&&c.s?es(c,5):0));
 function fieldTap(ix){if(RV.mode!=="hm"||RV.fl!==9)return false;const L=roomL(),it=L.items[ix];if(!it||it.k!=="field")return false;manStand();const[w,d]=Room3D.dims(it);
- RV.mthen=()=>{if(RV.hvis)return toast("남의 밭은 가꿀 수 없습니다");fieldPop(ix)};manWalk(it.x+w/2,it.y+d+.5);return true}
+ RV.mthen=()=>{if(RV.hvis)return toast("남의 밭은 가꿀 수 없습니다");fieldPanelPop()};manWalk(it.x+w/2,it.y+d+.5);return true}
 function fieldPop(ix){const it=roomL().items[ix];if(!it||it.k!=="field")return;const C=it.crop&&CROPS[it.crop],box=h("div",{c:"fieldp"});
  if(!C){const sd=Object.keys(CROPS).filter(k=>(me.inv["sd_"+k]||0)>0);box.append(h("p",{c:"xs mt",style:"margin:4px 0 8px",t:"빈 밭입니다 · 가방에 있는 씨앗을 심습니다 · 씨앗은 시장 「씨앗」 탭에서 팝니다"}));
   if(!sd.length)box.append(h("p",{c:"sm mt",t:"가방에 씨앗이 없습니다."}));
@@ -8498,13 +8505,51 @@ function fieldPop(ix){const it=roomL().items[ix];if(!it||it.k!=="field")return;c
   if(done)box.append(btn("수확하기",()=>wrap(()=>fieldHarvest(ix)),"pri full",{style:"margin-top:6px"}));else box.append(h("div",{c:"xs mt"},"수확까지 ",h("b",{"data-u":(it.t0||0)+g,t:""})));
   box.append(h("p",{c:"xs mt",style:"margin:8px 0 0",t:"수확할 때 손재주에 따라 씨앗이 돌아옵니다 (지금 "+Math.round(seedBack(me)*100)+"%)"}))}
  openPop(h("div",{c:"h0",t:"밭"}),box,btn("닫기",closePop,"full",{style:"margin-top:10px"}))}
+/* 2026-12-10 마당 밭 패널: 밭마다 걸어가 누르지 않아도 마당 화면 아래에서 한눈에 보고 심기 · 거두기 (한꺼번에도) */
+function fieldList(){return roomL().items.map((it,ix)=>[it,ix]).filter(([it])=>it.k==="field")}
+/* 2026-12-11 밭: 마당 화면 아래 줄에 「밭」 버튼 하나 (화면이 길어지지 않게) · 누르면 밭 목록 창 · 다 자란 밭이 있으면 버튼이 빛나고 개수 표시 */
+function fieldStat(){const F=fieldList(),now=Date.now();let ready=0,empty=0,nxt=Infinity;F.forEach(([it])=>{const C=it.crop&&CROPS[it.crop];if(!C){empty++;return}const e=(it.t0||0)+(it.g||C.g);if(now>=e)ready++;else nxt=Math.min(nxt,e)});return{F,ready,empty,nxt}}
+/* 2026-12-11 마당에 나가면 건물 상자 아래 「밭 현황」: 빈 밭 · 자라는 중 · 수확하기 (누르면 바로) · 「밭별 보기」는 창으로 */
+/* 2026-12-11 밭을 누르면 밭 목록: 빈 밭 [심기] · 「당근 밭」 [비료주기] (남은 시간) · 다 자라면 [수확하기] */
+function fieldPanelPop(){const S=fieldStat(),now=Date.now(),box=h("div",{c:"ggrid fldg2"});RV.fpPop=true;RV.fpSig0=JSON.stringify(S.F.map(([i])=>[i.crop||"",i.t0||0]));
+ S.F.forEach(([it,ix],n)=>{const C=it.crop&&CROPS[it.crop];let nm,sub=null,act;
+  if(!C){nm="빈 밭";sub=h("small",{t:"비어 있음"});act=btn("심기",()=>fieldPop(ix),"")}
+  else{const g=it.g||C.g,e=(it.t0||0)+g,done=now>=e;nm=C.n+" 밭";
+   if(done){sub=h("small",{t:"다 자랐습니다"});act=btn("수확하기",()=>wrap(()=>fieldHarvest(ix)),"pri")}
+   else{sub=h("small",{},h("b",{"data-u":e,t:""})," 남음"+(it.fz?" · 비료 줌":""));act=btn(it.fz?"비료 줌":"비료주기",()=>it.fz?toast("이번에는 이미 비료를 줬습니다"):wrap(()=>fieldFert(ix)),"",it.fz?{disabled:true}:undefined)}}
+  box.append(h("div",{c:"gcell"},h("b",{t:nm}),sub,act))});
+ if(S.nxt<Infinity){clearTimeout(RV.fpT);RV.fpT=setTimeout(()=>{if(RV.fpPop&&$("#pop").style.display==="flex"&&$("#popb .fldwrap"))fieldPanelPop()},Math.max(1e3,S.nxt-Date.now()+500))}
+ const fz=me.inv.fert||0;
+ openPop(h("div",{c:"h0",style:"display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"},"밭",h("span",{c:"mt",style:"font-size:calc(10.5px*var(--fz,1));font-weight:400",t:"비료 "+fz+"개 · 씨앗과 비료는 시장 「씨앗」 탭에서 팝니다"})),h("div",{c:"fldwrap"},box),btn("닫기",()=>{RV.fpPop=false;closePop()},"full",{style:"margin-top:10px;padding-top:2px;padding-bottom:2px;min-height:0;height:30px;line-height:1"}))}
+async function fieldFert(ix){if(hospBlock())return;if((me.inv.fert||0)<1)return toast("비료가 없습니다 · 시장 「씨앗」 탭에서 팝니다");await roomFlush();RV.L=null;let cut=0;
+ const ok=await hmut(RV.gid,d=>{const its=hmYard(d),it=its[ix];if(!it||it.k!=="field"||!it.crop||it.fz)return false;const C=CROPS[it.crop],e=(it.t0||0)+(it.g||C.g),left=e-Date.now();if(left<=0)return false;cut=Math.floor(left/2);it.t0=(it.t0||0)-cut;it.fz=1;d.lay=d.lay||{};d.lay.f9={items:its}});
+ if(!ok)return toast("비료를 줄 수 없는 밭입니다");const inv={...me.inv};inv.fert--;if(inv.fert<=0)delete inv.fert;await upd({inv});toast("비료를 줬습니다 · "+Math.max(1,Math.round(cut/6e4))+"분 빨리 자랍니다");roomDraw(true);fpAgain()}
+/* 집 문서가 바뀐 걸 받은 뒤 다시 열어야 방금 심은 · 거둔 게 보임 */
+const fpAgain=()=>{if(!(RV.fpPop&&RV.mode==="hm"&&RV.fl===9))return;const t0=Date.now(),go=()=>{RV.L=null;const L=JSON.stringify(fieldList().map(([i])=>[i.crop||"",i.t0||0]));if(L!==RV.fpSig||Date.now()-t0>2500){RV.fpSig=null;if(RV.fpPop)fieldPanelPop()}else setTimeout(go,250)};RV.fpSig=RV.fpSig0;setTimeout(go,250)};
+function fieldPlantAllPop(){const sd=Object.keys(CROPS).filter(k=>(me.inv["sd_"+k]||0)>0),E=fieldList().filter(([it])=>!it.crop).length,box=h("div",{c:"fieldp"});
+ box.append(h("p",{c:"xs mt",style:"margin:4px 0 8px",t:"빈 밭 "+E+"칸에 같은 씨앗을 심습니다 · 씨앗이 모자라면 있는 만큼만"}));
+ if(!sd.length)box.append(h("p",{c:"sm mt",t:"가방에 씨앗이 없습니다."}));
+ sd.forEach(k=>{const Q=CROPS[k],n=me.inv["sd_"+k];box.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:Q.n+" 씨앗 ×"+n}),h("div",{c:"xs mt",t:(Q.g/36e5)+"시간 · "+Math.min(n,E)+"칸에 심기"})),btn("심기",()=>wrap(()=>fieldPlantAll(k)),"pri sm")))});
+ openPop(h("div",{c:"h0",t:"빈 밭 모두 심기"}),box,btn("닫기",closePop,"full",{style:"margin-top:10px"}))}
+async function fieldPlantAll(k){if(hospBlock())return;const have=me.inv["sd_"+k]||0;if(have<1)return toast("씨앗이 없습니다");await roomFlush();RV.L=null;let n=0;
+ const ok=await hmut(RV.gid,d=>{const its=hmYard(d);n=0;its.forEach(it=>{if(n<have&&it&&it.k==="field"&&!it.crop){it.crop=k;it.t0=Date.now();it.g=CROPS[k].g;delete it.fz;n++}});if(!n)return false;d.lay=d.lay||{};d.lay.f9={items:its}});
+ if(!ok||!n){closePop();return toast("심을 빈 밭이 없습니다")}
+ const inv={...me.inv};inv["sd_"+k]-=n;if(inv["sd_"+k]<=0)delete inv["sd_"+k];await upd({inv});closePop();toast(CROPS[k].n+" 씨앗을 "+n+"칸에 심었습니다 · "+(CROPS[k].g/36e5)+"시간 뒤에 거둡니다");roomDraw(true);render(true);fpAgain()}
+async function fieldHarvestAll(){if(hospBlock())return;await roomFlush();RV.L=null;const now=Date.now(),R=fieldList().filter(([it])=>it.crop&&CROPS[it.crop]&&now-(it.t0||0)>=(it.g||CROPS[it.crop].g));if(!R.length)return toast("다 자란 밭이 없습니다");
+ /* 가방 칸 먼저 확인: 들어가는 밭까지만 거둠 */const inv={...me.inv},take=[],got={};let sb=0;
+ for(const[it,ix]of R){const C=CROPS[it.crop],q=C.y[0]+ri(C.y[1]-C.y[0]+1),t={...inv};if(addInv(t,"c_"+it.crop,q)<q)break;addInv(inv,"c_"+it.crop,q);take.push([ix,it.crop]);got[C.n]=(got[C.n]||0)+q;if(rf()<seedBack(me)){addInv(inv,"sd_"+it.crop,1);sb++}}
+ if(!take.length)return toast("가방이 가득 찼습니다");
+ const ok=await hmut(RV.gid,d=>{const its=hmYard(d);let n=0;take.forEach(([ix,k])=>{const it=its[ix];if(it&&it.crop===k&&Date.now()-(it.t0||0)>=(it.g||CROPS[k].g)){delete it.crop;delete it.t0;delete it.g;delete it.fz;n++}});if(n<take.length)return false;d.lay=d.lay||{};d.lay.f9={items:its}});
+ if(!ok){render(true);return toast("이미 누가 거둔 밭이 있습니다 · 다시 눌러 보십시오")}
+ await upd(cntAdd({inv},"farm",take.length));
+ toast(Object.entries(got).map(([n,q])=>n+" ×"+q).join(" · ")+" 수확"+(sb?" · 씨앗 "+sb+"개가 돌아왔습니다":"")+(take.length<R.length?" · 가방이 가득 차 "+(R.length-take.length)+"칸은 남겨 뒀습니다":""));roomDraw(true);render(true);fpAgain()}
 async function fieldPlant(ix,k){if(hospBlock())return;if((me.inv["sd_"+k]||0)<1)return toast("씨앗이 없습니다");await roomFlush();RV.L=null;
- const ok=await hmut(RV.gid,d=>{const its=hmYard(d),it=its[ix];if(!it||it.k!=="field"||it.crop)return false;it.crop=k;it.t0=Date.now();it.g=CROPS[k].g;d.lay=d.lay||{};d.lay.f9={items:its}});if(!ok){closePop();return toast("심지 못했습니다 · 다시 눌러 보십시오")}
- const inv={...me.inv};inv["sd_"+k]--;if(!inv["sd_"+k])delete inv["sd_"+k];await upd({inv});closePop();toast(CROPS[k].n+" 씨앗을 심었습니다 · "+(CROPS[k].g/36e5)+"시간 뒤에 거둡니다");roomDraw(true)}
+ const ok=await hmut(RV.gid,d=>{const its=hmYard(d),it=its[ix];if(!it||it.k!=="field"||it.crop)return false;it.crop=k;it.t0=Date.now();it.g=CROPS[k].g;delete it.fz;d.lay=d.lay||{};d.lay.f9={items:its}});if(!ok){closePop();return toast("심지 못했습니다 · 다시 눌러 보십시오")}
+ const inv={...me.inv};inv["sd_"+k]--;if(!inv["sd_"+k])delete inv["sd_"+k];await upd({inv});closePop();toast(CROPS[k].n+" 씨앗을 심었습니다 · "+(CROPS[k].g/36e5)+"시간 뒤에 거둡니다");roomDraw(true);render(true);fpAgain()}
 async function fieldHarvest(ix){if(hospBlock())return;await roomFlush();RV.L=null;const it0=roomL().items[ix];if(!it0||!it0.crop)return closePop();const k=it0.crop,C=CROPS[k];if(Date.now()-(it0.t0||0)<(it0.g||C.g))return toast("아직 덜 자랐습니다");
  const n=C.y[0]+ri(C.y[1]-C.y[0]+1),sb=rf()<seedBack(me),inv={...me.inv};if(addInv({...inv},"c_"+k,n)<n)return toast("가방이 가득 찼습니다");
- const ok=await hmut(RV.gid,d=>{const its=hmYard(d),it=its[ix];if(!it||it.crop!==k||Date.now()-(it.t0||0)<(it.g||C.g))return false;delete it.crop;delete it.t0;delete it.g;d.lay=d.lay||{};d.lay.f9={items:its}});if(!ok){closePop();return toast("이미 누가 거뒀습니다")}
- addInv(inv,"c_"+k,n);if(sb)addInv(inv,"sd_"+k,1);await upd(cntAdd({inv},"farm"));closePop();toast(C.n+" ×"+n+" 수확"+(sb?" · 씨앗 1개가 돌아왔습니다":""));roomDraw(true)}
+ const ok=await hmut(RV.gid,d=>{const its=hmYard(d),it=its[ix];if(!it||it.crop!==k||Date.now()-(it.t0||0)<(it.g||C.g))return false;delete it.crop;delete it.t0;delete it.g;delete it.fz;d.lay=d.lay||{};d.lay.f9={items:its}});if(!ok){closePop();return toast("이미 누가 거뒀습니다")}
+ addInv(inv,"c_"+k,n);if(sb)addInv(inv,"sd_"+k,1);await upd(cntAdd({inv},"farm"));closePop();toast(C.n+" ×"+n+" 수확"+(sb?" · 씨앗 1개가 돌아왔습니다":""));roomDraw(true);render(true);fpAgain()}
 /* ===== 같은 곳(우리 집 · 길드 건물 같은 층)에 있는 사람: 접속 표시에 자리만 실어 보냄 (움직일 때 · 하기 시작/끝낼 때만) ===== */
 let peerPl={};
 /* 2026-11-30 읽기 줄이기: 방 안 자리는 rpos 문서로 · 같은 방(같은 층)에 있는 사람 것만 받음 (예전엔 모든 접속자에게 퍼짐) */
