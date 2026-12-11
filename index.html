@@ -815,8 +815,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="18.5";
-const BUILD="20261211152222";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="18.6";
+const BUILD="20261211154448";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1069,13 +1069,14 @@ const BUILD="20261211152222";
      h("div",{c:"xs "+(used?"mt":exp?"bad":"ok"),t:old?"예전 코드 · 삭제 후 새로 만드세요":(n+" / "+(x.max==null?"무제한":x.max+"회")+" 사용")+(used?" · 다 씀":exp?" · 만료됨":" · "+(x.exp?day(x.exp)+"까지":"기한 없음"))+(x.lastId?" · 최근 "+x.lastId:"")})),
      used||exp?null:btn("링크",()=>copyText(linkOf(x.code),"게임 링크를"),"sm"),used||exp?null:btn("코드",()=>copyText(x.code,"초대코드를"),"sm"),btn("삭제",()=>adRevoke(x.code),"sm")))})}
   out.push(c);
-  const m=h("div",{c:"card"},h("h3",{t:"회원 "+(AD.users?AD.users.length+"명":"")}));
+  const ADF=window.ADF||(window.ADF={nt:false,u:false});
+  const m=h("div",{c:"card"},h("button",{type:"button",c:"ntb",onclick:()=>{ADF.u=!ADF.u;render(true)}},h("h3",{style:"margin:0",t:"회원 "+(AD.users?AD.users.length+"명":"")}),h("span",{c:"xs mt",t:ADF.u?"접기 ▲":"펼치기 ▼"})));
   {const L=(AD.users||[]).map(u=>chSt(AD.cs[u.uid]||chars[u.uid])).filter(Boolean),dn=L.filter(x=>x.down).length;if(L.length)m.append(h("div",{c:"sm",style:"margin:2px 0 6px"},h("b",{c:dn?"bad":"ok",t:"쓰러진 캐릭터 "+dn+"명"}),h("span",{c:"mt",t:" · 멀쩡한 캐릭터 "+(L.length-dn)+"명"})))}
-  (AD.users||[]).slice().sort((a,b)=>{const f=u=>{const s=chSt(AD.cs[u.uid]||chars[u.uid]);return s&&s.down?0:1};return f(a)-f(b)}).forEach(u=>{const ch=chars[u.uid]||AD.cs[u.uid],self=u.uid===FB.uid,st=chSt(AD.cs[u.uid]||ch),rv=AD.rev[u.uid];
+  if(ADF.u)(AD.users||[]).slice().sort((a,b)=>{const f=u=>{const s=chSt(AD.cs[u.uid]||chars[u.uid]);return s&&s.down?0:1};return f(a)-f(b)}).forEach(u=>{const ch=chars[u.uid]||AD.cs[u.uid],self=u.uid===FB.uid,st=chSt(AD.cs[u.uid]||ch),rv=AD.rev[u.uid];
    m.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:u.id+(u.owner?" · 운영자":"")}),u.invite?h("span",{c:"xs mt",t:" "+u.invite}):null,h("div",{c:"xs mt",t:(ch?ch.name+" · Lv"+ch.lv:"캐릭터 없음")+" · 가입 "+day(u.t)}),h("div",{c:"xs "+(online.has(u.uid)?"ok":"mt"),t:online.has(u.uid)?"● 접속 중":"마지막 접속 "+(ch&&ch.seen?day(ch.seen)+" "+new Date(ch.seen).toTimeString().slice(0,5)+" · "+agoT(ch.seen):"기록 없음 (이번 업데이트 전)")}),
      st?h("div",{c:"xs "+(st.down?"bad":"ok"),t:(st.down?"● ":"○ ")+st.t}):null,rv?h("div",{c:"xs ok",t:"↺ 살렸어요 · "+new Date(rv).toTimeString().slice(0,5)}):null),
     ch?btn("살리기",()=>wrap(()=>adRevive(u.uid)),st&&st.down?"pri sm":"sm"):null,ch?btn((ch.grade||"?")+"급",()=>adGradePop(u.uid,ch),"sm"):null,ch?btn("Lv"+(ch.lv||1),()=>adLvPop(u.uid,ch),"sm"):null,self?null:btn(AD.arm===u.uid?"정말 차단":"차단",()=>adBlock(u),AD.arm===u.uid?"pri sm":"sm"),self?null:btn(AD.arm==="del_"+u.uid?"정말 삭제":"계정 삭제",()=>wrap(()=>adDelete(u)),AD.arm==="del_"+u.uid?"pri sm":"sm")))});
-  m.append(h("div",{c:"xs mt",style:"margin-top:6px",t:"빨간 ● 표시는 쓰러진 캐릭터(실종 · 입원 · HP 0 · 오염도 100%)예요. 쓰러진 캐릭터가 위에 먼저 보여요. 살리기: 실종·입원을 풀고 HP·MP·에너지를 가득 채워 중앙 거점 광장으로 보내요. "}),h("div",{c:"xs mt",style:"margin-top:4px",t:"아이디 옆 코드는 가입할 때 쓴 초대코드예요. 차단하면 그 회원은 게임에 들어올 수 없어요. 캐릭터는 남아 있어서, 새 초대코드로 다시 입장하면 이어서 할 수 있어요. 계정 삭제는 캐릭터 · 주택 · 거래소 매물 · 길드 · 단체방 자리까지 모두 지우고 되돌릴 수 없어요. 비밀번호를 잊은 회원은 새 아이디로 가입해야 합니다."}));
+  if(ADF.u)m.append(h("div",{c:"xs mt",style:"margin-top:6px",t:"빨간 ● 표시는 쓰러진 캐릭터(실종 · 입원 · HP 0 · 오염도 100%)예요. 쓰러진 캐릭터가 위에 먼저 보여요. 살리기: 실종·입원을 풀고 HP·MP·에너지를 가득 채워 중앙 거점 광장으로 보내요. "}),h("div",{c:"xs mt",style:"margin-top:4px",t:"아이디 옆 코드는 가입할 때 쓴 초대코드예요. 차단하면 그 회원은 게임에 들어올 수 없어요. 캐릭터는 남아 있어서, 새 초대코드로 다시 입장하면 이어서 할 수 있어요. 계정 삭제는 캐릭터 · 주택 · 거래소 매물 · 길드 · 단체방 자리까지 모두 지우고 되돌릴 수 없어요. 비밀번호를 잊은 회원은 새 아이디로 가입해야 합니다."}));
   out.push(m);out.push(ntAdmin());out.push(fbkAdmin());out.push(cvCard());out.push(wipeCard());return out};
  /* ----- 운영자: 대화 열람 (신고 처리용) ----- */
  const CV={u:"",data:null,busy:false};
@@ -4425,6 +4426,8 @@ function nbBody(n,st){if(!n.bl)return h("div",{c:"ntx",style:st||"",t:n.text});c
  n.bl.forEach(b=>{if(b.i){const u=ntImg(b.i);w.append(h("img",{c:"ntimg","data-ntimg":b.i,src:u||BLANK1,alt:"",onclick:e=>{e.stopPropagation();const s=e.target.src;if(s.length>200)openPop(h("img",{src:s,style:"width:100%;border-radius:6px"}),btn("닫기",closePop,"full",{style:"margin-top:8px"}))}}))}else if(b.t)w.append(h("div",{c:"ntbt2",t:b.t}))});return w}
 /* 공지 쓰기 상태 (화면을 다시 그려도 유지) */
 let NE={ti:"",bl:[{t:""}],cat:"upd"},neBusy=false;
+/* 2026-12-11 운영 화면: 올라간 공지 · 회원 목록은 접어 둠 (늘어날수록 화면이 길어져서) */
+var ADF=window.ADF||(window.ADF={nt:false,u:false});
 function ntAdmin(){const ti=h("input",{maxlength:40,placeholder:"제목 (예: <점검 안내>)",autocomplete:"off",value:NE.ti,oninput:e=>{NE.ti=e.target.value}});
  const ed=h("div",{c:"ned"}),mv=(i,d)=>{const j=i+d;if(j<0||j>=NE.bl.length)return;const t=NE.bl[i];NE.bl[i]=NE.bl[j];NE.bl[j]=t;render(true)};
  NE.bl.forEach((b,i)=>{const tools=h("div",{c:"row",style:"gap:4px;justify-content:flex-end"},h("span",{c:"xs mt grow",t:b.d?"사진":"글"}),btn("↑",()=>mv(i,-1),"sm",{disabled:i===0}),btn("↓",()=>mv(i,1),"sm",{disabled:i===NE.bl.length-1}),btn("×",()=>{NE.bl.splice(i,1);if(!NE.bl.length)NE.bl.push({t:""});render(true)},"sm"));
@@ -4441,11 +4444,12 @@ function ntAdmin(){const ti=h("input",{maxlength:40,placeholder:"제목 (예: <�
  const c=h("div",{c:"card"},h("h3",{t:"공지 작성 · 삭제"}),ti,h("p",{c:"xs mt",style:"margin:6px 0 0",t:"카테고리"}),cs,h("p",{c:"xs mt",style:"margin:6px 0 4px",t:"블로그처럼 글과 사진을 차례로 쌓습니다 · ↑↓로 순서를 바꿉니다"}),ed,
   h("div",{c:"row",style:"gap:6px;margin-top:6px"},btn("＋ 글",()=>{NE.bl.push({t:""});render(true)},"grow"),btn("＋ 사진",()=>file.click(),"grow")),
   btn("공지 올리기",post,"pri full",{style:"margin-top:8px"}),
-  h("p",{c:"xs mt",style:"margin:10px 0 4px",t:"올라간 공지 · 삭제하면 모든 헌터의 게시판에서 사라집니다"}));
- allNT().sort((a,b)=>b.t-a.t).forEach(n=>{const arm=ntArm===n.id;c.append(h("div",{c:"row sb",style:"align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--ln)"},h("span",{c:"sm",style:"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"},h("b",{t:n.title}),h("span",{c:"xs mt",t:" "+bdT(n.t)+(n.db?"":" · 기본")})),
+  h("button",{type:"button",c:"ntb",style:"margin-top:10px;padding:6px 0;border-top:1px solid var(--ln)",onclick:()=>{ADF.nt=!ADF.nt;render(true)}},h("b",{c:"sm",t:"올라간 공지 "+allNT().length+"개"}),h("span",{c:"xs mt",t:ADF.nt?"접기 ▲":"펼치기 ▼"})));
+ if(ADF.nt)c.append(h("p",{c:"xs mt",style:"margin:4px 0",t:"삭제하면 모든 헌터의 게시판에서 사라집니다"}));
+ if(ADF.nt)allNT().sort((a,b)=>b.t-a.t).forEach(n=>{const arm=ntArm===n.id;c.append(h("div",{c:"row sb",style:"align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--ln)"},h("span",{c:"sm",style:"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"},h("b",{t:n.title}),h("span",{c:"xs mt",t:" "+bdT(n.t)+(n.db?"":" · 기본")})),
   (()=>{const sel=h("select",{style:"font:inherit;font-size:12px;padding:3px 4px;flex:none;width:auto;max-width:42%",onchange:e=>wrap(()=>ntSetCat(n,e.target.value))},...NT_CAT.map(([k,nm])=>h("option",{value:k,t:nm})));sel.value=n.cat;return sel})(),
   btn(arm?"정말 삭제":"삭제",()=>wrap(async()=>{if(!arm){ntArm=n.id;return render(true)}ntArm=null;if(n.db){await db.doc("notice/"+n.id).delete();(n.bl||[]).forEach(b=>{if(b.i)db.doc("ntimg/"+b.i).delete().catch(()=>{})})}else await db.doc("notice/hid_"+n.id).set({hid:n.id,t:Date.now(),by:uid});toast("공지를 삭제했습니다");render(true)}),"sm"+(arm?" pri":""))))});
- const hidL=NTDB.filter(x=>x.hid);if(hidL.length){c.append(h("p",{c:"xs mt",style:"margin:10px 0 4px",t:"삭제한 기본 공지 (되살릴 수 있음)"}));hidL.forEach(x=>{const o=NOTICES.find(n=>n.id===x.hid);c.append(h("div",{c:"row sb",style:"align-items:center;gap:8px;padding:4px 0"},h("span",{c:"sm mt",t:o?o.title:x.hid}),btn("되살리기",()=>wrap(async()=>{await db.doc("notice/"+x.id).delete();toast("되살렸습니다")}),"sm")))})}
+ const hidL=NTDB.filter(x=>x.hid);if(ADF.nt&&hidL.length){c.append(h("p",{c:"xs mt",style:"margin:10px 0 4px",t:"삭제한 기본 공지 (되살릴 수 있음)"}));hidL.forEach(x=>{const o=NOTICES.find(n=>n.id===x.hid);c.append(h("div",{c:"row sb",style:"align-items:center;gap:8px;padding:4px 0"},h("span",{c:"sm mt",t:o?o.title:x.hid}),btn("되살리기",()=>wrap(async()=>{await db.doc("notice/"+x.id).delete();toast("되살렸습니다")}),"sm")))})}
  return c}
 const isAdm=()=>!!(window.FB&&FB.admin);
 const bdT=t=>{const d=new Date(t+9*36e5),n=Date.now()-t;return n<6e4?"방금":n<36e5?Math.floor(n/6e4)+"분 전":n<864e5?Math.floor(n/36e5)+"시간 전":(d.getUTCMonth()+1)+"/"+d.getUTCDate()};
