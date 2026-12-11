@@ -97,6 +97,7 @@ h3::before{content:"";width:2px;height:14px;background:var(--ac)}
 .gcell{border:1px solid var(--ln);border-radius:8px;padding:6px 6px 7px;display:flex;flex-direction:column;gap:1px;min-width:0;font-size:calc(11.5px*var(--fz,1));line-height:1.35}
 .gcell>b{font-size:calc(12px*var(--fz,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gcell small{color:var(--mt);font-size:calc(10.5px*var(--fz,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcell .gr{font-weight:700;color:var(--ac2)}.gcell.ovf .gr{color:#ff4d62}.gcell button{margin-top:5px;padding:4px 0;font-size:calc(12px*var(--fz,1))}
+.adfold{display:flex;align-items:center;gap:8px;width:100%;cursor:pointer;flex-wrap:nowrap}.adfold .grow{min-width:0}.adfold h3{margin:0}
 .fbkb{padding:3px 9px!important;min-height:0!important;font-size:calc(12px*var(--fz,1))!important}
 .gcell .dot{margin-right:3px}
 /* 아이템 칸: 한 줄 10칸 · 크기 통일 · 빈 칸은 점선 (휴대폰 화면은 5칸) */
@@ -815,8 +816,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="18.6";
-const BUILD="20261211154448";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="18.7";
+const BUILD="20261211163226";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1070,8 +1071,10 @@ const BUILD="20261211154448";
      used||exp?null:btn("링크",()=>copyText(linkOf(x.code),"게임 링크를"),"sm"),used||exp?null:btn("코드",()=>copyText(x.code,"초대코드를"),"sm"),btn("삭제",()=>adRevoke(x.code),"sm")))})}
   out.push(c);
   const ADF=window.ADF||(window.ADF={nt:false,u:false});
-  const m=h("div",{c:"card"},h("button",{type:"button",c:"ntb",onclick:()=>{ADF.u=!ADF.u;render(true)}},h("h3",{style:"margin:0",t:"회원 "+(AD.users?AD.users.length+"명":"")}),h("span",{c:"xs mt",t:ADF.u?"접기 ▲":"펼치기 ▼"})));
-  {const L=(AD.users||[]).map(u=>chSt(AD.cs[u.uid]||chars[u.uid])).filter(Boolean),dn=L.filter(x=>x.down).length;if(L.length)m.append(h("div",{c:"sm",style:"margin:2px 0 6px"},h("b",{c:dn?"bad":"ok",t:"쓰러진 캐릭터 "+dn+"명"}),h("span",{c:"mt",t:" · 멀쩡한 캐릭터 "+(L.length-dn)+"명"})))}
+  const m=h("div",{c:"card"});
+  {const L=(AD.users||[]).map(u=>chSt(AD.cs[u.uid]||chars[u.uid])).filter(Boolean),dn=L.filter(x=>x.down).length;
+   m.append(h("div",{c:"adfold",role:"button",tabindex:"0",onclick:()=>{ADF.u=!ADF.u;render(true)}},h("h3",{style:"margin:0;flex:none",t:"회원 "+(AD.users?AD.users.length+"명":"")}),
+    L.length?h("span",{c:"xs",style:"min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"},h("b",{c:dn?"bad":"ok",t:"쓰러짐 "+dn+"명"}),h("span",{c:"mt",t:" · 멀쩡함 "+(L.length-dn)+"명"})):null,h("span",{c:"grow"}),h("span",{c:"xs mt",style:"flex:none",t:ADF.u?"접기 ▲":"펼치기 ▼"})))}
   if(ADF.u)(AD.users||[]).slice().sort((a,b)=>{const f=u=>{const s=chSt(AD.cs[u.uid]||chars[u.uid]);return s&&s.down?0:1};return f(a)-f(b)}).forEach(u=>{const ch=chars[u.uid]||AD.cs[u.uid],self=u.uid===FB.uid,st=chSt(AD.cs[u.uid]||ch),rv=AD.rev[u.uid];
    m.append(h("div",{c:"lrow"},h("div",{c:"grow"},h("b",{c:"sm",t:u.id+(u.owner?" · 운영자":"")}),u.invite?h("span",{c:"xs mt",t:" "+u.invite}):null,h("div",{c:"xs mt",t:(ch?ch.name+" · Lv"+ch.lv:"캐릭터 없음")+" · 가입 "+day(u.t)}),h("div",{c:"xs "+(online.has(u.uid)?"ok":"mt"),t:online.has(u.uid)?"● 접속 중":"마지막 접속 "+(ch&&ch.seen?day(ch.seen)+" "+new Date(ch.seen).toTimeString().slice(0,5)+" · "+agoT(ch.seen):"기록 없음 (이번 업데이트 전)")}),
      st?h("div",{c:"xs "+(st.down?"bad":"ok"),t:(st.down?"● ":"○ ")+st.t}):null,rv?h("div",{c:"xs ok",t:"↺ 살렸어요 · "+new Date(rv).toTimeString().slice(0,5)}):null),
@@ -4444,7 +4447,7 @@ function ntAdmin(){const ti=h("input",{maxlength:40,placeholder:"제목 (예: <�
  const c=h("div",{c:"card"},h("h3",{t:"공지 작성 · 삭제"}),ti,h("p",{c:"xs mt",style:"margin:6px 0 0",t:"카테고리"}),cs,h("p",{c:"xs mt",style:"margin:6px 0 4px",t:"블로그처럼 글과 사진을 차례로 쌓습니다 · ↑↓로 순서를 바꿉니다"}),ed,
   h("div",{c:"row",style:"gap:6px;margin-top:6px"},btn("＋ 글",()=>{NE.bl.push({t:""});render(true)},"grow"),btn("＋ 사진",()=>file.click(),"grow")),
   btn("공지 올리기",post,"pri full",{style:"margin-top:8px"}),
-  h("button",{type:"button",c:"ntb",style:"margin-top:10px;padding:6px 0;border-top:1px solid var(--ln)",onclick:()=>{ADF.nt=!ADF.nt;render(true)}},h("b",{c:"sm",t:"올라간 공지 "+allNT().length+"개"}),h("span",{c:"xs mt",t:ADF.nt?"접기 ▲":"펼치기 ▼"})));
+  h("div",{c:"adfold",role:"button",tabindex:"0",style:"margin-top:10px;padding-top:8px;border-top:1px solid var(--ln)",onclick:()=>{ADF.nt=!ADF.nt;render(true)}},h("b",{c:"sm",t:"올라간 공지 "+allNT().length+"개"}),h("span",{c:"grow"}),h("span",{c:"xs mt",t:ADF.nt?"접기 ▲":"펼치기 ▼"})));
  if(ADF.nt)c.append(h("p",{c:"xs mt",style:"margin:4px 0",t:"삭제하면 모든 헌터의 게시판에서 사라집니다"}));
  if(ADF.nt)allNT().sort((a,b)=>b.t-a.t).forEach(n=>{const arm=ntArm===n.id;c.append(h("div",{c:"row sb",style:"align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--ln)"},h("span",{c:"sm",style:"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"},h("b",{t:n.title}),h("span",{c:"xs mt",t:" "+bdT(n.t)+(n.db?"":" · 기본")})),
   (()=>{const sel=h("select",{style:"font:inherit;font-size:12px;padding:3px 4px;flex:none;width:auto;max-width:42%",onchange:e=>wrap(()=>ntSetCat(n,e.target.value))},...NT_CAT.map(([k,nm])=>h("option",{value:k,t:nm})));sel.value=n.cat;return sel})(),
