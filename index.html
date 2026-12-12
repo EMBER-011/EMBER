@@ -812,6 +812,8 @@ html.ios{overflow:hidden;overscroll-behavior:none;touch-action:manipulation}html
 #tchk b{color:var(--ac2);white-space:nowrap;flex:none}#tchk span{color:var(--mt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .thealw:has(#tchk:not([style*="none"])) #theal{width:auto!important;min-width:0;flex:none;padding:0 14px}
 @media (min-width:1100px){#tchk{height:28px;border-radius:14px;max-width:640px;margin-right:auto}.thealw:has(#tchk:not([style*="none"])) #theal{min-width:260px;padding:0 28px}#tchk{height:30px;border-radius:15px}}
+
+.pttl{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}.pttl .ttl.sm{margin:0 0 0 6px;font-size:calc(9px*var(--fz,1));padding:0 5px;line-height:1.45;vertical-align:0}
 </style></head>
 <body>
 <div id="auth"><div class="acard"><p class="mt sm" style="text-align:center">연결 중…</p></div></div>
@@ -848,8 +850,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="22.6";
-const BUILD="20261213022835";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="22.7";
+const BUILD="20261213024324";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -4294,7 +4296,7 @@ function profRel(id,c){const rel=[],P=w=>chars[w]||(w===uid?me:null);loversOf(id
  if(c.rel&&c.rel.w){const p=P(c.rel.w);if(p)rel.push([REL_N[c.rel.t]||"관계",p.name+" 헌터",c.rel.w])}if(c.pair&&c.pair.w){const p=P(c.pair.w);if(p)rel.push(["페어",p.name+" 헌터",c.pair.w])}return rel}
 const sexHt=c=>[c.sex||"성별 미확인",c.ht?String(c.ht)+(/^\d+(\.\d+)?$/.test(String(c.ht))?"cm":""):"키 미확인"].join(" · ");
 function profHead(id,c){const g=c.guild&&guilds[c.guild],photo=typeof c.photo==="string"&&c.photo.startsWith("data:image/jpeg;base64,")?c.photo:null;
- return h("div",{c:"aprof hpf"},h("div",{c:"aph"},photo?h("img",{src:photo,alt:""}):h("span",{c:"aphn",t:(c.name||"?").slice(0,1)})),h("div",{style:"min-width:0;text-align:left"},h("b",{t:c.name}),h("small",{t:"등급 "+gradeL(c)+" · 능력 "+c.attr}),h("small",{c:"rowi"},logoEl(g,15),"소속 길드: "+(g?g.name:"미소속")),h("small",{},ROLE[c.role].n+" · Lv"+c.lv+" · ",h("span",{c:c.hqOut?"bad":"ok",t:c.hqOut?"협회 미가입":"협회 가입"})),h("small",{t:sexHt(c)}),c.num?h("small",{c:"rowi",style:"gap:6px"},h("span",{c:"selt",t:"번호 "+fnum(c.num)}),h("button",{c:"plink",type:"button",t:"복사",onclick:()=>copyNum(c.num)})):null))}
+ return h("div",{c:"aprof hpf"},h("div",{c:"aph"},photo?h("img",{src:photo,alt:""}):h("span",{c:"aphn",t:(c.name||"?").slice(0,1)})),h("div",{style:"min-width:0;text-align:left"},h("b",{t:c.name}),h("small",{c:"pttl"},"등급 "+gradeL(c)+" · 능력 "+c.attr,window.titleEl?titleEl(c,1):null),h("small",{c:"rowi"},logoEl(g,15),"소속 길드: "+(g?g.name:"미소속")),h("small",{},ROLE[c.role].n+" · Lv"+c.lv+" · ",h("span",{c:c.hqOut?"bad":"ok",t:c.hqOut?"협회 미가입":"협회 가입"})),h("small",{t:sexHt(c)}),c.num?h("small",{c:"rowi",style:"gap:6px"},h("span",{c:"selt",t:"번호 "+fnum(c.num)}),h("button",{c:"plink",type:"button",t:"복사",onclick:()=>copyNum(c.num)})):null))}
 function profPop(id){const c=id===uid?me:chars[id];if(!c)return;
  if(!(me&&me.phl)){closePop();if(phoneOn&&$("#phone")&&$("#phone").style.display==="block")return phGo("hprof",id);return openPhone("hprof",id)}const g=c.guild&&guilds[c.guild],on=online.has(id);
  const fb=()=>{if(id===uid)return null;if(isFr(id))return h("span",{c:"xs ok",style:"align-self:center",t:"친구"});const o=frOut().find(q=>q.to===id),n=frIn().find(q=>q.from===id);
@@ -4304,8 +4306,8 @@ function profPop(id){const c=id===uid?me:chars[id];if(!c)return;
  const rel=[];loversOf(id).forEach(x=>{const p=chars[x.w]||(x.w===uid?me:null);if(p)rel.push(["연인",p.name+" 헌터",x.w])});
  if(c.rel&&c.rel.w){const p=chars[c.rel.w]||(c.rel.w===uid?me:null);if(p)rel.push([REL_N[c.rel.t]||"관계",p.name+" 헌터",c.rel.w])}
  if(c.pair&&c.pair.w){const p=chars[c.pair.w]||(c.pair.w===uid?me:null);if(p)rel.push(["페어",p.name+" 헌터",c.pair.w])}
- openPop(h("div",{c:"profp pprof"},h("div",{c:"aprof"},h("div",{c:"aph"},photo?h("img",{src:photo,alt:""}):h("span",{c:"aphn",t:(c.name||"?").slice(0,1)})),h("div",{style:"min-width:0;text-align:left"},h("b",{t:c.name}),h("small",{t:"등급 "+gradeL(c)+" · 능력 "+c.attr}),h("small",{c:"rowi"},logoEl(g,15),"소속 길드: "+(g?g.name:"미소속")),h("small",{},ROLE[c.role].n+" · Lv"+c.lv+" · ",h("span",{c:c.hqOut?"bad":"ok",t:c.hqOut?"협회 미가입":"협회 가입"})))),
-  window.titleEl?h("div",{style:"margin-top:6px"},titleEl(c)):null,h("div",{c:"xs mt",style:"margin-top:4px",t:(c.num?fnum(c.num)+" · ":"")+(on?"접속 중":"접속 안 함")}),
+ openPop(h("div",{c:"profp pprof"},h("div",{c:"aprof"},h("div",{c:"aph"},photo?h("img",{src:photo,alt:""}):h("span",{c:"aphn",t:(c.name||"?").slice(0,1)})),h("div",{style:"min-width:0;text-align:left"},h("b",{t:c.name}),h("small",{c:"pttl"},"등급 "+gradeL(c)+" · 능력 "+c.attr,window.titleEl?titleEl(c,1):null),h("small",{c:"rowi"},logoEl(g,15),"소속 길드: "+(g?g.name:"미소속")),h("small",{},ROLE[c.role].n+" · Lv"+c.lv+" · ",h("span",{c:c.hqOut?"bad":"ok",t:c.hqOut?"협회 미가입":"협회 가입"})))),
+  h("div",{c:"xs mt",style:"margin-top:4px",t:(c.num?fnum(c.num)+" · ":"")+(on?"접속 중":"접속 안 함")}),
   rel.length?h("div",{c:"prel"},h("div",{c:"xs mt",t:"관계"}),...rel.map(([k,n,w])=>h("div",{c:"prr"},h("span",{c:"xs mt",t:k}),h("button",{type:"button",c:"plink",t:n,onclick:()=>profPop(w)})))):null,
   c.bio?h("div",{c:"pbio",style:"margin-top:8px;text-align:left",t:c.bio}):null,extra),
   id===uid?null:h("div",{c:"row",style:"gap:6px;margin-top:12px"},fb(),btn("문자",()=>{closePop();openPhone("chat","dm:"+id)},"grow"),isFr(id)?btn("1:1 채팅",()=>{closePop();hidePhone();navGo("comm","dm");hubDm=id;render(true)},"grow"):null),id===uid||isFr(id)?null:h("p",{c:"xs mt",style:"margin:6px 2px 0",t:"문자 · 전화는 번호만 알면 누구와도 · 1:1 채팅 · 단체 채팅 · 별명은 친구만"}),
@@ -5209,7 +5211,7 @@ function phRender0(){const S=$("#pscr");if(!S||!me)return;S.textContent="";const
  else if(s==="incall"){if(call.st==="idle"){if(callEnd){const pv=callEnd.pv||{},c=pv.npc?{name:NPCN[pv.npc]}:chars[pv.peer];B.append(h("div",{c:"pcall"},avatar(c||{name:"?"},"l"),h("b",{t:pv.npc?NPCN[pv.npc]:pv.peer?dName(pv.peer):""}),h("div",{c:"cend",t:"통화 종료"}),h("span",{t:callEnd.txt})));return}ph.scr="dial";return phRender()}updCall(B)}
  else if(s==="hprof"){const id=ph.room,c=id===uid?me:chars[id];if(!c){hd("헌터 프로필");B.append(h("div",{c:"pe",t:"헌터를 찾을 수 없습니다."}));return}const on=online.has(id);
   hd("헌터 프로필",h("span",{c:"xs",t:on?"접속 중":"오프라인"}));B.append(profHead(id,c));
-  if(window.titleEl)B.append(h("div",{style:"margin:6px 0 0"},titleEl(c)));
+  
   const rel=profRel(id,c);if(rel.length){sec("관계");rel.forEach(([k,n,w])=>it(n,k,()=>phGo("hprof",w)))}
   if(c.bio){sec("소개");B.append(h("div",{c:"pbio",style:"text-align:left",t:c.bio}))}
   const ex=window.profExtra?profExtra(id,c):null;if(ex)B.append(ex);
@@ -5221,7 +5223,7 @@ function phRender0(){const S=$("#pscr");if(!S||!me)return;S.textContent="";const
   F.forEach(id=>it(dName(id)+(me.ice===id?" · 지정됨":""),fnum(chars[id].num),()=>wrap(()=>setIce(id))));if(me.ice)B.append(pb("지정 해제",()=>setIce(null)))}
  else if(s==="assoc"){if(me.hqOut||hqTab==="b"||hqTab==="s"||hqTab==="x")hqTab="i";hd(me.hqOut?"헌터":"협회",me.hqOut?null:h("span",{c:"xs"},...[["i","정보"],["r","등급"]].flatMap(([k,t])=>[h("button",{c:"plink"+(hqTab===k?" on":""),type:"button",t,onclick:()=>{hqTab=k;phRender()}})," "])));
   if(!me.hqOut&&hqTab!=="i"){hqTabs(B,sec,it,pb);return}const p=me.party&&parties[me.party],mg=myG();
-  B.append(h("div",{c:"aprof"},h("div",{c:"aph"},me.photo?h("img",{src:me.photo,alt:""}):null),h("div",{style:"min-width:0"},h("b",{t:me.name}),h("small",{t:"등급 "+gradeL(me)+" · 능력 "+me.attr}),h("small",{c:"rowi"},logoEl(mg,15),"소속 길드: "+(mg?mg.name:"미소속")),h("small",{},ROLE[me.role].n+" · Lv"+me.lv+" · ",h("span",{c:me.hqOut?"bad":"ok",t:me.hqOut?"협회 미가입":"협회 가입"})),me.hqOut?null:h("small",{t:"협회 등급 "+hrN(me)+" · 공헌도 "+won(hcpOf(me))}))));
+  B.append(h("div",{c:"aprof"},h("div",{c:"aph"},me.photo?h("img",{src:me.photo,alt:""}):null),h("div",{style:"min-width:0"},h("b",{t:me.name}),h("small",{c:"pttl"},"등급 "+gradeL(me)+" · 능력 "+me.attr,window.titleEl?titleEl(me,1):null),h("small",{c:"rowi"},logoEl(mg,15),"소속 길드: "+(mg?mg.name:"미소속")),h("small",{},ROLE[me.role].n+" · Lv"+me.lv+" · ",h("span",{c:me.hqOut?"bad":"ok",t:me.hqOut?"협회 미가입":"협회 가입"})),me.hqOut?null:h("small",{t:"협회 등급 "+hrN(me)+" · 공헌도 "+won(hcpOf(me))}))));
   sec("비상연락망");{const id=iceOf(me);it(id?dName(id)+" · "+fnum(chars[id].num):"지정 안 함","핸드폰을 잃어버렸을 때 주운 사람이 볼 수 있는 번호입니다 · 눌러서 "+(id?"바꾸기":"지정하기"),()=>phGo("ice"))}
   /* 2026-12-12 휴가(쉬는 날)를 핸드폰에서도 */sec(vacNm(0));{const V=vacInfo();B.append(h("div",{c:"pit"},h("b",{t:"사용 가능한 "+vacNm(0)+" "+V.tot+"일 · 잔여 "+V.left+"일"})));const S=attSt(),bk=(S.v.used||[]).map(x=>x.d).sort((a,b)=>a-b);B.append(h("div",{c:"pit"},h("small",{t:(bk.length?"신청한 날: "+bk.map(d=>(S.N.mo+1)+"/"+d).join(" · ")+" · ":"")+VAC_PRE+"일 전까지 출근부 달력에서 날짜를 눌러 신청합니다"})))}
   relPhone(B,sec,it,pb);
