@@ -790,10 +790,32 @@ html.ios{overflow:hidden;overscroll-behavior:none;touch-action:manipulation}html
 #ask .pass-btn{width:100%!important;height:auto!important;min-height:0!important;padding:7px 0!important;margin:0!important;border:1px dashed var(--ac)!important;border-radius:8px!important;background:rgba(var(--acr),.1)!important;color:var(--ac)!important;font-size:calc(12px*var(--fz,1))!important}.passrow{flex:1 0 100%;width:100%;margin-top:8px;grid-column:1/-1}.pass-btn{display:block;width:100%;white-space:nowrap;padding:7px 0;border:1px dashed var(--ac);border-radius:8px;background:rgba(var(--acr),.1);color:var(--ac);font:inherit;font-size:calc(12px*var(--fz,1));cursor:pointer}
 .lrnd{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid var(--ac2);border-radius:4px;font-size:10px;font-weight:600;line-height:15px;color:var(--ac2);vertical-align:1px}
 .chkc{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;border-color:rgba(var(--acr),.55)}.chkc b{font-size:13px;color:var(--ac2);white-space:nowrap}.chkc span{font-size:12px;color:var(--mt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+/* 2026-12-13 PC 화면 다듬기: 너무 넓게 퍼지지 않게 · 상단 자동회복 버튼 작게 · 프로필 칸 둥글게 · 카드 여백 고르게 */
+@media (min-width:1100px){
+ body>:is(#top,#notice,#view){max-width:min(1440px,100%)!important}
+ #top{padding:10px 18px 16px}
+ #tph{width:92px;min-height:92px;border-radius:12px}
+ .thealw{justify-content:flex-end;margin:8px 0 4px}
+ .thealw #theal{width:auto!important;min-width:260px;max-width:none;padding:0 28px;height:30px;border-radius:15px}
+ #tsd{gap:4px}
+ #view.desk{padding:18px 18px 14px}
+ #view.desk .card{border-radius:14px;padding:16px 18px}
+ #view.desk .card h3{margin-bottom:10px}
+ #view.desk .maing{gap:14px}
+ .chkc{padding:10px 16px}
+}
+
+/* 2026-12-13 「내 상태」: 상단 상태창 자동회복 왼쪽 (모바일 · PC) */
+.thealw{gap:8px;align-items:center}
+#tchk{flex:1 1 auto;min-width:0;height:26px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:6px;background:rgba(var(--acr),.08);border:1px solid rgba(var(--acr),.55);font:inherit;font-size:calc(11.5px*var(--fz,1));color:var(--tx);overflow:hidden;text-align:left;cursor:pointer}
+#tchk b{color:var(--ac2);white-space:nowrap;flex:none}#tchk span{color:var(--mt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.thealw:has(#tchk:not([style*="none"])) #theal{width:auto!important;min-width:0;flex:none;padding:0 14px}
+@media (min-width:1100px){#tchk{height:28px;border-radius:14px;max-width:640px;margin-right:auto}.thealw:has(#tchk:not([style*="none"])) #theal{min-width:260px;padding:0 28px}#tchk{height:30px;border-radius:15px}}
 </style></head>
 <body>
 <div id="auth"><div class="acard"><p class="mt sm" style="text-align:center">연결 중…</p></div></div>
-<header id="top"><div id="stat"><div class="tmrow"><div id="tph"></div><div class="tmain"><div id="tme"></div><div class="bars"><div class="pb"><i id="thb"></i><span id="thp"></span></div><div class="pb mp"><i id="tmb"></i><span id="tmp"></span></div><div class="pb en"><i id="teb"></i><span id="ten"></span></div><div class="pb con"><i id="tcb"></i><span id="tcn"></span></div></div></div><div id="tsd"><div id="tst" class="tst"></div><div id="tloc" class="sm mt"></div></div></div><div class="thealw"><button id="theal" type="button" aria-label="자동회복">자동회복</button></div>
+<header id="top"><div id="stat"><div class="tmrow"><div id="tph"></div><div class="tmain"><div id="tme"></div><div class="bars"><div class="pb"><i id="thb"></i><span id="thp"></span></div><div class="pb mp"><i id="tmb"></i><span id="tmp"></span></div><div class="pb en"><i id="teb"></i><span id="ten"></span></div><div class="pb con"><i id="tcb"></i><span id="tcn"></span></div></div></div><div id="tsd"><div id="tst" class="tst"></div><div id="tloc" class="sm mt"></div></div></div><div class="thealw"><button id="tchk" type="button" aria-label="내 상태" style="display:none"></button><button id="theal" type="button" aria-label="자동회복">자동회복</button></div>
 </div><div id="tmini" class="sm mt"></div><button id="tgl" aria-label="상태창 접기"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button></header>
 <div id="notice"></div>
 <main id="view"><p class="mt">불러오는 중…</p></main>
@@ -826,8 +848,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="22.1";
-const BUILD="20261213021521";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="22.5";
+const BUILD="20261213022607";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1694,7 +1716,8 @@ function updTop(){if(!me)return;const c=cur(me);let hp=c.hp,mp=c.mp;const mh=max
  $("#tloc").textContent="현재 위치: "+(me.mis?"실종 · "+me.mis.lab+" 안":me.hosp&&Date.now()<me.hosp?"중앙 거점 · 격리실 입원 중":loc);
  {const tm=$("#tme");if(tm){const top=me.lv>=MAXLV,need=xpN(me.lv),pct=top?100:Math.min(100,me.exp/need*100),nM=mails().length,k=[(me.photo||"").length+(me.photo||"").slice(-32),me.name,me.lv,gradeL(me),me.attr,me.exp,me.tan,nM,pw(me),me.guild&&guilds[me.guild]&&guilds[me.guild].name].join("|");
   if(tm.dataset.k!==k){tm.dataset.k=k;tm.textContent="";{const ph=$("#tph");if(ph){ph.textContent="";ph.append(me.photo?h("img",{src:me.photo,alt:""}):h("span",{t:(me.name||"?")[0]}))}}tm.append(h("div",{c:"tin"},h("div",{c:"tnm"},h("b",{t:me.name}),(()=>{const g=me.guild&&guilds[me.guild];return g&&g.name?h("span",{c:"tgld",t:"["+String(g.name).slice(0,GNAME_MAX)+"]"}):null})(),nM?h("button",{c:"tmail",type:"button","aria-label":"우편 "+nM+"통",title:"우편 "+nM+"통",onclick:()=>{chatHub=false;tab="mail";mailSub="box";hidePhone();render(true);setTimeout(()=>{const m=document.getElementById("mailbox");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},50)}},svgI("M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5")):null,h("em",{t:"Lv"+me.lv})),h("div",{c:"tsb"},h("span",{c:"tsg",t:"등급 "+gradeL(me)+" · 능력 "+me.attr}),h("span",{c:"tsg"},h("i",{c:"tsd0",t:" · "}),h("b",{c:"tatk",t:"공격력 "+pw(me)})," · ",h("span",{c:"twal",t:"지갑 "+won(me.tan)+"환"}))),h("div",{c:"txp"},h("div",{c:"thin"},h("i",{style:"width:"+pct+"%"})),h("small",{t:top?"최고 레벨":"EXP "+me.exp+" / "+need}))))}}}
- const L=ailList(me),O=odState(me),ts=$("#tst");
+ try{const tc=$("#tchk");if(tc){const CL=chkList();tc.style.display=CL.length?"":"none";tc.textContent="";if(CL.length)tc.append(h("b",{t:"내 상태"}),h("span",{t:CL.map(x=>x[0]).join(" · ")}));tc.onclick=e=>{e.stopPropagation();chkPop()}}}catch(e){}
+  const L=ailList(me),O=odState(me),ts=$("#tst");
  if(ts){ts.textContent="";if(L.length)ts.append(h("span",{},h("span",{c:"k",t:"부상·질병"}),...L.flatMap((k,i)=>[i?", ":"",h("span",{c:"ailk",role:"button",tabindex:0,onclick:e=>{e.stopPropagation();ailPop(k)},t:AIL[k].n+(k==="fracture"&&me.ail[k].sp?"(부목)":"")})])));
   if(ovfOn())ts.append(h("span",{},h("span",{c:"k",t:"게이트"}),h("span",{c:"perm",t:"폭주 중"})));
   if(rmpD())ts.append(h("span",{},h("span",{c:"k",t:"폭주 후유증"}),h("span",{c:"perm",t:"이명, 감각과민, 골절, 두통 · "+hmT(rmpLeft())})));
@@ -1816,14 +1839,14 @@ function rMain(v){if(!mainReg)mainPick();mainOpsLoad();const R=REG[mainReg],H=ma
   ntCatBoxes(inn,mainOps.list,()=>render(true),true);
   if(!inn.children.length)inn.append(h("p",{c:"sm mt",t:mainOps.list===null?"불러오는 중…":"아직 올라온 글이 없습니다."}));
   inn.addEventListener("scroll",()=>{MOPS_Y=inn.scrollTop});setTimeout(()=>{inn.scrollTop=MOPS_Y},0);
-  v.append(h("div",{c:"maing wide"},h("div",{c:"mcol"},chkCard(),ops,attCard(),npCard()),hc));try{v.append(rkCard())}catch(e){}return}
+  v.append(h("div",{c:"maing wide"},h("div",{c:"mcol"},ops,attCard(),npCard()),hc));try{v.append(rkCard())}catch(e){}return}
  const ops=h("div",{c:"card mainops"},h("div",{c:"row sb",style:"align-items:center"},h("h3",{style:"margin:0"},"운영자 게시판",ntUnread()?h("i",{c:"ntdot",style:"display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin:0 0 2px 7px;vertical-align:middle;box-shadow:0 0 6px var(--ac)"}):null),btn("전체 보기",()=>openBoard("ops"),"sm")));
  /* 공지는 가장 최근 것 하나만 · 목록은 [전체 보기] */
  const NT=allNT().filter(n=>!n.top||Date.now()>=n.top).sort((a,b)=>b.t-a.t),n=NT[0],F=(mainOps.list||[])[0];
  if(n){const on=!!ntOpen[n.id];ops.append(h("div",{c:"bdp ntc mops"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen[n.id]=!on;ntMarkSeen();render(true)}},h("span",{c:"xs"},h("b",{c:"ntk",t:"공지"}),h("span",{c:"mt",t:" "+bdT(n.t)})),h("b",{c:"ntt",t:n.title}),h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?nbBody(n):null))}
  else if(F){const k="f"+F.id,on=!!ntOpen[k];ops.append(h("div",{c:"bdp mops"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen[k]=!on;ntMarkSeen();render(true)}},h("span",{c:"xs"},h("b",{c:"fbkk "+F.kind,t:F.kind==="bug"?"버그 제보":"건의 · 문의"}),h("span",{c:"mt",t:" "+bdT(F.rt||F.t)})),h("b",{c:"ntt",t:String(F.text||"").slice(0,60)}),h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?h("div",{},h("div",{c:"fbkt",t:F.text}),h("div",{c:"fbkr"},h("small",{t:"운영자 답변"}),h("div",{t:F.reply||""}))):null))}
  else ops.append(h("p",{c:"sm mt",t:mainOps.list===null?"불러오는 중…":"아직 올라온 글이 없습니다."}));
- const g=h("div",{c:"maing wide"},chkCard(),ops,attCard(),npCard(),hc);v.append(g);try{v.append(rkCard())}catch(e){}}
+ const g=h("div",{c:"maing wide"},ops,attCard(),npCard(),hc);v.append(g);try{v.append(rkCard())}catch(e){}}
 /* ===== 캐릭터 생성 ===== */
 function rCreate(v){try{const o=document.getElementById("crname");if(o)cr.name=o.value}catch(e){}
  while(cr.pts.length<SN.length)cr.pts.push(0);const base=ROLE[cr.role].base.concat(Array(SN.length).fill(0)).slice(0,SN.length),used=cr.pts.reduce((a,b)=>a+b,0),left=CRP-used;
@@ -2009,10 +2032,10 @@ function pickRegion(id){
 function regTraits(id){if(typeof RTR!=="undefined"&&RTR[id])return RTR[id];const T=window.Holo&&Holo.RT[id];if(!T)return[];const N=Holo.TN,a=[];if(T.t&&T.t!=="coast"&&T.t!=="base")a.push(N[T.t]);if(T.t==="coast"||T.sea)a.push(N.coast);return a}
 const trEl=id=>{const L=regTraits(id);return L.length?h("div",{c:"tr"},...L.map(t=>h("i",{t}))):null};
 function askBlk(to){const rt=isAdj(me.loc,to)?{path:[me.loc,to],sec:tsec(me.loc,to)}:findRoute(me.loc,to,true),a=$("#ask");a.textContent="";if(!rt)return toast("갈 수 있는 길이 없습니다");const V=VEH[me.veh.k],err=vehErr(rt.path),bl=rt.path.filter(k=>blkUntil(k)).map(k=>REG[k].n);
- a.append(h("p",{c:"an",t:REG[to].n}),trEl(to),h("p",{c:"sub",style:"color:var(--bad,#c0473b)",t:"봉쇄 구역 ("+bl.join(" · ")+") · 걸어서는 갈 수 없습니다"}),h("p",{c:"sub",t:(rt.path.length>2?"경로: "+rt.path.map(k=>REG[k].n).join(" → ")+" · ":"")+V.n+"로 "+fmt(Math.round(rt.sec*vSp(me.veh.k)))+" · 에너지 "+MOVE_EN*(rt.path.length-1)}),
+ a.append(h("p",{c:"an",t:REG[to].n}),trEl(to),h("p",{c:"sub",style:"color:var(--bad,#c0473b)",t:"봉쇄 구역 ("+bl.join(" · ")+") · 걸어서는 갈 수 없습니다"}),h("p",{c:"sub",t:(rt.path.length>2?"경로: "+rt.path.map(k=>REG[k].n).join(" → ")+" · ":"")+V.n+"로 "+fmt(Math.round(rt.sec*vSp(me.veh.k)))+" · 에너지 "+Math.min(MAXEN,MOVE_EN*(rt.path.length-1))}),
   err?h("p",{c:"sub",style:"color:var(--bad,#c0473b)",t:err}):h("p",{c:"q",t:blkFree(me.veh.k)?V.n+"는 벌금 없이 봉쇄 구역을 지나갈 수 있습니다. 출발하시겠습니까?":"벌금 "+won(BLK_FINE)+"환을 내고 "+V.n+"로 봉쇄 구역을 지나가시겠습니까?"}),
   h("div",{c:"btns"},err?null:h("button",{c:"yes","aria-label":"이동 확인",onclick:()=>{closeAsk();wrap(()=>travel(to,rt.sec,me.veh.k,1))}},svgI(ICK)),h("button",{"aria-label":"취소",onclick:()=>{closeAsk();if(tab==="map"){selReg=me.loc;render(true)}}},svgI(ICX))),passRow(to));showAsk(a)}
-function askRoute(to){const rt=findRoute(me.loc,to),a=$("#ask");a.textContent="";if(!rt){if(me.veh&&findRoute(me.loc,to,true))return askBlk(to);return toast("갈 수 있는 길이 없습니다"+(blocks()&&Object.keys(blocks()).length?" (봉쇄 구역 때문에 막혔습니다 · 이동수단이 있으면 지나갈 수 있습니다)":""))}const ne=MOVE_EN*(rt.path.length-1);
+function askRoute(to){const rt=findRoute(me.loc,to),a=$("#ask");a.textContent="";if(!rt){if(me.veh&&findRoute(me.loc,to,true))return askBlk(to);return toast("갈 수 있는 길이 없습니다"+(blocks()&&Object.keys(blocks()).length?" (봉쇄 구역 때문에 막혔습니다 · 이동수단이 있으면 지나갈 수 있습니다)":""))}const ne=Math.min(MAXEN,MOVE_EN*(rt.path.length-1));
  let vk=null;const tline=h("p",{c:"sub",t:""}),setT=()=>{tline.textContent=(rt.path.length-2)+"곳을 거쳐 가요 · 이동 시간 "+fmt(vk?Math.round(rt.sec*vSp(vk)):rt.sec)+" · 에너지 "+ne+(REG[to].safe?"":" · "+regLv(to))};setT();
  a.append(h("p",{c:"an",t:REG[to].n}),trEl(to),tline,
   h("p",{c:"sub",t:"경로: "+rt.path.map(k=>REG[k].n).join(" → ")}),vehRow(rt.path,rt.sec,k=>{vk=k;setT()}),h("p",{c:"q",t:"이동하시겠습니까?"}),
@@ -2027,9 +2050,9 @@ function askTravel(to,s){
  a.append(h("p",{c:"an",t:REG[to].n}),trEl(to),tline,vehRow([me.loc,to],s,k=>{vk=k;setT()}),h("p",{c:"q",t:"이동하시겠습니까?"}),
   h("div",{c:"btns"},h("button",{c:"yes","aria-label":"이동 확인",onclick:()=>{closeAsk();wrap(()=>travel(to,s,vk))}},svgI(ICK)),h("button",{"aria-label":"취소",onclick:()=>{closeAsk();if(tab==="map"){selReg=me.loc;render(true)}}},svgI(ICX))),passRow(to));
  showAsk(a)}
-async function travel(to,s,vk,bx){if(hospBlock())return;{const _l=lockMsg();if(_l)return toast(_l)}if(pvpCur())return toast("결투 중에는 이동할 수 없습니다.");if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중에는 이동할 수 없습니다.");if(me.sg)return toast("게이트 안에 있습니다. 게이트 밖으로 이동해 주십시오.");if(to===me.loc)return toast("이미 이 지역에 있습니다");const RT=isAdj(me.loc,to)?{path:[me.loc,to],sec:s}:findRoute(me.loc,to,!!bx);if(!RT)return toast("갈 수 있는 길이 없습니다");if(bx&&!vk)return toast("봉쇄 구역은 이동수단으로만 지나갈 수 있습니다");let fine=null,fineN=0;if(bx&&RT.path.some(k=>blkUntil(k))){if(blkFree(vk))fine={};else{fine=payWB(BLK_FINE,"봉쇄 구역 통과 벌금");fineN=BLK_FINE;if(!fine)return toast("벌금 "+won(BLK_FINE)+"환이 없습니다 (지갑 · 은행)")}}s=RT.sec;const NE=Math.ceil(MOVE_EN*(RT.path.length-1)*enX()*(vacOn()?.5:1));let VS=1,vp=null;if(vk&&rmpD())return toast("골절 — 이동수단을 탈 수 없습니다.");if(vk){const e=vehErr(RT.path);if(e)return toast(e);const V=VEH[vk],hops=RT.path.length-1;VS=vSp(vk);s=Math.round(s*VS);vp=Object.assign({},me.veh,{fuel:me.veh.fuel-V.fuel*hops,dur:Math.max(0,me.veh.dur-V.wear*hops)})}if(rmpD()){VS*=1.4;s=Math.round(s*1.4)}{const mx=mvX();if(mx>1){VS*=mx;s=Math.round(s*mx)}}if(locked(to))return toast("Lv"+HARD_LV+"이 되면 해금되는 지역입니다");if(blkUntil(to)&&!fine)return toast(blkMsg(to));if(inB())return toast("전투 중에는 이동할 수 없습니다");
+async function travel(to,s,vk,bx){if(hospBlock())return;{const _l=lockMsg();if(_l)return toast(_l)}if(pvpCur())return toast("결투 중에는 이동할 수 없습니다.");if(me.trip)return toast("이동 중입니다");if(me.ag)return toast("자동 채집 중이에요 · 행동을 중단하십시오.");if(me.auto)return toast("자동 전투 중에는 이동할 수 없습니다.");if(me.sg)return toast("게이트 안에 있습니다. 게이트 밖으로 이동해 주십시오.");if(to===me.loc)return toast("이미 이 지역에 있습니다");const RT=isAdj(me.loc,to)?{path:[me.loc,to],sec:s}:findRoute(me.loc,to,!!bx);if(!RT)return toast("갈 수 있는 길이 없습니다");if(bx&&!vk)return toast("봉쇄 구역은 이동수단으로만 지나갈 수 있습니다");let fine=null,fineN=0;if(bx&&RT.path.some(k=>blkUntil(k))){if(blkFree(vk))fine={};else{fine=payWB(BLK_FINE,"봉쇄 구역 통과 벌금");fineN=BLK_FINE;if(!fine)return toast("벌금 "+won(BLK_FINE)+"환이 없습니다 (지갑 · 은행)")}}s=RT.sec;const NE=Math.min(MAXEN,Math.ceil(MOVE_EN*(RT.path.length-1)*enX()*(vacOn()?.5:1)*conEnX(cur(me))));/* 2026-12-13 먼 길도 에너지는 최대치(100)를 넘지 않음 */let VS=1,vp=null;if(vk&&rmpD())return toast("골절 — 이동수단을 탈 수 없습니다.");if(vk){const e=vehErr(RT.path);if(e)return toast(e);const V=VEH[vk],hops=RT.path.length-1;VS=vSp(vk);s=Math.round(s*VS);vp=Object.assign({},me.veh,{fuel:me.veh.fuel-V.fuel*hops,dur:Math.max(0,me.veh.dur-V.wear*hops)})}if(rmpD()){VS*=1.4;s=Math.round(s*1.4)}{const mx=mvX();if(mx>1){VS*=mx;s=Math.round(s*mx)}}if(locked(to))return toast("Lv"+HARD_LV+"이 되면 해금되는 지역입니다");if(blkUntil(to)&&!fine)return toast(blkMsg(to));if(inB())return toast("전투 중에는 이동할 수 없습니다");
  const c=cur(me);if(c.en<NE)return toast("에너지가 부족합니다 ("+NE+" 필요)");
- selReg=to;showSpots=false;const tp={trip:Object.assign({to,at:Date.now()+s*1000,from:me.loc,dur:s*1000},RT.path.length>2?{path:RT.path,segs:RT.path.slice(1).map((k,i)=>Math.round(tsec(RT.path[i],k)*1000*VS))}:{},vk?{veh:{k:vk,by:uid}}:{}),quar:false,en:Math.max(0,Math.round(c.en-(NE)*conEnX(c)))},wx0=wxNow();
+ selReg=to;showSpots=false;const tp={trip:Object.assign({to,at:Date.now()+s*1000,from:me.loc,dur:s*1000},RT.path.length>2?{path:RT.path,segs:RT.path.slice(1).map((k,i)=>Math.round(tsec(RT.path[i],k)*1000*VS))}:{},vk?{veh:{k:vk,by:uid}}:{}),quar:false,en:Math.max(0,Math.round(c.en-NE))},wx0=wxNow();
  if(["snow","rain","rainfog","storm"].includes(wx0)&&rf()<.05)ailTry(tp,"cold",wx0==="snow"?"snow":"rain","으슬으슬 춥다 — 감기");
  if((wx0==="snow"||wx0==="storm")&&rf()<.04)ailTry(tp,"hypo","","몸이 얼어붙는다 — 저체온증");if(wx0==="heat"&&rf()<.05)ailTry(tp,"heat","","뙤약볕에 머리가 핑 돈다 — 열사병");
  if(FLOOD_REG.includes(to)&&rf()<.04)ailTry(tp,"dys","water","물에 잠긴 길을 건너다 오염된 물을 마셨다 — 이질");
@@ -6835,11 +6858,11 @@ function rideTick(){if(!me||!me.party||me.trip||inHosp()||inB()||me.ag||me.auto|
  for(const id of P.members||[]){if(id===uid)continue;const c=chars[id],t=c&&c.trip;if(!t||!t.veh||t.veh.by!==id||t.ride||t.from!==me.loc)continue;
   if(now-(t.at-t.dur)>60000||t.at-now<5000)continue;const key=id+":"+t.at;if(rideAsk.has(key))continue;const V=VEH[t.veh.k];if(!V||rideSeats(id,t)>=V.seat)continue;rideAsk.add(key);
   const hops=t.path?t.path.length-1:1;
-  openPop(h("div",{c:"h0",t:c.name+"님의 "+V.n}),h("p",{c:"sm mt",t:REG[t.to].n+"(으)로 막 출발했습니다. 같이 타시겠습니까? (자리 "+rideSeats(id,t)+"/"+V.seat+")"}),h("p",{c:"xs mt",t:"운전하는 헌터와 같은 시각에 도착합니다 · 에너지 "+MOVE_EN*hops}),
+  openPop(h("div",{c:"h0",t:c.name+"님의 "+V.n}),h("p",{c:"sm mt",t:REG[t.to].n+"(으)로 막 출발했습니다. 같이 타시겠습니까? (자리 "+rideSeats(id,t)+"/"+V.seat+")"}),h("p",{c:"xs mt",t:"운전하는 헌터와 같은 시각에 도착합니다 · 에너지 "+Math.min(MAXEN,MOVE_EN*hops)}),
    h("div",{c:"row",style:"gap:6px;margin-top:12px"},btn("타기",()=>{closePop();wrap(()=>rideJoin(id))},"pri grow"),btn("괜찮습니다",closePop,"grow")));return}}
 async function rideJoin(id){if(hospBlock())return;{const _l=lockMsg();if(_l)return toast(_l)}if(me.trip)return toast("이동 중입니다");if(inB())return toast("전투 중에는 이동할 수 없습니다");if(me.ag||me.auto||me.sg)return toast("지금은 탈 수 없습니다");
  const c=chars[id],t=c&&c.trip;if(!t||!t.veh||t.from!==me.loc||Date.now()>t.at-3000)return toast("이미 떠났습니다");const V=VEH[t.veh.k];if(rideSeats(id,t)>=V.seat)return toast("자리가 다 찼습니다");if(locked(t.to))return toast("Lv"+HARD_LV+"이 되면 해금되는 지역입니다");
- const hops=t.path?t.path.length-1:1,NE=MOVE_EN*hops,cc=cur(me);if(cc.en<NE)return toast("에너지가 부족합니다 ("+NE+" 필요)");
+ const hops=t.path?t.path.length-1:1,NE=Math.min(MAXEN,MOVE_EN*hops),cc=cur(me);if(cc.en<NE)return toast("에너지가 부족합니다 ("+NE+" 필요)");
  const tr=Object.assign({},t,{ride:id,veh:{k:t.veh.k,by:id}});selReg=t.to;showSpots=false;await upd({trip:tr,quar:false,en:Math.max(0,Math.round(cc.en-(NE)*conEnX(cc)))});toast(c.name+"님의 "+V.n+"에 탔습니다 · "+REG[t.to].n+"(으)로")}
 /* ===== 2026-12-01 대륙 신문: 어제 있었던 일을 아침 6시(한국)에 신문으로 · 사건은 news_ev에 모으고 · 그날 처음 신문을 펼친 사람이 paper/<날짜>를 한 번 만들어 둠 (나머지는 1번만 읽음) ===== */
 function newsEv(k,o,id){try{if(!db||!uid)return;const t=Date.now(),d=Object.assign({t,d:kday(t),k,by:uid,nm:(me&&me.name)||""},o||{});(id?db.doc("news_ev/"+id).set(d):db.collection("news_ev").add(d)).catch(()=>{})}catch(e){}}
@@ -9846,5 +9869,12 @@ applyBound();
  },200);
 })();
 </script>
+<script>/* 2026-12-13 의태종 종류 정리: 약 147종 → 25종 (육지 12 · 비행 4 · 벌레·파충류 4 · 물 5) · 속성 · 레벨은 지역 그대로 · 이름만 묶음 */
+(()=>{const M={"까치": "까마귀", "들개": "들개", "메뚜기": "말벌", "들쥐": "쥐", "너구리": "오소리", "불곰": "불곰", "멧돼지": "멧돼지", "늑대": "늑대", "부엉이": "부엉이", "왜가리": "독수리", "가마우지": "까마귀", "수달": "오소리", "시궁쥐": "쥐", "가재": "게", "까마귀": "까마귀", "황조롱이": "독수리", "족제비": "오소리", "여우": "여우", "자라": "게", "황새": "독수리", "물뱀": "뱀", "두꺼비": "도마뱀", "모기": "말벌", "거머리": "장어", "비둘기": "까마귀", "갈매기": "까마귀", "고양이": "고양이", "바퀴벌레": "전갈", "불나방": "말벌", "게": "게", "개미": "전갈", "참새": "까마귀", "박쥐": "박쥐", "전기뱀장어": "장어", "도마뱀": "도마뱀", "낙타": "사슴", "전갈": "전갈", "사막여우": "여우", "바다뱀": "장어", "백조": "독수리", "북극여우": "여우", "수리부엉이": "부엉이", "담비": "오소리", "흰올빼미": "부엉이", "강꼬치고기": "장어", "원숭이": "원숭이", "불개미": "전갈", "대벌레": "말벌", "실험쥐": "쥐", "주머니쥐": "쥐", "꿀벌": "말벌", "독도마뱀": "도마뱀", "도롱뇽": "도마뱀", "반딧불이": "말벌", "두더지": "쥐", "미어캣": "오소리", "아르마딜로": "오소리", "오소리": "오소리", "곰치": "장어", "산양": "사슴", "방울뱀": "뱀", "퓨마": "퓨마", "흡혈박쥐": "박쥐", "물개": "상어", "독수리": "독수리", "말벌": "말벌", "날다람쥐": "박쥐", "쏙독새": "부엉이", "바다이구아나": "게", "펠리컨": "독수리", "갯강구": "게", "해오라기": "까마귀", "상어": "상어", "문어": "문어", "코끼리": "불곰", "코뿔소": "멧돼지", "사자": "퓨마", "재칼": "하이에나", "독해파리": "문어", "고릴라": "원숭이", "앵무새": "까마귀", "올빼미": "부엉이", "재규어": "퓨마", "바다거북": "게", "바다사자": "하이에나", "게잡이여우": "여우", "범고래": "상어", "바다코끼리": "상어", "엘크": "사슴", "사마귀": "말벌", "순록": "사슴", "스라소니": "퓨마", "투구게": "게", "들소": "멧돼지", "타조": "사슴", "코요테": "들개", "독나방": "말벌", "민물해파리": "문어", "백로": "독수리", "집박쥐": "박쥐", "가면올빼미": "부엉이", "갯가재": "게", "부비새": "까마귀", "가오리": "문어", "매": "독수리", "칼새": "까마귀", "표범": "퓨마", "대머리독수리": "독수리", "뿔도마뱀": "도마뱀", "지네": "전갈", "하이에나": "하이에나", "콘도르": "독수리", "큰뿔양": "사슴", "흑표범": "퓨마", "사슴벌레": "전갈", "딱따구리": "까마귀", "거미": "전갈", "나방": "말벌", "검독수리": "독수리", "바위너구리": "쥐", "눈표범": "퓨마", "동굴박쥐": "박쥐", "아귀": "상어", "대왕오징어": "문어", "군함조": "독수리", "펭귄": "까마귀", "고래": "고래", "바다악어": "상어", "공작": "까마귀", "코모도왕도마뱀": "도마뱀", "호랑이": "퓨마", "사슴": "사슴", "나비": "말벌", "고슴도치": "쥐", "잉어": "장어", "메기": "장어", "물방개": "말벌", "쥐며느리": "전갈", "재까마귀": "까마귀", "불도마뱀": "도마뱀", "곰": "불곰", "해파리": "문어"};const mp=n=>{const m=/^(.+?) 의태형$/.exec(n||"");if(!m)return n;const t=M[m[1]];return t?t+" 의태형":n};
+ try{Object.values(REG).forEach(R=>{["mon","monN","monW"].forEach(f=>{const L=R[f];if(!Array.isArray(L))return;const seen=new Set(),out=[];L.forEach(x=>{if(!Array.isArray(x))return;const n=mp(x[0]);if(seen.has(n))return;seen.add(n);out.push([n].concat(x.slice(1)))});R[f]=out})})}catch(e){}
+ try{const G={물:["게","상어","문어","장어"],불:["도마뱀","퓨마","멧돼지","전갈"],땅:["멧돼지","불곰","전갈","오소리"],번개:["말벌","장어","독수리","퓨마"],풀:["사슴","뱀","원숭이","말벌"],빛:["부엉이","독수리","여우","고양이"],어둠:["박쥐","까마귀","늑대","하이에나"]};Object.keys(GSPEC).forEach(k=>{if(G[k])GSPEC[k]=G[k]})}catch(e){}
+ try{["까마귀","독수리","부엉이"].forEach(b=>{if(!BIRDS.includes(b))BIRDS.push(b)})}catch(e){}})();
+</script>
+
 <script>/* 앱 설치(홈 화면에 추가)용 */if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body></html>
