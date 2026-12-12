@@ -850,8 +850,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="22.7";
-const BUILD="20261213024324";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="22.8";
+const BUILD="20261213025717";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1841,14 +1841,14 @@ function rMain(v){if(!mainReg)mainPick();mainOpsLoad();const R=REG[mainReg],H=ma
   ntCatBoxes(inn,mainOps.list,()=>render(true),true);
   if(!inn.children.length)inn.append(h("p",{c:"sm mt",t:mainOps.list===null?"불러오는 중…":"아직 올라온 글이 없습니다."}));
   inn.addEventListener("scroll",()=>{MOPS_Y=inn.scrollTop});setTimeout(()=>{inn.scrollTop=MOPS_Y},0);
-  v.append(h("div",{c:"maing wide"},h("div",{c:"mcol"},ops,attCard(),npCard()),hc));try{v.append(rkCard())}catch(e){}return}
+  v.append(h("div",{c:"maing wide"},h("div",{c:"mcol"},ops,npCard()),hc));try{v.append(rkCard())}catch(e){}return}
  const ops=h("div",{c:"card mainops"},h("div",{c:"row sb",style:"align-items:center"},h("h3",{style:"margin:0"},"운영자 게시판",ntUnread()?h("i",{c:"ntdot",style:"display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin:0 0 2px 7px;vertical-align:middle;box-shadow:0 0 6px var(--ac)"}):null),btn("전체 보기",()=>openBoard("ops"),"sm")));
  /* 공지는 가장 최근 것 하나만 · 목록은 [전체 보기] */
  const NT=allNT().filter(n=>!n.top||Date.now()>=n.top).sort((a,b)=>b.t-a.t),n=NT[0],F=(mainOps.list||[])[0];
  if(n){const on=!!ntOpen[n.id];ops.append(h("div",{c:"bdp ntc mops"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen[n.id]=!on;ntMarkSeen();render(true)}},h("span",{c:"xs"},h("b",{c:"ntk",t:"공지"}),h("span",{c:"mt",t:" "+bdT(n.t)})),h("b",{c:"ntt",t:n.title}),h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?nbBody(n):null))}
  else if(F){const k="f"+F.id,on=!!ntOpen[k];ops.append(h("div",{c:"bdp mops"},h("button",{type:"button",c:"ntb",onclick:()=>{ntOpen[k]=!on;ntMarkSeen();render(true)}},h("span",{c:"xs"},h("b",{c:"fbkk "+F.kind,t:F.kind==="bug"?"버그 제보":"건의 · 문의"}),h("span",{c:"mt",t:" "+bdT(F.rt||F.t)})),h("b",{c:"ntt",t:String(F.text||"").slice(0,60)}),h("span",{c:"xs mt",t:on?"접기 ▲":"펼치기 ▼"})),on?h("div",{},h("div",{c:"fbkt",t:F.text}),h("div",{c:"fbkr"},h("small",{t:"운영자 답변"}),h("div",{t:F.reply||""}))):null))}
  else ops.append(h("p",{c:"sm mt",t:mainOps.list===null?"불러오는 중…":"아직 올라온 글이 없습니다."}));
- const g=h("div",{c:"maing wide"},ops,attCard(),npCard(),hc);v.append(g);try{v.append(rkCard())}catch(e){}}
+ const g=h("div",{c:"maing wide"},ops,npCard(),hc);v.append(g);try{v.append(rkCard())}catch(e){}}
 /* ===== 캐릭터 생성 ===== */
 function rCreate(v){try{const o=document.getElementById("crname");if(o)cr.name=o.value}catch(e){}
  while(cr.pts.length<SN.length)cr.pts.push(0);const base=ROLE[cr.role].base.concat(Array(SN.length).fill(0)).slice(0,SN.length),used=cr.pts.reduce((a,b)=>a+b,0),left=CRP-used;
