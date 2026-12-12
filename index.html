@@ -848,8 +848,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="22.5";
-const BUILD="20261213022607";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="22.6";
+const BUILD="20261213022835";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -3165,7 +3165,7 @@ function monTick(b){
  else{if(!b.mon.rage&&b.gate&&b.gate.boss&&b.mon.hp<=b.mon.max*.3){b.mon.rage=1;lg(b,BT.rage(b.mon.n))}let d=Math.max(1,Math.round((b.mon.atk*(.85+rf()*.3)-m.def)*(1+(m.vul||0))*((m.con||0)>=60?1.15:1)));const gd=m.guard>now;if(gd)d=Math.ceil(d*.4);m.hp=Math.max(0,m.hp-d);lg(b,BT.matk(b.mon.n,m.n)+" "+d+" 피해");if(m.role==="tank"&&m.hp>0){if(gd)lg(b,m.n+" — "+BT.block);else if(d>=m.max*.2)lg(b,m.n+" — "+BT.broke)}
   const pc=d/m.max,ma=b.mon.attr,hz=[];if(pc>=.1&&rf()<.04)hz.push("bleed");if(rf()<.025)hz.push("sprain");if(pc>=.22&&rf()<.05)hz.push("fracture");
   if(ma==="불"&&rf()<.07)hz.push("burn");if((ma==="풀"||ma==="어둠")&&rf()<.06)hz.push("poison");if(pc>=.22&&rf()<.03)hz.push("conc");
-  /* 2026-12-06 녹슨 상처 · 얼음 속성 · 물림 */if(pc>=.08&&rf()<.012)hz.push("tetanus");if(ma==="얼음"&&rf()<.06)hz.push("hypo");if(/들개|박쥐|너구리/.test(b.mon.n||"")&&rf()<.03)hz.push("rabies");
+  /* 2026-12-06 녹슨 상처 · 얼음 속성 · 물림 */if(pc>=.08&&rf()<.012)hz.push("tetanus");if(ma==="얼음"&&rf()<.06)hz.push("hypo");if(/들개|박쥐|여우/.test(b.mon.n||"")&&rf()<.03)hz.push("rabies");
   hz.forEach(k=>{m.hurt=m.hurt||[];if(!m.hurt.includes(k)){m.hurt.push(k);lg(b,m.n+" — "+AIL[k].n+"!")}})}
  if(rf()<.14){const a2=Object.values(b.mem).filter(x=>x.hp>0&&x.role==="healer");if(a2.length){const t=flavLine(b,a2[ri(a2.length)]);if(t)lg(b,t)}}
  b.mon.nextAt=mI();if(!Object.values(b.mem).some(x=>x.hp>0)){b.st="lost";lg(b,"전원 쓰러졌다…")}return true}
