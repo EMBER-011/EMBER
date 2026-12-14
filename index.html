@@ -850,8 +850,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="23.4";
-const BUILD="20261214105830";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="23.5";
+const BUILD="20261214120016";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1095,8 +1095,10 @@ const BUILD="20261214105830";
   if(AD.inv===null&&!AD.loading)setTimeout(adLoad,0);
   const c=h("div",{c:"card"},h("div",{c:"row sb"},h("h3",{t:"운영 · 초대코드"}),btn("새로고침",adLoad,"sm")));
   const sel=h("select",{onchange:e=>{AD.exp=+e.target.value}},[[7,"7일"],[30,"30일"],[0,"기한 없음"]].map(([v,n])=>{const o=h("option",{value:v,t:"유효기간 "+n});if(v===AD.exp)o.selected=true;return o}));
-  const sel2=h("select",{onchange:e=>{AD.max=+e.target.value}},[[1,"1회"],[3,"3회"],[5,"5회"],[10,"10회"],[20,"20회"],[0,"무제한"]].map(([v,n])=>{const o=h("option",{value:v,t:"사용 횟수 "+n});if(v===AD.max)o.selected=true;return o}));
-  c.append(sel,h("div",{style:"height:6px"}),sel2,h("div",{style:"height:6px"}),btn("초대코드 만들기 (링크 자동 복사)",adMake,"pri full"),h("div",{style:"height:6px"}),h("div",{c:"xs mt",style:"margin-bottom:8px",t:"만들면 초대 링크가 바로 복사돼요. 카톡·문자로 보내면 받은 사람은 아이디·비밀번호만 정하면 됩니다. 사용 횟수만큼 여러 명이 같은 코드로 가입할 수 있어요."}));
+  const sel2=h("select",{onchange:e=>{const v=+e.target.value;if(v<0){AD.maxC=1;AD.max=AD.maxN||50}else{AD.maxC=0;AD.max=v}render(true)}},[[1,"1회"],[3,"3회"],[5,"5회"],[10,"10회"],[20,"20회"],[0,"무제한"],[-1,"직접 입력"]].map(([v,n])=>{const o=h("option",{value:v,t:"사용 횟수 "+n});if(v<0?AD.maxC:(!AD.maxC&&v===AD.max))o.selected=true;return o}));
+  /* 2026-12-14 사용 횟수 직접 입력 */
+  const num=AD.maxC?h("div",{c:"row",style:"gap:6px;align-items:center;margin-top:6px"},h("input",{type:"number",min:"1",max:"9999",inputmode:"numeric",value:String(AD.max||50),style:"flex:1",oninput:e=>{const n=Math.floor(+e.target.value);if(n>=1){AD.max=Math.min(9999,n);AD.maxN=AD.max}}}),h("span",{c:"sm",t:"회"})):null;
+  c.append(sel,h("div",{style:"height:6px"}),sel2,num,h("div",{style:"height:6px"}),btn("초대코드 만들기 (링크 자동 복사)",adMake,"pri full"),h("div",{style:"height:6px"}),h("div",{c:"xs mt",style:"margin-bottom:8px",t:"만들면 초대 링크가 바로 복사돼요. 카톡·문자로 보내면 받은 사람은 아이디·비밀번호만 정하면 됩니다. 사용 횟수만큼 여러 명이 같은 코드로 가입할 수 있어요."}));
   if(AD.inv===null)c.append(h("p",{c:"sm mt",t:"불러오는 중…"}));
   else{if(!AD.inv.length)c.append(h("p",{c:"sm mt",t:"만든 초대코드가 없습니다."}));
    AD.inv.forEach(x=>{const old=typeof x.n!=="number",n=x.n||0,used=old?!!x.usedBy:(x.max!=null&&n>=x.max),exp=!used&&x.exp!=null&&Date.now()>x.exp;
