@@ -850,8 +850,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="23.5";
-const BUILD="20261214120016";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="23.6";
+const BUILD="20261214120440";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1012,7 +1012,7 @@ const BUILD="20261214120016";
    return true}
   v.append(h("div",{c:"card"},h("div",{c:"row sb"},h("h3",{t:"운영 화면"}),null),btn(playT,play,"pri full")),...window.__fbCards());return true};
  /* ----- 내 정보 탭에 붙는 카드: 계정 · 운영 ----- */
- const AD={inv:null,users:null,cs:{},rev:{},fbk:null,fbf:"open",fbr:{},exp:7,max:1,arm:null,loading:false,last:null};
+ const AD={inv:null,users:null,cs:{},rev:{},fbk:null,fbf:"open",fbr:{},exp:1,max:1,arm:null,loading:false,last:null};
  /* 캐릭터 상태: 쓰러짐 · 실종 · 입원 · 멀쩡함 (운영 화면 회원 목록) */
  const agoT=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?"방금":m<60?m+"분 전":m<1440?Math.floor(m/60)+"시간 전":Math.floor(m/1440)+"일 전"};
  function chSt(c){if(!c)return null;const n=Date.now();
@@ -1094,7 +1094,7 @@ const BUILD="20261214120016";
   if(!GM.view){out.push(h("div",{c:"card"},h("h3",{t:"운영자"}),h("div",{c:"xs mt",style:"margin-bottom:8px",t:"초대코드와 회원 관리는 운영 화면에 있어요. 내 캐릭터는 다른 사람의 접속 목록과 광장 주민 목록에 보이지 않아요."}),btn("운영 화면으로",()=>{GM.view=true;GM.chosen=true;render(true)},"full")));return out}
   if(AD.inv===null&&!AD.loading)setTimeout(adLoad,0);
   const c=h("div",{c:"card"},h("div",{c:"row sb"},h("h3",{t:"운영 · 초대코드"}),btn("새로고침",adLoad,"sm")));
-  const sel=h("select",{onchange:e=>{AD.exp=+e.target.value}},[[7,"7일"],[30,"30일"],[0,"기한 없음"]].map(([v,n])=>{const o=h("option",{value:v,t:"유효기간 "+n});if(v===AD.exp)o.selected=true;return o}));
+  const sel=h("select",{onchange:e=>{AD.exp=+e.target.value}},[[1,"1일"],[7,"7일"],[30,"30일"],[0,"기한 없음"]].map(([v,n])=>{const o=h("option",{value:v,t:"유효기간 "+n});if(v===AD.exp)o.selected=true;return o}));
   const sel2=h("select",{onchange:e=>{const v=+e.target.value;if(v<0){AD.maxC=1;AD.max=AD.maxN||50}else{AD.maxC=0;AD.max=v}render(true)}},[[1,"1회"],[3,"3회"],[5,"5회"],[10,"10회"],[20,"20회"],[0,"무제한"],[-1,"직접 입력"]].map(([v,n])=>{const o=h("option",{value:v,t:"사용 횟수 "+n});if(v<0?AD.maxC:(!AD.maxC&&v===AD.max))o.selected=true;return o}));
   /* 2026-12-14 사용 횟수 직접 입력 */
   const num=AD.maxC?h("div",{c:"row",style:"gap:6px;align-items:center;margin-top:6px"},h("input",{type:"number",min:"1",max:"9999",inputmode:"numeric",value:String(AD.max||50),style:"flex:1",oninput:e=>{const n=Math.floor(+e.target.value);if(n>=1){AD.max=Math.min(9999,n);AD.maxN=AD.max}}}),h("span",{c:"sm",t:"회"})):null;
