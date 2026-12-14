@@ -850,8 +850,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="23.1";
-const BUILD="20261213230724";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="23.4";
+const BUILD="20261214105830";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -3491,7 +3491,7 @@ async function vacUse(){if(!me)return;const S=attSt(),V=vacInfo();if(V.today)ret
 /* S급 게이트를 끝까지 클리어(보상 받음) → 특별 휴가 1 (한 달 최대 3) */
 function vacSpecial(p){try{const S=attSt();if((S.v.sp||0)>=VAC_SP)return;const v=Object.assign({},S.v,{sp:(S.v.sp||0)+1});p.att=Object.assign({},S.a,p.att||{},{vac:v});setTimeout(()=>toast(npJ(vacNm(1),"을","를")+" 받았습니다. (1일)"),1800)}catch(e){}}
 function rAtt(v){const S=attSt(),V=vacInfo(),col=getComputedStyle(document.body).getPropertyValue("--ac").trim()||"#ff1f3d";
- const vacBar=h("div",{c:"attvac"},h("span",{c:"sm"},"사용 가능 "+vacNm(0)+" ",h("b",{t:V.tot+"일"}),"  ·  잔여 ",h("b",{c:"gold",t:V.left+"일"}),V.sp?h("span",{c:"xs mt",t:"  (특별 "+V.sp+")"}):null),
+ const vacBar=h("div",{c:"attvac"},h("span",{c:"sm"},"이번 달 "+attVerb()+" ",h("b",{t:(S.mo.days||[]).length+"일"}),"  ·  사용 가능 "+vacNm(0)+" ",h("b",{t:V.tot+"일"}),"  ·  잔여 ",h("b",{c:"gold",t:V.left+"일"}),V.sp?h("span",{c:"xs mt",t:"  (특별 "+V.sp+")"}):null),
   V.today?h("b",{c:"xs",style:"color:var(--ac)",t:"오늘 "+vacNm(V.today.sp)}):h("span",{c:"xs mt",t:"날짜를 눌러 "+VAC_PRE+"일 전까지 신청"}));
  const vm={};(S.v.used||[]).forEach(x=>{vm[x.d]=x.sp});const dset=new Set(S.mo.days||[]),cal=h("div",{c:"attcal"});
  "일월화수목금토".split("").forEach((x,i)=>cal.append(h("b",{c:"attdw"+(i===0?" sun":""),t:x})));for(let i=0;i<S.N.dow1;i++)cal.append(h("div",{c:"attd emp"}));
@@ -3499,13 +3499,13 @@ function rAtt(v){const S=attSt(),V=vacInfo(),col=getComputedStyle(document.body)
  /* 2026-12-12 날짜마다 그날 출근하면 받는 보상 · 마지막 날엔 개근 */
  const SH={kit:"부품",lotto:"복권",rcore:"핵",pass:"통행권"},sl=L=>L.map(([k,n])=>k==="tan"?(n>=1e4?(n/1e4)+"만환":(n/1e3)+"천환"):(SH[k]||IT[k].n)+(n>1||k==="kit"?n:"")).join(" ");
  for(let d=1;d<=S.N.dim;d++)rwd[d]=sl(attDayRw(d));
- for(let d=1;d<=S.N.dim;d++){const c=h("div",{c:"attd"+(d===S.N.dom?" tdy":"")+(d>S.N.dom?" fut":"")+(d<st0?" pre":"")},h("small",{t:d+""}));if(dset.has(d))c.append(stampEl("attst",col,"c"+d,-26+((d*37)%34),attVerb()));
+ for(let d=1;d<=S.N.dim;d++){const c=h("div",{c:"attd"+(d===S.N.dom?" tdy":"")+(d>S.N.dom?" fut":"")+(d<st0?" pre":"")},h("small",{t:d+""}));if(dset.has(d)){const st=stampEl("attst",col,"c"+d,-35+((d*37)%56),attVerb());st.style.marginLeft=(((d*53)%13)-6)+"px";st.style.marginTop=(((d*29)%9)-4)+"px";c.append(st)}
   else if(d===S.N.dom&&!S.done)c.append(h("button",{type:"button",c:"attgo",onclick:()=>wrap(attGo)},attVerb()+"하기"));
   if(ATT_SP[d])c.append(h("i",{c:"attspd"}));c.onclick=e=>{if(e.target.closest(".attgo"))return;if(d===S.N.dom&&!attSt().done)return wrap(attGo);attRwPop(d)};if(vm[d]!=null)c.append(h("span",{c:"attmemo",t:vacNm(vm[d])}));cal.append(c)}
  v.append(h("div",{c:"card"},h("div",{c:"row sb",style:"align-items:baseline;margin-bottom:8px"},h("h3",{style:"margin:0",t:attNm()+" · "+(S.N.mo+1)+"월"}),h("span",{c:"xs mt",t:S.done?"오늘 "+attVerb()+" 완료":"하루는 오전 6시에 바뀝니다"})),vacBar,
   h("div",{c:"xs mt",style:"margin:6px 2px 0",t:npJ(vacNm(0),"은","는")+" 한 달 "+VAC_BASE+"번 · S급 게이트를 끝까지 클리어하면 "+vacNm(1)+" +1 (한 달 최대 "+VAC_SP+") · 쉬는 날: 이동 에너지 절반 · 게이트 제압 · 직접 전투(자동 전투 제외) 환 2배"}),cal,
   attMsg&&S.done?h("div",{c:"attwel",t:attMsg}):null));
- v.lastChild.append(h("div",{c:"xs mt",style:"margin-top:8px",t:"이번 달 "+(S.mo.days||[]).length+"일 "+attVerb()+" · 날짜를 누르면 그날 보상이 보입니다 · 점은 특별 보상 날 · 그달을 "+attVerb()+" 또는 "+vacNm(0)+"로 모두 채우면 개근 보상 "+attLab(ATT_FULL)+(S.mo.full?" (받음)":"")}))}
+}
 /* 2026-12-13 메인 화면 「내 상태」: 문제가 있을 때만 한 줄 · 누르면 어디서 고치는지 */
 function chkList(){if(!me)return[];const c=cur(me),L=[],eq=me.eq||{};
  if(c.con>=30)L.push(["오염도 "+Math.round(c.con)+"%",c.con>=60?"받는 피해 +15% · 에너지 소모 +20%":"에너지 소모 +20%","중앙 거점 격리실 (100% 기준 1시간) · 정화제 (1시간에 한 번)"]);
