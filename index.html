@@ -860,8 +860,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="24.7";
-const BUILD="20261216010954";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="24.9";
+const BUILD="20261216025310";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -2743,13 +2743,16 @@ function simAuto(a,mins){let z=(a.sd>>>0)||1;const rr=()=>{z^=z<<13;z>>>=0;z^=z>
   if(rr()<Math.min(.9,.5*lf))add(mmR(lf),1);if(rr()<.25)add("f_meat",1);{const ms=(R.mon||[]).concat(R.monN||[]),bf=ms.length?ms.filter(m=>isBird(m[0])).length/ms.length:0;if(bf&&rr()<.1*lf*bf)add("f_egg",1)}if(rr()<.004*lf)add("rm_"+pw2(MRW),1);
   while(lv<MAXLV&&exp>=xpN(lv)){exp-=xpN(lv);lv++;sp+=spFor(lv);mh=maxHp({...c,lv});hp=mh}}
  return{wins,dead,lv,exp:lv>=MAXLV?0:Math.round(exp),gx:Math.round(gx),tan:Math.round(tan),inv,got,used,hp:Math.max(1,Math.round(hp)),sp,stop,dm}}
+/* 2026-12-16 회복 아이템이 떨어져 멈추면 정산을 기다리지 않고 바로 끝냄 (접속 중 20초마다 · 접속하면 바로) */
+let autoChkB=0;function autoChk(){try{if(!me||!me.auto||autoChkB)return;const a=me.auto,m0=Math.min(a.dur,(Date.now()-a.t0)/6e4),r=simAuto(a,m0);if(r.stop!=null||r.dead){autoChkB=1;claimAuto().catch(()=>{}).finally(()=>{autoChkB=0})}}catch(e){}}
+setInterval(autoChk,20000);setTimeout(autoChk,4000);
 async function claimAuto(){const a=me.auto;if(!a)return;const m0=Math.min(a.dur,(Date.now()-a.t0)/6e4),r=simAuto(a,m0),mins=r.stop!=null?r.stop:r.dm!=null?Math.min(m0,r.dm):m0,p={auto:null,inv:r.inv,tan:me.tan+r.tan,exp:r.exp,lv:r.lv,hp:r.hp},acg=Math.round(r.wins*conGain(REG[a.reg],"mid")/15*(1-conRes(me))*((me.lv||1)<20?.5:1)*10)/10;/* 2026-12-13 자동 전투도 오염도가 오름 (직접 전투의 1/15) · Lv20 미만은 절반 */if(acg>0)p.con=Math.min(100,Math.round((cur(me).con+acg)*10)/10);if(r.sp)p.sp=(me.sp||0)+r.sp;
- /* 협회 임무: 자동 전투 승리는 세지 않음 (2026-11-26) */if(r.dead){p.hp=Math.round(maxHp(me)*.3);p.loc="base";p.spot="clinic";p.trip=null}await upd(p);/* 자동 전투로는 핸드폰을 잃어버리지 않음 (2026-11-25) */
+ /* 협회 임무: 자동 전투 승리는 세지 않음 (2026-11-26) *//* 2026-12-16 회복 아이템이 떨어져 HP 40%에서 멈추거나 쓰러지면 바로 격리실로 (HP 30%) */const toQ=(p.con!=null?p.con:cur(me).con)>=60;if(r.dead||r.stop!=null){p.hp=Math.round(maxHp(me)*.3);p.loc="base";p.trip=null;if(toQ){p.spot="quar";p.quar=true;p.quarT=Date.now()}else p.spot="clinic"}await upd(p);/* 자동 전투로는 핸드폰을 잃어버리지 않음 (2026-11-25) */
  const nm=o=>Object.entries(o).map(([k,q])=>iq(k,q)).join(", ");
  openPop(h("div",{c:"h0",t:"자동 전투 결과"}),h("p",{c:"sm mt",t:REG[a.reg].n+" 상시 게이트 · "+Math.round(mins)+"분"}),
   h("p",{c:"sm",t:"승리 "+r.wins+"회 · +"+won(r.gx)+" EXP · +"+won(r.tan)+" 환"+(r.lv>me.lv?" · 레벨 업 Lv"+r.lv:"")}),
   h("p",{c:"sm",t:"획득: "+(nm(r.got)||"없음")}),h("p",{c:"sm mt",t:"사용한 회복 아이템: "+(nm(r.used)||"없음")+(acg>0?" · 오염도 +"+acg+"%":"")}),
-  r.dead?h("p",{c:"sm bad",t:"HP 0%. 회복 아이템이 없어 중앙 거점 치료소로 후송됩니다."}):null,r.stop!=null?h("p",{c:"sm bad",t:"HP 40% 이하. 회복할 수 있는 아이템이 없어 자동 전투를 종료합니다."}):null,h("p",{c:"xs mt",t:"자동 전투는 수동 사냥(경험치 1.5배)의 "+Math.round(autoRate(a.dur||60)/1.5*100)+"%만큼 경험치와 돈을 얻습니다 (오래 돌릴수록 줄어듭니다)."}),btn("확인",closePop,"pri full"))}
+  r.dead||r.stop!=null?h("p",{c:"sm bad",t:(r.dead?"HP 0%. 회복 아이템이 없어":"HP 40% 이하. 회복할 수 있는 아이템이 없어 자동 전투를 끝내고")+" 중앙 거점 "+(toQ?"격리실로 후송됐습니다 (오염도 60% 이상 · HP 30%).":"치료실로 후송됐습니다 (HP 30%).")}):null,h("p",{c:"xs mt",t:"자동 전투는 수동 사냥(경험치 1.5배)의 "+Math.round(autoRate(a.dur||60)/1.5*100)+"%만큼 경험치와 돈을 얻습니다 (오래 돌릴수록 줄어듭니다)."}),btn("확인",closePop,"pri full"))}
 /* S급 게이트 경보 · 이동 */
 function showSWarn(s){if($("#swarn"))return;const tape=()=>{const t=h("div",{c:"swtrk"});for(let i=0;i<16;i++)t.append(h("span",{t:i%2?"S급 게이트 발생":"WARNING"}));return t};
  const ico=svgI("M12 3.2 L21.4 19.8 H2.6 Z M12 9.6 V14.2 M12 16.9 v.3","swico");
