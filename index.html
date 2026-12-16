@@ -860,8 +860,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="24.6";
-const BUILD="20261216005329";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="24.7";
+const BUILD="20261216010954";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1741,7 +1741,7 @@ function updTop(){if(!me)return;const c=cur(me);let hp=c.hp,mp=c.mp;const mh=max
  {const tm=$("#tmini");tm.textContent="";const it=(k,v,cl)=>h("span",{c:cl},h("i",{t:k}),v);tm.append(h("span",{c:"tmn"},h("b",{t:me.name}),h("em",{t:"Lv"+me.lv})),it("HP",Math.round(hp)+"/"+mh,"tmhp"),it("MP",Math.round(mp)+"/"+mm,"tmmp"),it("에너지",Math.round(c.en)+"/"+MAXEN,"tmen"),it("오염",c.con.toFixed(0)+"%","tmcon"),h("span",{c:"tmbr"}))}}
 const nav=$("#nav");nav.append(h("div",{c:"nvhd"},h("div",{},h("b",{t:"殘火 :: Ember"}),h("small",{c:"nvver",t:"버전 "+BUILD.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2}).*/,(x,y,mo,d,hh,mi)=>{const t=new Date(Date.UTC(+y,+mo-1,+d,+hh,+mi)+9*36e5);return (t.getUTCMonth()+1)+"/"+t.getUTCDate()+" "+String(t.getUTCHours()).padStart(2,"0")+":"+String(t.getUTCMinutes()).padStart(2,"0")})})),h("button",{c:"nvx",type:"button","aria-label":"메뉴 닫기",onclick:()=>navOpen(false)},svgI("M6 6l12 12M18 6L6 18"))));
 /* 길드 · 커뮤니티는 누르면 하위 메뉴가 열림 (길드: 내 길드 · 길드 목록 / 커뮤니티: 개인 · 단체 · 전체 · 지역) */
-const NSUB={main:[["home","메인"],["att","출근부"]],guild:[["mine","내 길드"],["list","길드 목록"]],comm:[["dm","개인"],["grp","단체"],["wc","전체"],["rp","지역"],["rproom","RP ROOM"]],me:[["set","설정"],["ops","운영게시판"]],eq:[["info","내 정보"],["notes","쪽지 보관함"],["jnl","일지 보관함"]]};/* 2026-12-02 내 정보도 커뮤니티처럼: 내 정보 · 쪽지 보관함 · 일지 */
+const NSUB={main:[["home","메인"],["att","출근부"]],guild:[["mine","내 길드"],["list","길드 목록"]],comm:[["dm","개인"],["grp","단체"],["rp","지역"],["wc","전체"],["rproom","RP ROOM"]],me:[["set","설정"],["ops","운영게시판"]],eq:[["info","내 정보"],["notes","쪽지 보관함"],["jnl","일지 보관함"]]};/* 2026-12-02 내 정보도 커뮤니티처럼: 내 정보 · 쪽지 보관함 · 일지 */
 let navG=false,navC=false,navS=false,navE=false,navM=false,gview="mine";
 const navGo=(k,gv)=>{if(k==="main"&&gv){k=gv==="att"?"att":"main";gv=null}if(k==="eq"&&gv){k=gv==="info"?"eq":gv;gv=null}if(k==="me"&&gv==="ops"){tab="me";navOpen(false);closeAsk();openBoard("ops");navGMark();return}tab=k;if(gv){if(k==="guild")gview=gv;if(k==="comm"){hubTab=gv;hubDm=null;hubGrp=null;hubNew=false}}boardV=null;chatHub=false;ocOn=false;plazaChat=false;navOpen(false);closeAsk();render(true)};
 TABS.forEach(([k,n])=>{const sub=NSUB[k];nav.append(h("button",{"data-k":k,c:"nvb"+(sub?" nvg":""),onclick:()=>{if(k==="main"){navM=!navM;navGMark();return}if(k==="guild"){navG=!navG;navGMark();return}if(k==="comm"){navC=!navC;navGMark();return}if(k==="me"){navS=!navS;navGMark();return}if(k==="eq"){navE=!navE;navGMark();return}navGo(k)}},svgI(TAB_IC[k]||TAB_IC.main),h("span",{t:n}),sub?h("i",{c:"nvar",t:"▾"}):null));
@@ -9628,7 +9628,7 @@ function hubPanel(force){let P=$("#hubp");document.body.classList.toggle("hubo",
  const ov=$("#hubp #msg"),pv=ov?ov.value:"",pk=P.dataset.k||"";P.style.display="flex";P.textContent="";const inn=h("div",{c:"hubin"});P.append(inn);rChatHub(inn);inn.classList.add("hubin");P.dataset.k=curK();const nm=$("#hubp #msg");if(nm&&pv&&pk===P.dataset.k)nm.value=pv}
 /* ===== 커뮤니티 (메뉴): 개인(1:1) · 단체 · 전체 · 지역 — 휴대폰 문자 · 단체방과는 별개 ===== */
 function rComm(v){v.classList.add("commv");rChatHub(v)}
-function rChatHub(v){v.className="chat commv";const sg=h("div",{c:"seg",style:"margin-bottom:8px"});[["wc","전체"],["rp","지역"],["dm","1:1"],["grp","단체"],["rproom","RP ROOM"]].forEach(([k,n])=>{const u=k==="rproom"?rrNew():k==="wc"?unreadOf("wc"):k==="rp"?unreadOf("rp"):k==="dm"?dmPartners(true).reduce((a,id)=>a+unreadOf("hdm:"+id),0):myGroups(false,true).reduce((a,id)=>a+unreadOf("hgrp:"+id),0);sg.append(h("button",{c:(hubTab===k?"on":"")+(k==="rproom"&&u&&hubTab!==k?" rrdot":""),t:n+(u&&hubTab!==k?" "+u:""),onclick:()=>{if(k==="rproom"&&hubTab!=="rproom")rr.s0=null;hubTab=k;hubDm=null;hubGrp=null;hubNew=false;ocOn=false;render(true)}}))});
+function rChatHub(v){v.className="chat commv";const sg=h("div",{c:"seg",style:"margin-bottom:8px"});[["rp","지역"],["wc","전체"],["dm","1:1"],["grp","단체"],["rproom","RP ROOM"]].forEach(([k,n])=>{const u=k==="rproom"?rrNew():k==="wc"?unreadOf("wc"):k==="rp"?unreadOf("rp"):k==="dm"?dmPartners(true).reduce((a,id)=>a+unreadOf("hdm:"+id),0):myGroups(false,true).reduce((a,id)=>a+unreadOf("hgrp:"+id),0);sg.append(h("button",{c:(hubTab===k?"on":"")+(k==="rproom"&&u&&hubTab!==k?" rrdot":""),t:n+(u&&hubTab!==k?" "+u:""),onclick:()=>{if(k==="rproom"&&hubTab!=="rproom")rr.s0=null;hubTab=k;hubDm=null;hubGrp=null;hubNew=false;ocOn=false;render(true)}}))});
  if(hubTab!=="rproom")v.append(h("div",{c:"row",style:"margin-bottom:8px;gap:8px;align-items:center"},h("b",{t:"커뮤니티 · "+({dm:"개인",grp:"단체",wc:"전체",rp:"지역"}[hubTab]||"")}),h("span",{c:"grow"}),h("span",{c:"xs mt",t:"접속 "+online.size+"명"})));
  if(hubTab==="rproom"){const w=h("div",{c:"rrw"});v.append(w);rRpRoom(w);v.className="commv";return}
  const list=(arr)=>{const box=h("div",{c:"hubl"});arr.forEach(x=>box.append(x));v.className="commv";v.append(box)};
