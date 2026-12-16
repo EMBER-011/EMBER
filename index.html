@@ -860,8 +860,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="24.9";
-const BUILD="20261216025310";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="25.0";
+const BUILD="20261216062345";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -3082,7 +3082,7 @@ async function tgEnd(kind,gid){const id=gid||TG.cur;if(!id)return;const ref=db.d
   if(kind==="timeout"){if(!tgCanTO(d)){why="아직 상대의 시간이 남아 있습니다";return}tr.update(ref,{st:"end",win:uid,why:"시간 초과",ut:now})}});if(why)toast(why)}
 const tgCanTO=d=>!!d&&d.st==="play"&&Date.now()-(d.ut||0)>=TG_TO&&d.turn===(d.host===uid?d.guest:d.host);
 /* 판 그리기 (오목 · 틱택토 공용) · on(i): 누를 때 */
-function tgBoard(bd,k,can,lm,on,my){const n=TG_N[k],W=Math.min(340,(window.innerWidth||360)-56),cs=Math.floor(W/n),om=n>3,T=cs*n;
+function tgBoard(bd,k,can,lm,on,my){/* 2026-12-16 카드 두 겹 안에서도 넘치지 않게 · 칸 사이 간격 · 테두리까지 빼고 계산 */const n=TG_N[k],om=n>3,W=Math.min(340,(window.innerWidth||360)-100),cs=Math.floor((W-(om?10:(n-1)*6))/n),T=cs*n;
  /* 오목: 가로세로 선이 만나는 점 위에 둠 (칸 가운데 = 교차점) · 틱택토: 헌터 등록증 C·H·M·A처럼 굵고 새겨진 글씨 */
  const bx=h("div",{c:"tgbd",style:"position:relative;display:grid;grid-template-columns:repeat("+n+","+cs+"px);gap:"+(om?0:6)+"px;justify-content:center;margin:8px auto;width:max-content;"+(om?"padding:4px;border-radius:6px;background:rgba(var(--acr),.05);border:1px solid var(--ln);":"")});
  if(om){const o=4+cs/2,e=4+T-cs/2;let L="";for(let i=0;i<n;i++){const p=4+cs/2+i*cs;L+='<line x1="'+o+'" y1="'+p+'" x2="'+e+'" y2="'+p+'"/><line x1="'+p+'" y1="'+o+'" x2="'+p+'" y2="'+e+'"/>'}
