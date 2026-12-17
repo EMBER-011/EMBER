@@ -867,8 +867,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="25.2";
-const BUILD="20261216113457";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="25.5";
+const BUILD="20261217043101";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -1359,7 +1359,7 @@ const IT={scrap:{n:"고철"},wire:{n:"전선"},cloth:{n:"천 조각"},water:{n:"
  can:{n:"통조림",d:"요리 재료"},rice:{n:"쌀",d:"요리 재료"},salt:{n:"소금",d:"요리 재료"},kit:{n:"강화 부품",d:"정비소에서 장비 강화에 사용"},
  bandage:{n:"응급 붕대",use:{hp:40},d:"HP +40"},ration:{n:"영양바",use:{hp:15,en:20},d:"HP +15 · 에너지 +20"},purified:{n:"정화수",use:{en:35,mp:10},d:"에너지 +35 · MP +10"},
  riceball:{n:"주먹밥",use:{hp:10,mp:10},d:"한 입 크기다. 소금간을 해서 짭쪼롬하다. · HP +10 · MP +10"},lunch:{n:"여행 도시락",use:{hp:20,mp:40},d:"먼 길 가는 헌터라면 필수로 챙겨야 한다. 맛은 없으나 영양은 확실하다. · HP +20 · MP +40"},bread:{n:"빵",use:{hp:5,mp:15},d:"물 없이 먹으면 목이 막힌다. 잼이 생각나는 맛. · HP +5 · MP +15"},stew:{n:"통조림 스튜",use:{hp:60,en:30,mp:20},d:"HP +60 · 에너지 +30 · MP +20"},detox:{n:"오염 중화제",use:{con:-15},d:"오염도 -15%"},
- helm1:{n:"낡은 헬멧",slot:"head",def:2},gmask:{n:"방독면",slot:"head",def:1,cres:1,d:"오염된 공기를 걸러 주는 마스크 · 오염 저항 일반 30% · 고급 45% · 희귀 55% · 전설 65%"},shirt1:{n:"작업복 상의",slot:"body",def:2},vest:{n:"가죽 갑옷",slot:"body",def:5},plate:{n:"변이핵 갑옷",slot:"body",def:12},
+ helm1:{n:"낡은 헬멧",slot:"head",def:2},gmask:{n:"방독면",slot:"head",def:1,cres:1,d:"오염된 공기를 걸러 주는 마스크 · 오염 저항 일반 15% · 고급 25% · 희귀 32% · 전설 40% · 쓰고 있으면 실시간으로 닳아 부서짐 (일반 10 · 고급 15 · 희귀 20 · 전설 30시간) · 수리 불가"},shirt1:{n:"작업복 상의",slot:"body",def:2},vest:{n:"가죽 갑옷",slot:"body",def:5},plate:{n:"변이핵 갑옷",slot:"body",def:12},
  pants1:{n:"작업복 바지",slot:"legs",def:2},boots1:{n:"고무 장화",slot:"feet",def:1},arm1:{n:"가죽 토시",slot:"acc",def:1,atk:1},
  ring1:{n:"녹슨 반지",slot:"acc",atk:2},neck1:{n:"방진 목걸이",slot:"acc",def:2},
  pipe:{n:"쇠파이프",slot:"main",atk:4},sword:{n:"고철 검",slot:"main",atk:6},rifle:{n:"전지 소총",slot:"main",atk:12},
@@ -4460,7 +4460,7 @@ const TUT=[
  {t:"오염도",i:"M12 3c3 4.2 6 7.6 6 11.2a6 6 0 0 1-12 0C6 10.6 9 7.2 12 3zM9.3 14.6a2.7 2.7 0 0 0 2.7 2.7",
   L:["전투할수록 오염도가 쌓입니다. 100%가 되면 전투에 큰 제한이 생기니 격리실에서 치료하십시오.","자동 전투 중에는 오염도가 아주 조금씩 오릅니다.","게이트 폭주 시 미접속 중이거나 자동 전투 중인 헌터는 오염도가 오르지 않습니다.","HP나 MP를 회복하고 싶으면 치료소에서 판매하는 회복 아이템을 사용하십시오."]},
  {t:"숙소",i:"M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20",
-  L:["내 방 · 보관함 · 우편","가구점에서 판매하는 가구로 인테리어가 가능합니다.","보관함: 가방에 든 물건을 보관할 수 있습니다.","우편: 우편이 오면 상단 상태창에 우편 아이콘이 깜빡입니다.","집세: 매주 월요일에 300환이 청구되며 핸드폰에 있는 은행 어플로 납부가 가능합니다.","방문하기: 가고 싶은 호실을 골라 노크하면 이웃집에 놀러갈 수 있습니다. 단, 방의 주인이 외출 중이거나 게이트에 있을 시엔 방문이 제한됩니다."]},
+  L:["내 방 · 보관함 · 우편","가구점에서 판매하는 가구로 인테리어가 가능합니다.","보관함: 가방에 든 물건을 보관할 수 있습니다.","우편: 우편이 오면 상단 상태창에 우편 아이콘이 깜빡입니다.","집세: 매주 월요일에 500환이 청구되며 은행 잔고에서 자동이체됩니다 (모자라면 지갑에서). 은행 앱에서 직접 낼 수도 있습니다.","방문하기: 가고 싶은 호실을 골라 노크하면 이웃집에 놀러갈 수 있습니다. 단, 방의 주인이 외출 중이거나 게이트에 있을 시엔 방문이 제한됩니다."]},
  {t:"중앙 거점",i:"M3 20h18M5 20v-5h14v5M12 15V9M8.5 9h7M10 9V6.5a2 2 0 0 1 4 0V9M7 15v-2M17 15v-2",
   L:["대륙에 얼마 없는 안전지대입니다. 의태종이 나타나지 않습니다.","광장: 헌터들이 모이는 만남의 장소.","정비소:  장비 구매· 수리 · 강화 · 제작 · 가구점 · 납품","치료소 : 부상 · 질병 진료, HP 회복, 휴식(에너지 · MP), 약품(회복약 · MP 앰플 · 정화 앰플)","시장 : 상점, 재료 판매, 씨앗, 거래소, 납품","격리실: 오염도 치료을 위한 입원","주점 : 의뢰 게시판 · 음식","숙소 : 부엌 인덕션에서 요리","아레나: pvp · 길드전"]},
  {t:"제작",i:"M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z",
@@ -5324,7 +5324,7 @@ function phRender0(){const S=$("#pscr");if(!S||!me)return;S.textContent="";const
   {const lp=loanP(),li=loanInt(),late=lp&&me.loan.pen;B.append(h("div",{c:"xs "+(late?"bad":"mt"),style:"margin-top:6px",t:lp?"대출 원금 "+won(lp)+" 환 · 밀린 이자 "+won(li)+" 환"+(late?" · 연체 (버는 환의 10% 자동 상환 중)":""):"대출 · 최대 "+won(LOAN_MAX)+" 환 · 하루 이자 "+LOAN_DAY+" 환"}));
    it("대출 받기",lp?"더 빌릴 수 있는 돈 "+won(LOAN_MAX-lp)+" 환":"이자를 5일 넘게 안 내면 명성이 절반으로 차감됩니다.",()=>phGo("bloan"));if(lp){it("이자 내기","밀린 이자 "+won(li)+" 환",()=>wrap(loanPayInt));it("대출 갚기","원금과 이자를 갚습니다.",()=>phGo("brep"))}}
   rentBank(B,it);
-  B.append(h("div",{c:"xs mt",style:"margin-top:4px",t:"받은 돈과 거래소 판매 대금은 은행으로 자동 입금됩니다 · 은행 잔고에는 하루에 한 번 5% 이자가 붙습니다."}))}
+  B.append(h("div",{c:"xs mt",style:"margin-top:4px",t:"받은 돈과 거래소 판매 대금은 은행으로 자동 입금됩니다 · 은행 잔고에는 하루에 한 번 "+(BINT*100)+"% 이자가 붙습니다 (잔고 "+won(BINT_CAP)+" 환까지만 · 하루 최대 "+won(Math.floor(BINT_CAP*BINT))+" 환)."}))}
  else if(s==="bdep"||s==="bwd"){hd(s==="bdep"?"입금 (지갑 → 은행)":"출금 (은행 → 지갑)");B.append(h("div",{c:"xs mt",t:s==="bdep"?"지갑 "+won(me.tan):"잔고 "+won(me.bank||0)}));numIn(9,false,"금액");B.append(pb("확인",bankOk,"pri"))}
  else if(s==="bloan"||s==="brep"){hd(s==="bloan"?"대출 받기":"대출 갚기");B.append(h("div",{c:"xs mt",t:s==="bloan"?"빌릴 수 있는 돈 "+won(LOAN_MAX-loanP())+" 환 · 은행 잔고로 들어옵니다 · 하루 이자 "+LOAN_DAY+" 환":"갚을 돈 "+won(loanP()+loanInt())+" 환 (이자 먼저) · 은행 잔고 → 모자라면 지갑"}));numIn(5,false,"금액");B.append(pb("확인",bankOk,"pri"))}
  else if(s==="btr1"){hd("이체 · 받는 사람");numIn(7,true,"받는 사람 번호");const c=Object.values(chars).find(x=>x.num===ph.buf);B.append(h("div",{c:"xs "+(c?"ok":"mt"),t:c?"받는 사람: "+c.name:"번호 7자리를 입력하거나 아래 연락처에서 고르십시오"}),pb("다음",bankOk,"pri"));
@@ -7586,7 +7586,7 @@ async function frBoxTake(id,n){if(!jobOf("c"))return toast("제작 직업만 꺼
  if(got<1)return toast("재료함에 남은 게 없습니다");const inv={...me.inv};addInv(inv,id,got);await upd({inv,frW:{d:kday(Date.now()),n:used+got}});toast(IT[id].n+" ×"+got+" 꺼냈습니다 (오늘 "+(used+got)+"/"+FR_BOX_DAY+")")}
 /* 정화 결정 교환 (협회 어플 [교환]) */
 /* 2026-12-13 정화 결정 교환 개편: 정화제 · 방독면 뺌 · 정화 장비(희귀) · 칭호 3종 (그 방식으로 기여한 기록 필요) */
-Object.assign(IT,{fr_brooch:{n:"정화수의 브로치",slot:"acc",lv:1,def:1,cres2:.1,d:"오염 저항 10% (방독면과 따로 더해짐) · 정화 결정 교환"},
+Object.assign(IT,{fr_brooch:{n:"정화수의 브로치",slot:"acc",lv:1,def:1,cres2:.1,d:"오염 저항 10% (방독면과 따로 계산 · 전체 오염 저항은 최대 60%) · 정화 결정 교환"},
  fr_sickle:{n:"정화석의 낫",slot:"main",lv:1,def:1,jg:"herb",gb:.1,d:"원예가 전용 · 채집량 · 채집 성공률 오름 (+10%) · 정화 결정 교환"},
  fr_pick:{n:"정화석의 곡괭이",slot:"main",lv:1,def:1,jg:"mine",gb:.1,d:"광부 전용 · 채집량 · 채집 성공률 오름 (+10%) · 정화 결정 교환"},
  fr_rod:{n:"정화수의 낚싯대",slot:"main",lv:1,def:1,jg:"fish",gb:.1,d:"어부 전용 · 채집량 · 채집 성공률 오름 (+10%) · 정화 결정 교환 · 낚시할 때 쓰는 낚싯대는 따로 필요합니다"},
@@ -7756,17 +7756,25 @@ async function gmRevive(id){const c=id===uid?me:chars[id];if(!c)return toast("�
  const m=c.mis;if(m&&m.kr&&m.kr.length&&!gates[krpId(id,m.t)])p.krs=(c.krs||[]).concat(m.kr.map(k=>{const z={id:"k"+Date.now().toString(36)+ri(1e5),b:k.b};if(k.pm)z.pm=k.pm;return z}));
  if(id===uid)await upd(Object.assign(p,{ts:Date.now()}));else{await db.doc("chars/"+id).update(Object.assign(p,{hp:maxHp(c),mp:maxMp(c),en:MAXEN,ts:Date.now()}));if(window.__pubPick)db.doc("pub/"+id).update(Object.assign(__pubPick(p),{pt:Date.now()})).catch(()=>{})}
  if(id===uid)await db.doc("chars/"+uid).update({hp:maxHp(me),mp:maxMp(me),en:MAXEN,ts:Date.now()});toast(c.name+" 캐릭터를 살렸습니다 · 중앙 거점 광장")}
-/* ===== 집세 (매주 월요일 0시 청구 · 은행 앱에서 납부) · 은행 예금 이자 (하루 5%) ===== */
+/* ===== 집세 (매주 월요일 0시 청구 · 은행 앱에서 납부) · 은행 예금 이자 (하루 0.5% · 10만 환까지) ===== */
 const RENT=500,BINT=.005,BINT_CAP=100000,kweek=t=>Math.floor((kday(t)+3)/7),wkStart=w=>(w*7-3)*DAY_MS-KO;
 function rentDebtNow(c){c=c||me;const d=c&&c.rdebt;if(!d||!d.p)return 0;return d.p+LOAN_DAY*Math.max(0,Math.floor((Date.now()-d.t)/DAY_MS))}
 let ecoBusy=0;
-function ecoTick(){if(!me||ecoBusy||!db)return;ecoBusy=1;ecoRun().catch(()=>{}).finally(()=>ecoBusy=0)}
+function ecoTick(){if(!me||!db)return;if(!ecoBusy){ecoBusy=1;ecoRun().catch(()=>{}).finally(()=>ecoBusy=0)}setTimeout(autoRent,3000)}
+/* 2026-12-17 집세 자동이체: 청구된 집세 · 집세 빚을 은행 잔고에서 먼저, 모자라면 지갑에서 자동으로 냄 (둘 다 모자라면 그대로 남음) */
+let arentT=Date.now()+8000,rentABusy=0;const canPay=n=>n>0&&(me.bank||0)+(me.tan||0)>=n;
+async function autoRent(){if(!me||ecoBusy||rentABusy||Date.now()<arentT)return;arentT=Date.now()+2e4;rentABusy=1;try{await autoRent0()}finally{rentABusy=0}}
+async function autoRent0(){
+ try{const R=me.rent;if(R&&R.due>0&&canPay(R.due))await payRent()}catch(e){}
+ try{const d=rentDebtNow();if(d&&canPay(d))await payRentDebt()}catch(e){}
+ try{if(me.house){const R2=hsCur();if(R2&&R2.due>0&&canPay(R2.due))await hsPayRent();const R3=hsCur(),d2=R3?hsDebtNow(R3):0;if(d2&&canPay(d2))await hsPayDebt()}}catch(e){}
+ try{const id=myHomeId(),H=id&&homes[id];if(H){const due=hmOwedW(H)*HSZ[H.sz].r;if(due>0&&canPay(due))await hmPayRent()}}catch(e){}}
 async function ecoRun(){const now=Date.now(),W=kweek(now),D=kday(now),p={},msg=[];
- const R0=me.rent;if(myHomeId()){/* 2026-11-29 주택에 살면 숙소 집세는 더 청구하지 않음 (밀린 건 그대로) */}else if(me.house)hsEco(p,msg,W,now);else if(!R0){p.rent={w:W,due:RENT,miss:0};msg.push("이번 주 집세 "+won(RENT)+"환이 청구됐습니다 · 은행 앱에서 납부할 수 있습니다.")}
+ const R0=me.rent;if(myHomeId()){/* 2026-11-29 주택에 살면 숙소 집세는 더 청구하지 않음 (밀린 건 그대로) */}else if(me.house)hsEco(p,msg,W,now);else if(!R0){p.rent={w:W,due:RENT,miss:0};msg.push("이번 주 집세 "+won(RENT)+"환이 청구됐습니다 · 자동이체로 나갑니다 (은행 → 모자라면 지갑).")}
  else if(R0.w<W){const R={...R0};let rd=me.rdebt&&me.rdebt.p?{p:rentDebtNow(),t:now}:null,toDebt=0;
   for(let w=R.w+1;w<=W;w++){if(R.due>0){if(R.miss>=1){toDebt+=R.due;rd={p:(rd?rd.p:0)+R.due,t:wkStart(w)};R.due=RENT;R.miss=0}else{R.miss=1;R.due+=RENT}}else{R.due=RENT;R.miss=0}R.w=w}
   p.rent=R;if(toDebt){p.rdebt=rd;msg.push("집세 "+won(toDebt)+"환을 2주째 못 내서 빚으로 전환됩니다. · 하루마다 이자 "+LOAN_DAY+"환")}
-  msg.push(R.miss?"집세가 밀렸습니다 · 이번 주 집세 "+won(R.due)+"환 (밀린 집세 포함)":"이번 주 집세 "+won(RENT)+"환이 청구됐습니다 · 은행 앱에서 납부할 수 있습니다.")}
+  msg.push(R.miss?"집세가 밀렸습니다 · 이번 주 집세 "+won(R.due)+"환 (밀린 집세 포함)":"이번 주 집세 "+won(RENT)+"환이 청구됐습니다 · 자동이체로 나갑니다 (은행 → 모자라면 지갑).")}
  try{hmEco(p,msg,W)}catch(e){}
  if(me.bint==null)p.bint=D;
  else if(me.bint<D){let b=me.bank||0;const n=D-me.bint,b0=b;for(let i=0;i<n;i++)b+=Math.floor(Math.min(b,BINT_CAP)*BINT);p.bint=D;if(b>b0){p.bank=b;p.blog=bLog(b-b0,"예금 이자 "+(BINT*100)+"%"+(n>1?" × "+n+"일":""));msg.push("은행 예금 이자 "+won(b-b0)+"환이 붙었습니다")}}
@@ -7787,7 +7795,7 @@ async function payRentDebt(){const owe=rentDebtNow();if(!owe)return toast("집�
 function rentBank(B,it){if(myHomeId()){try{hmBank(B,it)}catch(e){}/* 숙소에서 이사 오기 전 밀린 집세 · 빚만 */const S=me.rent;if(S&&S.due)it("예전 숙소 집세 내기",won(S.due)+"환 남음",()=>wrap(payRent));const sd=rentDebtNow();if(sd){B.append(h("div",{c:"xs bad",style:"margin-top:6px",t:"예전 숙소 집세 빚 "+won(sd)+"환 · 하루마다 +"+LOAN_DAY+"환"}));it("집세 빚 갚기","은행 잔고 → 모자라면 지갑에서",()=>wrap(payRentDebt))}
   if(me.house){const R2=hsCur()||{},rd2=hsDebtNow(R2);if(R2.due)it("예전 2인실 집세 내기",won(R2.due)+"환 남음",()=>wrap(hsPayRent));if(rd2)it("2인실 집세 빚 갚기",won(rd2)+"환 · 은행 잔고 → 모자라면 지갑에서",()=>wrap(hsPayDebt))}return}
  if(me.house)return hsBank(B,it);const R=me.rent||{due:RENT},rd=rentDebtNow(),nx=wkStart(kweek(Date.now())+1),dd=Math.max(1,Math.ceil((nx-Date.now())/DAY_MS));
- B.append(h("div",{c:"xs "+(R.miss?"bad":"mt"),style:"margin-top:6px",t:"집세 · 매주 "+won(RENT)+"환 · 월요일 0시 청구"+(R.miss?" · 지난주 집세가 밀려 있습니다":"")}));
+ B.append(h("div",{c:"xs "+(R.miss?"bad":"mt"),style:"margin-top:6px",t:"집세 · 매주 "+won(RENT)+"환 · 월요일 0시 청구 · 자동이체 (은행 → 모자라면 지갑)"+(R.miss?" · 지난주 집세가 밀려 있습니다":"")}));
  it("집세 내기",R.due?"이번 주 "+won(R.due)+"환"+(R.miss?" (밀린 집세 포함)":"")+" · 2주째 못 내면 빚으로 전환됩니다.":"이번 주 집세 완료 · 다음 청구까지 "+dd+"일",()=>wrap(payRent));
  if(rd){B.append(h("div",{c:"xs bad",style:"margin-top:6px",t:"집세 빚 "+won(rd)+"환 · 하루마다 +"+LOAN_DAY+"환"}));it("집세 빚 갚기","은행 잔고 → 모자라면 지갑에서",()=>wrap(payRentDebt))}}
 /* 선으로 그린 아이소메트릭 원룸 · 테마 색은 CSS 변수(--ac 선, --bg 면) */
@@ -8892,7 +8900,7 @@ async function hmGrow(id,to){const H=homes[id];if(!H||H.owner!==uid)return toast
  const q=payFrom(P,"주택 증축 · "+HSZ[to].n);if(!q)return toast("돈이 모자랍니다 · "+won(P)+"환 (은행 잔고 → 모자라면 지갑)");await roomFlush();
  const ok=await hmut(id,d=>{if((d.sz||"s")+to!==k)return false;const nl=hmGrowLay(d,to);d.pp=(d.pp||HSZ_OLD[d.sz]||HSZ[d.sz].p)+P;d.sz=to;d.lay=nl});if(!ok)return toast("증축하지 못했습니다");
  await upd(q);if(hmIn===id){RV.L=null;RV.fl=0}toast(HSZ[to].n+"으로 넓혔습니다 · 집 안 가구는 가구 보관함에 있습니다");render(true)}
-function hmEco(p,msg,W){const H=homes[myHomeId()||""];if(!H)return;const w=hmOwedW(H);if(w>0&&(me.hmw||0)<W){p.hmw=W;msg.push("주택 집세 "+won(w*HSZ[H.sz].r)+"환이 청구됐습니다"+(w>=2?" · "+w+"주째 밀렸습니다 ("+HM_LOCK+"주 밀리면 문이 잠깁니다)":"")+" · 은행 앱에서 납부할 수 있습니다.")}}
+function hmEco(p,msg,W){const H=homes[myHomeId()||""];if(!H)return;const w=hmOwedW(H);if(w>0&&(me.hmw||0)<W){p.hmw=W;msg.push("주택 집세 "+won(w*HSZ[H.sz].r)+"환이 청구됐습니다"+(w>=2?" · "+w+"주째 밀렸습니다 ("+HM_LOCK+"주 밀리면 문이 잠깁니다)":"")+" · 자동이체로 나갑니다 (은행 → 모자라면 지갑).")}}
 /* 숙소 탭: 내 주택 안내 */
 function hmHomeCard(v){const id=myHomeId();if(!id)return;const L=hmLot(id),H=homes[id],c=h("div",{c:"card"},h("h3",{t:"내 주택"}),h("p",{c:"sm",style:"margin:-4px 0 6px",t:hmName(id)}),h("p",{c:"xs mt",t:(H.owner===uid?"집주인":"같이 사는 중")+" · 집세 매주 "+won(HSZ[H.sz].r)+"환"+(hmOwedW(H)?" · 밀린 집세 "+won(hmOwed(H))+"환":"")}));
  c.append(me.loc===L.isl&&!me.trip?btn("집에 들어가기",()=>hmEnter(id),"pri full",{style:"margin-top:8px"}):btn("지도에서 "+REG[L.isl].n+" 보기",()=>{selReg=L.isl;tab="map";render(true)},"full",{style:"margin-top:8px"}));v.append(c)}
@@ -9036,7 +9044,7 @@ function hsEco(p,msg,W,now){const HR=hsRec();
    msg.push(R.miss?"2인실 집세가 밀렸습니다 · 이번 주 "+won(R.due)+"환 (밀린 집세 포함)":"이번 주 2인실 집세 "+won(RENT2)+"환이 청구됐습니다. · 둘 중 한 명만 납부하면 됩니다.")}}
  const R0=me.rent;if(R0&&R0.w<W){const R={...R0};let rd=me.rdebt&&me.rdebt.p?{p:rentDebtNow(),t:now}:null,toDebt=0;
   for(let w=R.w+1;w<=W;w++){if(R.due>0){if(R.miss>=1){toDebt+=R.due;rd={p:(rd?rd.p:0)+R.due,t:wkStart(w)};R.due=0;R.miss=0}else R.miss=1}else R.miss=0;R.w=w}
-  p.rent=R;if(toDebt){p.rdebt=rd;msg.push("예전 방 집세 "+won(toDebt)+"환을 2주째 못 내서 빚으로 전환됩니다.")}else if(R.due)msg.push("예전 방 집세 "+won(R.due)+"환이 남아 있습니다 · 은행 앱에서 납부할 수 있습니다.")}}
+  p.rent=R;if(toDebt){p.rdebt=rd;msg.push("예전 방 집세 "+won(toDebt)+"환을 2주째 못 내서 빚으로 전환됩니다.")}else if(R.due)msg.push("예전 방 집세 "+won(R.due)+"환이 남아 있습니다 · 자동이체로 나갑니다 (은행 → 모자라면 지갑).")}}
 async function hsPayRent(){const R=hsCur();if(!R||!R.due)return toast("이번 주 집세는 이미 냈습니다");const q=payFrom(R.due,"집세 (2인실)");if(!q)return toast("돈이 모자랍니다 · 집세 "+won(R.due)+"환 (은행 잔고 → 모자라면 지갑)");
  await upd(Object.assign(q,{hrent:{...R,due:0,miss:0,t:Date.now()}}));toast("2인실 집세 "+won(R.due)+"환을 냈습니다");phRender()}
 async function hsPayDebt(){const R=hsCur(),owe=hsDebtNow(R);if(!owe)return toast("2인실 집세 빚이 없습니다");const have=(me.bank||0)+me.tan;if(have<=0)return toast("갚을 돈이 없습니다");const n=Math.min(owe,have),q=payFrom(n,"2인실 집세 빚 상환");
