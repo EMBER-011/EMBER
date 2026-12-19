@@ -830,7 +830,7 @@ html.ios{overflow:hidden;overscroll-behavior:none;touch-action:manipulation}html
 #view.desk:has(.maing.wide) .dcols.dc1{max-width:none;margin-top:14px}
 
 /* 2026-12-16 PC · 상단 상태창 아래 선을 화면 끝까지 */
-@media (min-width:1100px){html,body{overflow-x:clip}#top{border-bottom-color:transparent}#top::after{content:"";position:absolute;left:-100vw;right:-100vw;bottom:-1px;height:1px;background:var(--bd);pointer-events:none}}
+@media (min-width:1100px){html,body{overflow-x:clip}#top{border-bottom-color:transparent}#top::after{content:"";position:absolute;left:-100vw;right:-100vw;bottom:-1px;height:1px;background:var(--bd);pointer-events:none;z-index:0}#tgl{z-index:2;background:var(--bg)}}
 
 /* 2026-12-19 PC 출근부 · 날짜 칸을 4:3 비율로 세로로 늘림 · 도장도 같이 키움 */
 #view.desk .attd{aspect-ratio:1/1;min-height:58px;padding:4px 6px}
@@ -873,8 +873,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="26.3";
-const BUILD="20261219090646";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="26.4";
+const BUILD="20261219091001";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
