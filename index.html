@@ -873,8 +873,8 @@ const APPCHECK_KEY="6Lf0GDouAAAAACsYjga6SG-zPMIu3-_5VQ6EuuMt";
 const ID_DOMAIN="@ember.local";
 
 /* ===== 새 버전 알림: 몇 분마다 서버의 파일을 확인해서, 새로 올라왔으면 새로고침 버튼을 띄움 ===== */
-/* 게임 버전 (업데이트할 때마다 올림) */const VER="25.8";
-const BUILD="20261219073953";
+/* 게임 버전 (업데이트할 때마다 올림) */const VER="26.3";
+const BUILD="20261219090646";
 (function(){
  try{const u=new URL(location.href);if(u.searchParams.has("v")&&!u.searchParams.has("invite")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
  let shown=false,busy=false,dismissed=null,dismT=0;
@@ -9300,10 +9300,12 @@ function create(cv,D,o){o=o||{};const W0=WORLD||(WORLD=build(D)),V={x:o.x!=null?
     x.fillStyle="rgba("+bg.join(",")+",.78)";x.fillRect(s[0]-w/2,yy-f3,w,f3+4*dpr);x.fillStyle=gc;x.fillText(Q.n,s[0],yy);pk.push({k:"ppl",id:Q.id,x:s[0]/dpr,y:s[1]/dpr,z:s[2]-6,g:1})});
    x.restore()}
   /* 이름 */
-  x.globalCompositeOperation="source-over";const fs=Math.round(10.5*dpr);x.textAlign="center";
-  pk.filter(q=>q.k==="reg").sort((a,b)=>b.z-a.z).forEach(q=>{if(q.lock)return;const R=W0.REG[q.id],on=q.id===V.sel||q.id===V.here;x.font=(on?"700 ":"500 ")+(on?fs+2*dpr:fs)+"px system-ui,sans-serif";const yy=q.y*dpr-6*dpr;
-   x.fillStyle="rgba("+bg.join(",")+",.7)";const w=x.measureText(R.n).width+8*dpr;x.fillRect(q.x*dpr-w/2,yy-fs,w,fs+4*dpr);x.fillStyle=rgba(on?1:.85);x.fillText(R.n,q.x*dpr,yy);
-   {const lt=V.lvr?V.lvr(q.id):"";if(lt){const f2=Math.round(9*dpr);x.font="600 "+f2+"px system-ui,sans-serif";const w2=x.measureText(lt).width+6*dpr,y2=yy+f2+3*dpr;x.fillStyle="rgba("+bg.join(",")+",.7)";x.fillRect(q.x*dpr-w2/2,y2-f2,w2,f2+3*dpr);x.fillStyle=rgba(on?.95:.8);x.fillText(lt,q.x*dpr,y2)}
+  /* 2026-12-19 지역 이름 더 잘 보이게: 테마 강조색을 글자색 쪽으로 밝게 섞음 · 굵게 · 바탕 진하게 · 테두리 */
+  x.globalCompositeOperation="source-over";const fs=Math.round(11.5*dpr);x.textAlign="center";
+  const txc=hex(cs.getPropertyValue("--tx")||"#eee"),lab=(k,a)=>"rgba("+ac.map((v,i)=>Math.round(v+(txc[i]-v)*k)).join(",")+","+a+")";
+  pk.filter(q=>q.k==="reg").sort((a,b)=>b.z-a.z).forEach(q=>{if(q.lock)return;const R=W0.REG[q.id],on=q.id===V.sel||q.id===V.here;x.font=(on?"600 ":"400 ")+(on?fs+2*dpr:fs)+"px system-ui,sans-serif";const yy=q.y*dpr-6*dpr;
+   x.lineJoin="round";x.lineWidth=3.2*dpr;x.strokeStyle="rgba("+bg.join(",")+",.92)";x.strokeText(R.n,q.x*dpr,yy);x.fillStyle=on?lab(.25,1):lab(.55,1);x.fillText(R.n,q.x*dpr,yy);
+   {const lt=V.lvr?V.lvr(q.id):"";if(lt){const f2=Math.round(9.5*dpr);x.font="400 "+f2+"px system-ui,sans-serif";const w2=x.measureText(lt).width+6*dpr,y2=yy+f2+5*dpr;x.lineWidth=2.6*dpr;x.strokeStyle="rgba("+bg.join(",")+",.92)";x.strokeText(lt,q.x*dpr,y2);x.fillStyle=lab(.45,on?1:.92);x.fillText(lt,q.x*dpr,y2)}
     /* 2026-12-09 공동 개척 지역 상태 (보스 · 정화 중 · 개척됨) */const fs3=V.frs&&V.frs[q.id];if(fs3){const f3=Math.round(9*dpr);x.font="700 "+f3+"px system-ui,sans-serif";const w3=x.measureText(fs3.t).width+8*dpr,y3=yy+(lt?2:1)*(f3+3*dpr)+2*dpr;x.fillStyle="rgba("+bg.join(",")+",.82)";x.fillRect(q.x*dpr-w3/2,y3-f3,w3,f3+4*dpr);x.strokeStyle=fs3.c;x.lineWidth=dpr;x.globalAlpha=fs3.p?.55+.45*Math.abs(Math.sin(t*.004)):1;x.strokeRect(q.x*dpr-w3/2,y3-f3,w3,f3+4*dpr);x.fillStyle=fs3.c;x.fillText(fs3.t,q.x*dpr,y3);x.globalAlpha=1}}
    if(on){x.font="500 "+Math.round(9*dpr)+"px system-ui,sans-serif";x.fillStyle=rgba(.75);const T=RT[q.id]||{};x.fillText([T.t&&T.t!=="coast"?TN[T.t]:"",T.t==="coast"||T.sea?TN.coast:""].filter(Boolean).join(" · ")+(R.lv?"":" · 안전")+(V.wxn&&V.wxn[q.id]?" · "+V.wxn[q.id]:""),q.x*dpr,yy-fs-3*dpr)}});
   /* 봉쇄된 지역: 「봉쇄」 (신호 없음처럼 RGB가 어긋나며 지직거림) */
